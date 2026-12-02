@@ -33,6 +33,12 @@ const navItems: NavItem[] = [
     subItems: careerData.map((item) => ({ label: item.company, href: item.link }))
   },
   {
+    label: "Publications",
+    href: "#publications",
+    icon: `mdi:file-document-multiple-outline`,
+    subItems: publicationsData.map((group, index) => ({ label: group.category, href: `/#publications-${index}` }))
+  },
+  {
     label: "Projects",
     href: "#projects",
     icon: `mdi:computer`,
@@ -43,12 +49,6 @@ const navItems: NavItem[] = [
     href: "#achievements",
     icon: `mdi:trophy`,
     subItems: achievementsData.map((item) => ({ label: item.event, href: item.link }))
-  },
-  {
-    label: "Publications",
-    href: "#publications",
-    icon: `mdi:file-document-multiple-outline`,
-    subItems: publicationsData.map((group, index) => ({ label: group.category, href: `/#publications-${index}` }))
   },
   {
     label: "Tech",
