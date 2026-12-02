@@ -1,0 +1,51 @@
+[
+  {
+    "category": "Accepted & Presented Conference Papers",
+    "icon": "mdi:file-document-check-outline",
+    "items": [
+      {
+        "authors": [
+          { "text": "A. Kumari", "bold": true },
+          { "text": ", A. Chatterjee, & R. Srivastava", "bold": false }
+        ],
+        "year": "2026",
+        "title": "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots.",
+        "venue": "2026 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT).",
+        "preprint": {
+          "label": "10.48550/arXiv.2609.36091",
+          "url": "https://doi.org/10.48550/arXiv.2609.36091"
+        }
+      },
+      {
+        "authors": [
+          { "text": "A. Chatterjee & ", "bold": false },
+          { "text": "A. Kumari", "bold": true }
+        ],
+        "year": "2026",
+        "title": "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots.",
+        "venue": "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS).",
+        "preprint": {
+          "label": "10.48550/arXiv.2609.35700",
+          "url": "https://doi.org/10.48550/arXiv.2609.35700"
+        }
+      }
+    ]
+  },
+  {
+    "category": "Manuscripts Under Review",
+    "icon": "mdi:file-clock-outline",
+    "items": [
+      {
+        "authors": [
+          { "text": "A. Chatterjee*, ", "bold": false },
+          { "text": "A. Kumari*", "bold": true },
+          { "text": ", K. Gilday, & J. Hughes", "bold": false }
+        ],
+        "year": "2027",
+        "title": "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control.",
+        "venue": "Submitted to: 2027 IEEE International Conference on Soft Robotics (RoboSoft).",
+        "note": "(*Equal contribution)."
+      }
+    ]
+  }
+]

@@ -1,0 +1,140 @@
+---
+import { Icon } from 'astro-icon/components';
+import publicationsData from '../data/publications.json';
+
+interface AuthorPart {
+  text: string;
+  bold: boolean;
+}
+
+interface PublicationItem {
+  authors: AuthorPart[];
+  year: string;
+  title: string;
+  venue: string;
+  preprint?: {
+    label: string;
+    url: string;
+  };
+  note?: string;
+}
+
+interface PublicationGroup {
+  category: string;
+  icon?: string;
+  items: PublicationItem[];
+}
+
+const groups = publicationsData as PublicationGroup[];
+---
+
+<section id="publications" class="section-container">
+  <div class="container mx-auto max-w-4xl">
+
+    <div class="publications-header opacity-0 mb-12">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
+        <span class="text-accent">/</span> Research Publications
+      </h2>
+      <p class="text-subtext font-body text-sm max-w-md">
+        Peer-reviewed conference papers and manuscripts in robotics and assistive hardware.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {groups.map((group, index) => (
+        <div
+          id={`publications-${index}`}
+          class="publication-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 rounded-r-2xl hover:bg-accent/10 transition-all duration-300"
+        >
+          <div class="shrink-0 mt-1">
+            <div class="w-16 h-16 flex items-center justify-center rounded-md bg-accent/10 border border-accent/20 text-accent">
+              <Icon name={group.icon || "mdi:file-document-outline"} class="w-8 h-8" />
+            </div>
+          </div>
+
+          <div class="flex-1 w-full">
+            <h3 class="text-xl font-heading font-bold text-maintext mb-5">{group.category}</h3>
+
+            <ul class="space-y-5">
+              {group.items.map((pub) => (
+                <li class="relative pl-4 border-l-2 border-white/10 hover:border-accent/50 transition-colors">
+                  <p class="text-subtext font-body text-sm md:text-base leading-relaxed">
+                    {pub.authors.map((part) =>
+                      part.bold ? <strong class="text-maintext font-bold">{part.text}</strong> : part.text
+                    )}
+                    {" "}({pub.year}). “{pub.title}” {pub.venue}
+                    {pub.preprint && (
+                      <>
+                        {" "}Preprint:{" "}
+                        <a
+                          href={pub.preprint.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline font-medium inline-flex items-center gap-1 break-all"
+                        >
+                          <span>{pub.preprint.label}</span>
+                          <Icon name="mdi:open-in-new" class="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </>
+                    )}
+                    {pub.note && <>{" "}{pub.note}</>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .publications-header,
+  .publication-card {
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .publications-header.reveal,
+  .publication-card.reveal {
+    opacity: 1 !important;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  const revealPublications = () => {
+    const header = document.querySelector('.publications-header');
+    const cards = document.querySelectorAll('.publication-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+
+          if (target.classList.contains('publications-header')) {
+            target.classList.add('reveal');
+          } else {
+            const index = Array.from(cards).indexOf(target);
+            setTimeout(() => {
+              target.classList.add('reveal');
+            }, index * 150);
+          }
+
+          observer.unobserve(target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    if (header) observer.observe(header);
+    cards.forEach((card) => observer.observe(card));
+  };
+
+  revealPublications();
+  document.addEventListener('astro:after-swap', revealPublications);
+</script>
