@@ -1,0 +1,116 @@
+---
+import { Icon } from 'astro-icon/components';
+import leadershipData from '../data/leadership.json';
+
+interface LeadershipItem {
+  organization: string;
+  role: string;
+  date: string;
+  location: string;
+  icon?: string;
+  highlights: string[];
+}
+
+const items = leadershipData as LeadershipItem[];
+---
+
+<section id="leadership" class="section-container">
+  <div class="container mx-auto max-w-4xl">
+
+    <div class="leadership-header opacity-0 mb-12">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
+        <span class="text-accent">/</span> Leadership &amp; Mentorship
+      </h2>
+      <p class="text-subtext font-body text-sm max-w-md">
+        Community leadership, international event coordination, and student mentorship.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      {items.map((item) => (
+        <div class="leadership-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 md:p-8 rounded-r-2xl hover:bg-accent/10 transition-all duration-300">
+          <div class="shrink-0 mt-1">
+            <div class="w-16 h-16 flex items-center justify-center rounded-md bg-accent/10 border border-accent/20 text-accent">
+              <Icon name={item.icon || "mdi:account-group-outline"} class="w-8 h-8" />
+            </div>
+          </div>
+
+          <div class="flex-1 w-full space-y-4">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+              <div>
+                <h3 class="text-xl font-heading font-bold text-maintext">{item.organization}</h3>
+                <p class="text-accent text-sm md:text-base font-semibold mt-1">{item.role}</p>
+              </div>
+              <div class="flex flex-col sm:items-end gap-1">
+                <span class="font-mono text-[11px] tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full whitespace-nowrap w-fit">
+                  {item.date}
+                </span>
+                <span class="text-subtext font-body text-xs">
+                  {item.location}
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-3">
+              {item.highlights.map((point) => (
+                <li class="relative pl-4 border-l-2 border-white/10 hover:border-accent/50 transition-colors text-subtext font-body text-sm md:text-base leading-relaxed">
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .leadership-header,
+  .leadership-card {
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .leadership-header.reveal,
+  .leadership-card.reveal {
+    opacity: 1 !important;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  const revealLeadership = () => {
+    const header = document.querySelector('.leadership-header');
+    const cards = document.querySelectorAll('.leadership-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+
+          if (target.classList.contains('leadership-header')) {
+            target.classList.add('reveal');
+          } else {
+            const index = Array.from(cards).indexOf(target);
+            setTimeout(() => {
+              target.classList.add('reveal');
+            }, index * 150);
+          }
+
+          observer.unobserve(target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    if (header) observer.observe(header);
+    cards.forEach((card) => observer.observe(card));
+  };
+
+  revealLeadership();
+  document.addEventListener('astro:after-swap', revealLeadership);
+</script>
