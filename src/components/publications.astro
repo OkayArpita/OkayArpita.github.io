@@ -40,11 +40,11 @@ const groups = publicationsData as PublicationGroup[];
       </p>
     </div>
 
-    <div class="space-y-6">
+    <div class="space-y-8">
       {groups.map((group, index) => (
         <div
           id={`publications-${index}`}
-          class="publication-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 rounded-r-2xl hover:bg-accent/10 transition-all duration-300"
+          class="publication-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 md:p-8 rounded-r-2xl hover:bg-accent/10 transition-all duration-300"
         >
           <div class="shrink-0 mt-1">
             <div class="w-16 h-16 flex items-center justify-center rounded-md bg-accent/10 border border-accent/20 text-accent">
@@ -53,32 +53,40 @@ const groups = publicationsData as PublicationGroup[];
           </div>
 
           <div class="flex-1 w-full">
-            <h3 class="text-xl font-heading font-bold text-maintext mb-5">{group.category}</h3>
+            <h3 class="text-xl font-heading font-bold text-maintext mb-6">{group.category}</h3>
 
-            <ul class="space-y-5">
+            <ul class="space-y-8">
               {group.items.map((pub) => (
-                <li class="relative pl-4 border-l-2 border-white/10 hover:border-accent/50 transition-colors">
-                  <p class="text-subtext font-body text-sm md:text-base leading-relaxed">
+                <li class="relative pl-5 border-l-2 border-white/10 hover:border-accent/50 transition-colors space-y-2">
+                  <h4 class="text-maintext font-heading font-semibold text-base md:text-lg leading-snug">
+                    {pub.title.replace(/\.$/, '')}
+                  </h4>
+
+                  <p class="text-accent/90 font-body text-sm font-medium">
+                    {pub.venue.replace(/\.$/, '')}
+                  </p>
+
+                  <p class="text-subtext font-body text-sm">
                     {pub.authors.map((part) =>
                       part.bold ? <strong class="text-maintext font-bold">{part.text}</strong> : part.text
                     )}
-                    {" "}({pub.year}). “{pub.title}” {pub.venue}
-                    {pub.preprint && (
-                      <>
-                        {" "}Preprint:{" "}
-                        <a
-                          href={pub.preprint.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-accent hover:underline font-medium inline-flex items-center gap-1 break-all"
-                        >
-                          <span>{pub.preprint.label}</span>
-                          <Icon name="mdi:open-in-new" class="w-3.5 h-3.5 shrink-0" />
-                        </a>
-                      </>
-                    )}
-                    {pub.note && <>{" "}{pub.note}</>}
+                    {" "}({pub.year})
+                    {pub.note && <span class="text-subtext/80"> · {pub.note.replace(/\.$/, '')}</span>}
                   </p>
+
+                  {pub.preprint && (
+                    <div class="pt-1">
+                      <a
+                        href={pub.preprint.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-mono text-accent bg-accent/10 hover:bg-accent/20 border border-accent/20 px-3 py-1 rounded-full transition-colors"
+                      >
+                        <span>Preprint: {pub.preprint.label}</span>
+                        <Icon name="mdi:open-in-new" class="w-3.5 h-3.5 shrink-0" />
+                      </a>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
