@@ -4,6 +4,7 @@
     "icon": "mdi:file-document-check-outline",
     "items": [
       {
+        "logo": "INSPECT26.svg",
         "authors": [
           { "text": "A. Kumari", "bold": true },
           { "text": ", A. Chatterjee, & R. Srivastava", "bold": false }
@@ -17,6 +18,7 @@
         }
       },
       {
+        "logo": "CINS26.svg",
         "authors": [
           { "text": "A. Chatterjee & ", "bold": false },
           { "text": "A. Kumari", "bold": true }
@@ -36,6 +38,7 @@
     "icon": "mdi:file-clock-outline",
     "items": [
       {
+        "logo": "RoboSoft27.svg",
         "authors": [
           { "text": "A. Chatterjee*, ", "bold": false },
           { "text": "A. Kumari*", "bold": true },
