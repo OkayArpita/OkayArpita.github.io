@@ -1,7 +1,7 @@
 [
   {
     "event": "e-Yantra Robotics Competition",
-    "logo": "eYantra.png",
+    "logo": ".svg",
     "link": "/achievements/e-yantra",
     "editions": [
       {
@@ -18,7 +18,7 @@
   },
   {
     "event": "HMEL Innovation Challenge",
-    "logo": "HMEL.png",
+    "logo": ".svg",
     "link": "/achievements/hmel",
     "editions": [
       {
@@ -30,7 +30,7 @@
   },
   {
     "event": "TechnoXian - World Robotics Championship",
-    "logo": "Technoxian.png",
+    "logo": ".svg",
     "link": "/achievements/technoxian",
     "editions": [
       {
@@ -42,7 +42,7 @@
   },
   {
     "event": "BETIC, IIT Bombay",
-    "logo": "BETIC.png",
+    "logo": ".svg",
     "link": "/achievements/betic",
     "editions": [
       {
