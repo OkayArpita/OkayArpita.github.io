@@ -2,6 +2,7 @@
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -250,18 +251,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Projects/MultichannelInfusionSystem/Internship Certificate.jpg"
-        title="ACT Lab certificate"
-        caption="Research internship in the Department of Electrical Engineering at IIT Madras, September–November 2025."
-      />
-      <MediaCard
-        src="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg"
-        title="HTIC certificate"
-        caption="The Healthcare Technology Innovation Centre documented my work on the same infusion project."
-      />
-    </MediaGallery>
+    <RecordViewer id="recognition" record="iit-madras" />
 
   </section>
 </Layout>

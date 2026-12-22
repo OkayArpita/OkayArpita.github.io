@@ -1,6 +1,7 @@
 ---
 import MediaCard from '../../../components/media-card.astro';
 import MediaGallery from '../../../components/media-gallery.astro';
+import RecordViewer from '../../../components/record-viewer.astro';
 import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/nav.astro';
 
@@ -137,20 +138,7 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
       />
     </MediaGallery>
 
-    <MediaGallery title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Achievements/medha/medha-2024-best-innovation-certificate.jpg"
-        alt="Best Innovation Award Certificate"
-        title="Best Innovation Certificate"
-        caption="Certificate for winning the Best Innovation Award at MEDHA 2024"
-      />
-      <MediaCard
-        src="/Achievements/medha/medha-2024-certi.jpg"
-        alt="MEDHA 2024 Participation Certificate"
-        title="Participation Certificate"
-        caption="Official certificate of participation in the Medical Device Hackathon"
-      />
-    </MediaGallery>
+    <RecordViewer record="medha-2024" />
 
     <MediaGallery title="Features &amp; links">
       <MediaCard

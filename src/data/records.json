@@ -1,0 +1,136 @@
+{
+  "eyrc-2024-25": {
+    "title": "eYRC 2024–25 certificate",
+    "description": "Balancing Builder at IIT Bombay · Fourth place among 1,008 teams",
+    "pages": [
+      {
+        "src": "/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg",
+        "label": "Certificate of Merit"
+      },
+      {
+        "src": "/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png",
+        "label": "Balancing Builder theme and certification levels"
+      }
+    ]
+  },
+  "eyrc-2025-26": {
+    "title": "eYRC 2025–26 certificate",
+    "description": "Maze Solver Bot · Level 2 completion and certification criteria",
+    "pages": [
+      {
+        "src": "/Projects/MazeSolverBot/certificate-page-1.jpg",
+        "label": "Level 2 certificate"
+      },
+      {
+        "src": "/Projects/MazeSolverBot/certificate-page-2.jpg",
+        "label": "Maze Solver Bot theme and certification levels"
+      }
+    ]
+  },
+  "eyrc-courses": {
+    "title": "e-Yantra course certificates",
+    "description": "Two merit certificates from IIT Bombay for coursework in embedded systems and ROS 2.",
+    "pages": [
+      {
+        "src": "/Career/AKTU/Basics of Embedded Systems and Robotics (Merit)_page-0001.jpg",
+        "label": "Basics of Embedded Systems and Robotics"
+      },
+      {
+        "src": "/Career/AKTU/ROS2 MOOC (Merit)_page-0001.jpg",
+        "label": "ROS 2 for Robotics"
+      }
+    ]
+  },
+  "aktu-transcript": {
+    "title": "Academic transcript",
+    "description": "Dr. A.P.J. Abdul Kalam Technical University · B.Tech. in Electronics and Communication Engineering",
+    "pages": [
+      {
+        "src": "/Career/AKTU/Result_page-0001.jpg",
+        "label": "Academic transcript, page 1"
+      },
+      {
+        "src": "/Career/AKTU/Result_page-0002.jpg",
+        "label": "Academic transcript, page 2"
+      },
+      {
+        "src": "/Career/AKTU/Result_page-0003.jpg",
+        "label": "Academic transcript, page 3"
+      }
+    ]
+  },
+  "iit-madras": {
+    "title": "IIT Madras internship certificates",
+    "description": "ACT Lab and HTIC documented the same internship on the infusion system, September–November 2025.",
+    "pages": [
+      {
+        "src": "/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg",
+        "label": "ACT Lab internship certificate"
+      },
+      {
+        "src": "/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg",
+        "label": "HTIC internship certificate"
+      }
+    ]
+  },
+  "medha-2024": {
+    "title": "MEDHA 2024 certificates",
+    "description": "BETIC, IIT Bombay · Best Innovation Award and participation in the Medical Device Hackathon",
+    "pages": [
+      {
+        "src": "/Achievements/medha/medha-2024-best-innovation-certificate.jpg",
+        "label": "Best Innovation Award"
+      },
+      {
+        "src": "/Achievements/medha/medha-2024-certi.jpg",
+        "label": "Participation certificate"
+      }
+    ]
+  },
+  "posture-belt": {
+    "title": "Patent application and certificates",
+    "description": "Indian patent application 202511041609 and certificates from MEDHA and MEDIC 2024.",
+    "pages": [
+      {
+        "src": "/Projects/PostureProBelt/Patent Publication (Posture Pro Belt).jpg",
+        "label": "Published patent application"
+      },
+      {
+        "src": "/Projects/PostureProBelt/MEDHA 2024 (Ar)_page-0001.jpg",
+        "label": "MEDHA Best Innovation Award"
+      },
+      {
+        "src": "/Projects/PostureProBelt/MEDIC 2024.jpg",
+        "label": "MEDIC certificate"
+      }
+    ]
+  },
+  "blood-smear": {
+    "title": "Recommendation and internship certificate",
+    "description": "Prof. Parag Bhargava’s assessment of the blood smear device and my BETIC internship certificate.",
+    "pages": [
+      {
+        "src": "/Projects/Automaticbloodsmeardevice/Letter of Recommendation by Prof. Parag Bhargava.jpg",
+        "label": "Letter from Prof. Parag Bhargava"
+      },
+      {
+        "src": "/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg",
+        "label": "BETIC internship certificate"
+      }
+    ]
+  },
+  "scanner": {
+    "title": "Recommendation and internship certificate",
+    "description": "Dr. Bhanupratap Gaur’s assessment of my scanner evaluation and my BETIC internship certificate.",
+    "pages": [
+      {
+        "src": "/Projects/DentalIntraoralScanner/Dr. Bhanupratap Gaur - Letter of Recommendation.jpg",
+        "label": "Letter from Dr. Bhanupratap Gaur"
+      },
+      {
+        "src": "/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg",
+        "label": "BETIC internship certificate"
+      }
+    ]
+  }
+}

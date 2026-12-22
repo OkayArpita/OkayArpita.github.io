@@ -1,6 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
+import { Icon } from 'astro-icon/components';
+import achievements from '../../data/achievements.json';
+
+const competition = achievements.find(item => item.link === '/achievements/e-yantra');
+const editions = competition?.editions.flatMap(edition => {
+  if (!('slug' in edition) || !('event' in edition)) return [];
+  return [{ ...edition, slug: String(edition.slug), event: String(edition.event) }];
+}).reverse() ?? [];
 
 const title = "e-Yantra Robotics Competition";
 ---
@@ -33,66 +41,48 @@ const title = "e-Yantra Robotics Competition";
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
-    <!-- About e-Yantra Section -->
     <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About e-Yantra
+      <h2 class="flex items-center gap-3 font-heading text-2xl font-bold md:text-3xl">
+        <span class="text-accent">/</span> Competition editions
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The e-Yantra Robotics Competition (eYRC) is IIT Bombay's flagship international robotics competition that provides students with hands-on experience in robotics through real-world engineering challenges involving embedded systems, control engineering, autonomous navigation, and mechanical design.
-        </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          I've participated in 2 editions of e-Yantra Robotics Competition: the 2024-25 edition and 2025-26 edition. Let's have a look to both of them in detail one by one.
-        </p>
+      <p class="max-w-prose text-base leading-relaxed text-subtext md:text-lg">
+        I competed twice in IIT Bombay’s e-Yantra Robotics Competition. Our first robot balanced on two wheels. Our second navigated a maze using an FPGA.
+      </p>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {editions.map(edition => (
+          <a href={`/achievements/e-yantra/${edition.slug}`}
+            class="achievement-tile group flex min-w-0 flex-col gap-4 rounded-2xl border border-accent/15 bg-accent/5 p-6 transition-colors hover:border-accent/50 md:p-8">
+            <div>
+              <h3 class="font-heading text-2xl font-bold">eYRC {edition.slug.replace('-', '–')}</h3>
+              <p class="mt-1 text-sm text-subtext">{edition.year}</p>
+            </div>
+            <div class="border-t border-accent/15 pt-4">
+              <h4 class="font-heading text-xl font-bold">{edition.event}</h4>
+              <p class="mt-1 font-semibold text-accent">{edition.award}</p>
+            </div>
+            <p class="leading-relaxed text-subtext">{edition.description}</p>
+            <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-accent group-hover:underline">
+              View edition <Icon name="mdi:arrow-right" class="size-4" />
+            </span>
+          </a>
+        ))}
       </div>
     </div>
 
-    <div class="space-y-8 pt-4 border-t border-accent/10">
-      
-      <!-- Edition 1 -->
-      <div class="space-y-4">
-        <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-          <span class="text-accent">/</span> 2024-2025 Edition
-        </h2>
-        <a href="/achievements/e-yantra/2024-25" class="achievement-tile block bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 hover:border-accent/40 transition-all duration-500 cursor-pointer">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-accent/10 pb-4">
-            <h3 class="text-xl font-heading font-bold text-accent">4th Position Internationally among 1008 teams</h3>
-            <span class="font-mono text-xs tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full w-fit">Sep 2024 - Mar 2025</span>
-          </div>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed pt-2">
-            Developed a two-wheeled self-balancing robot. Implemented LQR-based control logic for stable balancing and navigation.
-          </p>
-        </a>
+    <section id="mentoring" class="scroll-mt-28 space-y-4">
+      <h2 class="flex items-center gap-3 font-heading text-2xl font-bold md:text-3xl">
+        <span class="text-accent">/</span> e-Yantra mentoring at KIET
+      </h2>
+      <div class="space-y-4 rounded-2xl border border-accent/15 bg-accent/5 p-6 leading-relaxed md:p-8 md:text-lg">
+        <p>
+          I organised several sessions for junior students and robotics enthusiasts curious about eYRC. Drawing on our two entries, I walked them through what it took to move from a simulation to a working robot.
+        </p>
+        <p>
+          The two teams we mentored in 2025–26 also shared their experiences. One placed second in the final. The other completed every task.
+        </p>
       </div>
-
-      <!-- Edition 2 -->
-      <div class="space-y-4">
-        <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-          <span class="text-accent">/</span> 2025-2026 Edition
-        </h2>
-        <a href="/achievements/e-yantra/2025-26" class="achievement-tile block bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 hover:border-accent/40 transition-all duration-500 cursor-pointer">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-accent/10 pb-4">
-            <h3 class="text-xl font-heading font-bold text-accent">10th Position Internationally among 682 teams</h3>
-            <span class="font-mono text-xs tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full w-fit">Aug 2025 - Feb 2026</span>
-          </div>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed pt-2">
-            Selected in the top 50 out of 1000+ teams for the maze-solver robot theme. Working on the embedded firmware and control logic.
-          </p>
-        </a>
-      </div>
-
-    </div>
-
+    </section>
   </section>
-
-  <!-- Project Cursor Badge -->
-  <div id="project-cursor-badge" style="display:none;" class="project-cursor-badge">
-    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <span>Open</span>
-  </div>
 </Layout>
 
 <style>
@@ -117,105 +107,4 @@ const title = "e-Yantra Robotics Competition";
     66% { transform: translate(-3px, -4px) rotate(-1deg); }
     100% { transform: translate(0, 0) rotate(0deg); }
   }
-
-  /* Project Cursor Badge */
-  .project-cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-  }
 </style>
-
-<script>
-  const initCursorBadge = () => { return;
-    const badge = document.getElementById('project-cursor-badge');
-    const cards = document.querySelectorAll('.achievement-tile');
-    if (!badge || cards.length === 0) return;
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let badgeX = 0;
-    let badgeY = 0;
-    let currentScale = 0.5;
-    let targetScale = 0.5;
-    let currentOpacity = 0;
-    let targetOpacity = 0;
-    let isHovering = false;
-
-    // Track mouse coordinates globally
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-
-    // Mouse entering and leaving cards
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        isHovering = true;
-        targetScale = 1;
-        targetOpacity = 1;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        isHovering = false;
-        targetScale = 0.5;
-        targetOpacity = 0;
-      });
-    });
-
-    let animationFrameId: number;
-
-    const animate = () => {
-      // Smoothen coordinates with a LERP factor (0.15)
-      badgeX = mouseX;
-      badgeY = mouseY;
-
-      // Smoothen scale and opacity
-      currentScale += (targetScale - currentScale) * 0.15;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-      badge.style.opacity = currentOpacity.toFixed(3);
-      badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    // Return cleanup function to run on navigation/unmount
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  };
-
-  let cleanupCursor: (() => void) | null = null;
-
-  const setupAll = () => {
-    if (cleanupCursor) {
-      cleanupCursor();
-    }
-    cleanupCursor = initCursorBadge();
-  };
-
-  window.addEventListener('load', setupAll);
-  document.addEventListener('astro:after-swap', setupAll);
-  setupAll();
-</script>

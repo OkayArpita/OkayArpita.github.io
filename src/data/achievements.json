@@ -5,14 +5,18 @@
     "link": "/achievements/e-yantra",
     "editions": [
       {
-        "award": "10th Position Internationally among 682 teams",
+        "slug": "2025-26",
+        "event": "Maze Solver Bot",
+        "award": "10th worldwide out of 682 teams",
         "year": "Aug 2025 - Feb 2026",
-        "description": "Selected in the top 50 out of 1000+ teams for the maze-solver robot theme. Working on the embedded firmware and control logic."
+        "description": "We built an autonomous robot with an FPGA controller for maze navigation and wall tracking."
       },
       {
-        "award": "4th Position Internationally among 1008 teams",
+        "slug": "2024-25",
+        "event": "Balancing Builder",
+        "award": "4th worldwide out of 1,008 teams",
         "year": "Sep 2024 - Mar 2025",
-        "description": "Developed a two-wheeled self-balancing robot. Implemented LQR-based control logic for stable balancing and navigation."
+        "description": "We used a linear quadratic regulator to keep the robot upright as it moved and handled blocks."
       }
     ]
   },

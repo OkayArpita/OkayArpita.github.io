@@ -2,11 +2,26 @@
   {
     "organization": "Global Soft Robotics Day 2026 (IEEE RAS Technical Committee)",
     "role": "Co-Lead, India Hub",
-    "date": "20th November 2026",
+    "date": "20 November 2026",
+    "url": "https://sites.google.com/view/softroboticsday/home",
+    "linkLabel": "Event website",
     "location": "Delhi-NCR, India",
     "icon": "mdi:account-group-outline",
     "highlights": [
       "I co-led the India Hub at KIET, coordinated speakers and presentations by early-career researchers, and led outreach to participants across India in collaboration with five international hubs."
+    ]
+  },
+  {
+    "organization": "e-Yantra Robotics Competition",
+    "role": "Student mentor · KIET",
+    "date": "2025–26",
+    "location": "Ghaziabad, India",
+    "icon": "mdi:robot-outline",
+    "url": "/achievements/e-yantra#mentoring",
+    "linkLabel": "Mentoring sessions",
+    "highlights": [
+      "I organised a series of sessions for junior students and robotics enthusiasts at KIET. I shared lessons from competing twice and invited the two teams we mentored to share their experience.",
+      "One team placed second in the 2025–26 final. The other completed every competition task."
     ]
   }
 ]

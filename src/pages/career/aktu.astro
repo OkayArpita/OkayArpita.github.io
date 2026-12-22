@@ -1,6 +1,7 @@
 ---
 import MediaCard from '../../components/media-card.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 
@@ -107,41 +108,9 @@ const title = "Dr. A. P. J. Abdul Kalam Technical University";
       </div>
     </div>
 
-    <MediaGallery title="Courses &amp; certificates">
-      <MediaCard
-        src="/Career/AKTU/Basics of Embedded Systems and Robotics (Merit)_page-0001.jpg"
-        alt="Embedded Systems MOOC"
-        title="Embedded Systems"
-        caption="e-Yantra, IIT Bombay"
-      />
-      <MediaCard
-        src="/Career/AKTU/ROS2 MOOC (Merit)_page-0001.jpg"
-        alt="ROS 2 for Robotics MOOC"
-        title="ROS 2 for Robotics"
-        caption="e-Yantra, IIT Bombay"
-      />
-    </MediaGallery>
+    <RecordViewer record="eyrc-courses" />
 
-    <MediaGallery title="Academic records">
-      <MediaCard
-        src="/Career/AKTU/Result_page-0001.jpg"
-        alt="Semester Result Page 1"
-        title="Academic Transcript"
-        caption="Page 1"
-      />
-      <MediaCard
-        src="/Career/AKTU/Result_page-0002.jpg"
-        alt="Semester Result Page 2"
-        title="Academic Transcript"
-        caption="Page 2"
-      />
-      <MediaCard
-        src="/Career/AKTU/Result_page-0003.jpg"
-        alt="Semester Result Page 3"
-        title="Academic Transcript"
-        caption="Page 3"
-      />
-    </MediaGallery>
+    <RecordViewer record="aktu-transcript" />
 
     <MediaGallery title="Institutions &amp; features">
       <MediaCard

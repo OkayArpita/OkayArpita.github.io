@@ -2,6 +2,7 @@
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -296,23 +297,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Projects/PostureProBelt/Patent Publication (Posture Pro Belt).jpg"
-        title="Published patent application"
-        caption="Indian application 202511041609 covers the wearable for posture correction and back pain relief. Filed in April 2025."
-      />
-      <MediaCard
-        src="/Projects/PostureProBelt/MEDHA 2024 (Ar)_page-0001.jpg"
-        title="Best Innovation Award"
-        caption="BETIC recognised the first working prototype at the MEDHA 2024 hackathon."
-      />
-      <MediaCard
-        src="/Projects/PostureProBelt/MEDIC 2024.jpg"
-        title="MEDIC certificate"
-        caption="We presented the revised belt as finalists at IIT Bombay in October 2024."
-      />
-    </MediaGallery>
+    <RecordViewer id="recognition" record="posture-belt" />
 
   </section>
 </Layout>

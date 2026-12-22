@@ -1,6 +1,7 @@
 ---
 import MediaCard from '../../components/media-card.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 
@@ -186,18 +187,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
       />
     </MediaGallery>
 
-    <MediaGallery title="Internship certificates">
-      <MediaCard
-        src="/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg"
-        title="ACT Lab internship certificate"
-        caption="The Advanced Cardiovascular Technologies Lab at IIT Madras documented my research internship."
-      />
-      <MediaCard
-        src="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg"
-        title="HTIC internship certificate"
-        caption="The Healthcare Technology Innovation Centre documented the same project under our shared supervisors."
-      />
-    </MediaGallery>
+    <RecordViewer record="iit-madras" />
   </section>
 </Layout>
 

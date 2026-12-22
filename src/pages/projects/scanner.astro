@@ -2,6 +2,7 @@
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -240,18 +241,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Projects/DentalIntraoralScanner/Dr. Bhanupratap Gaur - Letter of Recommendation.jpg"
-        title="Letter of recommendation"
-        caption="Dr. Bhanupratap Gaur’s assessment of my work evaluating the Helios 500 scanner."
-      />
-      <MediaCard
-        src="/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg"
-        title="Internship certificate"
-        caption="The BETIC internship at IIT Bombay covered both scanner evaluation and the blood smear device."
-      />
-    </MediaGallery>
+    <RecordViewer id="recognition" record="scanner" />
 
   </section>
 </Layout>

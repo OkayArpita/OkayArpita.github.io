@@ -1,6 +1,7 @@
 ---
 import MediaCard from '../../../components/media-card.astro';
 import MediaGallery from '../../../components/media-gallery.astro';
+import RecordViewer from '../../../components/record-viewer.astro';
 import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/nav.astro';
 
@@ -171,19 +172,9 @@ const title = "e-Yantra 2025-26 Competition Details";
       />
     </MediaGallery>
 
-    <MediaGallery title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Achievements/eyrc25-26/Certificate%20of%20Completion_page-0001.jpg"
-        alt="Championship Certificate (Page 1)"
-        title="Championship Certificate (Page 1)"
-        caption="Official merit certificate of participation and ranking"
-      />
-      <MediaCard
-        src="/Achievements/eyrc25-26/Certificate%20of%20Completion_page-0002.jpg"
-        alt="Championship Certificate (Page 2)"
-        title="Championship Certificate (Page 2)"
-        caption="Details of achievement and technical team coordinates"
-      />
+    <RecordViewer record="eyrc-2025-26" />
+
+    <MediaGallery title="Competition themes">
       <MediaCard
         src="/Achievements/eyrc25-26/eyrc%20website.png"
         alt="e-Yantra 2025-26 Themes"

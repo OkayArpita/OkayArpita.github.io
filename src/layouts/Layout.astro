@@ -307,7 +307,8 @@ const defaultTheme = `${baseTheme}-dark`;
     <script>
       const initGlobalCursorBadge = () => {
         const badge = document.getElementById('global-cursor-badge');
-        const cards = document.querySelectorAll('.achievement-tile, .career-tile, a:has(img), a:has(video)');
+        const selector = '.achievement-tile, .career-tile, .publication-card, .leadership-card, a:has(img), a:has(video)';
+        const cards = document.querySelectorAll(selector);
         if (!badge || cards.length === 0) return;
 
         let mouseX = 0, mouseY = 0;
@@ -322,6 +323,8 @@ const defaultTheme = `${baseTheme}-dark`;
         window.addEventListener('mousemove', onMouseMove);
 
         cards.forEach(card => {
+          // A preprint logo inside a publication shares the card's hover state.
+          if (card.parentElement?.closest(selector)) return;
           card.addEventListener('mouseenter', () => { targetScale = 1; targetOpacity = 1; });
           card.addEventListener('mouseleave', () => { targetScale = 0.5; targetOpacity = 0; });
         });

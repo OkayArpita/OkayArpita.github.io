@@ -2,6 +2,7 @@
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -302,18 +303,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg"
-        title="Finalist certificate"
-        caption="Our team reached the final round of the 2024–25 Balancing Builder competition at IIT Bombay."
-      />
-      <MediaCard
-        src="/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png"
-        title="Completion record"
-        caption="The e-Yantra record documents the stage we completed in the competition."
-      />
-    </MediaGallery>
+    <RecordViewer id="recognition" record="eyrc-2024-25" />
 
   </section>
 </Layout>

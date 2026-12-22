@@ -2,6 +2,7 @@
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -313,18 +314,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Projects/MazeSolverBot/certificate-page-1.jpg"
-        title="Level 2 certificate"
-        caption="The first page records completion of the e-Yantra 2025–26 hardware stage."
-      />
-      <MediaCard
-        src="/Projects/MazeSolverBot/certificate-page-2.jpg"
-        title="Certificate details"
-        caption="The second page accompanies the Maze Solver Bot team’s level certificate."
-      />
-    </MediaGallery>
+    <RecordViewer id="recognition" record="eyrc-2025-26" />
 
   </section>
 </Layout>

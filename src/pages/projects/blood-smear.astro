@@ -2,6 +2,7 @@
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
+import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -294,18 +295,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="/Projects/Automaticbloodsmeardevice/Letter of Recommendation by Prof. Parag Bhargava.jpg"
-        title="Letter of recommendation"
-        caption="Prof. Parag Bhargava’s assessment of my work on the proof of concept at BETIC, IIT Bombay."
-      />
-      <MediaCard
-        src="/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg"
-        title="Internship certificate"
-        caption="BETIC, IIT Bombay. The certificate covers the May–July 2025 research internship in which I developed the actuation and control system."
-      />
-    </MediaGallery>
+    <RecordViewer id="recognition" record="blood-smear" />
 
   </section>
 </Layout>
