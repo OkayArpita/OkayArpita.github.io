@@ -1,4 +1,5 @@
 ---
+import { workshop } from "./workshop";
 // Two parts per lane, half a cycle apart. Leave the centre clear for text.
 const lanes = [
   // x (%), duration (s), initial progress, size (px)
@@ -9,6 +10,7 @@ const lanes = [
 ];
 // The shared 48-unit viewBox keeps the stroke weight consistent across disciplines.
 const drawings = {
+  ...workshop,
   // TB6612FN carrier, PG36M555-19.2K geared DC motor and ME-37 seven-pulse encoder.
   driver: 'M6 5h36v38H6ZM17 13h14v22H17ZM21 18h6M14 16h3m-3 5h3m-3 6h3m-3 5h3m14-16h3m-3 5h3m-3 6h3m-3 5h3M10 9v2m0 4v2m0 4v2m0 4v2m0 4v2m28-26v2m0 4v2m0 4v2m0 4v2m0 4v2',
   motor: 'M2 22h9v4H2zM11 14h11v20H11zM22 16h17l3 3v10l-3 3H22M25 16v16m12-16v16m5-11h4m-4 6h4M15 17h3m-3 14h3m11-11v8m4-8v8',
@@ -46,25 +48,81 @@ const drawings = {
 
 type Part = keyof typeof drawings | 'chip' | 'uno' | 'bracket' | 'esp' | 'gear' | 'link';
 const themes: Record<string, Part[]> = {
-  '/projects/oph': ['hand', 'link', 'voice', 'gear', 'gripper', 'printer', 'spool', 'motor', 'jumper'],
-  '/projects/infusion': ['pump', 'esp', 'pulse', 'drop', 'pumpCAD', 'motor', 'limit', 'encoder', 'driver', 'solder'],
-  '/projects/blood-smear': ['slide', 'uno', 'drop', 'gear', 'driver', 'motor', 'encoder', 'limit', 'jumper', 'iron', 'solder'],
-  '/projects/scanner': ['scan', 'tooth', 'bracket', 'caliper', 'printer'],
-  '/projects/posture-belt': ['pulse', 'chip', 'esp', 'link', 'belt', 'battery', 'jumper', 'iron', 'solder'],
-  '/projects/maze-solver': ['maze', 'robot', 'chip', 'wheel', 'chassis', 'printer', 'spool', 'motor', 'driver'],
-  '/projects/line-follower': ['wheel', 'chip', 'robot', 'bracket', 'chassis', 'motor', 'driver', 'encoder', 'jumper', 'solder'],
-  '/projects/balancing-bot': ['robot', 'wheel', 'esp', 'link', 'gripper', 'chassis', 'printer', 'motor', 'driver'],
-  '/career/epfl': ['hand', 'paper', 'voice', 'link', 'gripper', 'printer', 'spool', 'nozzle'],
-  '/career/htic': ['pulse', 'pump', 'esp', 'bracket', 'pumpCAD', 'encoder', 'motor', 'limit'],
-  '/career/betic': ['slide', 'scan', 'tooth', 'uno', 'caliper', 'motor', 'limit', 'iron', 'printer'],
-  '/career/aktu': ['book', 'chip', 'paper', 'uno', 'jumper', 'iron', 'solder', 'driver'],
-  '/achievements/hmel': ['molecule', 'drop', 'gear', 'pumpCAD', 'caliper'],
-  '/achievements/e-yantra': ['robot', 'maze', 'wheel', 'chip', 'chassis', 'motor', 'gripper', 'driver'],
-  '/achievements/betic': ['pulse', 'chip', 'bracket', 'belt', 'battery', 'iron'],
-  '/publications/magnav': ['magnet', 'wheel', 'esp', 'paper', 'motor', 'driver', 'encoder'],
-  '/publications/lqr-aruco-fusion': ['marker', 'robot', 'wheel', 'paper', 'gripper', 'chassis', 'encoder'],
-  '/publications/accessible-prosthetics': ['hand', 'voice', 'link', 'paper', 'printer', 'spool', 'gripper'],
-  '/resume': ['paper', 'chip', 'book', 'gear', 'hand', 'printer', 'caliper', 'jumper'],
+  '/projects/oph': [
+    'hand', 'link', 'voice', 'gear', 'gripper', 'printer', 'spool', 'motor',
+    'jumper', 'vc02', 'teensy41', 'n20', 'tendon', 'pa6', 'h2dAMS', 'insert', 'm3', 'hub', 'glue', 'hexKeys', 'tweezers',
+  ],
+  '/projects/infusion': [
+    'pump', 'esp', 'pulse', 'drop', 'pumpCAD', 'motor', 'limit', 'encoder',
+    'driver', 'solder', 'infusion', 'rail', 'leadscrew', 'rods', 'tubing', 'niDaq', 'supply', 'meter', 'header', 'jst', 'shrink',
+  ],
+  '/projects/blood-smear': [
+    'slide', 'uno', 'drop', 'gear', 'driver', 'motor', 'encoder', 'limit',
+    'jumper', 'iron', 'solder', 'tb6612fng', 'rail', 'leadscrew', 'pushbutton', 'led', 'scope', 'supply', 'breadboard', 'pcb', 'crimper',
+  ],
+  '/projects/scanner': [
+    'scan', 'tooth', 'bracket', 'caliper', 'printer', 'niDaq', 'usb', 'scope',
+    'logic', 'tweezers', 'ipa', 'helpingHands',
+  ],
+  '/projects/posture-belt': [
+    'pulse', 'chip', 'esp', 'link', 'belt', 'battery', 'jumper', 'iron',
+    'solder', 'mpu6050', 'vibration', 'jst', 'pushbutton', 'led', 'pcb', 'shrink', 'tape', 'zipTie', 'glue',
+  ],
+  '/projects/maze-solver': [
+    'maze', 'robot', 'chip', 'wheel', 'chassis', 'printer', 'spool', 'motor',
+    'driver', 'de0Nano', 'pcb', 'n20', 'header', 'm3', 'standoff', 'logic', 'ttl', 'hexKeys', 'hub',
+  ],
+  '/projects/line-follower': [
+    'wheel', 'chip', 'robot', 'bracket', 'chassis', 'motor', 'driver', 'encoder',
+    'jumper', 'solder', 'reflectance', 'n20', 'tb6612fng', 'mp1584', 'toggle', 'lipo3s', 'charger', 'hub', 'sleeve',
+  ],
+  '/projects/balancing-bot': [
+    'robot', 'wheel', 'esp', 'link', 'gripper', 'chassis', 'printer', 'motor',
+    'driver', 'teensy41', 'mpu6050', 'quadrature7500', 'f695zz', 'lipo3s', 'charger', 'xt60', 'mp1584',
+  ],
+  '/career/epfl': [
+    'hand', 'paper', 'voice', 'link', 'gripper', 'printer', 'spool', 'nozzle',
+    'vc02', 'h2dAMS', 'pa6', 'tendon', 'insert', 'm3', 'rods', 'deburr', 'files', 'cutters',
+  ],
+  '/career/htic': [
+    'pulse', 'pump', 'esp', 'bracket', 'pumpCAD', 'encoder', 'motor', 'limit',
+    'niDaq', 'infusion', 'rail', 'leadscrew', 'tubing', 'meter', 'supply', 'scope', 'stripper', 'crimper',
+  ],
+  '/career/betic': [
+    'slide', 'scan', 'tooth', 'uno', 'caliper', 'motor', 'limit', 'iron',
+    'printer', 'breadboard', 'resistor', 'capacitor', 'flyback', 'pcb', 'desolder', 'wick', 'hotAir', 'flux', 'brassCleaner', 'ipa', 'helpingHands', 'tweezers',
+  ],
+  '/career/aktu': [
+    'book', 'chip', 'paper', 'uno', 'jumper', 'iron', 'solder', 'driver',
+    'breadboard', 'resistor', 'capacitor', 'flyback', 'led', 'usb', 'ttl', 'meter', 'screwdriver', 'header',
+  ],
+  '/achievements/hmel': [
+    'molecule', 'drop', 'gear', 'pumpCAD', 'caliper', 'niDaq', 'supply', 'tubing',
+  ],
+  '/achievements/e-yantra': [
+    'robot', 'maze', 'wheel', 'chip', 'chassis', 'motor', 'gripper', 'driver',
+    'de0Nano', 'teensy41', 'pcb', 'mpu6050', 'hub', 'f695zz',
+  ],
+  '/achievements/betic': [
+    'pulse', 'chip', 'bracket', 'belt', 'battery', 'iron', 'vibration', 'mpu6050',
+    'jst',
+  ],
+  '/publications/magnav': [
+    'magnet', 'wheel', 'esp', 'paper', 'motor', 'driver', 'encoder', 'ss49e',
+    'reflectance', 'pcb', 'scope',
+  ],
+  '/publications/lqr-aruco-fusion': [
+    'marker', 'robot', 'wheel', 'paper', 'gripper', 'chassis', 'encoder', 'mpu6050',
+    'quadrature7500', 'teensy41',
+  ],
+  '/publications/accessible-prosthetics': [
+    'hand', 'voice', 'link', 'paper', 'printer', 'spool', 'gripper', 'vc02',
+    'tendon', 'n20', 'pa6',
+  ],
+  '/resume': [
+    'paper', 'chip', 'book', 'gear', 'hand', 'printer', 'caliper', 'jumper',
+    'pcb', 'teensy41', 'h2dAMS', 'meter', 'scope',
+  ],
 };
 themes['/achievements/e-yantra/2024-25'] = themes['/projects/balancing-bot'];
 themes['/achievements/e-yantra/2025-26'] = themes['/projects/maze-solver'];
@@ -76,7 +134,11 @@ const route = Astro.url.pathname.replace(/\/$/, '');
 const mix = [...new Set(Object.values(themes).flat())];
 const parts = themes[route] ?? mix;
 // Space the first visible drawings across the full collection.
-const stride = Math.max(1, Math.round(parts.length / 12));
+const slotCount = lanes.length * 2;
+const initialPart = (lane: number, offset: number) => {
+  const index = lane * 2 + offset;
+  return parts[parts.length > slotCount ? Math.floor(index * parts.length / slotCount) : index % parts.length];
+};
 ---
 
 <div class="hardware" data-parts={parts.join(" ")} aria-hidden="true">
@@ -136,7 +198,7 @@ const stride = Math.max(1, Math.round(parts.length / 12));
         animationDelay: -(phase + offset / 2) * duration + 's',
         '--tilt': ((i * 17 + offset * 33) % 58 - 29) + 'deg',
       }}>
-      <use href={`#part-${parts[(i * stride + offset * (parts === mix ? 2 : 1)) % parts.length]}`} />
+      <use href={`#part-${initialPart(i, offset)}`} />
     </svg>
   )))}
 </div>
@@ -145,12 +207,15 @@ const stride = Math.max(1, Math.round(parts.length / 12));
   // Change the drawing only while its lane is offscreen between passes.
   const rain = document.querySelector<HTMLElement>('.hardware');
   const pool = rain?.dataset.parts?.split(' ') ?? [];
+  // Keep one shared queue so even the narrower mobile layout sees the whole set.
+  let next = 0;
   rain?.addEventListener('animationiteration', event => {
     if (!(event.target instanceof SVGSVGElement) || pool.length < 2) return;
     const symbol = event.target.querySelector('use');
     if (!symbol) return;
-    const index = pool.indexOf(symbol.href.baseVal.replace('#part-', ''));
-    symbol.setAttribute('href', '#part-' + pool[(index + 1) % pool.length]);
+    if (symbol.href.baseVal === '#part-' + pool[next]) next = (next + 1) % pool.length;
+    symbol.setAttribute('href', '#part-' + pool[next]);
+    next = (next + 1) % pool.length;
   });
 </script>
 
