@@ -1,8 +1,7 @@
 {
   "name": "Arpita Kumari",
   "photoUrl": "Arpita.jpg",
-  "intro": "Hi, I am an engineering student studying ECE. I really like working on embedded systems, firmware, and making hardware projects. I spend a lot of time on robotics and building practical devices using microcontrollers and 3D printing.",
-  "introHtml": "Hi, I am an engineering student studying <span class='text-white font-bold'>ECE</span>. I really like working on <span class='text-white font-bold'>embedded systems</span>, <span class='text-white font-bold'>firmware</span>, and making hardware projects. I spend a lot of time on robotics and building practical devices using microcontrollers and 3D printing.",
+  "intro": "Co-first author on EPFL's RoboSoft 2027 submission. I do CAD, KiCad, wiring & fix prototypes until they work.",
   "webpageTitle": "Arpita Kumari - Portfolio",
   "resumeUrl": "/Curriculum_Vitae_Arpita.pdf",
   "socials": [
