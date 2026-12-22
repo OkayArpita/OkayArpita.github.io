@@ -16,7 +16,8 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     </a>
   </div>
   <Nav />
-
+  
+  
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
@@ -42,7 +43,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Research setting
+        <span class="text-accent">/</span> Demonstrated At
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -56,36 +57,53 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
             IIT Madras, India
           </p>
           <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Research intern
+            Academic Research Internship (Onsite - Full Time)
           </p>
           <p class="text-gray font-body text-base md:text-lg mt-1">
-            Sep 2025 – Nov 2025<br/>
-            <span class="font-semibold text-maintext">Supervisors</span> · Prof. Jayaraj Joseph and Dr. Nabeel P. M.
+            <span class="font-semibold text-maintext">Duration:</span> Sep 2025 to Nov 2025 (2 Months)<br/>
+            <span class="font-semibold text-maintext">Project:</span> Beat Back - Ex Vivo Heart Revival and Preservation Platform<br/>
+            <span class="font-semibold text-maintext">Guides:</span> Prof. Jayaraj Joseph and Dr. Nabeel P. M.
           </p>
         </div>
       </div>
     </div>
 
+    
+    <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Two pumps in a confined space
+        <span class="text-accent">/</span> Project Summary
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 text-base md:text-lg leading-relaxed">
-        <p>Commercial pumps did not fit the Beat Back heart perfusion platform. I built a compact syringe drive and tested two channels independently.</p>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          Developed a compact, modular multichannel drug infusion system for <strong>Beat Back</strong>, an ex vivo heart preservation platform at HTIC, IIT Madras. The system automates the continuous delivery of small-volume cardioplegic cocktails, replacing manual administration within a highly space-constrained setup.
+        </p>
+      </div>
+    </div>
+
+    <!-- Why this Project is Important -->
+    <div class="space-y-4">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
+        <span class="text-accent">/</span> Why this Project is Important
+      </h2>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          Existing commercial infusion systems were too large for the densely integrated Beat Back enclosure. This required a custom, miniaturized solution to provide continuous, precise drug delivery during ex vivo heart maintenance without increasing the overall footprint of the platform.
+        </p>
       </div>
     </div>
 
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Implementation
+        <span class="text-accent">/</span> Project Details
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Channel control</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Modular System Architecture</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            The design accommodates five modules. An ESP32 receives commands over Bluetooth and controls each syringe separately.
+            Built a scalable architecture with up to 5 independently controllable syringe-pump modules. The central controller uses an <strong>ESP32 microcontroller</strong> with Bluetooth capabilities, designed for future integration with the platform's <strong>NI LabVIEW control system</strong>.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -94,16 +112,16 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">Two Modules</p>
-                <p class="text-gray text-xs mt-1">Independent syringe drives</p>
+                <p class="text-gray text-xs mt-1">Modular architecture of the syringe-pump.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Syringe drive</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Compact Electromechanical Design</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Each 16.3 × 3.5 cm module uses a geared motor and lead screw to advance the plunger. I modelled the mounts in Fusion and printed them in resin.
+            Designed the syringe-actuation mechanisms using <strong>Autodesk Fusion</strong> and fabricated them via <strong>resin 3D printing</strong>. Each module measures 16.3 cm x 3.5 cm and uses a <strong>12V N20 geared DC motor with an integrated encoder</strong> and a <strong>100mm M4 lead screw</strong> to translate rotary motion into linear syringe displacement. Limit switches provide mechanical end-position detection.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -112,16 +130,16 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">CAD Render</p>
-                <p class="text-gray text-xs mt-1">Motor and lead screw</p>
+                <p class="text-gray text-xs mt-1">Electromechanical design of the actuation mechanism.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Electronics</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Custom Control Electronics</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            I combined the ESP32, dual motor driver and voltage regulator on a two-layer board.
+            Assembled a compact dual-layer motherboard containing the <strong>ESP32 microcontroller</strong>, a <strong>TB6612FNG dual-channel motor driver</strong>, and an <strong>MP1584 DC-DC buck converter</strong>. This unified board independently drives multiple modules while utilizing a shared power subsystem.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -130,6 +148,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">Wiring Diagram</p>
+                <p class="text-gray text-xs mt-1">Schematic of custom control electronics.</p>
               </div>
             </div>
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -138,15 +157,16 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">PCB Assembly</p>
+                <p class="text-gray text-xs mt-1">Unified control board assembly.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Bench tests</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">System Integration & Testing</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            On the two-channel prototype, I checked plunger travel, limit switches, encoder feedback and Bluetooth commands.
+            Integrated mechanical and electronic subsystems into a two-channel functional prototype. Validated independent channel actuation, linear translation accuracy, limit-switch feedback, and wireless ESP32 coordination.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -158,6 +178,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">System Integration Demo</p>
+                <p class="text-gray text-xs mt-1">Testing and validation of the full system.</p>
               </div>
             </div>
           </div>
@@ -169,7 +190,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools and methods
+        <span class="text-accent">/</span> Tech Stack
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
@@ -202,7 +223,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware
+        <span class="text-accent">/</span> Hardware Stack
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -215,39 +236,39 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
           <tbody class="text-gray divide-y divide-accent/10">
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">ESP32</td>
-              <td class="py-3 px-4 leading-relaxed">Channel control and Bluetooth</td>
+              <td class="py-3 px-4 leading-relaxed">Central microcontroller for system control, independent channel actuation, and Bluetooth communication</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">TB6612FNG Dual Motor Driver</td>
-              <td class="py-3 px-4 leading-relaxed">Two independent motor outputs</td>
+              <td class="py-3 px-4 leading-relaxed">Provides independent bidirectional control of the two N20 geared DC motors</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">MP1584 Buck Converter</td>
-              <td class="py-3 px-4 leading-relaxed">Supply regulation</td>
+              <td class="py-3 px-4 leading-relaxed">Performs DC-DC voltage regulation for the control electronics</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">12 V, 100 RPM N20 Geared DC Motor with Encoder</td>
-              <td class="py-3 px-4 leading-relaxed">Plunger drive and position feedback</td>
+              <td class="py-3 px-4 leading-relaxed">Drives the syringe actuation mechanism and provides encoder feedback for motor motion tracking</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">M4 Threaded Lead Screw (100 mm)</td>
-              <td class="py-3 px-4 leading-relaxed">Rotary to linear motion</td>
+              <td class="py-3 px-4 leading-relaxed">Converts the motor's rotary motion into linear displacement of the syringe plunger</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Limit Switch</td>
-              <td class="py-3 px-4 leading-relaxed">End-of-travel detection</td>
+              <td class="py-3 px-4 leading-relaxed">Detects the mechanical end position of each syringe actuation module</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Double-Sided Prototyping Board</td>
-              <td class="py-3 px-4 leading-relaxed">Control circuit assembly</td>
+              <td class="py-3 px-4 leading-relaxed">Provides a compact platform for assembling and interconnecting the motherboard electronics</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">12 V, 2 A Power Adapter</td>
-              <td class="py-3 px-4 leading-relaxed">External power</td>
+              <td class="py-3 px-4 leading-relaxed">Supplies external power to the infusion system</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Resin 3D-Printed Mechanical Assembly</td>
-              <td class="py-3 px-4 leading-relaxed">Syringe and motor alignment</td>
+              <td class="py-3 px-4 leading-relaxed">Houses and aligns the syringe, motor, lead screw, and actuation mechanism within the compact module</td>
             </tr>
           </tbody>
         </table>
@@ -257,7 +278,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Certificates & Recognition -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Documentation
+        <span class="text-accent">/</span> Certificates & Recognition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
@@ -267,6 +288,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">ACT Lab Certificate</p>
+              <p class="text-gray text-xs mt-1">Certificate of internship completion.</p>
             </div>
           </div>
           <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -275,6 +297,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">HTIC Certificate</p>
+              <p class="text-gray text-xs mt-1">Certificate of internship completion from HTIC.</p>
             </div>
           </div>
         </div>
@@ -307,4 +330,5 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     100% { transform: translate(0, 0) rotate(0deg); }
   }
 </style>
+
 

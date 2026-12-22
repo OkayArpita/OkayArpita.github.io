@@ -2,7 +2,7 @@
   {
     "title": "Open Parametric Hand",
     "category": "Assistive Robotics / Prosthetics",
-    "description": "Five motors drive a compliant hand. I test how tendon routing affects grasping across everyday objects.",
+    "description": "I co-designed a five-finger hand at EPFL and integrated offline voice control. I now test how its fingers adapt to everyday objects.",
     "images": [
       "oph.jpg"
     ],
@@ -17,7 +17,7 @@
   {
     "title": "Balancing Builder Bot",
     "category": "Robotics / Control",
-    "description": "I combined inertial sensing and LQR control to keep a two-wheeled robot upright as it lifted a load.",
+    "description": "Made a two-wheeled self-balancing robot for the e-Yantra competition where we placed 4th internationally. Handled the embedded firmware and LQR control logic after running simulations.",
     "images": [
       "balancing-bot.png"
     ],
@@ -33,7 +33,7 @@
   {
     "title": "Multichannel Infusion System",
     "category": "Biomedical Hardware",
-    "description": "I built and tested two independently controlled syringe pumps for an ex vivo heart perfusion platform.",
+    "description": "Developed this hardware setup for an ex vivo heart revival platform during my time at ACT Lab, IIT Madras.",
     "images": [
       "infusion.png"
     ],
@@ -48,7 +48,7 @@
   {
     "title": "Automatic Blood Smear Device",
     "category": "Biomedical Robotics",
-    "description": "I tuned the slide drive to reach 100 mm/s and remove visible streaks from test smears.",
+    "description": "Built an automatic blood smear device for sickle cell anaemia screening during my internship at BETIC, IIT Bombay.",
     "images": [
       "blood-smear.png"
     ],
@@ -61,9 +61,9 @@
     "link": "/projects/blood-smear"
   },
   {
-    "title": "Dental Intraoral Scanner",
+    "title": "Dental Intra Oral Scanner",
     "category": "Hardware Design",
-    "description": "I tested the Helios 500 on dental casts and traced overlapping surfaces to interruptions in tracking.",
+    "description": "Conducted an engineering analysis of the Helios 500 intraoral scanner at BETIC, IIT Bombay, evaluating its optical projection, circuitry, and data acquisition flow to propose hardware improvements.",
     "images": [
       "scanner.png"
     ],
@@ -77,7 +77,7 @@
   {
     "title": "Posture Pro Belt",
     "category": "Wearable Tech",
-    "description": "I built a wearable that measures trunk tilt and alerts the wearer when forward lean exceeds 25°.",
+    "description": "Led the R&D for a portable posture correction belt prototype for MEDHA 2024. Focused completely on the hardware-software integration.",
     "images": [
       "posture-belt.jpg"
     ],
@@ -92,7 +92,7 @@
   {
     "title": "Maze Solver Bot",
     "category": "Robotics",
-    "description": "I implemented wall following and sensor acquisition in Verilog on a DE0-Nano FPGA.",
+    "description": "I built an FPGA-based robot for autonomous maze navigation. Our team placed 10th among 682 teams at e-Yantra 2025–26.",
     "images": [
       "maze-solver.png"
     ],
@@ -107,7 +107,7 @@
   {
     "title": "Fastest Line Follower Robot",
     "category": "Robotics",
-    "description": "I tuned an STM32 line follower on a practice track. Different corner geometries exposed the limits of that calibration.",
+    "description": "I used a 16-channel infrared sensor array and an STM32 controller to steer a high-speed line follower with PID feedback.",
     "images": [
       "line-follower.jpg"
     ],

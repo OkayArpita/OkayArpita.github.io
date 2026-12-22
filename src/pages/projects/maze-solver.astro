@@ -16,7 +16,8 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     </a>
   </div>
   <Nav />
-
+  
+  
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
@@ -42,7 +43,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition
+        <span class="text-accent">/</span> Demonstrated At
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -56,35 +57,69 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
             Department of Computer Science & Engineering, IIT Bombay, India
           </p>
           <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            FPGA and embedded systems developer
+            FPGA & Embedded Systems Developer
           </p>
           <p class="text-gray font-body text-base md:text-lg mt-1">
-            Aug 2025 – Mar 2026
+            <span class="font-semibold text-maintext">Duration:</span> Aug 2025 to Mar 2026 (8 Months)<br/>
+            <span class="font-semibold text-maintext">Project:</span> Maze Solver Bot<br/>
+            <span class="font-semibold text-maintext">Guides:</span> e-Yantra Lab Mentors
           </p>
         </div>
       </div>
     </div>
 
+    <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Concurrent sensing and control
+        <span class="text-accent">/</span> Project Summary
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 text-base md:text-lg leading-relaxed">
-        <p>The robot had to navigate an unknown warehouse and sample moisture at marked locations. I implemented the control system on an FPGA so that ranging and motor updates could run in parallel.</p>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          Developed an FPGA-based autonomous robot for the e-Yantra Robotics Competition (eYRC 2025-26) designed to navigate dynamic warehouse environments and perform post-harvest monitoring. Implemented the complete control pipeline in Verilog HDL on an Intel DE0-Nano FPGA to execute navigation, motor control, sensing, and wireless telemetry concurrently.
+        </p>
+      </div>
+    </div>
+
+    <!-- About the Competition -->
+    <div class="space-y-4">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
+        <span class="text-accent">/</span> About the Competition
+      </h2>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          The e-Yantra Robotics Competition (eYRC) is hosted by IIT Bombay to challenge participants to build complete physical robots integrating digital hardware, embedded electronics, mechanical design, and control systems.
+        </p>
+        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
+          <li><strong>Stage 1 (Simulation Phase):</strong> Develop and validate autonomous navigation algorithms in simulation.</li>
+          <li><strong>Stage 2 (Hardware Phase):</strong> Build the physical robot from scratch, including PCB routing, chassis fabrication, Verilog controller development, and sensor calibration. Our team completed this stage and earned Level-2 Certification.</li>
+          <li><strong>Stage 3 (National Finals):</strong> Final evaluation of the integrated robot at IIT Bombay.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Why this Project is Important -->
+    <div class="space-y-4">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
+        <span class="text-accent">/</span> Why this Project is Important
+      </h2>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          High-speed autonomous navigation demands deterministic, low-latency processing. Executing sensing, control, and communication concurrently on programmable logic (FPGA) avoids the sequential execution bottlenecks of conventional microcontrollers.
+        </p>
       </div>
     </div>
 
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Implementation
+        <span class="text-accent">/</span> Project Details
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">FPGA architecture</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">FPGA Control Architecture</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            I wrote Verilog modules for ranging, encoder capture, PWM and UART. A custom processor coordinates the modules on a DE0-Nano board.
+            Designed a modular digital architecture on the Intel DE0-Nano FPGA using Verilog HDL. A custom CPU architecture coordinates parallel hardware modules for ultrasonic ranging, infrared detection, encoder feedback, PWM generation, and UART telemetry.
           </p>
           <div class="pt-2 flex justify-center">
             <img src="/Projects/MazeSolverBot/quartus-simulation.jpg" alt="Quartus Simulation" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
@@ -92,23 +127,23 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Navigation</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Autonomous Maze Navigation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Ultrasonic measurements guide wall following. The robot reports its position and blocked paths to the central controller.
+            Implemented a wall-following and maze-exploration algorithm on the FPGA. The robot uses ultrasonic sensors to detect walls, processes path updates, and synchronizes coordinates with the Central Control Unit.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Sampling</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Environmental Monitoring System</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            An infrared sensor identifies each checkpoint. A servo lowers the moisture probe.
+            Designed a servo-actuated mechanical arm carrying a capacitive soil moisture sensor. The arm aligns the sensor at checkpoints detected by infrared sensors to capture agricultural telemetry.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Interface board</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Electronic System Design</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            I routed a KiCad board for power distribution, motor drivers and FPGA connections.
+            Designed a custom PCB in KiCad for power distribution, voltage regulation, FPGA I/O breakout, and motor driver isolation to ensure electrical reliability.
           </p>
           <div class="pt-2 flex justify-center">
             <img src="/Projects/MazeSolverBot/custom-pcb.jpg" alt="Custom PCB design" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
@@ -116,9 +151,9 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Chassis</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mechanical Design & Fabrication</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            I designed the chassis, sensor mounts and arm in Fusion and printed the parts.
+            Modeled the chassis, sensor mounts, and servo mechanisms in Autodesk Fusion. Optimized structural components for weight distribution and fabricated them using 3D printing.
           </p>
           <div class="pt-2 flex justify-center">
             <img src="/Projects/MazeSolverBot/cad-design.png" alt="CAD design" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
@@ -126,9 +161,9 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Validation</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">System Integration & Validation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            After simulation, we tested navigation, sampling and communication on the physical robot. Our team earned Level 2 certification and placed tenth of 682 teams.
+            Assembled and validated the electromechanical subsystems, control logic, and wireless communication, testing navigation reliability under competition arena constraints.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -137,6 +172,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">Arena Fabrication</p>
+                <p class="text-gray text-xs mt-1">Fabricating the testing arena.</p>
               </div>
             </div>
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -148,7 +184,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">Hardware Demo</p>
-                <p class="text-gray text-xs mt-1">Navigation and sampling</p>
+                <p class="text-gray text-xs mt-1">System in action.</p>
               </div>
             </div>
           </div>
@@ -157,10 +193,41 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       </div>
     </div>
 
+    <!-- Results & Contributions -->
+    <div class="space-y-4">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
+        <span class="text-accent">/</span> Results & Contributions
+      </h2>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
+          <li>Designed an FPGA-based autonomous robotic platform using Verilog HDL</li>
+          <li>Developed a custom CPU architecture for concurrent hardware task scheduling</li>
+          <li>Implemented autonomous maze-solving logic for dynamic warehouse navigation</li>
+          <li>Designed PWM-based motor control and encoder interfacing modules</li>
+          <li>Integrated ultrasonic, infrared, and soil moisture sensing systems</li>
+          <li>Developed UART-based wireless communication with the Central Control Unit (CCU)</li>
+          <li>Designed and routed a custom PCB for power management and peripheral integration</li>
+          <li>Engineered a servo-actuated environmental sensing mechanism</li>
+          <li>Designed and fabricated a custom 3D-printed robotic chassis</li>
+          <li>Performed complete electromechanical system integration, validation, and testing</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Results & Contributions -->
+    <div class="space-y-4">
+
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
+        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          Qualified for the Hardware Development Stage (Level-2 Certification) of the e-Yantra Robotics Competition (eYRC 2025-26) by completing the simulation phase. Designed, fabricated, and validated a complete FPGA-controlled robot within official competition rules.
+        </p>
+      </div>
+    </div>
+
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools and methods
+        <span class="text-accent">/</span> Tech Stack
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
@@ -189,7 +256,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware
+        <span class="text-accent">/</span> Hardware Stack
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -202,43 +269,43 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           <tbody class="text-gray divide-y divide-accent/10">
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Intel DE0-Nano FPGA Board</td>
-              <td class="py-3 px-4 leading-relaxed">Parallel sensing, navigation and control</td>
+              <td class="py-3 px-4 leading-relaxed">Primary processing platform implementing custom CPU architecture, navigation logic, motor control, sensing, and communication in programmable logic</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Custom PCB</td>
-              <td class="py-3 px-4 leading-relaxed">Power and signal routing</td>
+              <td class="py-3 px-4 leading-relaxed">Integrated power management, voltage regulation, FPGA interfaces, signal routing, and peripheral connectivity</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">HC-SR04 Ultrasonic Sensor</td>
-              <td class="py-3 px-4 leading-relaxed">Distance to walls</td>
+              <td class="py-3 px-4 leading-relaxed">Wall detection, obstacle localization, and real-time distance measurement for autonomous navigation</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Digital IR Sensor</td>
-              <td class="py-3 px-4 leading-relaxed">Checkpoint detection</td>
+              <td class="py-3 px-4 leading-relaxed">Detection of designated environmental sensing checkpoints within the warehouse</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Capacitive Soil Moisture Sensor</td>
-              <td class="py-3 px-4 leading-relaxed">Moisture sampling</td>
+              <td class="py-3 px-4 leading-relaxed">Acquisition of soil moisture measurements at specified monitoring locations</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">600 RPM N20 Geared Motors with Encoders</td>
-              <td class="py-3 px-4 leading-relaxed">Wheel drive and speed feedback</td>
+              <td class="py-3 px-4 leading-relaxed">Differential-drive locomotion with encoder feedback for precise movement control</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">TB6612FNG Dual Motor Driver</td>
-              <td class="py-3 px-4 leading-relaxed">PWM motor control</td>
+              <td class="py-3 px-4 leading-relaxed">Bidirectional motor actuation driven through FPGA-generated PWM signals</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">MG90S Servo Motor</td>
-              <td class="py-3 px-4 leading-relaxed">Probe positioning</td>
+              <td class="py-3 px-4 leading-relaxed">Actuated the soil moisture sensing arm for automated environmental sampling</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">HC-05 Bluetooth Module</td>
-              <td class="py-3 px-4 leading-relaxed">UART telemetry</td>
+              <td class="py-3 px-4 leading-relaxed">UART-based wireless communication with the Central Control Unit for telemetry and blocked-path reporting</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">3D Printed Robot Chassis</td>
-              <td class="py-3 px-4 leading-relaxed">Sensor and motor mounts</td>
+              <td class="py-3 px-4 leading-relaxed">Lightweight structural platform supporting the FPGA board, sensing modules, drivetrain, and custom electronics</td>
             </tr>
           </tbody>
         </table>
@@ -248,7 +315,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Certificates & Recognition -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Documentation
+        <span class="text-accent">/</span> Certificates & Recognition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -257,7 +324,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           </div>
           <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
             <p class="text-maintext font-heading font-bold text-sm">Certificate Page 1</p>
-            <p class="text-gray text-xs mt-1">e-Yantra Level 2</p>
+            <p class="text-gray text-xs mt-1">eYRC Level-2 Certification.</p>
           </div>
         </div>
         <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -266,6 +333,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           </div>
           <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
             <p class="text-maintext font-heading font-bold text-sm">Certificate Page 2</p>
+            <p class="text-gray text-xs mt-1">eYRC Level-2 Certification details.</p>
           </div>
         </div>
       </div>
@@ -297,4 +365,5 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     100% { transform: translate(0, 0) rotate(0deg); }
   }
 </style>
+
 

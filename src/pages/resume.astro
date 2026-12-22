@@ -43,9 +43,9 @@ const title = "Arpita Kumari - Resume";
       </div>
     </div>
 
-    <!-- Research interests -->
+    <!-- Fields of Interest -->
     <div class="space-y-6">
-      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Research interests</h2>
+      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Fields of Interest</h2>
       <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray font-body list-disc list-inside">
         <li>Parametric CAD and programmable lattices</li>
         <li>Underactuated and variable-stiffness mechanisms</li>
@@ -57,7 +57,7 @@ const title = "Arpita Kumari - Resume";
     </div>
 
     <div class="space-y-6">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Publications</h2>
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Research Publications</h2>
       {publications.map(group => group.items.map(paper => (
         <div>
           <a href={`/publications/${paper.slug}`} class="font-semibold text-accent hover:underline">{paper.title}</a>
@@ -68,7 +68,7 @@ const title = "Arpita Kumari - Resume";
 
     <!-- Experience -->
     <div class="space-y-6">
-      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Research experience</h2>
+      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Internships & Research</h2>
       
       <div class="space-y-8">
         <!-- CREATE Lab -->
@@ -84,9 +84,9 @@ const title = "Arpita Kumari - Resume";
             </div>
           </div>
           <ul class="text-gray text-sm md:text-base space-y-2 list-disc list-outside ml-5 leading-relaxed">
-            <li>23 March – 23 July 2026 · Co-designed the compliant fingers and tendon paths. Built the hand and integrated five motors with offline voice recognition.</li>
-            <li>July 2026 – Present · I test grasp patterns, tendon forces and voice response and write up the experiments.</li>
-            <li>Co-first author of the <a href="/publications/accessible-prosthetics" class="text-accent hover:underline">IEEE RoboSoft 2027 submission</a>, currently under review.</li>
+            <li>During my internship from 23 March to 23 July 2026, I co-designed the Open Parametric Hand’s compliant joints and tendon paths, built the prototype and integrated five micro-gearmotors and offline voice control.</li>
+            <li>Since July, I’ve continued as a research collaborator, testing grasp patterns, tendon force transmission and voice response, and writing up our experiments.</li>
+            <li>Equal co-first author of the <a href="/publications/accessible-prosthetics" class="text-accent hover:underline">IEEE RoboSoft 2027 submission</a>, currently under review.</li>
           </ul>
         </div>
 
@@ -95,7 +95,7 @@ const title = "Arpita Kumari - Resume";
           <div class="flex flex-col md:flex-row justify-between items-start gap-2">
             <div>
               <h3 class="text-xl font-bold text-maintext">Healthcare Technology Innovation Centre (HTIC)</h3>
-              <p class="text-accent font-medium">Research intern · Prof. Jayaraj Joseph and Dr. Nabeel P. M.</p>
+              <p class="text-accent font-medium">Research Internship | Guide: Prof. Jayaraj Joseph and Dr. Nabeel PM</p>
             </div>
             <div class="text-left md:text-right text-gray text-sm md:text-base">
               <p>IIT Madras (Onsite)</p>
@@ -103,8 +103,10 @@ const title = "Arpita Kumari - Resume";
             </div>
           </div>
           <ul class="text-gray text-sm md:text-base space-y-2 list-disc list-outside ml-5 leading-relaxed">
-            <li>Built a two-channel syringe pump for ex vivo heart perfusion.</li>
-            <li>Designed the drives and PCB, wrote the C firmware and calibrated the motors using encoder feedback.</li>
+            <li>Developed a multi-channel infusion system for an ex vivo cardiac revival platform.</li>
+            <li>Designed a programmable architecture with Bluetooth control and automated arbitration for safe operation.</li>
+            <li>Led full system development: circuit design, PCB routing, CAD modelling, and firmware in C.</li>
+            <li>Implemented micro metal-gear motors with encoder-based closed-loop calibration.</li>
           </ul>
         </div>
 
@@ -113,7 +115,7 @@ const title = "Arpita Kumari - Resume";
           <div class="flex flex-col md:flex-row justify-between items-start gap-2">
             <div>
               <h3 class="text-xl font-bold text-maintext">Biomedical Engineering and Technology Innovation Centre (BETIC)</h3>
-              <p class="text-accent font-medium">Research intern · Prof. Parag Bhargava and Dr. Bhanupratap Gaur</p>
+              <p class="text-accent font-medium">Research Internship | Guide: Prof. Parag Bhargava and Dr. Bhanupratap</p>
             </div>
             <div class="text-left md:text-right text-gray text-sm md:text-base">
               <p>IIT Bombay (Onsite)</p>
@@ -121,8 +123,9 @@ const title = "Arpita Kumari - Resume";
             </div>
           </div>
           <ul class="text-gray text-sm md:text-base space-y-2 list-disc list-outside ml-5 leading-relaxed">
-            <li>Tuned the slide drive to 100 mm/s and removed visible streaks from test smears.</li>
-            <li>Documented registration errors in the Helios 500 intraoral scanner.</li>
+            <li>Automatic Blood Smear Device: Designed the actuation-control subsystem achieving 100 mm/s linear motion and improved smear uniformity.</li>
+            <li>Dental Intraoral Scanner Evaluation: Conducted an engineering analysis of the Helios 500 scanner proposing improvements.</li>
+            <li>Applied a multidisciplinary toolkit spanning embedded hardware design, precision motor control, and CAD modelling.</li>
           </ul>
         </div>
       </div>
@@ -130,7 +133,7 @@ const title = "Arpita Kumari - Resume";
 
     <!-- Projects -->
     <div class="space-y-6">
-      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Selected projects</h2>
+      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Projects & Achievements</h2>
       
       <div class="space-y-6">
         <!-- Maze Solver -->
@@ -139,7 +142,7 @@ const title = "Arpita Kumari - Resume";
             <h3 class="text-lg font-bold text-maintext">Maze Solver Bot <span class="text-accent font-normal text-sm ml-2">e-Yantra Robotics Competition</span></h3>
             <span class="text-gray text-sm">Aug '25 - Mar '26</span>
           </div>
-          <p class="text-gray text-sm mt-1">Implemented maze navigation on an FPGA. Placed 10th of 682 teams.</p>
+          <p class="text-gray text-sm mt-1">Developed an FPGA-based autonomous maze-solving robot. Achieved top 10 rank among 680+ teams.</p>
         </div>
 
         <!-- Hydrogen Islands -->
@@ -148,7 +151,7 @@ const title = "Arpita Kumari - Resume";
             <h3 class="text-lg font-bold text-maintext">Dynamic Floating Hydrogen Islands <span class="text-accent font-normal text-sm ml-2">QUEST Innovation Challenge</span></h3>
             <span class="text-gray text-sm">Sep '25 - Nov '25</span>
           </div>
-          <p class="text-gray text-sm mt-1">Co-designed an offshore hydrogen production concept. Second prize nationally, ₹1,00,000.</p>
+          <p class="text-gray text-sm mt-1">Contributed to a systems-level concept integrating offshore renewables. Won 2nd position nationally with ₹1,00,000 prize.</p>
         </div>
 
         <!-- Line Follower -->
@@ -157,7 +160,7 @@ const title = "Arpita Kumari - Resume";
             <h3 class="text-lg font-bold text-maintext">Fastest Line Follower <span class="text-accent font-normal text-sm ml-2">Technoxian World Robotics</span></h3>
             <span class="text-gray text-sm">Aug '25 - Sep '25</span>
           </div>
-          <p class="text-gray text-sm mt-1">Built an STM32 line follower with PID steering.</p>
+          <p class="text-gray text-sm mt-1">Built a high-speed STM32-based line-follower using PID-based tracking and full embedded control stack.</p>
         </div>
 
         <!-- Balance Bot -->
@@ -166,7 +169,7 @@ const title = "Arpita Kumari - Resume";
             <h3 class="text-lg font-bold text-maintext">Balancing Builder Bot <span class="text-accent font-normal text-sm ml-2">e-Yantra Robotics Competition</span></h3>
             <span class="text-gray text-sm">Aug '24 - Mar '25</span>
           </div>
-          <p class="text-gray text-sm mt-1">Implemented LQR balance control on two wheels. Placed 4th of 1,008 teams.</p>
+          <p class="text-gray text-sm mt-1">Developed a two-wheeled self-balancing robot with LQR-based stabilization. Secured 4th internationally among 1008 teams.</p>
         </div>
 
         <!-- Posture Belt -->
@@ -175,7 +178,7 @@ const title = "Arpita Kumari - Resume";
             <h3 class="text-lg font-bold text-maintext">Posture Pro Belt <span class="text-accent font-normal text-sm ml-2">Medical Device Hackathon</span></h3>
             <span class="text-gray text-sm">Sep '24 - Oct '24</span>
           </div>
-          <p class="text-gray text-sm mt-1">Led the development of a posture feedback belt. Best Innovation Award, MEDHA 2024.</p>
+          <p class="text-gray text-sm mt-1">Won Best Innovation Award for a 3-in-1 Posture Pro belt with vibrational alerts and massage system.</p>
         </div>
       </div>
     </div>
@@ -185,18 +188,18 @@ const title = "Arpita Kumari - Resume";
       <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Patent</h2>
       <div>
         <h3 class="text-lg font-bold text-maintext">AI-Powered Wearable for Posture Correction and Back Pain Relief</h3>
-        <p class="text-gray text-sm mt-1">Indian patent application 202511041609 · Filed April 2025 · Published</p>
+        <p class="text-gray text-sm mt-1">Published | Application Number: 202511041609 | Filed on Apr '25, Indian Patent Office</p>
       </div>
     </div>
 
     <!-- Skills -->
     <div class="space-y-6">
-      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Technical skills</h2>
+      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Technical Skills</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm md:text-base">
         <div><strong class="text-accent">Robotics & Control:</strong> <span class="text-gray">Autonomous Navigation, LQR & PID Control, Sensor Fusion, Differential Drive Kinematics</span></div>
-        <div><strong class="text-accent">Embedded & Electronics:</strong> <span class="text-gray">FPGA, STM32, Arduino, ESP32, PCB design (KiCad)</span></div>
+        <div><strong class="text-accent">Embedded & Electronics:</strong> <span class="text-gray">FPGA, STM32, Arduino, ESP32, PCB design (KiCAD)</span></div>
         <div><strong class="text-accent">Programming & Tools:</strong> <span class="text-gray">C, C++, Python, MATLAB, Embedded C, Verilog HDL, Git</span></div>
-        <div><strong class="text-accent">Design and prototyping:</strong> <span class="text-gray">Autodesk Fusion, SolidWorks, Blender, OpenSCAD, 3D Printing</span></div>
+        <div><strong class="text-accent">Designing & Prototyping:</strong> <span class="text-gray">Autodesk Fusion, SolidWorks, Blender, OpenSCAD, 3D Printing</span></div>
       </div>
     </div>
 

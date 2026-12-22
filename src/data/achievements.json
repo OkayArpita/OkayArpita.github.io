@@ -5,14 +5,14 @@
     "link": "/achievements/e-yantra",
     "editions": [
       {
-        "award": "10th of 682 teams",
-        "year": "Aug 2025 – Mar 2026",
-        "description": "FPGA navigation and environmental sensing for a warehouse robot."
+        "award": "10th Position Internationally among 682 teams",
+        "year": "Aug 2025 - Feb 2026",
+        "description": "Selected in the top 50 out of 1000+ teams for the maze-solver robot theme. Working on the embedded firmware and control logic."
       },
       {
-        "award": "4th of 1,008 teams",
-        "year": "Aug 2024 – Mar 2025",
-        "description": "Balance control and manipulation on a two-wheeled robot."
+        "award": "4th Position Internationally among 1008 teams",
+        "year": "Sep 2024 - Mar 2025",
+        "description": "Developed a two-wheeled self-balancing robot. Implemented LQR-based control logic for stable balancing and navigation."
       }
     ]
   },
@@ -22,21 +22,21 @@
     "link": "/achievements/hmel",
     "editions": [
       {
-        "award": "2nd of 300+ teams",
-        "year": "Jul 2025 – Nov 2025",
-        "description": "Our proposal combined offshore renewable power with desalination and electrolysis."
+        "award": "1st Runner-Up among 300+ teams",
+        "year": "Jul 2025 - Nov 2025",
+        "description": "Proposed Dynamic Floating Hydrogen Islands - an integrated offshore infrastructure concept for renewable-powered green hydrogen production."
       }
     ]
   },
   {
-    "event": "TechnoXian World Robotics Championship",
+    "event": "TechnoXian - World Robotics Championship",
     "logo": "Technoxian.svg",
     "link": "/achievements/technoxian",
     "editions": [
       {
-        "award": "Fastest Line Follower · Participant",
-        "year": "Aug 2025 – Sep 2025",
-        "description": "An STM32 robot used 16 infrared sensors to track the course."
+        "award": "Participant",
+        "year": "Aug 2025 - Sep 2025",
+        "description": "Designed and built a high-speed autonomous line-following robot capable of maintaining accurate path tracking under aggressive operating conditions."
       }
     ]
   },
@@ -46,16 +46,16 @@
     "link": "/achievements/betic",
     "editions": [
       {
-        "event": "Medical Device Innovation Camp (MEDIC 2024)",
+        "event": "Medical Device Innovation Challenge (MEDIC 2024)",
         "award": "Finalist",
         "year": "October 2024",
-        "description": "We refined the belt’s electronics and fit, then presented it at IIT Bombay."
+        "description": "Showcased the PosturePro belt, a portable posture correction prototype, recognized as a finalist for its impactful application in biomedical hardware."
       },
       {
         "event": "Medical Device Hackathon (MEDHA 2024)",
-        "award": "Best Innovation Award",
+        "award": "Best Innovation Award Winner",
         "year": "September 2024",
-        "description": "I led the development of a working posture feedback belt in 36 hours."
+        "description": "Led the R&D for a portable posture correction belt prototype, focusing on the hardware-software integration."
       }
     ]
   }
