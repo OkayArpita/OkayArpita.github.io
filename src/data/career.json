@@ -4,17 +4,17 @@
     "role": "Research Collaborator",
     "period": "Mar 2026 – Present",
     "type": "Research internship and ongoing collaboration",
-    "description": "I built a voice-controlled prosthetic hand during my internship from 23 March to 23 July 2026. Since then, I’ve continued testing grasps and writing up our findings as an equal co-first author of our IEEE RoboSoft 2027 submission.",
+    "description": "I built a voice-controlled prosthetic hand during my internship from 23 March to 23 July 2026. We completed the experiments and submitted our paper to IEEE RoboSoft 2027. I share first authorship.",
     "skills": ["Soft robotics", "Tendon actuation", "Grasp testing", "Voice control"],
     "logo": "EPFL.svg",
     "link": "/career/epfl"
   },
   {
-    "company": "HTIC, IIT Madras",
+    "company": "ACT Lab & HTIC, IIT Madras",
     "role": "Research Intern",
     "period": "Sep 2025 - Nov 2025",
     "type": "Onsite Internship",
-    "description": "Led full system development for a multi-channel infusion system used in an ex vivo cardiac revival platform. Designed a programmable architecture featuring Bluetooth control, PCB routing, electromechanical integration, and micro metal-gear motors with encoder-based calibration.",
+    "description": "I worked across the ACT Lab and HTIC on a multichannel infusion system for ex vivo heart perfusion. I designed the system with Bluetooth control, PCB routing, electromechanical integration, and micro metal-gear motors with encoder-based calibration.",
     "skills": ["Embedded C", "PCB Design (KiCAD)", "Electromechanical Integration", "IoT Telemetry"],
     "logo": "IIT_Madras.svg",
     "link": "/career/htic"

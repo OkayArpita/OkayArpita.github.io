@@ -1,4 +1,6 @@
 ---
+import MediaCard from '../../../components/media-card.astro';
+import MediaGallery from '../../../components/media-gallery.astro';
 import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/nav.astro';
 
@@ -144,316 +146,150 @@ const title = "e-Yantra 2024-25 Competition Details";
       </div>
     </div>
 
-    <!-- Gallery -->
-    <div class="space-y-4">
+    <div class="space-y-4" id="jury">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Gallery
+        <span class="text-accent">/</span> Balancing Builder jury
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Practice Session Run (Video) -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black flex items-center justify-center p-2 relative">
-              <video class="max-w-full max-h-full object-contain" controls autoplay muted playsinline>
-                <source src="/Achievements/eyrc24-25/practice%20session.mp4" type="video/mp4" />
-              </video>
-              <!-- Fullscreen Button -->
-              <button class="absolute top-2 right-2 z-20 bg-black/60 hover:bg-accent/80 text-white rounded-lg p-2 transition-colors duration-300 fullscreen-btn" title="Toggle Fullscreen">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-white"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-              </button>
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Practice Session Run</p>
-              <p class="text-gray text-xs mt-1">Balancing bot navigating the practice arena track (played directly inline)</p>
-            </div>
-          </div>
-
-          <!-- e-Yantra 2024-25 Finalists -->
-          <a href="https://eyrc24.e-yantra.org/finale" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/e-Yantra%202024-25%20finalists.jpeg" alt="e-Yantra 2024-25 Finalists" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                <span>e-Yantra 2024-25 Finalists</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </p>
-              <p class="text-gray text-xs mt-1">Finalist teams gathered at IIT Bombay during the event</p>
-              <span class="text-accent text-[11px] block mt-1.5 font-mono break-all">eyrc24.e-yantra.org/finale</span>
-            </div>
-          </a>
-
-          <!-- With Prof. Kavi Arya -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/with%20eyantra%20founder%20-%20prof%20kavi%20arya.jpg" alt="With Prof. Kavi Arya" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">With e-Yantra Founder</p>
-              <p class="text-gray text-xs mt-1">Group photo with Prof. Kavi Arya, the founder of e-Yantra</p>
-            </div>
-          </div>
-
-          <!-- Jury Panel Intro -->
-          <a href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&t=19588" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/viva%20at%20finale.JPG" alt="Jury Panel Intro" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                <span>Jury Panel Intro</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </p>
-              <p class="text-gray text-xs mt-1">Technical viva-voce and evaluation of our robot design by judges</p>
-              <span class="text-accent text-[11px] block mt-1.5 font-mono break-all">youtube.com/live/CZcLTQ4iBYg</span>
-            </div>
-          </a>
-
-          <!-- BB Finalists Lineup -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/bb%20finalists.JPG" alt="Balancing Builder Finalists" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">BB Finalists Lineup</p>
-              <p class="text-gray text-xs mt-1">Balancing Builder theme finalists on stage at IIT Bombay</p>
-            </div>
-          </div>
-
-          <!-- Felicitation Ceremony -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/felicitation.JPG" alt="Felicitation Ceremony" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Felicitation Ceremony</p>
-              <p class="text-gray text-xs mt-1">Receiving the official awards during the valedictory session</p>
-            </div>
-          </div>
-
-          <!-- Mementos & Goodies -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/goodies.jpg" alt="Mementos & Goodies" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Mementos & Goodies</p>
-              <p class="text-gray text-xs mt-1">The certificates, medals, bags, and goodies won by our team</p>
-            </div>
-          </div>
-
-          <!-- Grand Finale Arena Setup -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/final%20run.JPG" alt="Grand Finale Arena Setup" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Grand Finale Arena Setup</p>
-              <p class="text-gray text-xs mt-1">Preparing our self-balancing robot for the final runs inside the arena</p>
-            </div>
-          </div>
-
-          <!-- All Robots Lineup -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/all%20the%20bot%20line%20following%20competetion.JPG" alt="All Robots Lineup" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Robots Lineup</p>
-              <p class="text-gray text-xs mt-1">Lineup of participating self-balancing mobile manipulators</p>
-            </div>
-          </div>
-
-          <!-- Live Run Moment -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/eyrc24-25/Live%20run.jpg" alt="Live Run Moment" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Live Run Moment</p>
-              <p class="text-gray text-xs mt-1">Live tracking screen display showing path navigation and state logs</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
+      <ol class="list-decimal list-inside space-y-3 bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 marker:text-accent">
+        <li>Dwaipayan Mukherjee <span class="text-subtext">· IIT Bombay</span></li>
+        <li>Vivek Natarajan <span class="text-subtext">· IIT Bombay</span></li>
+        <li>Paritosh K. Pandya</li>
+      </ol>
     </div>
 
-    <!-- Media & Featured -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-8">
-        
-        <!-- Official Documents -->
-        <div class="space-y-4">
-          <h3 class="text-lg font-heading font-bold text-maintext">Official Documents</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <a href="/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg" alt="eYRC Certificate of Completion" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>Championship Certificate</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Official merit certificate for achieving 4th rank internationally</p>
-              </div>
-            </a>
+    <MediaGallery title="Media &amp; demonstrations">
+      <MediaCard
+        src="/Achievements/eyrc24-25/practice%20session.mp4"
+        title="Practice Session Run"
+        caption="Balancing bot navigating the practice arena track"
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/HardwareDemo.mp4"
+        title="Grand Finale Run"
+        caption="Autonomous balancing and block placement"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/e-Yantra%202024-25%20finalists.jpeg"
+        alt="e-Yantra 2024-25 Finalists"
+        title="e-Yantra 2024-25 Finalists"
+        caption="Finalist teams gathered at IIT Bombay during the event"
+        href="https://eyrc24.e-yantra.org/finale"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/with%20eyantra%20founder%20-%20prof%20kavi%20arya.jpg"
+        alt="With Prof. Kavi Arya"
+        title="With e-Yantra Founder"
+        caption="Group photo with Prof. Kavi Arya, the founder of e-Yantra"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/viva%20at%20finale.JPG"
+        alt="Jury presentation"
+        title="Presenting the robot to the jury"
+        caption="Our team presented the robot and its control system to the three-member jury at IIT Bombay."
+        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&amp;t=19588"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/bb%20finalists.JPG"
+        alt="Balancing Builder Finalists"
+        title="BB Finalists Lineup"
+        caption="Balancing Builder theme finalists on stage at IIT Bombay"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/felicitation.JPG"
+        alt="Felicitation Ceremony"
+        title="Felicitation Ceremony"
+        caption="Receiving the official awards during the valedictory session"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/goodies.jpg"
+        alt="Mementos &amp; Goodies"
+        title="Mementos &amp; Goodies"
+        caption="The certificates, medals, bags, and goodies won by our team"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/final%20run.JPG"
+        alt="Grand Finale Arena Setup"
+        title="Grand Finale Arena Setup"
+        caption="Preparing our self-balancing robot for the final runs inside the arena"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/all%20the%20bot%20line%20following%20competetion.JPG"
+        alt="All Robots Lineup"
+        title="Robots Lineup"
+        caption="Lineup of participating self-balancing mobile manipulators"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/Live%20run.jpg"
+        alt="Live Run Moment"
+        title="Live Run Moment"
+        caption="Live tracking screen display showing path navigation and state logs"
+      />
+    </MediaGallery>
 
-            <a href="/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png" alt="Level of Certificate" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>Level of Certificate</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Certificate indicating the final level of merit achieved</p>
-              </div>
-            </a>
+    <MediaGallery title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg"
+        alt="eYRC Certificate of Completion"
+        title="Championship Certificate"
+        caption="Official merit certificate for achieving 4th rank internationally"
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png"
+        alt="Level certificate"
+        title="Level certificate"
+        caption="Certificate indicating the final level of merit achieved"
+      />
+    </MediaGallery>
 
-            <!-- Embedded Theme Film Video inside Official Documents -->
-            <div class="group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-[4/3] w-full overflow-hidden bg-black flex items-center justify-center p-2 relative">
-                <video class="max-w-full max-h-full object-contain" controls autoplay muted playsinline>
-                  <source src="/Achievements/eyrc24-25/Theme%20Film.mp4" type="video/mp4" />
-                </video>
-                <!-- Fullscreen Button -->
-                <button class="absolute top-2 right-2 z-20 bg-black/60 hover:bg-accent/80 text-white rounded-lg p-2 transition-colors duration-300 fullscreen-btn" title="Toggle Fullscreen">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-white"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-                </button>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">
-                  <span>e-Yantra Theme Film</span>
-                </p>
-                <p class="text-gray text-xs mt-1">Official presentation theme run video for balancing builder (played directly inline)</p>
-              </div>
-            </div>
-
-            <!-- Embedded Grand Finale Run Video inside Official Documents -->
-            <div class="group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-[4/3] w-full overflow-hidden bg-black flex items-center justify-center p-2 relative">
-                <video class="max-w-full max-h-full object-contain" controls autoplay muted playsinline>
-                  <source src="/Projects/BalancingBuilderBot/HardwareDemo.mp4" type="video/mp4" />
-                </video>
-                <!-- Fullscreen Button -->
-                <button class="absolute top-2 right-2 z-20 bg-black/60 hover:bg-accent/80 text-white rounded-lg p-2 transition-colors duration-300 fullscreen-btn" title="Toggle Fullscreen">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-white"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-                </button>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">
-                  <span>Grand Finale Run</span>
-                </p>
-                <p class="text-gray text-xs mt-1">Autonomous balancing and block placement (played directly inline)</p>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-
-        <!-- Featured -->
-        <div class="space-y-4">
-          <h3 class="text-lg font-heading font-bold text-maintext">Featured</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            
-            <!-- web - finalist -->
-            <a href="https://eyrc24.e-yantra.org/finale" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/eyrc24-25/web-%20finalist.png" alt="e-Yantra 2024-25 Finalists" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>e-Yantra 2024-25 Finalists</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Official finalists page for the e-Yantra Robotics Competition</p>
-              </div>
-            </a>
-
-            <!-- web - experience film -->
-            <a href="https://youtu.be/CTdqdF6yfXs?si=D9HzUEQyoX7PFUvx" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/eyrc24-25/web%20-%20experience%20film.png" alt="e-Yantra Experience Film" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>e-Yantra Experience Film</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Highlights and documentary of the e-Yantra journey on YouTube</p>
-              </div>
-            </a>
-
-            <!-- web - theme run -->
-            <a href="https://www.youtube.com/live/CZcLTQ4iBYg?si=bbSqoxXfrwTD5wCD&t=19815" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/eyrc24-25/web%20-%20theme%20run.png" alt="e-Yantra Theme Run" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>e-Yantra Theme Run</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Live evaluation run stream of our self-balancing robot on YouTube</p>
-              </div>
-            </a>
-
-            <!-- web - viva -->
-            <a href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&t=19588" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/eyrc24-25/web%20-%20viva.jpg" alt="Jury Panel Intro" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>Jury Panel Intro</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Jury panel introduction and technical presentation on YouTube</p>
-              </div>
-            </a>
-
-            <!-- My LinkedIn Post -->
-            <a href="https://www.linkedin.com/posts/okayarpita_eyantra-eyrc-robotics-activity-7318128522001031168-w0HI?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/eyrc24-25/my%20linkedin%20post.png" alt="My LinkedIn Post" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>My LinkedIn Post</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">My personal reflection and updates on the e-Yantra competition</p>
-              </div>
-            </a>
-
-            <!-- My HOD LinkedIn Post -->
-            <a href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_ugcPost-7314536886113292288-yMwf?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/eyrc24-25/my%20hod%20linkedin%20post.png" alt="My HOD LinkedIn Post" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>My HOD LinkedIn Post</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Official appreciation post shared by the Head of Department</p>
-              </div>
-            </a>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-
+    <MediaGallery title="Films &amp; coverage">
+      <MediaCard
+        src="/Achievements/eyrc24-25/Theme%20Film.mp4"
+        title="e-Yantra Theme Film"
+        caption="Official presentation theme run video for balancing builder"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/web-%20finalist.png"
+        alt="e-Yantra 2024-25 Finalists"
+        title="e-Yantra 2024-25 Finalists"
+        caption="Official finalists page for the e-Yantra Robotics Competition"
+        href="https://eyrc24.e-yantra.org/finale"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/web%20-%20experience%20film.png"
+        alt="e-Yantra Experience Film"
+        title="e-Yantra Experience Film"
+        caption="Highlights and documentary of the e-Yantra journey on YouTube"
+        href="https://youtu.be/CTdqdF6yfXs?si=D9HzUEQyoX7PFUvx"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/web%20-%20theme%20run.png"
+        alt="e-Yantra Theme Run"
+        title="e-Yantra Theme Run"
+        caption="Live evaluation run stream of our self-balancing robot on YouTube"
+        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=bbSqoxXfrwTD5wCD&amp;t=19815"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/web%20-%20viva.jpg"
+        alt="Balancing Builder jury introduction on YouTube"
+        title="Meet the jury"
+        caption="Dwaipayan Mukherjee, Vivek Natarajan and Paritosh K. Pandya at the Balancing Builder final."
+        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&amp;t=19588"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/my%20linkedin%20post.png"
+        alt="My LinkedIn Post"
+        title="My LinkedIn Post"
+        caption="My personal reflection and updates on the e-Yantra competition"
+        href="https://www.linkedin.com/posts/okayarpita_eyantra-eyrc-robotics-activity-7318128522001031168-w0HI?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+      <MediaCard
+        src="/Achievements/eyrc24-25/my%20hod%20linkedin%20post.png"
+        alt="Department announcement"
+        title="Department announcement"
+        caption="Official appreciation post shared by the Head of Department"
+        href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_ugcPost-7314536886113292288-yMwf?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+    </MediaGallery>
   </section>
 
   <!-- Project Cursor Badge -->
@@ -568,24 +404,6 @@ const title = "e-Yantra 2024-25 Competition Details";
     };
   };
 
-  const setupFullscreen = () => {
-    const btns = document.querySelectorAll('.fullscreen-btn');
-    btns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const container = btn.parentElement;
-        if (!container) return;
-        if (!document.fullscreenElement) {
-          container.requestFullscreen().catch(err => {
-            console.error("Error attempting to enable fullscreen:", err);
-          });
-        } else {
-          document.exitFullscreen();
-        }
-      });
-    });
-  };
-
   let cleanupCursor: (() => void) | null = null;
 
   const setupAll = () => {
@@ -593,7 +411,6 @@ const title = "e-Yantra 2024-25 Competition Details";
       cleanupCursor();
     }
     cleanupCursor = initCursorBadge();
-    setupFullscreen();
   };
 
   window.addEventListener('load', setupAll);

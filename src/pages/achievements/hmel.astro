@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
-import AchievementPhoto from '../../components/achievement-photo.astro';
+import MediaCard from '../../components/media-card.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 
 const title = "HMEL Innovation Challenge";
 ---
@@ -123,109 +124,96 @@ const title = "HMEL Innovation Challenge";
             <span class="text-xl">🏅</span> <span>Recognized for an innovative and technically feasible green hydrogen solution</span>
           </li>
         </ul>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <AchievementPhoto
-            src="/Achievements/hmel/Certificate of Achievement.jpg"
-            alt="HMEL certificate of achievement for second prize in QUEST 2025"
-            title="Certificate of Achievement"
-            caption="National second prize in the Hydrogen Technology track"
-            rotateLeft
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/checq.jpg"
-            alt="HMEL prize cheque for ₹1,00,000 awarded to Anupam Chatterjee and Arpita Kumari"
-            title="Prize Cheque"
-            caption="Our ₹1,00,000 prize for Dynamic Floating Hydrogen Islands"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/runner up list.jpg"
-            alt="QUEST runners-up list featuring our team from KIET Group of Institutions"
-            title="National Results"
-            caption="Our team on the QUEST 2025 runners-up list"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/goodies.jpg"
-            alt="HMEL award plaque, certificate, prize cheque and gifts"
-            title="Awards and Mementos"
-            caption="What we brought home from Bathinda"
-          />
-        </div>
       </div>
     </div>
 
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Gallery
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AchievementPhoto
-            src="/Achievements/hmel/felicitation.jpg"
-            alt="Our team receiving the second prize on stage at HMEL"
-            title="Award Ceremony"
-            caption="Receiving the award at Guru Gobind Singh Refinery"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/team.jpg"
-            alt="Anupam Chatterjee and Arpita Kumari holding the award and prize cheque"
-            title="Our Team"
-            caption="Anupam Chatterjee and I after the ceremony"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/all the teams.jpg"
-            alt="QUEST teams and HMEL representatives gathered outside the building"
-            title="QUEST 2025 Teams"
-            caption="With the other winning teams and our hosts at HMEL"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/refinery tour.jpg"
-            alt="Pipes and processing equipment at the Bathinda refinery"
-            title="Refinery Tour"
-            caption="A view of the plant during our guided tour"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/their control room.jpg"
-            alt="QUEST participants gathered in the refinery control room"
-            title="Control Room"
-            caption="Inside the refinery’s operations centre"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/sponsored travel by hmel.jpg"
-            alt="Standing beside the plane on the airport tarmac"
-            title="Travel to Bathinda"
-            caption="HMEL sponsored our travel for the award ceremony"
-          />
-        </div>
-      </div>
-    </div>
+    <MediaGallery title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Achievements/hmel/Certificate of Achievement.jpg"
+        alt="HMEL certificate of achievement for second prize in QUEST 2025"
+        title="Certificate of Achievement"
+        caption="National second prize in the Hydrogen Technology track"
+        rotateLeft
+      />
+      <MediaCard
+        src="/Achievements/hmel/checq.jpg"
+        alt="HMEL prize cheque for ₹1,00,000 awarded to Anupam Chatterjee and Arpita Kumari"
+        title="Prize Cheque"
+        caption="Our ₹1,00,000 prize for Dynamic Floating Hydrogen Islands"
+      />
+      <MediaCard
+        src="/Achievements/hmel/runner up list.jpg"
+        alt="QUEST runners-up list featuring our team from KIET Group of Institutions"
+        title="National Results"
+        caption="Our team on the QUEST 2025 runners-up list"
+      />
+      <MediaCard
+        src="/Achievements/hmel/goodies.jpg"
+        alt="HMEL award plaque, certificate, prize cheque and gifts"
+        title="Awards and Mementos"
+        caption="What we brought home from Bathinda"
+      />
+    </MediaGallery>
 
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media &amp; Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AchievementPhoto
-            src="/Achievements/hmel/newspaper article.png"
-            alt="Hindi newspaper clipping about the KIET team’s award at QUEST 2025"
-            title="Newspaper Coverage"
-            caption="Local press coverage of our second-place finish"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/kiet linkedin post.png"
-            alt="KIET LinkedIn post featuring photos of the prize presentation"
-            title="KIET on LinkedIn"
-            caption="Our institute’s announcement of the result"
-          />
-          <AchievementPhoto
-            src="/Achievements/hmel/my linkedin post.png"
-            alt="My LinkedIn post with photos from the QUEST award ceremony"
-            title="My LinkedIn Post"
-            caption="My account of the competition and the trip to HMEL"
-          />
-        </div>
-      </div>
-    </div>
+    <MediaGallery title="Award ceremony &amp; refinery visit">
+      <MediaCard
+        src="/Achievements/hmel/felicitation.jpg"
+        alt="Our team receiving the second prize on stage at HMEL"
+        title="Award Ceremony"
+        caption="Receiving the award at Guru Gobind Singh Refinery"
+      />
+      <MediaCard
+        src="/Achievements/hmel/team.jpg"
+        alt="Anupam Chatterjee and Arpita Kumari holding the award and prize cheque"
+        title="Our Team"
+        caption="Anupam Chatterjee and I after the ceremony"
+      />
+      <MediaCard
+        src="/Achievements/hmel/all the teams.jpg"
+        alt="QUEST teams and HMEL representatives gathered outside the building"
+        title="QUEST 2025 Teams"
+        caption="With the other winning teams and our hosts at HMEL"
+      />
+      <MediaCard
+        src="/Achievements/hmel/refinery tour.jpg"
+        alt="Pipes and processing equipment at the Bathinda refinery"
+        title="Refinery Tour"
+        caption="A view of the plant during our guided tour"
+      />
+      <MediaCard
+        src="/Achievements/hmel/their control room.jpg"
+        alt="QUEST participants gathered in the refinery control room"
+        title="Control Room"
+        caption="Inside the refinery’s operations centre"
+      />
+      <MediaCard
+        src="/Achievements/hmel/sponsored travel by hmel.jpg"
+        alt="Standing beside the plane on the airport tarmac"
+        title="Travel to Bathinda"
+        caption="HMEL sponsored our travel for the award ceremony"
+      />
+    </MediaGallery>
+
+    <MediaGallery title="Press &amp; coverage">
+      <MediaCard
+        src="/Achievements/hmel/newspaper article.png"
+        alt="Hindi newspaper clipping about the KIET team’s award at QUEST 2025"
+        title="Newspaper Coverage"
+        caption="Local press coverage of our second-place finish"
+      />
+      <MediaCard
+        src="/Achievements/hmel/kiet linkedin post.png"
+        alt="KIET LinkedIn post featuring photos of the prize presentation"
+        title="KIET on LinkedIn"
+        caption="Our institute’s announcement of the result"
+      />
+      <MediaCard
+        src="/Achievements/hmel/my linkedin post.png"
+        alt="My LinkedIn post with photos from the QUEST award ceremony"
+        title="My LinkedIn Post"
+        caption="My account of the competition and the trip to HMEL"
+      />
+    </MediaGallery>
   </section>
 
   <!-- Project Cursor Badge -->

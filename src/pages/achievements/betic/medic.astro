@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/nav.astro';
-import AchievementPhoto from '../../../components/achievement-photo.astro';
+import MediaCard from '../../../components/media-card.astro';
+import MediaGallery from '../../../components/media-gallery.astro';
 
 const title = "Medical Device Innovation Camp (MEDIC 2024)";
 ---
@@ -90,142 +91,70 @@ const title = "Medical Device Innovation Camp (MEDIC 2024)";
       </div>
     </div>
 
-    <!-- Gallery -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Gallery
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Weekly Reviews -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/20 border-b border-accent/10">
-              <img src="/Achievements/Medic/online sessions.jpg" alt="Weekly Reviews" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-semibold text-sm">Weekly Reviews</p>
-              <p class="text-gray text-xs mt-1">Design reviews and online presentation sessions with experts</p>
-            </div>
-          </div>
+    <MediaGallery title="Design reviews &amp; final pitch">
+      <MediaCard
+        src="/Achievements/Medic/online sessions.jpg"
+        alt="Weekly Reviews"
+        title="Weekly Reviews"
+        caption="Design reviews and online presentation sessions with experts"
+      />
+      <MediaCard
+        src="/Achievements/Medic/online session.jpg"
+        alt="Online MEDIC session showing the tests and results section of a medical device dossier"
+        title="Testing and Documentation"
+        caption="An online session on recording device tests and results"
+      />
+      <MediaCard
+        src="/Achievements/Medic/Pitch at IITB (1).jpg"
+        alt="Product Pitch"
+        title="Product Pitch"
+        caption="Presenting the final product prototype to the panel"
+      />
+      <MediaCard
+        src="/Achievements/Medic/Pitch at IITB (2).jpg"
+        alt="Technical Presentation"
+        title="Technical Presentation"
+        caption="Explaining the technical architecture and innovation"
+      />
+      <MediaCard
+        src="/Achievements/Medic/jury panel.JPG"
+        alt="Expert Jury Panel"
+        title="Expert Jury Panel"
+        caption="Jury evaluating the innovation, including Prof. Shireesh B. Kedare (Director, IIT Bombay) and Prof. Parag Bhargava (Department of MEMS, IIT Bombay)."
+      />
+      <MediaCard
+        src="/Achievements/Medic/Felicitation.jpg"
+        alt="Grand Finale"
+        title="Grand Finale"
+        caption="Felicitation at the MEDIC Grand Finale at IIT Bombay"
+      />
+    </MediaGallery>
 
-          <AchievementPhoto
-            src="/Achievements/Medic/online session.jpg"
-            alt="Online MEDIC session showing the tests and results section of a medical device dossier"
-            title="Testing and Documentation"
-            caption="An online session on recording device tests and results"
-          />
+    <MediaGallery title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Achievements/Medic/certificate MEDIC 2024 (Ar).jpg"
+        alt="MEDIC Certificate"
+        title="Certificate of Participation"
+        caption="Official certificate for the Medical Device Innovation Camp 2024"
+      />
+    </MediaGallery>
 
-          <!-- Product Pitch -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/20 border-b border-accent/10">
-              <img src="/Achievements/Medic/Pitch at IITB (1).jpg" alt="Product Pitch" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-semibold text-sm">Product Pitch</p>
-              <p class="text-gray text-xs mt-1">Presenting the final product prototype to the panel</p>
-            </div>
-          </div>
-
-          <!-- Technical Presentation -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/20 border-b border-accent/10">
-              <img src="/Achievements/Medic/Pitch at IITB (2).jpg" alt="Technical Presentation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-semibold text-sm">Technical Presentation</p>
-              <p class="text-gray text-xs mt-1">Explaining the technical architecture and innovation</p>
-            </div>
-          </div>
-
-          <!-- Expert Jury Panel -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/20 border-b border-accent/10">
-              <img src="/Achievements/Medic/jury panel.JPG" alt="Expert Jury Panel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-semibold text-sm">Expert Jury Panel</p>
-              <p class="text-gray text-xs mt-1">Jury evaluating the innovation, including Prof. Shireesh B. Kedare (Director, IIT Bombay) and Prof. Parag Bhargava (Department of MEMS, IIT Bombay).</p>
-            </div>
-          </div>
-
-          <!-- Grand Finale -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/20 border-b border-accent/10">
-              <img src="/Achievements/Medic/Felicitation.jpg" alt="Grand Finale" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-semibold text-sm">Grand Finale</p>
-              <p class="text-gray text-xs mt-1">Felicitation at the MEDIC Grand Finale at IIT Bombay</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Media & Featured -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-8">
-        
-        <!-- Official Documents -->
-        <div class="space-y-4">
-          <h3 class="text-lg font-heading font-bold text-maintext">Official Documents</h3>
-          <div class="grid grid-cols-1 max-w-md mx-auto gap-6">
-            
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Achievements/Medic/certificate MEDIC 2024 (Ar).jpg" alt="MEDIC Certificate" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm">Certificate of Participation</p>
-                <p class="text-gray text-xs mt-1">Official certificate for the Medical Device Innovation Camp 2024</p>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-
-        <!-- Press & Social Media -->
-        <div class="space-y-4">
-          <h3 class="text-lg font-heading font-bold text-maintext">Press & Social Media</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            
-            <a href="https://www.betic.org/" target="_blank" rel="noopener noreferrer" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden">
-                <img src="/Achievements/Medic/betic.jpg" alt="BETIC Website" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>BETIC IIT Bombay Website</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Official portal of Biomedical Engineering and Technology Innovation Centre</p>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/posts/okayarpita_72-hours-in-mumbai-completed-medic-2024-activity-7257217154104623104-A8dh?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" rel="noopener noreferrer" class="achievement-tile group block overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md">
-              <div class="aspect-video w-full overflow-hidden">
-                <img src="/Achievements/Medic/my medic linkedin post.png" alt="Personal LinkedIn Post" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5">
-                <p class="text-maintext font-heading font-bold text-sm flex items-center justify-between gap-2">
-                  <span>Personal LinkedIn Post</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </p>
-                <p class="text-gray text-xs mt-1">Sharing the product presentation and experience at the MEDIC 2024 Grand Finale in IIT Bombay</p>
-              </div>
-            </a>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-
+    <MediaGallery title="Features &amp; links">
+      <MediaCard
+        src="/Achievements/Medic/betic.jpg"
+        alt="BETIC Website"
+        title="BETIC IIT Bombay Website"
+        caption="Official portal of Biomedical Engineering and Technology Innovation Centre"
+        href="https://www.betic.org/"
+      />
+      <MediaCard
+        src="/Achievements/Medic/my medic linkedin post.png"
+        alt="Personal LinkedIn Post"
+        title="Personal LinkedIn Post"
+        caption="Sharing the product presentation and experience at the MEDIC 2024 Grand Finale in IIT Bombay"
+        href="https://www.linkedin.com/posts/okayarpita_72-hours-in-mumbai-completed-medic-2024-activity-7257217154104623104-A8dh?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+    </MediaGallery>
   </section>
 
   <!-- Project Cursor Badge -->

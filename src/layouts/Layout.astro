@@ -216,7 +216,10 @@ const defaultTheme = `${baseTheme}-dark`;
       document.head.appendChild(style);
 
       document.body.addEventListener('click', (e) => {
-        const target = e.target;
+        const source = e.target;
+        const target = source instanceof Element
+          ? source.closest('[data-gallery-zoom]')?.querySelector('img') ?? source
+          : source;
         if (target instanceof HTMLImageElement && !target.closest('button') && target !== dialogImg && !target.classList.contains('no-fullscreen')) {
           
           const parentLink = target.closest('a');

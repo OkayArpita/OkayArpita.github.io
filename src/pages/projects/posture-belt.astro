@@ -1,4 +1,7 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import ProjectMediaLinks from '../../components/project-media-links.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -33,6 +36,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -42,7 +46,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Competition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -70,7 +74,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -85,7 +89,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Why this Project is Important -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
+        <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -100,7 +104,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Engineering Context & Challenges -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering Context & Challenges
+        <span class="text-accent">/</span> Engineering challenges
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
@@ -112,29 +116,6 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
             <p><strong>Implementation:</strong> The team focused on achieving a functional closed-loop system using standard development boards. By integrating an MPU6050 sensor and basic actuators into a preliminary harness, the core logic for detecting spinal misalignment and triggering haptic alerts was successfully established.</p>
             <p><strong>Outcome:</strong> This phase concluded with a working proof-of-concept that successfully proved the hypothesis, earning the Best Innovation Award for its clinical promise.</p>
           </div>
-          <div class="grid grid-cols-2 gap-4 md:gap-6 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/PostureProBelt/medha prototype and concept.png" alt="MEDHA Prototype and Concept" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">MEDHA Prototype</p>
-                <p class="text-gray text-xs mt-1">Initial prototype and concept.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video controls autoplay muted playsinline class="max-w-full max-h-full object-contain">
-                  <source src="/Projects/PostureProBelt/medhaDemo.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">MEDHA Demo</p>
-                <p class="text-gray text-xs mt-1">Live demonstration of the device.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Medic Phase -->
@@ -145,29 +126,6 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
             <p><strong>Implementation:</strong> Post-hackathon efforts focused on miniaturizing the embedded electronics, introducing a custom high-capacity Li-Po power architecture for completely wireless operation, and significantly improving the mechanical design. The structural shell was redesigned utilizing flexible TPU and rigid casings to comfortably conform to various body types.</p>
             <p><strong>Outcome:</strong> The result is a sleek, patented wearable device that is ready for real-world application, accurately providing both preventive alerts and localized therapeutic massage without hindering natural movement.</p>
           </div>
-          <div class="grid grid-cols-2 gap-4 md:gap-6 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/PostureProBelt/Final Belt as product.jpg" alt="Final Belt as Product" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Final Belt Product</p>
-                <p class="text-gray text-xs mt-1">Sleek, field-ready wearable product.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video controls autoplay muted playsinline class="max-w-full max-h-full object-contain">
-                  <source src="/Projects/PostureProBelt/PosturePro Belt Demonstration medic.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Product Demo</p>
-                <p class="text-gray text-xs mt-1">Demonstration of the final product.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
       </div>
@@ -176,7 +134,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Design & implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
@@ -199,7 +157,6 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Integrates multiple coin vibration motors across the thoracic and lumbar regions. The actuator array is divided into independent upper and lower sections for targeted muscle coverage.
           </p>
-          <img src="/Projects/PostureProBelt/Massagers.jpg" alt="Vibration System" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
         </div>
 
         <div class="space-y-4">
@@ -207,7 +164,6 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Powered by a 5000 mAh Li-Po battery with a TP4056 charging module. Driven by an Arduino Nano and a buck converter for regulated power distribution.
           </p>
-          <img src="/Projects/PostureProBelt/controller circuit.jpg" alt="Controller Circuit" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
         </div>
 
         <div class="space-y-4">
@@ -235,7 +191,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools & technologies
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         {[
@@ -259,7 +215,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware Stack
+        <span class="text-accent">/</span> Hardware
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -307,66 +263,56 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       </div>
     </div>
 
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        
-        <div class="flex items-center gap-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
-          <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center text-yellow-500 flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/><path d="M12 2a6 6 0 0 0-6 6v3.58a1 1 0 0 0 .25.66l1.39 1.5a1 1 0 0 0 .75.34h7.22a1 1 0 0 0 .75-.34l1.39-1.5a1 1 0 0 0 .25-.66V8a6 6 0 0 0-6-6z"/></svg>
-          </div>
-          <div>
-            <p class="text-maintext font-heading font-bold">Best Innovation Award</p>
-            <p class="text-gray text-xs md:text-sm">Awarded at MEDHA 2024 for integrating posture monitoring and therapeutic assistance into a single embedded system.</p>
-          </div>
-        </div>
+    <MediaGallery id="media" title="Media &amp; demonstrations">
+      <MediaCard
+        src="/Projects/PostureProBelt/medha prototype and concept.png"
+        title="First prototype"
+        caption="The MEDHA concept shows the proposed placement of the tilt sensor and vibration motors."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/medhaDemo.mp4"
+        title="Feedback demonstration"
+        caption="The initial prototype links the measured trunk angle to an alert and actuator response."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/Final Belt as product.jpg"
+        title="Revised wearable"
+        caption="For MEDIC we integrated the battery and electronics into a more compact belt."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/PosturePro Belt Demonstration medic.mp4"
+        title="Wearable demonstration"
+        caption="The video shows how the revised prototype delivers feedback while worn."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/Massagers.jpg"
+        title="Vibration motors"
+        caption="The upper and lower motor groups provide feedback at different points on the back."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/controller circuit.jpg"
+        title="Controller circuit"
+        caption="The control board connects the inertial sensor, buzzer, motor outputs and battery supply."
+      />
+    </MediaGallery>
 
-        <div class="flex items-start gap-4 bg-accent/10 border border-accent/20 rounded-xl p-4">
-          <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent flex-shrink-0 mt-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .6 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-          </div>
-          <div class="flex-1">
-            <p class="text-maintext font-heading font-bold text-accent">Patent Published</p>
-            <p class="text-gray font-mono text-xs mt-1">Application No.: 202511041609</p>
-            <p class="text-gray text-xs mt-1 mb-3">Published by the Indian Patent Office (April 2025).</p>
-            <a href="/Projects/PostureProBelt/Patent Publication (Posture Pro Belt).jpg" target="_blank" class="inline-block">
-              <img src="/Projects/PostureProBelt/Patent Publication (Posture Pro Belt).jpg" alt="Patent Publication" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center text-center">
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/PostureProBelt/MEDHA 2024 (Ar)_page-0001.jpg" alt="MEDHA Certificate" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">MEDHA 2024</p>
-              <p class="text-gray text-xs mt-1">Medical Device Hackathon Certificate.</p>
-            </div>
-          </div>
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/PostureProBelt/MEDIC 2024.jpg" alt="MEDIC Certificate" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">MEDIC 2024</p>
-              <p class="text-gray text-xs mt-1">Medical Device Innovation Course Certificate.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <MediaGallery id="recognition" title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Projects/PostureProBelt/Patent Publication (Posture Pro Belt).jpg"
+        title="Published patent application"
+        caption="Indian application 202511041609 covers the wearable for posture correction and back pain relief. Filed in April 2025."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/MEDHA 2024 (Ar)_page-0001.jpg"
+        title="Best Innovation Award"
+        caption="BETIC recognised the first working prototype at the MEDHA 2024 hackathon."
+      />
+      <MediaCard
+        src="/Projects/PostureProBelt/MEDIC 2024.jpg"
+        title="MEDIC certificate"
+        caption="We presented the revised belt as finalists at IIT Bombay in October 2024."
+      />
+    </MediaGallery>
 
   </section>
 </Layout>

@@ -2,7 +2,7 @@
   {
     "title": "Open Parametric Hand",
     "category": "Assistive Robotics / Prosthetics",
-    "description": "I co-designed a five-finger hand at EPFL and integrated offline voice control. I now test how its fingers adapt to everyday objects.",
+    "description": "We built and tested a voice-controlled prosthetic hand as a fully remote team. Our IEEE RoboSoft 2027 submission is under review.",
     "images": [
       "oph.jpg"
     ],
@@ -33,7 +33,7 @@
   {
     "title": "Multichannel Infusion System",
     "category": "Biomedical Hardware",
-    "description": "Developed this hardware setup for an ex vivo heart revival platform during my time at ACT Lab, IIT Madras.",
+    "description": "I built a two-channel infusion prototype for ex vivo heart perfusion with the ACT Lab and HTIC at IIT Madras.",
     "images": [
       "infusion.png"
     ],

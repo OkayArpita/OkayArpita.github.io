@@ -1,4 +1,7 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import ProjectMediaLinks from '../../components/project-media-links.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -34,6 +37,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -43,7 +47,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Competition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -71,7 +75,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -83,7 +87,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- About the Competition -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About the Competition
+        <span class="text-accent">/</span> Competition stages
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -100,7 +104,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Why this Project is Important -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
+        <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -112,7 +116,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Design & implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
@@ -121,9 +125,6 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a modular digital architecture on the Intel DE0-Nano FPGA using Verilog HDL. A custom CPU architecture coordinates parallel hardware modules for ultrasonic ranging, infrared detection, encoder feedback, PWM generation, and UART telemetry.
           </p>
-          <div class="pt-2 flex justify-center">
-            <img src="/Projects/MazeSolverBot/quartus-simulation.jpg" alt="Quartus Simulation" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -145,9 +146,6 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a custom PCB in KiCad for power distribution, voltage regulation, FPGA I/O breakout, and motor driver isolation to ensure electrical reliability.
           </p>
-          <div class="pt-2 flex justify-center">
-            <img src="/Projects/MazeSolverBot/custom-pcb.jpg" alt="Custom PCB design" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -155,9 +153,6 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Modeled the chassis, sensor mounts, and servo mechanisms in Autodesk Fusion. Optimized structural components for weight distribution and fabricated them using 3D printing.
           </p>
-          <div class="pt-2 flex justify-center">
-            <img src="/Projects/MazeSolverBot/cad-design.png" alt="CAD design" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -165,29 +160,6 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Assembled and validated the electromechanical subsystems, control logic, and wireless communication, testing navigation reliability under competition arena constraints.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/MazeSolverBot/arena-making.jpg" alt="Arena Fabrication" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Arena Fabrication</p>
-                <p class="text-gray text-xs mt-1">Fabricating the testing arena.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video controls autoplay loop muted playsinline class="max-w-full max-h-full object-contain">
-                  <source src="/Projects/MazeSolverBot/hardware-demo.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Hardware Demo</p>
-                <p class="text-gray text-xs mt-1">System in action.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
       </div>
@@ -196,7 +168,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Results & Contributions -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Results & Contributions
+        <span class="text-accent">/</span> Results & contributions
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
@@ -227,7 +199,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools & technologies
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
@@ -256,7 +228,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware Stack
+        <span class="text-accent">/</span> Hardware
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -312,32 +284,47 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       </div>
     </div>
 
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-          <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-            <img src="/Projects/MazeSolverBot/certificate-page-1.jpg" alt="eYRC Certificate Page 1" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-          </div>
-          <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-            <p class="text-maintext font-heading font-bold text-sm">Certificate Page 1</p>
-            <p class="text-gray text-xs mt-1">eYRC Level-2 Certification.</p>
-          </div>
-        </div>
-        <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-          <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-            <img src="/Projects/MazeSolverBot/certificate-page-2.jpg" alt="eYRC Certificate Page 2" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-          </div>
-          <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-            <p class="text-maintext font-heading font-bold text-sm">Certificate Page 2</p>
-            <p class="text-gray text-xs mt-1">eYRC Level-2 Certification details.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <MediaGallery id="media" title="Media &amp; demonstrations">
+      <MediaCard
+        src="/Projects/MazeSolverBot/quartus-simulation.jpg"
+        title="Logic simulation"
+        caption="The Quartus simulation shows the timing of the Verilog control signals before deployment on the FPGA."
+      />
+      <MediaCard
+        src="/Projects/MazeSolverBot/custom-pcb.jpg"
+        title="Interface board"
+        caption="The custom PCB connects the DE0-Nano board to the sensors, motors and power supply."
+      />
+      <MediaCard
+        src="/Projects/MazeSolverBot/cad-design.png"
+        title="Robot chassis"
+        caption="The CAD model positions the ranging sensors and the arm that carries the moisture probe."
+      />
+      <MediaCard
+        src="/Projects/MazeSolverBot/arena-making.jpg"
+        title="Test arena"
+        caption="We built a physical maze to test wall detection and turns outside the simulator."
+      />
+      <MediaCard
+        src="/Projects/MazeSolverBot/hardware-demo.mp4"
+        title="Hardware demonstration"
+        caption="The assembled robot uses distance readings to follow walls and navigate the test course."
+        loop
+      />
+    </MediaGallery>
+
+    <MediaGallery id="recognition" title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Projects/MazeSolverBot/certificate-page-1.jpg"
+        title="Level 2 certificate"
+        caption="The first page records completion of the e-Yantra 2025–26 hardware stage."
+      />
+      <MediaCard
+        src="/Projects/MazeSolverBot/certificate-page-2.jpg"
+        title="Certificate details"
+        caption="The second page accompanies the Maze Solver Bot team’s level certificate."
+      />
+    </MediaGallery>
 
   </section>
 </Layout>

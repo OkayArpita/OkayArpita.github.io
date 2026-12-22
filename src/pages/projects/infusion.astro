@@ -1,4 +1,7 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import ProjectMediaLinks from '../../components/project-media-links.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -16,8 +19,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     </a>
   </div>
   <Nav />
-  
-  
+
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
@@ -34,6 +36,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -43,7 +46,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Research setting
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -51,32 +54,31 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
         </div>
         <div class="text-center md:text-left pt-2">
           <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            Healthcare Technology Innovation Centre (HTIC)
+            <a href="/career/htic" class="hover:underline">ACT Lab and HTIC, IIT Madras →</a>
           </p>
           <p class="text-maintext font-body text-base md:text-lg mt-2">
-            IIT Madras, India
+            Advanced Cardiovascular Technologies Lab · Healthcare Technology Innovation Centre
           </p>
           <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Academic Research Internship (Onsite - Full Time)
+            Research intern
           </p>
           <p class="text-gray font-body text-base md:text-lg mt-1">
             <span class="font-semibold text-maintext">Duration:</span> Sep 2025 to Nov 2025 (2 Months)<br/>
             <span class="font-semibold text-maintext">Project:</span> Beat Back - Ex Vivo Heart Revival and Preservation Platform<br/>
-            <span class="font-semibold text-maintext">Guides:</span> Prof. Jayaraj Joseph and Dr. Nabeel P. M.
+            <span class="font-semibold text-maintext">Guides:</span> Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M.
           </p>
         </div>
       </div>
     </div>
 
-    
     <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Developed a compact, modular multichannel drug infusion system for <strong>Beat Back</strong>, an ex vivo heart preservation platform at HTIC, IIT Madras. The system automates the continuous delivery of small-volume cardioplegic cocktails, replacing manual administration within a highly space-constrained setup.
+          Developed a compact, modular multichannel drug infusion system for <strong>Beat Back</strong>, an ex vivo heart preservation platform at the ACT Lab and HTIC, IIT Madras. The system automates the continuous delivery of small-volume cardioplegic cocktails, replacing manual administration within a highly space-constrained setup.
         </p>
       </div>
     </div>
@@ -84,7 +86,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Why this Project is Important -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
+        <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -96,7 +98,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Design & implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
 
@@ -105,17 +107,6 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Built a scalable architecture with up to 5 independently controllable syringe-pump modules. The central controller uses an <strong>ESP32 microcontroller</strong> with Bluetooth capabilities, designed for future integration with the platform's <strong>NI LabVIEW control system</strong>.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/MultichannelInfusionSystem/Two Modules.jpg" alt="Two Modules" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Two Modules</p>
-                <p class="text-gray text-xs mt-1">Modular architecture of the syringe-pump.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -123,17 +114,6 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed the syringe-actuation mechanisms using <strong>Autodesk Fusion</strong> and fabricated them via <strong>resin 3D printing</strong>. Each module measures 16.3 cm x 3.5 cm and uses a <strong>12V N20 geared DC motor with an integrated encoder</strong> and a <strong>100mm M4 lead screw</strong> to translate rotary motion into linear syringe displacement. Limit switches provide mechanical end-position detection.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/MultichannelInfusionSystem/CadRender - 1.jpg" alt="CAD Render" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">CAD Render</p>
-                <p class="text-gray text-xs mt-1">Electromechanical design of the actuation mechanism.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -141,26 +121,6 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Assembled a compact dual-layer motherboard containing the <strong>ESP32 microcontroller</strong>, a <strong>TB6612FNG dual-channel motor driver</strong>, and an <strong>MP1584 DC-DC buck converter</strong>. This unified board independently drives multiple modules while utilizing a shared power subsystem.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/MultichannelInfusionSystem/Wiring Diagram.jpg" alt="Wiring Diagram" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Wiring Diagram</p>
-                <p class="text-gray text-xs mt-1">Schematic of custom control electronics.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/MultichannelInfusionSystem/pcb.jpg" alt="PCB Assembly" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">PCB Assembly</p>
-                <p class="text-gray text-xs mt-1">Unified control board assembly.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -168,20 +128,6 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Integrated mechanical and electronic subsystems into a two-channel functional prototype. Validated independent channel actuation, linear translation accuracy, limit-switch feedback, and wireless ESP32 coordination.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video controls autoplay loop muted playsinline class="max-w-full max-h-full object-contain">
-                  <source src="/Projects/MultichannelInfusionSystem/Project Demonstration.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">System Integration Demo</p>
-                <p class="text-gray text-xs mt-1">Testing and validation of the full system.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
       </div>
@@ -190,7 +136,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools & technologies
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
@@ -223,7 +169,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware Stack
+        <span class="text-accent">/</span> Hardware
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -275,34 +221,47 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       </div>
     </div>
 
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/MultichannelInfusionSystem/Internship Certificate.jpg" alt="ACT Lab Internship Certificate" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">ACT Lab Certificate</p>
-              <p class="text-gray text-xs mt-1">Certificate of internship completion.</p>
-            </div>
-          </div>
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg" alt="HTIC Internship Certificate" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">HTIC Certificate</p>
-              <p class="text-gray text-xs mt-1">Certificate of internship completion from HTIC.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <MediaGallery id="media" title="Media &amp; demonstrations">
+      <MediaCard
+        src="/Projects/MultichannelInfusionSystem/Two Modules.jpg"
+        title="Two-channel prototype"
+        caption="The two syringe drives sit side by side. Each has an independent motor and travel limit."
+      />
+      <MediaCard
+        src="/Projects/MultichannelInfusionSystem/CadRender - 1.jpg"
+        title="Syringe drive"
+        caption="The CAD model shows the alignment of the motor, lead screw and plunger inside one module."
+      />
+      <MediaCard
+        src="/Projects/MultichannelInfusionSystem/Wiring Diagram.jpg"
+        title="Control circuit"
+        caption="The wiring diagram connects the ESP32, motor driver and power supply to the two channels."
+      />
+      <MediaCard
+        src="/Projects/MultichannelInfusionSystem/pcb.jpg"
+        title="Assembled board"
+        caption="The controller, driver and regulator share a compact board inside the enclosure."
+      />
+      <MediaCard
+        src="/Projects/MultichannelInfusionSystem/Project Demonstration.mp4"
+        title="Bench demonstration"
+        caption="The assembled prototype shows the syringe drives in operation during integration testing."
+        loop
+      />
+    </MediaGallery>
+
+    <MediaGallery id="recognition" title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Projects/MultichannelInfusionSystem/Internship Certificate.jpg"
+        title="ACT Lab certificate"
+        caption="Research internship in the Department of Electrical Engineering at IIT Madras, September–November 2025."
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg"
+        title="HTIC certificate"
+        caption="The Healthcare Technology Innovation Centre documented my work on the same infusion project."
+      />
+    </MediaGallery>
 
   </section>
 </Layout>
@@ -330,5 +289,4 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     100% { transform: translate(0, 0) rotate(0deg); }
   }
 </style>
-
 

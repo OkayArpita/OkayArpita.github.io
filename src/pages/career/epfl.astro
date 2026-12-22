@@ -1,4 +1,6 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 
@@ -52,7 +54,7 @@ const title = "CREATE Lab, EPFL";
       <p class="text-base md:text-lg leading-relaxed text-subtext">
         At EPFL’s <a class="text-accent hover:underline" href="https://www.epfl.ch/labs/create/">Computational Robot Design and Fabrication Lab</a>,
         I work on a prosthetic hand that closes around everyday objects in response to a spoken command.
-        I started as a research intern and continued with the same team as a research collaborator.
+        We worked entirely online, from the first CAD review to the submitted manuscript.
       </p>
       <ol class="space-y-5">
         <li class="rounded-2xl border border-accent/15 bg-accent/5 p-6 md:p-8">
@@ -65,9 +67,9 @@ const title = "CREATE Lab, EPFL";
         </li>
         <li class="rounded-2xl border border-accent/30 bg-accent/5 p-6 md:p-8">
           <p class="text-sm font-semibold text-accent">July 2026 – Present</p>
-          <h3 class="mt-2 font-heading text-xl font-bold">Research collaborator · Experiments and writing</h3>
+          <h3 class="mt-2 font-heading text-xl font-bold">Research collaborator · Experiments and submission</h3>
           <p class="mt-3 leading-relaxed text-subtext">
-            I designed and ran benchtop tests to compare how the hand grasps different objects, how much force the tendons transmit and how the system responds to voice commands. I continue to run experiments, analyse the results and write up our methods and findings with the team.
+            After the internship, I completed the benchtop trials. I compared grasp patterns across everyday objects, measured force transmission through the tendons and evaluated the response to spoken commands. We analysed the results and wrote the paper together.
           </p>
         </li>
       </ol>
@@ -80,114 +82,76 @@ const title = "CREATE Lab, EPFL";
       <p class="text-base md:text-lg leading-relaxed">
         Anupam Chatterjee and I are equal co-first authors of
         <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control</a>.
-        We submitted the manuscript with Dr. Kieran Gilday and Prof. Josie Hughes to IEEE RoboSoft 2027. It is under review.
+        We submitted the paper with Dr. Kieran Gilday and Prof. Josie Hughes to IEEE RoboSoft 2027. We are awaiting the decision, expected on 30 January 2027.
       </p>
     </div>
 
-    <!-- 6. Media & Featured -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          <a href="https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control" target="_blank" rel="noopener noreferrer" class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/oph website.png" alt="OPH Website" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">OPH Project</p>
-              <p class="text-gray text-xs mt-1">Proud to be featured on the official OPH project page by EPFL.</p>
-            </div>
-          </a>
+    <MediaGallery title="Prototype &amp; testing">
+      <MediaCard
+        src="/Career/EPFL/The making process.jpg"
+        alt="The Making Process"
+        title="The Making Process"
+        caption="Behind the scenes of rapid prototyping and assembly."
+      />
+      <MediaCard
+        src="/Career/EPFL/Testing with 9KG.jpg"
+        alt="Testing with 9KG"
+        title="Load Testing"
+        caption="Testing the prototype with a 9 kg load."
+      />
+      <MediaCard
+        src="/Career/EPFL/Inventory.jpg"
+        alt="Inventory"
+        title="Component Inventory"
+        caption="Systematic organization of hardware and electronic components."
+      />
+    </MediaGallery>
 
-          <a href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_heartiest-congratulations-to-arpita-kumari-ugcPost-7441107861465714688-6iCI?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" rel="noopener noreferrer" class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/kiet departmental post.png" alt="KIET Departmental Post" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Departmental Feature</p>
-              <p class="text-gray text-xs mt-1">Honored by the official recognition from KIET's ECE Department.</p>
-            </div>
-          </a>
+    <MediaGallery title="Research group &amp; coverage">
+      <MediaCard
+        src="/Career/EPFL/oph website.png"
+        alt="OPH Website"
+        title="OPH Project"
+        caption="Proud to be featured on the official OPH project page by EPFL."
+        href="https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control"
+      />
+      <MediaCard
+        src="/Career/EPFL/kiet departmental post.png"
+        alt="KIET Departmental Post"
+        title="Departmental Feature"
+        caption="Honored by the official recognition from KIET's ECE Department."
+        href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_heartiest-congratulations-to-arpita-kumari-ugcPost-7441107861465714688-6iCI?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+      <MediaCard
+        src="/Career/EPFL/aboutepfl.jpg"
+        alt="EPFL"
+        title="About EPFL"
+        caption="Research and teaching at EPFL in Lausanne, Switzerland."
+        href="https://www.epfl.ch/about/"
+      />
+      <MediaCard
+        src="/Career/EPFL/create lab.png"
+        alt="CREATE Lab"
+        title="CREATE Lab"
+        caption="The Computational Robot Design &amp; Fabrication Lab."
+        href="https://www.epfl.ch/labs/create/"
+      />
+      <MediaCard
+        src="/Career/EPFL/prof josie.png"
+        alt="Prof Josie Hughes"
+        title="Prof. Josie Hughes"
+        caption="CREATE Lab director and research supervisor."
+        href="https://people.epfl.ch/josie.hughes?lang=en"
+      />
+    </MediaGallery>
 
-          <a href="https://www.epfl.ch/about/" target="_blank" rel="noopener noreferrer" class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/aboutepfl.jpg" alt="EPFL" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">About EPFL</p>
-              <p class="text-gray text-xs mt-1">Research and teaching at EPFL in Lausanne, Switzerland.</p>
-            </div>
-          </a>
-
-          <a href="https://www.epfl.ch/labs/create/" target="_blank" rel="noopener noreferrer" class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/create lab.png" alt="CREATE Lab" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">CREATE Lab</p>
-              <p class="text-gray text-xs mt-1">The Computational Robot Design & Fabrication Lab.</p>
-            </div>
-          </a>
-
-          <a href="https://people.epfl.ch/josie.hughes?lang=en" target="_blank" rel="noopener noreferrer" class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/prof josie.png" alt="Prof Josie Hughes" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Prof. Josie Hughes</p>
-              <p class="text-gray text-xs mt-1">CREATE Lab director and research supervisor.</p>
-            </div>
-          </a>
-
-          <div class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/The making process.jpg" alt="The Making Process" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">The Making Process</p>
-              <p class="text-gray text-xs mt-1">Behind the scenes of rapid prototyping and assembly.</p>
-            </div>
-          </div>
-          
-          <div class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/Testing with 9KG.jpg" alt="Testing with 9KG" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Load Testing</p>
-              <p class="text-gray text-xs mt-1">Testing the prototype with a 9 kg load.</p>
-            </div>
-          </div>
-          
-          <div class="achievement-tile cursor-pointer group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/EPFL/Inventory.jpg" alt="Inventory" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Component Inventory</p>
-              <p class="text-gray text-xs mt-1">Systematic organization of hardware and electronic components.</p>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-    <!-- Certificates -->
-    <div id="certificate" class="space-y-4 scroll-mt-28">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex justify-center">
-        <img 
-          src="/Career/EPFL/EPFL Internship Certificate - Arpita Kumari_page-0001.jpg" 
-          alt="EPFL Internship Certificate" 
-          class="w-full max-w-xl aspect-[1/1.414] object-contain rounded-lg border border-accent/20 shadow-lg bg-white/5"
-        />
-      </div>
-    </div>
-    </div>
+    <MediaGallery id="certificate" title="Internship certificate">
+      <MediaCard
+        src="/Career/EPFL/EPFL Internship Certificate - Arpita Kumari_page-0001.jpg"
+        title="CREATE Lab internship"
+        caption="EPFL documents the hardware development phase of the project, from 23 March to 23 July 2026."
+      />
+    </MediaGallery>
   </section>
 
   <!-- Project Cursor Badge -->

@@ -1,8 +1,10 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 
-const title = "ACT and HTIC, IIT Madras";
+const title = "ACT Lab and HTIC, IIT Madras";
 ---
 <Layout title={title}>
   <!-- Back Button -->
@@ -25,18 +27,17 @@ const title = "ACT and HTIC, IIT Madras";
     
     <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        <a href="https://sites.google.com/ee.iitm.ac.in/actlab/home?authuser=4" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">ACT</a> and <a href="https://www.hticiitm.org/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">HTIC</a>, IIT Madras
+        <a href="https://sites.google.com/ee.iitm.ac.in/actlab/home" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">ACT Lab</a> and <a href="https://www.hticiitm.org/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">HTIC</a>, IIT Madras
       </h1>
       <p class="text-accent font-semibold mt-2 text-lg">Academic Research Intern</p>
       <p class="text-gray text-sm mt-1">September 2025 - November 2025 | Onsite (Full-Time)</p>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">
           Supervisors: 
-          <a href="https://www.ee.iitm.ac.in/people/jayaraj-joseph/" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Prof. Jayaraj Joseph</a> · 
+          <a href="https://sites.google.com/ee.iitm.ac.in/jayarajjoseph/home" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Prof. Jayaraj Joseph</a> ·
           <a href="https://www.researchgate.net/profile/Nabeel-P-M" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Dr. Nabeel P. M.</a> · 
           <a href="https://www.researchgate.net/profile/Raj-V" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Dr. Raj Kiran V.</a>
         </span>
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">Project: Multi-Channel Infusion System</span>
       </div>
       <div class="mt-4">
         <a href="/projects/infusion" class="inline-flex items-center gap-2 text-accent hover:text-maintext transition-colors text-sm font-semibold border border-accent/20 rounded-full px-4 py-2 hover:bg-accent/10">
@@ -62,17 +63,17 @@ const title = "ACT and HTIC, IIT Madras";
       </div>
     </div>
 
-    <!-- About HTIC & ACT Lab -->
+    <!-- One project across ACT Lab and HTIC -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About HTIC & ACT Lab
+        <span class="text-accent">/</span> One project across ACT Lab and HTIC
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          My internship was carried out through the Advanced Cardiac Technologies (ACT) Laboratory, Department of Electrical Engineering, under the guidance of Prof. Jayaraj Joseph. Although I was officially appointed as an Academic Research Intern in ACT Lab, my project was primarily developed at the Healthcare Technology Innovation Centre (HTIC), located within the IIT Madras Research Park.
+          My research internship was with the Advanced Cardiovascular Technologies Lab (ACT Lab) in IIT Madras’s Department of Electrical Engineering. I built the infusion prototype at the Healthcare Technology Innovation Centre (HTIC).
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          ACT Lab and HTIC work closely together under the leadership of Prof. Jayaraj Joseph, enabling research to progress from academic investigation to translational medical technology development. Consequently, I worked across both facilities throughout the internship, with the majority of my research and engineering activities taking place at HTIC.
+          I worked with the same supervisors across both groups. Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M. guided the work from the pump design through bench testing.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
           HTIC is a multidisciplinary R&D centre established as a joint initiative of IIT Madras and the Department of Biotechnology (DBT), Government of India. It brings together engineers, clinicians, researchers, hospitals, industry, and government agencies to develop healthcare technologies addressing real clinical needs.
@@ -115,161 +116,88 @@ const title = "ACT and HTIC, IIT Madras";
       </div>
     </div>
 
-    <!-- Media & Gallery -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- 1. IIT Madras Campus -->
-          <a href="https://www.iitm.ac.in/" target="_blank" rel="noopener noreferrer" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/iit madras.jpg" alt="IIT Madras Campus" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">IIT Madras Campus</p>
-              <p class="text-gray text-xs mt-1">Research Environment</p>
-            </div>
-          </a>
+    <MediaGallery title="Infusion system &amp; team">
+      <MediaCard
+        src="/Career/IIT MADRAS/me with infusion system.jpg"
+        alt="With Infusion System"
+        title="Infusion System"
+        caption="The two-channel infusion prototype I built for the cardiac revival platform."
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/Teamhtic.jpg"
+        alt="HTIC Team"
+        title="Team HTIC"
+        caption="The HTIC team I worked with on the cardiac revival platform."
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/componenet procurement.jpg"
+        alt="Component Procurement"
+        title="Component Procurement"
+        caption="Sourcing parts for the two syringe drives and their control electronics."
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/working.jpg"
+        alt="Working"
+        title="In the Lab"
+        caption="Integrating the electronics and checking the assembled infusion system."
+      />
+    </MediaGallery>
 
-          <!-- 2. At HTIC -->
-          <a href="https://www.hticiitm.org/" target="_blank" rel="noopener noreferrer" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/at htic .jpg" alt="At HTIC" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">At HTIC</p>
-              <p class="text-gray text-xs mt-1">Healthcare Technology Innovation Centre</p>
-            </div>
-          </a>
+    <MediaGallery title="ACT Lab, HTIC &amp; campus">
+      <MediaCard
+        src="/Career/IIT MADRAS/at iitm.png"
+        alt="At IIT Madras"
+        title="ACT Lab"
+        caption="The cardiovascular technologies group in the Department of Electrical Engineering."
+        href="https://sites.google.com/ee.iitm.ac.in/actlab/home"
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/at htic .jpg"
+        alt="At HTIC"
+        title="At HTIC"
+        caption="Healthcare Technology Innovation Centre"
+        href="https://www.hticiitm.org/"
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/iit madras.jpg"
+        alt="IIT Madras Campus"
+        title="IIT Madras Campus"
+        caption="IIT Madras, home to the Advanced Cardiovascular Technologies Lab."
+        href="https://www.iitm.ac.in/"
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/at iitm research park.jpg"
+        alt="IITM Research Park"
+        title="IITM Research Park"
+        caption="The research park where HTIC is based."
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/campus exploration.jpg"
+        alt="Campus Exploration"
+        title="Campus Exploration"
+        caption="Life at IIT Madras"
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/linkedin.png"
+        alt="LinkedIn Post"
+        title="LinkedIn Feature"
+        caption="My account of the joint ACT Lab and HTIC internship."
+        href="https://www.linkedin.com/posts/okayarpita_sharing-my-2-months-of-experience-during-activity-7443538080105390081-tfnl?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+    </MediaGallery>
 
-          <!-- 3. Team -->
-          <a href="/Career/IIT MADRAS/Teamhtic.jpg" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/Teamhtic.jpg" alt="HTIC Team" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Team HTIC</p>
-              <p class="text-gray text-xs mt-1">Multidisciplinary R&D</p>
-            </div>
-          </a>
-
-          <!-- 4. Infusion System -->
-          <a href="/Career/IIT MADRAS/me with infusion system.jpg" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/me with infusion system.jpg" alt="With Infusion System" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Infusion System</p>
-              <p class="text-gray text-xs mt-1">Cardiac Revival Platform</p>
-            </div>
-          </a>
-
-          <!-- 5. LinkedIn Post -->
-          <a href="https://www.linkedin.com/posts/okayarpita_sharing-my-2-months-of-experience-during-activity-7443538080105390081-tfnl?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" rel="noopener noreferrer" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/linkedin.png" alt="LinkedIn Post" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">LinkedIn Feature</p>
-              <p class="text-gray text-xs mt-1">Professional Updates</p>
-            </div>
-          </a>
-
-          <!-- 6. At IIT Madras -->
-          <a href="https://sites.google.com/ee.iitm.ac.in/actlab/home?authuser=4" target="_blank" rel="noopener noreferrer" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/at iitm.png" alt="At IIT Madras" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">At IIT Madras</p>
-              <p class="text-gray text-xs mt-1">Research Intern</p>
-            </div>
-          </a>
-
-          <!-- 7. IITM Research Park -->
-          <a href="/Career/IIT MADRAS/at iitm research park.jpg" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/at iitm research park.jpg" alt="IITM Research Park" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">IITM Research Park</p>
-              <p class="text-gray text-xs mt-1">Translational Research</p>
-            </div>
-          </a>
-          
-          <!-- 8. Campus Exploration -->
-          <a href="/Career/IIT MADRAS/campus exploration.jpg" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/campus exploration.jpg" alt="Campus Exploration" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Campus Exploration</p>
-              <p class="text-gray text-xs mt-1">Life at IIT Madras</p>
-            </div>
-          </a>
-
-          <!-- 9. Component Procurement -->
-          <a href="/Career/IIT MADRAS/componenet procurement.jpg" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/componenet procurement.jpg" alt="Component Procurement" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Component Procurement</p>
-              <p class="text-gray text-xs mt-1">Hardware Engineering</p>
-            </div>
-          </a>
-
-          <!-- 10. In the Lab -->
-          <a href="/Career/IIT MADRAS/working.jpg" class="career-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT MADRAS/working.jpg" alt="Working" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">In the Lab</p>
-              <p class="text-gray text-xs mt-1">System Integration & Testing</p>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Certificates -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center text-center">
-          
-          <div class="flex flex-col items-center gap-2">
-            <a href="/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg" class="career-tile block relative w-full max-w-sm group mx-auto">
-              <img 
-                src="/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg" 
-                alt="ACT Lab Internship Certificate" 
-                class="w-full aspect-[1/1.414] object-contain rounded-lg border border-accent/20 shadow-lg bg-white/5 transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </a>
-            <p class="text-maintext font-heading font-semibold mt-2">ACT Lab Certificate</p>
-          </div>
-
-          <div class="flex flex-col items-center gap-2">
-            <a href="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg" class="career-tile block relative w-full max-w-sm group mx-auto">
-              <img 
-                src="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg" 
-                alt="HTIC Internship Certificate" 
-                class="w-full aspect-[1/1.414] object-contain rounded-lg border border-accent/20 shadow-lg bg-white/5 transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </a>
-            <p class="text-maintext font-heading font-semibold mt-2">HTIC Certificate</p>
-          </div>
-
-        </div>
-      </div>
-    </div>
+    <MediaGallery title="Internship certificates">
+      <MediaCard
+        src="/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg"
+        title="ACT Lab internship certificate"
+        caption="The Advanced Cardiovascular Technologies Lab at IIT Madras documented my research internship."
+      />
+      <MediaCard
+        src="/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg"
+        title="HTIC internship certificate"
+        caption="The Healthcare Technology Innovation Centre documented the same project under our shared supervisors."
+      />
+    </MediaGallery>
   </section>
 </Layout>
 

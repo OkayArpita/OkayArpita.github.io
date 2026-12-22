@@ -1,4 +1,7 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import ProjectMediaLinks from '../../components/project-media-links.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -34,6 +37,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -43,7 +47,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Competition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -72,7 +76,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
     <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -84,7 +88,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
     <!-- Why this Project is Important -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
+        <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -96,7 +100,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Design & implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
@@ -105,26 +109,6 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed and tuned PID and LQR controllers to stabilize the inverted-pendulum platform. The controller continuously compensates for disturbances caused by manipulator motion, payload transfer, and external perturbations.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/PIDControl.png" alt="PID Control" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">PID Control</p>
-                <p class="text-gray text-xs mt-1">Dynamic stabilization using PID controller.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/LQRControl.png" alt="LQR Control" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">LQR Control</p>
-                <p class="text-gray text-xs mt-1">Dynamic stabilization using LQR controller.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -150,17 +134,6 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-2">
             This method is computationally efficient and suitable for real-time angle measurement applications.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/InvertedPendulum.png" alt="Inverted Pendulum Model" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Inverted Pendulum Model</p>
-                <p class="text-gray text-xs mt-1">Model used for state estimation and control.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -168,17 +141,6 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a lightweight 3D-printed robotic arm and servo-driven gripper capable of picking, transporting, and placing construction blocks while minimizing the impact on the robot's stability.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/Manipulator.png" alt="Robotic Manipulator" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Robotic Manipulator</p>
-                <p class="text-gray text-xs mt-1">Lightweight 3D-printed arm for manipulation.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -186,17 +148,6 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Developed a custom Android application using MIT App Inventor to wirelessly control both the robot's locomotion and manipulator via Bluetooth UART communication. The interface enabled intuitive real-time operation while the balancing controller maintained platform stability.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/ControllerApp.png" alt="Controller App" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Controller App</p>
-                <p class="text-gray text-xs mt-1">Custom Android application for teleoperation.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -204,50 +155,6 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Developed and validated the robot in CoppeliaSim before deploying the control algorithms to the physical platform, allowing efficient controller tuning and system verification prior to hardware implementation.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video controls autoplay muted playsinline class="max-w-full max-h-full object-contain">
-                  <source src="/Projects/BalancingBuilderBot/SimulationDemo.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Simulation</p>
-                <p class="text-gray text-xs mt-1">CoppeliaSim physics-based simulation.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video controls autoplay muted playsinline class="max-w-full max-h-full object-contain">
-                  <source src="/Projects/BalancingBuilderBot/HardwareDemo.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Hardware Demo</p>
-                <p class="text-gray text-xs mt-1">Demonstration on the physical platform.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/bot front.JPG" alt="Bot Front View" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Bot Front View</p>
-                <p class="text-gray text-xs mt-1">Front profile of the completed robot.</p>
-              </div>
-            </div>
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/BalancingBuilderBot/bot back.JPG" alt="Bot Back View" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Bot Back View</p>
-                <p class="text-gray text-xs mt-1">Rear profile displaying electronics.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -266,7 +173,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools & technologies
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
@@ -299,7 +206,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware Stack
+        <span class="text-accent">/</span> Hardware
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -345,34 +252,68 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           </tbody>
         </table>
       </div>
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg" alt="eYRC Certificate 1" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">eYRC Stage 3</p>
-              <p class="text-gray text-xs mt-1">Certificate of participation as Stage 3 Finalist.</p>
-            </div>
-          </div>
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png" alt="eYRC Certificate 2" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">eYRC Completion</p>
-              <p class="text-gray text-xs mt-1">Certificate of completion for the competition.</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
+
+    <MediaGallery id="media" title="Media &amp; demonstrations">
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/PIDControl.png"
+        title="PID control"
+        caption="The pitch error drives the wheel correction. This was the baseline for comparing the two controllers."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/LQRControl.png"
+        title="LQR control"
+        caption="The regulator uses the robot’s state to balance the body while the wheels move."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/InvertedPendulum.png"
+        title="Inverted pendulum model"
+        caption="The model relates wheel motion to body tilt. I used it to design the balance controller."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/Manipulator.png"
+        title="Arm and gripper"
+        caption="The printed arm reaches beside the chassis. Lifting a block shifts the load away from the centreline."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/ControllerApp.png"
+        title="Android controller"
+        caption="The interface sends drive and gripper commands over Bluetooth while balance control runs on the robot."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/SimulationDemo.mp4"
+        title="Simulation"
+        caption="The CoppeliaSim model let me test the control logic before transferring it to the hardware."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/HardwareDemo.mp4"
+        title="Hardware run"
+        caption="The robot navigates the course and handles blocks while balancing on two wheels."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/bot front.JPG"
+        title="Front assembly"
+        caption="The front view shows the placement of the manipulator relative to the wheels."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/bot back.JPG"
+        title="Rear assembly"
+        caption="The rear view shows the control electronics and wiring on the upright chassis."
+      />
+    </MediaGallery>
+
+    <MediaGallery id="recognition" title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg"
+        title="Finalist certificate"
+        caption="Our team reached the final round of the 2024–25 Balancing Builder competition at IIT Bombay."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png"
+        title="Completion record"
+        caption="The e-Yantra record documents the stage we completed in the competition."
+      />
+    </MediaGallery>
 
   </section>
 </Layout>

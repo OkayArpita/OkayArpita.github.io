@@ -1,4 +1,7 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import ProjectMediaLinks from '../../components/project-media-links.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 import { Icon } from 'astro-icon/components';
@@ -33,6 +36,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -42,7 +46,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Research setting
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -71,7 +75,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -83,7 +87,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Why this Project is Important -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
+        <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -98,7 +102,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Engineering Context & Challenges -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering Context & Challenges
+        <span class="text-accent">/</span> Engineering challenges
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
@@ -120,7 +124,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Design & implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
@@ -129,17 +133,6 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Used a 12 V planetary-geared DC motor with an incremental encoder. Iteratively refined the actuation mechanism to achieve a stable 100 mm/s linear spreading velocity.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video src="/Projects/Automaticbloodsmeardevice/Blood smear Demo Video.mp4" controls autoplay muted playsinline class="max-w-full max-h-full object-contain"></video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Mechanism Demo</p>
-                <p class="text-gray text-xs mt-1">Electromechanical actuation system in action.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -154,17 +147,6 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Tuned motor parameters and mechanical alignment to suppress vibrations during the spreading stroke. This successfully eliminated visible striations and improved the consistency of the blood film.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <img src="/Projects/Automaticbloodsmeardevice/blood trails.jpg" alt="Blood Trails" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Blood Trails</p>
-                <p class="text-gray text-xs mt-1">Comparing smear quality before and after vibration suppression.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -186,17 +168,6 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Coordinated the full sequence (initialization, positioning, gripping, spreading, and return) into a single automated cycle, eliminating manual intervention.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-              <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-                <video src="/Projects/Automaticbloodsmeardevice/final prototype demo.mov" controls autoplay muted playsinline class="max-w-full max-h-full object-contain"></video>
-              </div>
-              <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Prototype Demo</p>
-                <p class="text-gray text-xs mt-1">Full automated cycle demonstration.</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="space-y-4">
@@ -212,7 +183,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Results & Contributions -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Results & Contributions
+        <span class="text-accent">/</span> Results & contributions
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -238,7 +209,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools & technologies
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         {[
@@ -264,7 +235,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <!-- Hardware Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware Stack
+        <span class="text-accent">/</span> Hardware
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
         <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -304,46 +275,37 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
       </div>
     </div>
 
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          <strong>Letter of Recommendation</strong> received from Prof. Parag Bhargava for successful early completion of the proof of concept.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/Automaticbloodsmeardevice/Letter of Recommendation by Prof. Parag Bhargava.jpg" alt="Letter of Recommendation" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Letter of Recommendation</p>
-              <p class="text-gray text-xs mt-1">From Prof. Parag Bhargava.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <MediaGallery id="media" title="Media &amp; demonstrations" description="The prototype had a visible problem. Vibration in the drive left streaks on the slides. These trials helped me assess the mechanical changes.">
+      <MediaCard
+        src="/Projects/Automaticbloodsmeardevice/Blood smear Demo Video.mp4"
+        title="Drive mechanism"
+        caption="I used encoder feedback to check whether the carriage moved at the speed set in the firmware."
+      />
+      <MediaCard
+        src="/Projects/Automaticbloodsmeardevice/blood trails.jpg"
+        title="Smear trials"
+        alt="Three numbered slides from the device trials on 20 June 2025"
+        caption="In the 20 June 2025 trials, the first slide shows a dark streak along the left edge. The next two show a more even film."
+      />
+      <MediaCard
+        src="/Projects/Automaticbloodsmeardevice/final prototype demo.mov"
+        title="Complete prototype"
+        caption="The assembled prototype brings the drive, grip and controller together. The video shows a full automated cycle and the carriage returning to its starting position."
+      />
+    </MediaGallery>
 
-    <!-- Certificates & Recognition -->
-    <div class="space-y-4">
-
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex justify-center">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg" alt="Internship Certificate" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Internship Certificate</p>
-              <p class="text-gray text-xs mt-1">Certificate of internship completion.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <MediaGallery id="recognition" title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Projects/Automaticbloodsmeardevice/Letter of Recommendation by Prof. Parag Bhargava.jpg"
+        title="Letter of recommendation"
+        caption="Prof. Parag Bhargava’s assessment of my work on the proof of concept at BETIC, IIT Bombay."
+      />
+      <MediaCard
+        src="/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg"
+        title="Internship certificate"
+        caption="BETIC, IIT Bombay. The certificate covers the May–July 2025 research internship in which I developed the actuation and control system."
+      />
+    </MediaGallery>
 
   </section>
 </Layout>

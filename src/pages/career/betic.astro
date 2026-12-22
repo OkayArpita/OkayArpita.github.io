@@ -1,4 +1,6 @@
 ---
+import MediaCard from '../../components/media-card.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
 
@@ -39,11 +41,11 @@ const title = "BETIC, IIT Bombay";
       </div>
 
       <div class="mt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-        <a href="/projects/medha" class="achievement-tile inline-flex items-center gap-2 text-accent hover:text-maintext transition-colors text-sm font-semibold border border-accent/20 rounded-full px-4 py-2 hover:bg-accent/10">
+        <a href="/projects/blood-smear" class="achievement-tile inline-flex items-center gap-2 text-accent hover:text-maintext transition-colors text-sm font-semibold border border-accent/20 rounded-full px-4 py-2 hover:bg-accent/10">
           View Automatic Blood Smear Device Project Page
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
-        <a href="/projects/medic" class="achievement-tile inline-flex items-center gap-2 text-accent hover:text-maintext transition-colors text-sm font-semibold border border-accent/20 rounded-full px-4 py-2 hover:bg-accent/10">
+        <a href="/projects/scanner" class="achievement-tile inline-flex items-center gap-2 text-accent hover:text-maintext transition-colors text-sm font-semibold border border-accent/20 rounded-full px-4 py-2 hover:bg-accent/10">
           View Dental Intra Oral Scanner Project Page
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -123,85 +125,51 @@ const title = "BETIC, IIT Bombay";
       </div>
     </div>
 
-    <!-- Media & Featured -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <a href="https://www.linkedin.com/posts/okayarpita_iitabrbombay-mumbai-internship-activity-7355932124505391104-NZW6?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" rel="noopener noreferrer" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/beticlinkedin.png" alt="BETIC LinkedIn Post" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">View on LinkedIn</p>
-              <p class="text-gray text-xs mt-1">Reflecting on my two-month research journey at BETIC, IIT Bombay.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/betic/iit bombay.png" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/iit bombay.png" alt="IIT Bombay" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">IIT Bombay</p>
-              <p class="text-gray text-xs mt-1">The beautiful Indian Institute of Technology Bombay campus.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/betic/Team.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/Team.jpg" alt="Team" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Team</p>
-              <p class="text-gray text-xs mt-1">Our multidisciplinary research team at BETIC.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/betic/Project making.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/Project making.jpg" alt="Project Making" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Project Making</p>
-              <p class="text-gray text-xs mt-1">Working hands-on with prototypes and electronics in the lab.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/betic/Team lunch.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/Team lunch.jpg" alt="Team Lunch" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Team Lunch</p>
-              <p class="text-gray text-xs mt-1">Enjoying a wonderful team lunch with fellow researchers.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/betic/Farewell.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/Farewell.jpg" alt="Farewell" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Farewell</p>
-              <p class="text-gray text-xs mt-1">A memorable farewell gathering with the BETIC team.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/betic/Fellow interns.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/betic/Fellow interns.jpg" alt="Fellow Interns" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Fellow Interns</p>
-              <p class="text-gray text-xs mt-1">Collaborating and sharing ideas with my fellow research interns.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
+    <MediaGallery title="BETIC internship">
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/beticlinkedin.png"
+        alt="BETIC LinkedIn Post"
+        title="View on LinkedIn"
+        caption="Reflecting on my two-month research journey at BETIC, IIT Bombay."
+        href="https://www.linkedin.com/posts/okayarpita_iitabrbombay-mumbai-internship-activity-7355932124505391104-NZW6?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/iit bombay.png"
+        alt="IIT Bombay"
+        title="IIT Bombay"
+        caption="The beautiful Indian Institute of Technology Bombay campus."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/Team.jpg"
+        alt="Team"
+        title="Team"
+        caption="Our multidisciplinary research team at BETIC."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/Project making.jpg"
+        alt="Project Making"
+        title="Project Making"
+        caption="Working hands-on with prototypes and electronics in the lab."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/Team lunch.jpg"
+        alt="Team Lunch"
+        title="Team Lunch"
+        caption="Enjoying a wonderful team lunch with fellow researchers."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/Farewell.jpg"
+        alt="Farewell"
+        title="Farewell"
+        caption="A memorable farewell gathering with the BETIC team."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/betic/Fellow interns.jpg"
+        alt="Fellow Interns"
+        title="Fellow Interns"
+        caption="Collaborating and sharing ideas with my fellow research interns."
+      />
+    </MediaGallery>
 
     <!-- eYSIP -->
     <div class="space-y-4">
@@ -218,86 +186,51 @@ const title = "BETIC, IIT Bombay";
       </div>
     </div>
 
-    <!-- Media & Featured -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Featured
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <a href="https://www.linkedin.com/posts/okayarpita_at-iit-bombay-i-had-the-opportunity-to-participate-activity-7483381157837963264--xL8?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A" target="_blank" rel="noopener noreferrer" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/eysip linkedin.png" alt="eYSIP LinkedIn Post" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">View on LinkedIn</p>
-              <p class="text-gray text-xs mt-1">Sharing my volunteering experience at the e-Yantra Summer Internship Program.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/eyantra/unitree go2.png" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/unitree go2.png" alt="Unitree GO2" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Unitree GO2</p>
-              <p class="text-gray text-xs mt-1">Exploring advanced quadruped robotics with the Unitree GO2 robot.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/eyantra/With prof arya.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/With prof arya.jpg" alt="With Prof. Arya" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">With Prof. Arya</p>
-              <p class="text-gray text-xs mt-1">An inspiring moment with Prof. Kavi Arya, Principal Investigator of e-Yantra.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/eyantra/Kanheri cave visit .jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/Kanheri cave visit .jpg" alt="Kanheri Cave Visit" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Kanheri Cave Visit</p>
-              <p class="text-gray text-xs mt-1">An educational weekend trip to the historic Kanheri Caves with the eYSIP cohort.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/eyantra/satish gokhale session.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/satish gokhale session.jpg" alt="Satish Gokhale Session" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Satish Gokhale Session</p>
-              <p class="text-gray text-xs mt-1">Attending an insightful design and innovation session by Satish Gokhale.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/eyantra/Github session.jpg" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/Github session.jpg" alt="GitHub Session" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">GitHub Session</p>
-              <p class="text-gray text-xs mt-1">Participating in a hands-on technical workshop on GitHub and version control.</p>
-            </div>
-          </a>
-          
-          <a href="/Career/IIT BOMBAY/eyantra/eyantra innovation premium league.png" class="achievement-tile group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md block">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Career/IIT BOMBAY/eyantra/eyantra innovation premium league.png" alt="Innovation Premium League" class="max-w-full max-h-full object-contain mx-auto group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5">
-              <p class="text-maintext font-heading font-bold text-sm">Innovation Premium League</p>
-              <p class="text-gray text-xs mt-1">Engaging in the e-Yantra Innovation Premium League events and activities.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
+    <MediaGallery title="eYSIP workshops &amp; visits">
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/eysip linkedin.png"
+        alt="eYSIP LinkedIn Post"
+        title="View on LinkedIn"
+        caption="Sharing my volunteering experience at the e-Yantra Summer Internship Program."
+        href="https://www.linkedin.com/posts/okayarpita_at-iit-bombay-i-had-the-opportunity-to-participate-activity-7483381157837963264--xL8?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/unitree go2.png"
+        alt="Unitree GO2"
+        title="Unitree GO2"
+        caption="Exploring advanced quadruped robotics with the Unitree GO2 robot."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/With prof arya.jpg"
+        alt="With Prof. Arya"
+        title="With Prof. Arya"
+        caption="An inspiring moment with Prof. Kavi Arya, Principal Investigator of e-Yantra."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/Kanheri cave visit .jpg"
+        alt="Kanheri Cave Visit"
+        title="Kanheri Cave Visit"
+        caption="An educational weekend trip to the historic Kanheri Caves with the eYSIP cohort."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/satish gokhale session.jpg"
+        alt="Satish Gokhale Session"
+        title="Satish Gokhale Session"
+        caption="Attending an insightful design and innovation session by Satish Gokhale."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/Github session.jpg"
+        alt="GitHub Session"
+        title="GitHub Session"
+        caption="Participating in a hands-on technical workshop on GitHub and version control."
+      />
+      <MediaCard
+        src="/Career/IIT BOMBAY/eyantra/eyantra innovation premium league.png"
+        alt="Innovation Premium League"
+        title="Innovation Premium League"
+        caption="Engaging in the e-Yantra Innovation Premium League events and activities."
+      />
+    </MediaGallery>
   </section>
 </Layout>
 

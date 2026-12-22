@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
-import AchievementPhoto from '../../components/achievement-photo.astro';
+import MediaCard from '../../components/media-card.astro';
+import MediaGallery from '../../components/media-gallery.astro';
 
 const title = "TechnoXian - World Robotics Championship";
 ---
@@ -105,101 +106,53 @@ const title = "TechnoXian - World Robotics Championship";
       </div>
     </div>
 
-    <!-- Gallery -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Gallery
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Robot CAD Design -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Projects/FastestLineFollowerRobot/cad-renders.jpg" alt="Robot Design" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Robot CAD Design</p>
-              <p class="text-gray text-xs mt-1">3D CAD model rendering of the line follower robot chassis</p>
-            </div>
-          </div>
+    <MediaGallery title="Media &amp; demonstrations">
+      <MediaCard
+        src="/Projects/FastestLineFollowerRobot/cad-renders.jpg"
+        alt="Robot Design"
+        title="Robot CAD Design"
+        caption="3D CAD model rendering of the line follower robot chassis"
+      />
+      <MediaCard
+        src="/Achievements/technoxian/home-made-practice-arena.jpg"
+        alt="Practice Arena"
+        title="Practice Arena"
+        caption="Homemade arena built for tuning and sensor response testing"
+      />
+      <MediaCard
+        src="/Achievements/technoxian/me-at-technoxian.jpg"
+        alt="Me at TechnoXian"
+        title="Me at TechnoXian"
+        caption="Representing our entry at the World Robotics Championship"
+      />
+      <MediaCard
+        src="/Achievements/technoxian/the-venue.jpg"
+        alt="The Venue"
+        title="The Venue"
+        caption="Official championship venue hall and setup"
+      />
+      <MediaCard
+        src="/Achievements/technoxian/at-technoxian.jpg"
+        alt="Line follower robots on the marked competition track at TechnoXian"
+        title="Competition Track"
+        caption="The Fastest Line Follower arena at the World Robotics Championship"
+      />
+      <MediaCard
+        src="/Achievements/technoxian/last-minute-debugging.mp4"
+        title="Trackside calibration"
+        caption="We adjusted the line sensors and control settings on the competition track before the run."
+        rotateLeft
+      />
+    </MediaGallery>
 
-          <!-- Practice Arena -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/technoxian/home-made-practice-arena.jpg" alt="Practice Arena" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Practice Arena</p>
-              <p class="text-gray text-xs mt-1">Homemade arena built for tuning and sensor response testing</p>
-            </div>
-          </div>
-
-          <!-- Me at TechnoXian -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/technoxian/me-at-technoxian.jpg" alt="Me at TechnoXian" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Me at TechnoXian</p>
-              <p class="text-gray text-xs mt-1">Representing our entry at the World Robotics Championship</p>
-            </div>
-          </div>
-
-          <!-- The Venue -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black/10 flex items-center justify-center p-2">
-              <img src="/Achievements/technoxian/the-venue.jpg" alt="The Venue" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">The Venue</p>
-              <p class="text-gray text-xs mt-1">Official championship venue hall and setup</p>
-            </div>
-          </div>
-
-          <AchievementPhoto
-            src="/Achievements/technoxian/at-technoxian.jpg"
-            alt="Line follower robots on the marked competition track at TechnoXian"
-            title="Competition Track"
-            caption="The Fastest Line Follower arena at the World Robotics Championship"
-          />
-
-          <!-- Last Minute Debugging -->
-          <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
-            <div class="aspect-video w-full overflow-hidden bg-black flex items-center justify-center relative">
-              <video class="absolute w-[56.25%] h-[177.78%] object-contain -rotate-90" controls autoplay muted playsinline>
-                <source src="/Achievements/technoxian/last-minute-debugging.mp4" type="video/mp4" />
-              </video>
-              <!-- Fullscreen Button -->
-              <button class="absolute top-2 right-2 z-20 bg-black/60 hover:bg-accent/80 text-white rounded-lg p-2 transition-colors duration-300 fullscreen-btn" title="Toggle Fullscreen">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-white"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-              </button>
-            </div>
-            <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-              <p class="text-maintext font-heading font-bold text-sm">Last-Minute Debugging</p>
-              <p class="text-gray text-xs mt-1">Calibrating parameters and sensor ranges on the track (rotated 90° anticlockwise)</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates &amp; Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="max-w-xl mx-auto">
-          <AchievementPhoto
-            src="/Achievements/technoxian/participation-certificate.jpg"
-            alt="TechnoXian certificate awarded to Arpita Kumari for the Fastest Line Follower Challenge"
-            title="Participation Certificate"
-            caption="Fastest Line Follower Challenge at TechnoXian World Cup 2025"
-          />
-        </div>
-      </div>
-    </div>
+    <MediaGallery title="Certificates &amp; recognition">
+      <MediaCard
+        src="/Achievements/technoxian/participation-certificate.jpg"
+        alt="TechnoXian certificate awarded to Arpita Kumari for the Fastest Line Follower Challenge"
+        title="Participation Certificate"
+        caption="Fastest Line Follower Challenge at TechnoXian World Cup 2025"
+      />
+    </MediaGallery>
   </section>
 </Layout>
 
@@ -315,8 +268,10 @@ const title = "TechnoXian - World Robotics Championship";
   };
 
   const setupFullscreen = () => {
-    const btns = document.querySelectorAll('.fullscreen-btn');
+    const btns = document.querySelectorAll<HTMLButtonElement>('.fullscreen-btn');
     btns.forEach(btn => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const container = btn.parentElement;

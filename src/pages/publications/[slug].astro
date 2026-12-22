@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import Nav from '../../components/nav.astro';
 import Layout from '../../layouts/Layout.astro';
 import publications from '../../data/publications.json';
+import PreprintLinks from '../../components/preprint-links.astro';
 
 export function getStaticPaths() {
   return publications.flatMap(group => group.items.map(paper => ({
@@ -36,12 +37,7 @@ const project = 'project' in paper ? paper.project : undefined;
         <p class="text-lg">{paper.authors.map(part => part.bold ? <strong class="text-maintext">{part.text}</strong> : part.text)}</p>
         {'note' in paper && <p class="mt-2 text-sm">{paper.note}</p>}
       </div>
-      {preprint && (
-        <a class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-background hover:underline"
-          href={preprint.pdf} target="_blank" rel="noopener noreferrer">
-          <Icon name="mdi:file-pdf-box" class="size-5" /> Read preprint (PDF)
-        </a>
-      )}
+      {preprint && <PreprintLinks preprint={preprint} title={paper.shortTitle} />}
     </header>
 
     <section class="rounded-2xl border border-accent/20 bg-accent/5 p-5 md:p-8">
@@ -69,6 +65,21 @@ const project = 'project' in paper ? paper.project : undefined;
         <p>{'result' in paper ? paper.result : paper.contribution}</p>
       </div>
     </section>
+
+    {preprint && (
+      <section class="mb-10 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-heading text-2xl font-bold">Full preprint</h2>
+          <a href={preprint.pdf} download class="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
+            <Icon name="mdi:download" class="size-5" /> Download PDF
+          </a>
+        </div>
+        <object data={preprint.pdf} type="application/pdf" aria-label={`${paper.shortTitle} preprint`}
+          class="hidden h-[75vh] min-h-96 w-full rounded-xl border border-accent/20 md:block">
+          <a class="text-accent underline" href={preprint.pdf}>Read the full preprint (PDF)</a>
+        </object>
+      </section>
+    )}
 
     <footer class="flex flex-wrap items-center justify-between gap-5 border-t border-accent/20 pt-6">
       {preprint && (
