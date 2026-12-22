@@ -209,6 +209,7 @@ const defaultTheme = `${baseTheme}-dark`;
         img:not(a img, button img, .no-fullscreen) { cursor: zoom-in; }
         dialog[open] { opacity: 1; pointer-events: auto; }
         dialog[open] img { transform: scale(1); }
+        dialog img[data-rotate-left] { rotate: -90deg; max-width: 95vh; max-height: 95vw; }
         dialog::backdrop { background: transparent; }
       `;
       document.head.appendChild(style);
@@ -230,6 +231,8 @@ const defaultTheme = `${baseTheme}-dark`;
           }
 
           dialogImg.src = target.src;
+          dialogImg.alt = target.alt;
+          dialogImg.toggleAttribute('data-rotate-left', target.hasAttribute('data-rotate-left'));
           dialog.showModal();
           setTimeout(() => {
             dialog.classList.add('opacity-100');

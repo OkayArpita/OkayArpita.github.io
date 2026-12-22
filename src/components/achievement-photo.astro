@@ -1,0 +1,33 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  rotateLeft?: boolean;
+}
+
+const { src, alt, title, caption, rotateLeft = false } = Astro.props;
+---
+
+<figure class="group flex flex-col overflow-hidden rounded-xl border border-accent/10 bg-background/50 shadow-md transition-all duration-500 hover:border-accent/40">
+  <div class="aspect-video w-full overflow-hidden bg-black/10 p-2">
+    <div class="relative flex h-full items-center justify-center">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        data-rotate-left={rotateLeft || undefined}
+        class:list={[
+          "object-contain transition-transform duration-700 group-hover:scale-105",
+          rotateLeft ? "absolute w-[56.25%] h-[177.78%] -rotate-90" : "max-w-full max-h-full",
+        ]}
+      />
+    </div>
+  </div>
+  <figcaption class="flex flex-grow flex-col justify-center border-t border-accent/5 p-4">
+    <p class="font-heading text-sm font-bold text-maintext">{title}</p>
+    <p class="mt-1 text-xs text-subtext">{caption}</p>
+  </figcaption>
+</figure>

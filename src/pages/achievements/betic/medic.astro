@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Nav from '../../../components/nav.astro';
+import AchievementPhoto from '../../../components/achievement-photo.astro';
 
 const title = "Medical Device Innovation Camp (MEDIC 2024)";
 ---
@@ -107,6 +108,13 @@ const title = "Medical Device Innovation Camp (MEDIC 2024)";
               <p class="text-gray text-xs mt-1">Design reviews and online presentation sessions with experts</p>
             </div>
           </div>
+
+          <AchievementPhoto
+            src="/Achievements/Medic/online session.jpg"
+            alt="Online MEDIC session showing the tests and results section of a medical device dossier"
+            title="Testing and Documentation"
+            caption="An online session on recording device tests and results"
+          />
 
           <!-- Product Pitch -->
           <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -353,31 +361,3 @@ const title = "Medical Device Innovation Camp (MEDIC 2024)";
   document.addEventListener('astro:after-swap', setupAll);
   setupAll();
 </script>
-
-
-  </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>

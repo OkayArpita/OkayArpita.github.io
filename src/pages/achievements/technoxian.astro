@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
+import AchievementPhoto from '../../components/achievement-photo.astro';
 
 const title = "TechnoXian - World Robotics Championship";
 ---
@@ -156,6 +157,13 @@ const title = "TechnoXian - World Robotics Championship";
             </div>
           </div>
 
+          <AchievementPhoto
+            src="/Achievements/technoxian/at-technoxian.jpg"
+            alt="Line follower robots on the marked competition track at TechnoXian"
+            title="Competition Track"
+            caption="The Fastest Line Follower arena at the World Robotics Championship"
+          />
+
           <!-- Last Minute Debugging -->
           <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
             <div class="aspect-video w-full overflow-hidden bg-black flex items-center justify-center relative">
@@ -177,10 +185,22 @@ const title = "TechnoXian - World Robotics Championship";
       </div>
     </div>
 
-    <!-- Media & Featured -->
-    </svg>
-    <span>Open</span>
-  </div>
+    <div class="space-y-4">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
+        <span class="text-accent">/</span> Certificates &amp; Recognition
+      </h2>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
+        <div class="max-w-xl mx-auto">
+          <AchievementPhoto
+            src="/Achievements/technoxian/participation-certificate.jpg"
+            alt="TechnoXian certificate awarded to Arpita Kumari for the Fastest Line Follower Challenge"
+            title="Participation Certificate"
+            caption="Fastest Line Follower Challenge at TechnoXian World Cup 2025"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <style>
