@@ -4,7 +4,18 @@
     "title": "Smart India Hackathon (SIH)",
     "role": "Campus volunteer",
     "location": "KIET",
-    "icon": "mdi:code-braces"
+    "icon": "mdi:code-braces",
+    "intro": "I volunteered at KIET for the campus edition of the Smart India Hackathon (SIH). The event brings students from different disciplines together to develop solutions to practical problems.",
+    "related": [
+      {
+        "title": "My studies at KIET",
+        "href": "/career/aktu"
+      },
+      {
+        "title": "My experience as a hackathon participant at MEDHA",
+        "href": "/achievements/betic/medha"
+      }
+    ]
   },
   {
     "id": "eysip",
@@ -13,12 +24,33 @@
     "description": "Alongside my BETIC internship, I joined the e-Yantra team for technical workshops, mentoring sessions and a visit to the Kanheri Caves.",
     "location": "IIT Bombay · 2025",
     "icon": "mdi:robot-outline",
-    "href": "/career/betic#eyantra-volunteer"
+    "intro": "Prof. Kavi Arya invited me to volunteer with e-Yantra during my research internship at BETIC, IIT Bombay. I joined the interns for technical workshops and mentoring sessions, including a design session with Satish Gokhale and a workshop on version control. We also visited the Kanheri Caves together.",
+    "related": [
+      {
+        "title": "BETIC summer internship",
+        "href": "/career/betic#eyantra-volunteer"
+      },
+      {
+        "title": "Mentoring e-Yantra teams at KIET",
+        "href": "/#mentoring"
+      }
+    ]
   },
   {
     "id": "mathematics-day",
     "title": "Mathematics Day",
     "role": "Event volunteer",
-    "icon": "mdi:math-compass"
+    "icon": "mdi:math-compass",
+    "intro": "I volunteered for Mathematics Day, a celebration of mathematics and its applications. In my own work, the connection to mathematics is most visible in the control of a two-wheeled robot.",
+    "related": [
+      {
+        "title": "Inverted pendulum model and feedback control",
+        "href": "/projects/balancing-bot#media"
+      },
+      {
+        "title": "Research paper on LQR and ArUco tracking",
+        "href": "/publications/lqr-aruco-fusion"
+      }
+    ]
   }
 ]

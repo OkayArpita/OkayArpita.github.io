@@ -48,6 +48,9 @@ const drawings = {
 
 type Part = keyof typeof drawings | 'chip' | 'uno' | 'bracket' | 'esp' | 'gear' | 'link';
 const themes: Record<string, Part[]> = {
+  '/volunteering/sih': ['chip', 'uno', 'pcb', 'esp', 'book', 'jumper'],
+  '/volunteering/eysip': ['robot', 'maze', 'gear', 'wheel', 'de0Nano', 'gripper'],
+  '/volunteering/mathematics-day': ['book', 'paper', 'caliper', 'link', 'gear', 'voice'],
   '/projects/oph': [
     'hand', 'link', 'voice', 'gear', 'gripper', 'printer', 'spool', 'motor',
     'jumper', 'vc02', 'teensy41', 'n20', 'tendon', 'pa6', 'h2dAMS', 'insert', 'm3', 'hub', 'glue', 'hexKeys', 'tweezers',

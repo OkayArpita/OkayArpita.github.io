@@ -14,7 +14,7 @@ import activities from '../data/volunteering.json';
     </div>
 
     <ul class="space-y-6">
-      {activities.map(({ id, title, role, location, icon, href, description }) => (
+      {activities.map(({ id, title, role, location, icon, description }) => (
         <li id={`volunteer-${id}`} class="relative scroll-mt-32 rounded-r-2xl border border-white/5 border-l-4 border-l-accent bg-accent/5 p-6 transition-colors target:bg-accent/10 has-[a]:hover:bg-accent/10">
           <div class="flex flex-col items-start gap-5 sm:flex-row">
             <div class="flex size-16 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent/10">
@@ -22,11 +22,9 @@ import activities from '../data/volunteering.json';
             </div>
             <div class="min-w-0 flex-1">
               <h3 class="font-heading text-xl font-bold">
-                {href ? (
-                  <a href={href} class="achievement-tile inline-flex items-center gap-2 hover:text-accent after:absolute after:inset-0">
+                <a href={`/volunteering/${id}`} class="achievement-tile inline-flex items-center gap-2 hover:text-accent after:absolute after:inset-0">
                     {title}<Icon name="mdi:arrow-right" class="size-4 shrink-0 text-accent" />
-                  </a>
-                ) : title}
+                </a>
               </h3>
               <p class="mt-1 text-sm font-semibold text-accent md:text-base">{role}</p>
               {description && <p class="mt-3 text-sm leading-relaxed text-subtext md:text-base">{description}</p>}

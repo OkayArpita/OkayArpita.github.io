@@ -65,7 +65,7 @@ const navItems: NavItem[] = [
     mobileLabel: "Service",
     href: "#volunteering",
     icon: "mdi:hand-heart-outline",
-    subItems: activities.map(item => ({ label: item.title, href: `/#volunteer-${item.id}` }))
+    subItems: activities.map(item => ({ label: item.title, href: `/volunteering/${item.id}` }))
   },
   {
     label: "Tech",
