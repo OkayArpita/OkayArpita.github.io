@@ -1,5 +1,4 @@
 ---
-import HandDrawing from '../../components/hand-drawing.astro';
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -38,7 +37,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       </h1>
       <p class="mt-4 text-lg text-subtext">A five-finger prosthetic hand with offline voice control</p>
       <a href="/publications/accessible-prosthetics" class="mt-3 inline-block font-semibold text-accent hover:underline">RoboSoft 2027 submission · Equal co-first author →</a>
-      <ProjectMediaLinks cad />
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -57,18 +56,14 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       </div>
     </div>
 
-    <section id="cad" class="scroll-mt-28 space-y-5">
+    <section class="scroll-mt-28 space-y-5">
       <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> CAD design · Compliant fingers
+        <span class="text-accent">/</span> Hand mechanics and control
       </h2>
       <p class="leading-relaxed text-subtext md:text-lg">
         A cup and a bag handle call for different finger positions. The design challenge was to let the fingers conform to each object without putting a separate motor at every joint.
       </p>
-      <div class="grid items-center gap-6 lg:grid-cols-2">
-        <div class="mx-auto w-full max-w-md">
-          <HandDrawing />
-        </div>
-        <div class="space-y-5">
+      <div class="grid gap-5 md:grid-cols-2">
           <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
             <h3 class="font-heading text-xl font-bold">Compliant fingers and tendons</h3>
             <p class="leading-relaxed text-subtext">I used OpenSCAD and Autodesk Fusion to adjust the joints, route the tendons and fit the motors inside the hand. I printed and assembled successive prototypes using nylon and multi-material printing. As a tendon pulls, the compliant joints let the finger bend around the object.</p>
@@ -77,7 +72,6 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
             <h3 class="font-heading text-xl font-bold">Voice recognition and actuation</h3>
             <p class="leading-relaxed text-subtext">I connected an offline voice-recognition module to the microcontroller and integrated the driver electronics for five micro-gearmotors. The controller translates a recognised command into a grasp and uses feedback to control the motors as they pull the tendons.</p>
           </div>
-        </div>
       </div>
     </section>
 
@@ -86,8 +80,8 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
         <span class="text-accent">/</span> Experiments and submission
       </h2>
       <p class="leading-relaxed text-subtext md:text-lg">
-        I tested the hand under a 9 kg load. I also studied how the fingers adapted to everyday objects, measured the force transmitted through the tendons and recorded how quickly the hand responded to spoken commands.
-        I also learned Adobe Photoshop and Premiere Pro to prepare our submission video.
+        I studied how the fingers conformed to everyday objects and tested the hand under a 9 kg load. I measured tendon force transmission and recorded the time between a spoken command and the hand’s response.
+        I used Adobe Photoshop and Premiere Pro to prepare the demonstration video for our submission.
       </p>
       <p class="border-l-4 border-accent pl-5 leading-relaxed">
         Anupam Chatterjee and I share first authorship of the
@@ -101,7 +95,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       </h2>
       <div class="rounded-2xl border border-accent/15 bg-accent/5 p-6 md:p-8 space-y-3 leading-relaxed text-subtext md:text-lg">
         <p>We never shared a workbench. I printed the parts, routed the tendons and ran the tests locally. We worked together online through every stage, from the first CAD model to the last revision of the paper.</p>
-        <p>What kept us close was a shared love of building things. Even at a distance, we could take a question about a joint or a tendon from a drawing to a physical test, then write up what we learned together.</p>
+        <p>We shared a fascination with how small changes in joint geometry affect a grasp. We could review a drawing online, test the revised part locally and interpret the result together.</p>
       </div>
     </div>
 

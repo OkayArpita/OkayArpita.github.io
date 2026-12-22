@@ -80,7 +80,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Developed an FPGA-based autonomous robot for the e-Yantra Robotics Competition (eYRC 2025-26) designed to navigate dynamic warehouse environments and perform post-harvest monitoring. Implemented the complete control pipeline in Verilog HDL on an Intel DE0-Nano FPGA to execute navigation, motor control, sensing, and wireless telemetry concurrently.
+          For e-Yantra 2025–26, we built a robot to navigate a warehouse maze and monitor stored produce. Our team placed tenth among 682 teams. We implemented the controller in Verilog on an Intel DE0-Nano FPGA.
         </p>
       </div>
     </div>
@@ -109,7 +109,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          High-speed autonomous navigation demands deterministic, low-latency processing. Executing sensing, control, and communication concurrently on programmable logic (FPGA) avoids the sequential execution bottlenecks of conventional microcontrollers.
+          The robot had to keep driving while it measured wall distances and transmitted sensor readings. We used parallel hardware modules so that a telemetry update could proceed without interrupting motor control.
         </p>
       </div>
     </div>
@@ -124,7 +124,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
         <div class="space-y-4">
           <h3 class="text-xl font-heading font-bold text-maintext text-accent">FPGA Control Architecture</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Designed a modular digital architecture on the Intel DE0-Nano FPGA using Verilog HDL. A custom CPU architecture coordinates parallel hardware modules for ultrasonic ranging, infrared detection, encoder feedback, PWM generation, and UART telemetry.
+            A custom CPU coordinates the hardware modules for ultrasonic ranging, infrared detection, encoder feedback, motor PWM and UART telemetry. Each module handles its own timing.
           </p>
         </div>
 

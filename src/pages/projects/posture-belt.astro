@@ -1,5 +1,4 @@
 ---
-import BeltDrawing from '../../components/belt-drawing.astro';
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -38,7 +37,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
-      <ProjectMediaLinks cad />
+      <ProjectMediaLinks />
     </div>
   </section>
 
@@ -80,10 +79,10 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The <strong>Posture Pro Belt</strong> is a wearable rehabilitation system designed to reduce musculoskeletal strain through posture monitoring and corrective intervention. It integrates inertial sensing, embedded control, and therapeutic vibration into a compact battery-powered platform.
+          I led the hardware and firmware integration for the <strong>Posture Pro Belt</strong> at BETIC, IIT Bombay. The belt measures how far the wearer leans forward and provides an audible cue. Two groups of vibration motors can operate independently across the upper and lower back.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The device uses an MPU6050 IMU to continuously estimate trunk inclination. An embedded controller evaluates this against predefined ergonomic thresholds and generates immediate corrective feedback when forward bending exceeds 25° from the vertical.
+          We built two versions in 2024. The first demonstrated the sensing and feedback loop at MEDHA. For MEDIC, we redesigned the harness and integrated the electronics and battery into a wearable assembly.
         </p>
       </div>
     </div>
@@ -95,10 +94,10 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Prolonged poor posture contributes heavily to chronic lower back disorders. While existing correctors generally only monitor posture, and massagers only provide symptomatic relief, this project combines preventive correction and targeted therapeutic intervention into a single system.
+          A sensor attached to a belt measures the orientation of the belt. If the fabric shifts, the reading can change even when the wearer stays still. This made the mechanical fit as important as the angle calculation.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          It actively encourages users to maintain ergonomic posture while providing localized mechanical stimulation across the thoracic and lumbar regions for muscular relaxation and fatigue reduction.
+          The design had to keep the sensor aligned with the torso while allowing the wearer to bend and turn. We also wanted to control vibration in each region separately, so the wearer could select where to receive feedback.
         </p>
       </div>
     </div>
@@ -106,27 +105,27 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <!-- Engineering Context & Challenges -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering challenges
+        <span class="text-accent">/</span> Prototype development
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
         <!-- MEDHA Phase -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Phase 1: Medical Device Hackathon (MEDHA) 2024</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">MEDHA 2024 · First prototype</h3>
           <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
-            <p><strong>Objective:</strong> To rapidly prototype and validate the core technical feasibility of a 3-in-1 medical assistive wearable during the fast-paced MEDHA Hackathon.</p>
-            <p><strong>Implementation:</strong> The team focused on achieving a functional closed-loop system using standard development boards. By integrating an MPU6050 sensor and basic actuators into a preliminary harness, the core logic for detecting spinal misalignment and triggering haptic alerts was successfully established.</p>
-            <p><strong>Outcome:</strong> This phase concluded with a working proof-of-concept that successfully proved the hypothesis, earning the Best Innovation Award for its clinical promise.</p>
+            <p>During the 36-hour Medical Device Hackathon, we set out to demonstrate the full sequence from a change in trunk angle to feedback the wearer could perceive.</p>
+            <p>We mounted an MPU6050 on a preliminary harness and connected it to a development board, a buzzer and vibration motors. This let us demonstrate the alert and motor responses while wearing the prototype.</p>
+            <p>The prototype received the <strong>Best Innovation Award</strong> at MEDHA 2024.</p>
           </div>
         </div>
 
         <!-- Medic Phase -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Phase 2: Medical Device Innovation Course (MEDIC) 2024</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">MEDIC 2024 · Wearable prototype</h3>
           <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
-            <p><strong>Objective:</strong> To evolve the hackathon proof-of-concept into a robust, ergonomically sound, and field-ready wearable product.</p>
-            <p><strong>Implementation:</strong> Post-hackathon efforts focused on miniaturizing the embedded electronics, introducing a custom high-capacity Li-Po power architecture for completely wireless operation, and significantly improving the mechanical design. The structural shell was redesigned utilizing flexible TPU and rigid casings to comfortably conform to various body types.</p>
-            <p><strong>Outcome:</strong> Our first prototype won the Best Innovation Award at MEDHA 2024. The revised belt reached the MEDIC final at IIT Bombay and is the subject of published Indian patent application 202511041609.</p>
+            <p>For the Medical Device Innovation Camp, we focused on what would change when the electronics moved from the bench onto the belt.</p>
+            <p>We reduced the space occupied by the controller, integrated a rechargeable battery and combined flexible TPU with rigid enclosures. The revised assembly could operate without an external power cable.</p>
+            <p>We presented the revised belt at the <strong>MEDIC final at IIT Bombay</strong>. KIET subsequently filed <a href="/#patent" class="text-accent hover:underline">Indian patent application 202511041609</a>, published on 16 May 2025.</p>
           </div>
         </div>
 
@@ -141,50 +140,48 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">IMU-Based Posture Monitoring</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Estimating trunk inclination</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            An MPU6050 6-axis IMU measures upper-body inclination. The embedded controller processes accelerometer and gyroscope data to detect sustained forward bending beyond a 25° ergonomic threshold.
+            The MPU6050 measures acceleration and angular velocity along three axes. The Arduino Nano uses these signals to estimate the forward inclination of the torso relative to vertical.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Real-Time Corrective Feedback</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Choosing the alert threshold</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            An embedded buzzer activates when unsafe posture is detected, providing an immediate audible notification to encourage behavioral correction.
+            We set the prototype to sound a buzzer when forward inclination exceeded 25°. This was a design setting for the demonstration. A single angle cannot distinguish a deliberate reach from a sustained change in sitting posture.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Distributed Therapeutic Vibration System</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Independent vibration zones</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Integrates multiple coin vibration motors across the thoracic and lumbar regions. The actuator array is divided into independent upper and lower sections for targeted muscle coverage.
+            We arranged coin vibration motors in two groups along the back panel. Separate control of the thoracic and lumbar groups allowed us to activate either region without moving the belt.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Embedded Electronics & Power Architecture</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Power and charging</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Powered by a 5000 mAh Li-Po battery with a TP4056 charging module. Driven by an Arduino Nano and a buck converter for regulated power distribution.
+            A 5,000 mAh lithium-polymer battery powers the belt. A buck converter regulates the supply to the electronics, and a TP4056 module provides USB charging.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mechanical Design & Wearability</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mechanical layout</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Designed in Autodesk Fusion and SolidWorks. Features optimized component placement for measurement accuracy and user comfort, utilizing a modular assembly.
+            I used Autodesk Fusion and SolidWorks to lay out the sensor, controller and motor groups. The shoulder straps and waist belt secure the back panel, while rigid housings protect the electronics at the points where the fabric flexes.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Future Scope</h3>
-          <ul class="list-disc list-inside text-gray font-body text-base md:text-lg space-y-2">
-            <li>Bluetooth Low Energy (BLE) connectivity</li>
-            <li>Mobile application for posture visualization and analytics</li>
-            <li>End-of-day posture reports and activity summaries</li>
-            <li>Personalized posture calibration</li>
-            <li>Machine learning-based posture classification</li>
-            <li>Remote rehabilitation monitoring for clinicians</li>
-          </ul>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Proposed evaluation and future work</h3>
+          <p class="text-gray text-base leading-relaxed md:text-lg">
+            The next step would be to calibrate the reference angle for each wearer and compare the fixed threshold with a classifier trained on labelled movements. A useful test would measure how often each method triggers an alert during an intentional forward reach.
+          </p>
+          <p class="text-gray text-base leading-relaxed md:text-lg">
+            We also proposed a Bluetooth Low Energy link to a mobile application for viewing posture trends, preparing daily summaries and sharing records with a clinician. These features were outside the scope of the demonstrated prototype.
+          </p>
         </div>
 
       </div>
@@ -238,11 +235,11 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Piezoelectric Buzzer</td>
-              <td class="py-3 px-4 leading-relaxed">Generates real-time audible feedback whenever unsafe posture is detected.</td>
+              <td class="py-3 px-4 leading-relaxed">Sounds when the measured inclination exceeds the programmed threshold.</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Coin Vibration Motors</td>
-              <td class="py-3 px-4 leading-relaxed">Provides localized therapeutic vibration across the thoracic and lumbar regions for muscular relaxation.</td>
+              <td class="py-3 px-4 leading-relaxed">Provides independent vibration at the upper and lower back.</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">5000 mAh Li-Po Battery</td>
@@ -250,7 +247,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">TP4056 USB Type-C Charging Module</td>
-              <td class="py-3 px-4 leading-relaxed">Provides battery charging, overcharge protection, and safe power management.</td>
+              <td class="py-3 px-4 leading-relaxed">Charges the battery through the USB-C connector.</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Buck Converter</td>
@@ -264,14 +261,6 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         </table>
       </div>
     </div>
-
-    <section id="cad" class="scroll-mt-28 space-y-4">
-      <h2 class="flex items-center gap-3 font-heading text-2xl font-bold md:text-3xl">
-        <span class="text-accent">/</span> CAD design · Wearable layout
-      </h2>
-      <p class="max-w-prose leading-relaxed text-subtext">The shoulder straps and waist belt hold the back panel in place. The panel carries two independent groups of vibration motors, one at the upper back and one at the lumbar region.</p>
-      <BeltDrawing />
-    </section>
 
     <MediaGallery id="media" title="Prototype &amp; feedback system">
       <MediaCard

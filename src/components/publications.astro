@@ -42,7 +42,7 @@ const groups = publicationsData as PublicationGroup[];
         <span class="text-accent">/</span> Research Publications
       </h2>
       <p class="text-subtext font-body text-sm max-w-md">
-        My work on prosthetic hands, robot sensing and balance control.
+        Conference papers and a patent application in robotics and wearable technology.
       </p>
     </div>
 
@@ -105,6 +105,28 @@ const groups = publicationsData as PublicationGroup[];
           </div>
         </div>
       ))}
+      <div id="patent" class="scroll-mt-32 space-y-4">
+        <h3 class="ml-1 text-[11px] uppercase tracking-[0.4em]">Patent application</h3>
+        <article class="publication-card flex flex-col gap-6 rounded-r-2xl border border-white/5 border-l-4 border-l-accent bg-accent/5 p-6 opacity-0 hover:bg-accent/10 sm:flex-row">
+          <div class="flex size-16 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent/10 text-accent">
+            <Icon name="mdi:certificate-outline" class="size-9" />
+          </div>
+          <div class="space-y-3 text-sm text-subtext">
+            <h4 class="font-heading text-lg font-bold leading-snug text-maintext md:text-xl">
+              <a href="/projects/posture-belt#recognition" class="after:absolute after:inset-0 hover:text-accent hover:underline">
+                AI-Powered Wearable for Posture Correction and Back Pain Relief
+              </a>
+            </h4>
+            <p class="font-semibold text-accent">Indian patent application 202511041609 A · Published 16 May 2025</p>
+            <p><strong class="text-maintext">Arpita Kumari</strong>, Varnika Tyagi, Pooja Singh, Satyam Bansal, Abhay, Vibhav Sachan, Ruchita Gautam and Sachin Kumar Tyagi</p>
+            <p>KIET Group of Institutions filed the application on 29 April 2025. The Patent Office Journal published it in issue 20/2025, page 45730.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-accent">
+              <a href="/Projects/PostureProBelt/Patent%20Publication%20(Posture%20Pro%20Belt).jpg" target="_blank" rel="noopener noreferrer" class="hover:underline">Journal entry ↗</a>
+              <a href="/projects/posture-belt" class="relative z-10 hover:underline">Posture Pro Belt →</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
 
   </div>

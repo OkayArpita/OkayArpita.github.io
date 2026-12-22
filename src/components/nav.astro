@@ -42,7 +42,7 @@ const navItems: NavItem[] = [
     subItems: publicationsData.flatMap(group => group.items.map(paper => ({
       label: paper.shortTitle,
       href: `/publications/${paper.slug}`
-    })))
+    }))).concat({ label: "Posture Pro Belt patent application", href: "/#patent" })
   },
   {
     label: "Projects",

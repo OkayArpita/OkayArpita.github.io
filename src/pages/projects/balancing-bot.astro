@@ -81,7 +81,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The Balancing Builder Bot is a two-wheeled self-balancing mobile manipulator developed for the e-Yantra Robotics Competition. The robot combines inverted-pendulum stabilization with a servo-actuated pick-and-place mechanism, enabling an operator to transport and manipulate construction blocks while maintaining dynamic balance. The complete system was designed, simulated, and validated through both virtual and hardware implementations.
+          For IIT Bombay’s e-Yantra Robotics Competition, we built a two-wheeled robot that could pick up and transport construction blocks. The operator controlled the arm and gripper while the onboard controller kept the chassis upright. Our team placed fourth among 1,008 teams worldwide.
         </p>
       </div>
     </div>
@@ -93,7 +93,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Operating a manipulator on a dynamically unstable two-wheeled platform is a challenging control problem. Every arm movement and payload transfer shifts the robot's center of mass, introducing disturbances that can destabilize the balancing controller. This project demonstrates the integration of real-time control, embedded systems, and mechanical design to achieve stable teleoperated manipulation while continuously maintaining balance.
+          Extending the arm shifts the centre of mass. Lifting a block shifts it again. The wheels must compensate for both movements while still responding to the operator’s steering commands. I used an inverted pendulum model to study these disturbances before testing the controller on the robot.
         </p>
       </div>
     </div>
@@ -108,14 +108,14 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
         <div class="space-y-4">
           <h3 class="text-xl font-heading font-bold text-maintext text-accent">Dynamic Stabilization</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Designed and tuned PID and LQR controllers to stabilize the inverted-pendulum platform. The controller continuously compensates for disturbances caused by manipulator motion, payload transfer, and external perturbations.
+            I designed and tuned PID and LQR controllers for the balancing platform. I compared how each controller responded to changes in pitch as the arm moved and the payload changed.
           </p>
         </div>
 
         <div class="space-y-4">
           <h3 class="text-xl font-heading font-bold text-maintext text-accent">State Estimation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Implemented IMU-based attitude estimation by fusing accelerometer and gyroscope measurements to obtain accurate, low-latency tilt estimation for closed-loop balancing.
+            I combined accelerometer and gyroscope measurements from the MPU6050 to estimate the tilt angle used by the balance controller.
           </p>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             The MPU6050 complementary filter leverages the strengths of both sensors:

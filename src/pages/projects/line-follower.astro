@@ -79,10 +79,10 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Developed an autonomous line follower for the Technoxian World Robotics Championship to navigate complex tracks at competitive speeds. The robot utilizes an STM32F103C8T6 embedded platform, infrared sensing, and encoder-based differential drive control.
+          I built a differential-drive robot for the Fastest Line Follower event at the TechnoXian World Robotics Championship. An STM32F103C8T6 reads a 16-channel infrared array and adjusts the wheel speeds to follow the line.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The electronic system was assembled on a lightweight double-sided prototyping PCB (dot board) instead of using 3D-printed structural components to reduce overall weight and improve the power-to-weight ratio.
+          I mounted the electronics on a lightweight, double-sided prototyping board. The board also provided structural support, reducing the need for separate printed parts.
         </p>
       </div>
     </div>
@@ -94,10 +94,10 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          High-speed line following is a real-time embedded systems problem. Robots must execute sensing, computation, and actuation within milliseconds while maintaining stability on narrow tracks and sharp turns.
+          At higher speeds, the robot travels further between sensing a turn and correcting its course. Even a small delay can carry the sensor array past the line on a tight bend.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          This project involves embedded firmware development, sensor signal processing, closed-loop motion control, and lightweight hardware design. It highlights engineering trade-offs between mechanical design, power delivery, sensing accuracy, and system latency.
+          I focused on the interaction between sensor placement, control timing and steering. Differences between the practice and competition tracks later exposed how sensitive the controller was to the geometry of the course.
         </p>
       </div>
     </div>
