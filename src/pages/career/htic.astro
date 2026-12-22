@@ -1,4 +1,5 @@
 ---
+import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import RecordViewer from '../../components/record-viewer.astro';
@@ -35,9 +36,9 @@ const title = "ACT Lab and HTIC, IIT Madras";
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">
           Supervisors: 
-          <a href="https://sites.google.com/ee.iitm.ac.in/jayarajjoseph/home" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Prof. Jayaraj Joseph</a> ·
-          <a href="https://www.researchgate.net/profile/Nabeel-P-M" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Dr. Nabeel P. M.</a> · 
-          <a href="https://www.researchgate.net/profile/Raj-V" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Dr. Raj Kiran V.</a>
+          <Faculty text="Prof. Jayaraj Joseph" /> ·
+          <Faculty text="Dr. Nabeel P. M." /> ·
+          <Faculty text="Dr. Raj Kiran V." />
         </span>
       </div>
       <div class="mt-4">
@@ -74,7 +75,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
           My research internship was with the Advanced Cardiovascular Technologies Lab (ACT Lab) in IIT Madras’s Department of Electrical Engineering. I built the infusion prototype at the Healthcare Technology Innovation Centre (HTIC).
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          I worked with the same supervisors across both groups. Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M. guided the work from the pump design through bench testing.
+          I worked with the same supervisors across both groups. <Faculty text="Prof. Jayaraj Joseph" />, <Faculty text="Dr. Raj Kiran V." /> and <Faculty text="Dr. Nabeel P. M." /> guided the work from the pump design through bench testing.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
           HTIC is a multidisciplinary R&D centre established as a joint initiative of IIT Madras and the Department of Biotechnology (DBT), Government of India. It brings together engineers, clinicians, researchers, hospitals, industry, and government agencies to develop healthcare technologies addressing real clinical needs.
@@ -89,7 +90,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          As a Research Intern, I contributed to the development of a Multi-Channel Infusion System for India's first Ex Vivo Cardiac Revival Platform, designed to enable precise delivery of cardioplegic drugs and perfusates during heart preservation research.
+          As a Research Intern, I contributed to the development of a <strong>Multi-Channel Infusion System</strong> for India's first Ex Vivo Cardiac Revival Platform, designed to enable precise delivery of cardioplegic drugs and perfusates during heart preservation research.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
           Working within a multidisciplinary team, I was involved in embedded firmware development, custom PCB design, electromechanical integration, CAD modelling, rapid prototyping, system calibration, and validation. The internship provided practical exposure to the complete medical device development workflow-from engineering design and hardware integration to testing and clinical-oriented product development.

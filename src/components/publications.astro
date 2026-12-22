@@ -1,4 +1,5 @@
 ---
+import Faculty from "./faculty.astro";
 import { Icon } from 'astro-icon/components';
 import publicationsData from '../data/publications.json';
 import PreprintLinks from './preprint-links.astro';
@@ -118,7 +119,7 @@ const groups = publicationsData as PublicationGroup[];
               </a>
             </h4>
             <p class="font-semibold text-accent">Indian patent application 202511041609 A · Published 16 May 2025</p>
-            <p><strong class="text-maintext">Arpita Kumari</strong>, Varnika Tyagi, Pooja Singh, Satyam Bansal, Abhay, Vibhav Sachan, Ruchita Gautam and Sachin Kumar Tyagi</p>
+            <p><strong class="text-maintext">Arpita Kumari</strong>, Varnika Tyagi, Pooja Singh, Satyam Bansal, Abhay, <Faculty text="Prof. Vibhav Sachan" />, <Faculty text="Prof. Ruchita Gautam" /> and <Faculty text="Prof. Sachin Kumar Tyagi" /></p>
             <p>KIET Group of Institutions filed the application on 29 April 2025. The Patent Office Journal published it in issue 20/2025, page 45730.</p>
             <div class="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-accent">
               <a href="/Projects/PostureProBelt/Patent%20Publication%20(Posture%20Pro%20Belt).jpg" target="_blank" rel="noopener noreferrer" class="hover:underline">Journal entry ↗</a>

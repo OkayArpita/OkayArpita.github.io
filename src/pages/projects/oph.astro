@@ -1,4 +1,5 @@
 ---
+import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -51,7 +52,10 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <a href="/career/epfl" class="achievement-tile font-heading text-xl font-bold text-accent hover:underline">CREATE Lab, EPFL · March 2026 – Present →</a>
         <p class="leading-relaxed text-subtext">
-          With Prof. Josie Hughes and Dr. Kieran Gilday, I adapted the manually operated Open Parametric Hand for voice control. I co-designed and built the hardware during my internship from 23 March to 23 July 2026. I then completed the experiments and co-wrote the manuscript as a research collaborator.
+          I adapted the manually operated Open Parametric Hand for voice control. I <strong>co-designed and built the hardware</strong> during my internship from 23 March to 23 July 2026. I then completed the experiments and co-wrote the manuscript as a research collaborator.
+        </p>
+        <p class="leading-relaxed text-subtext">
+          <Faculty text="Prof. Josie Hughes" /> and <Faculty text="Dr. Kieran Gilday" /> guided and supported us throughout the remote collaboration, from the first hardware designs through experimental testing and the IEEE RoboSoft 2027 submission.
         </p>
       </div>
     </div>
@@ -80,7 +84,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
         <span class="text-accent">/</span> Experiments and submission
       </h2>
       <p class="leading-relaxed text-subtext md:text-lg">
-        I studied how the fingers conformed to everyday objects and tested the hand under a 9 kg load. I measured tendon force transmission and recorded the time between a spoken command and the hand’s response.
+        I studied how the fingers conformed to everyday objects and <strong>tested the hand under a 9 kg load</strong>. I measured tendon force transmission and recorded the time between a spoken command and the hand’s response.
         I used Adobe Photoshop and Premiere Pro to prepare the demonstration video for our submission.
       </p>
       <p class="border-l-4 border-accent pl-5 leading-relaxed">

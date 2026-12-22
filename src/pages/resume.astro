@@ -1,4 +1,5 @@
 ---
+import Faculty from "../components/faculty.astro";
 import Layout from '../layouts/Layout.astro';
 import publications from '../data/publications.json';
 import Nav from '../components/nav.astro';
@@ -76,7 +77,7 @@ const title = "Arpita Kumari - Resume";
           <div class="flex flex-col md:flex-row justify-between items-start gap-2">
             <div>
               <h3 class="text-xl font-bold text-maintext">CREATE Lab (Computational Robot Design and Fabrication Lab)</h3>
-              <p class="text-accent font-medium">Research Collaborator · Prof. Josie Hughes and Dr. Kieran Gilday</p>
+              <p class="text-accent font-medium">Research Collaborator · <Faculty text="Prof. Josie Hughes" /> and <Faculty text="Dr. Kieran Gilday" /></p>
             </div>
             <div class="text-left md:text-right text-gray text-sm md:text-base">
               <p>EPFL, Switzerland (Remote)</p>
@@ -95,7 +96,7 @@ const title = "Arpita Kumari - Resume";
           <div class="flex flex-col md:flex-row justify-between items-start gap-2">
             <div>
               <h3 class="text-xl font-bold text-maintext">ACT Lab and Healthcare Technology Innovation Centre (HTIC)</h3>
-              <p class="text-accent font-medium">Research intern · Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M.</p>
+              <p class="text-accent font-medium">Research intern · <Faculty text="Prof. Jayaraj Joseph" />, <Faculty text="Dr. Raj Kiran V." /> and <Faculty text="Dr. Nabeel P. M." /></p>
             </div>
             <div class="text-left md:text-right text-gray text-sm md:text-base">
               <p>IIT Madras (Onsite)</p>
@@ -115,7 +116,7 @@ const title = "Arpita Kumari - Resume";
           <div class="flex flex-col md:flex-row justify-between items-start gap-2">
             <div>
               <h3 class="text-xl font-bold text-maintext">Biomedical Engineering and Technology Innovation Centre (BETIC)</h3>
-              <p class="text-accent font-medium">Research Internship | Guide: Prof. Parag Bhargava and Dr. Bhanupratap</p>
+              <p class="text-accent font-medium">Research Internship | Guide: <Faculty text="Prof. Parag Bhargava" /> and <Faculty text="Dr. Bhanupratap Gaur" /></p>
             </div>
             <div class="text-left md:text-right text-gray text-sm md:text-base">
               <p>IIT Bombay (Onsite)</p>

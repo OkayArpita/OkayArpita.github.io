@@ -1,4 +1,5 @@
 ---
+import Faculty from "../../components/faculty.astro";
 import EysipGallery from '../../components/eysip-gallery.astro';
 import MediaCard from '../../components/media-card.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -36,8 +37,8 @@ const title = "BETIC, IIT Bombay";
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">
           Supervisors: 
-          <a href="https://www.iitb.ac.in/mems/en/prof-parag-bhargava" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Prof. Parag Bhargava</a> · 
-          <a href="https://www.researchgate.net/profile/Bhanupratap-Gaur-4" target="_blank" rel="noopener noreferrer" class="hover:text-maintext transition-colors achievement-tile relative">Dr. Bhanupratap</a>
+          <Faculty text="Prof. Parag Bhargava" /> ·
+          <Faculty text="Dr. Bhanupratap Gaur" />
         </span>
       </div>
 
@@ -91,7 +92,7 @@ const title = "BETIC, IIT Bombay";
           As a Research Intern at BETIC, I worked on two biomedical device development projects.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          My primary project involved developing the actuation and control subsystem for an Automatic Blood Smear Device designed to automate peripheral blood smear preparation for sickle cell disease screening. I also contributed to the engineering evaluation of the Helios 500 Dental Intraoral Scanner, studying its optical system, electronics, imaging architecture, and data acquisition workflow.
+          My primary project involved developing the <strong>actuation and control subsystem</strong> for an Automatic Blood Smear Device designed to automate peripheral blood smear preparation for sickle cell disease screening. I also contributed to the engineering evaluation of the Helios 500 Dental Intraoral Scanner, studying its optical system, electronics, imaging architecture, and data acquisition workflow.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
           The internship provided practical experience in embedded systems, electronics, precision motion control, CAD modelling, rapid prototyping, testing, and medical device development within a multidisciplinary engineering environment.
@@ -171,7 +172,7 @@ const title = "BETIC, IIT Bombay";
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          At the invitation of <a href="https://www.cse.iitb.ac.in/~kavi/2018_08_03_Kavi_Arya_brief_bio.pdf" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-maintext transition-colors font-semibold relative achievement-tile inline-block">Prof. Kavi Arya</a>, I volunteered with the e-Yantra Summer Internship Program (eYSIP 2025) while conducting research at BETIC, IIT Bombay.
+          At the invitation of <Faculty text="Prof. Kavi Arya" />, I volunteered with the e-Yantra Summer Internship Program (eYSIP 2025) while conducting research at BETIC, IIT Bombay.
         </p>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
           I joined the interns for technical workshops, mentoring sessions and a weekend visit to the Kanheri Caves. <a class="font-semibold text-accent hover:underline" href="/volunteering/eysip">View my volunteering experience →</a>

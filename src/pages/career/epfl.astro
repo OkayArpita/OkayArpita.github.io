@@ -1,4 +1,5 @@
 ---
+import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -32,7 +33,7 @@ const title = "CREATE Lab, EPFL";
       <p class="text-accent font-semibold mt-2 text-lg">Research Collaborator</p>
       <p class="text-gray text-sm mt-1">March 2026 – Present · Remote, Switzerland</p>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">Prof. Josie Hughes &amp; Dr. Kieran Gilday</span>
+        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold"><Faculty text="Prof. Josie Hughes" /> &amp; <Faculty text="Dr. Kieran Gilday" /></span>
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">Equal co-first author · RoboSoft 2027 submission</span>
       </div>
       <div class="mt-4">
@@ -57,7 +58,7 @@ const title = "CREATE Lab, EPFL";
           <span class="mt-1 block text-sm font-semibold group-hover:underline">Worldwide · QS 2027 ↗</span>
         </a>
         <div class="space-y-3 leading-relaxed text-subtext">
-          <p>At École polytechnique fédérale de Lausanne in Switzerland, Prof. Josie Hughes’s CREATE Lab studies how much of a robot’s behaviour can come from its physical design. A finger that bends around a handle, for example, can adapt to its shape without a motor at every joint.</p>
+          <p>At École polytechnique fédérale de Lausanne in Switzerland, <Faculty text="Prof. Josie Hughes" />’s CREATE Lab studies how much of a robot’s behaviour can come from its physical design. A finger that bends around a handle, for example, can adapt to its shape without a motor at every joint.</p>
           <p>Our starting point was the lab’s <a href="https://sites.google.com/view/open-parametric-hand/about" class="text-accent hover:underline">open-source Open Parametric Hand</a>. I built a voice-controlled version and tested it with a 9 kg load. What began as a remote internship became a research collaboration and a paper I co-led as an equal first author for IEEE RoboSoft 2027.</p>
         </div>
       </div>
@@ -98,7 +99,7 @@ const title = "CREATE Lab, EPFL";
       <p class="text-base md:text-lg leading-relaxed">
         Anupam Chatterjee and I are equal co-first authors of
         <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control</a>.
-        We submitted the paper with Dr. Kieran Gilday and Prof. Josie Hughes to IEEE RoboSoft 2027. We are awaiting the decision, expected on 30 January 2027.
+        We submitted the paper with <Faculty text="Dr. Kieran Gilday" /> and <Faculty text="Prof. Josie Hughes" /> to IEEE RoboSoft 2027. We are awaiting the decision, expected on 30 January 2027.
       </p>
     </div>
 

@@ -1,4 +1,5 @@
 ---
+import Faculty from "./faculty.astro";
 import { Icon } from 'astro-icon/components';
 
 interface Props {
@@ -48,9 +49,9 @@ const linked = Boolean(href);
   </div>
   <figcaption class="flex-grow border-t border-accent/10 p-4">
     <p class="flex items-start justify-between gap-3 font-heading text-base font-bold leading-snug text-maintext">
-      {title}
+      <Faculty text={title} />
       <Icon name={video ? 'mdi:play-circle-outline' : linked ? 'mdi:open-in-new' : 'mdi:magnify-plus-outline'} class="mt-0.5 size-5 shrink-0 text-accent" />
     </p>
-    <p class="mt-1.5 text-sm leading-relaxed text-subtext">{caption}</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-subtext"><Faculty text={caption} /></p>
   </figcaption>
 </figure>

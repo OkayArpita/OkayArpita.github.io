@@ -1,4 +1,5 @@
 ---
+import Faculty from "./faculty.astro";
 import { Icon } from 'astro-icon/components';
 import records from '../data/records.json';
 
@@ -29,7 +30,7 @@ const pdf = `/records/${record}.pdf`;
       </a>
     </div>
   </div>
-  <p class="leading-relaxed text-subtext">{description}</p>
+  <p class="leading-relaxed text-subtext"><Faculty text={description} /></p>
   <object data={pdf} type="application/pdf" aria-label={title}
     class="hidden h-[75vh] min-h-96 w-full rounded-xl border border-accent/20 md:block">
     <a class="text-accent underline" href={pdf}>{title} (PDF)</a>

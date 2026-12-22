@@ -1,4 +1,5 @@
 ---
+import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -66,7 +67,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
           <p class="text-gray font-body text-base md:text-lg mt-1">
             <span class="font-semibold text-maintext">Duration:</span> May 2025 to Jul 2025 (2 Months)<br/>
             <span class="font-semibold text-maintext">Project:</span> Helios 500 Intraoral Scanner Evaluation<br/>
-            <span class="font-semibold text-maintext">Guides:</span> Prof. Parag Bhargava and Dr. Bhanupratap Gaur
+            <span class="font-semibold text-maintext">Guides:</span> <Faculty text="Prof. Parag Bhargava" /> and <Faculty text="Dr. Bhanupratap Gaur" />
           </p>
         </div>
       </div>
@@ -79,7 +80,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          At BETIC, IIT Bombay, I evaluated the Helios 500 intraoral scanner as a reference for a scanner under development in the lab. I examined the optics, electronics and reconstruction software, with particular attention to what happened when the scanner lost tracking.
+          At BETIC, IIT Bombay, I <strong>evaluated the Helios 500 intraoral scanner</strong> as a reference for a scanner under development in the lab. I examined the optics, electronics and reconstruction software, with particular attention to what happened when the scanner lost tracking.
         </p>
       </div>
     </div>
