@@ -255,7 +255,17 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       </div>
     </div>
 
-    <MediaGallery id="media" title="Media &amp; demonstrations">
+    <MediaGallery id="media" title="Modelling &amp; control">
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/InvertedPendulum.png"
+        title="Inverted pendulum model"
+        caption="The model relates wheel motion to body tilt. I used it to design the balance controller."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/SimulationDemo.mp4"
+        title="Simulation"
+        caption="The CoppeliaSim model let me test the control logic before transferring it to the hardware."
+      />
       <MediaCard
         src="/Projects/BalancingBuilderBot/PIDControl.png"
         title="PID control"
@@ -266,10 +276,18 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
         title="LQR control"
         caption="The regulator uses the robot’s state to balance the body while the wheels move."
       />
+    </MediaGallery>
+
+    <MediaGallery title="Mechanical assembly">
       <MediaCard
-        src="/Projects/BalancingBuilderBot/InvertedPendulum.png"
-        title="Inverted pendulum model"
-        caption="The model relates wheel motion to body tilt. I used it to design the balance controller."
+        src="/Projects/BalancingBuilderBot/bot front.JPG"
+        title="Front assembly"
+        caption="The front view shows the placement of the manipulator relative to the wheels."
+      />
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/bot back.JPG"
+        title="Rear assembly"
+        caption="The rear view shows the control electronics and wiring on the upright chassis."
       />
       <MediaCard
         src="/Projects/BalancingBuilderBot/Manipulator.png"
@@ -281,25 +299,13 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
         title="Android controller"
         caption="The interface sends drive and gripper commands over Bluetooth while balance control runs on the robot."
       />
-      <MediaCard
-        src="/Projects/BalancingBuilderBot/SimulationDemo.mp4"
-        title="Simulation"
-        caption="The CoppeliaSim model let me test the control logic before transferring it to the hardware."
-      />
+    </MediaGallery>
+
+    <MediaGallery title="Hardware demonstration">
       <MediaCard
         src="/Projects/BalancingBuilderBot/HardwareDemo.mp4"
         title="Hardware run"
         caption="The robot navigates the course and handles blocks while balancing on two wheels."
-      />
-      <MediaCard
-        src="/Projects/BalancingBuilderBot/bot front.JPG"
-        title="Front assembly"
-        caption="The front view shows the placement of the manipulator relative to the wheels."
-      />
-      <MediaCard
-        src="/Projects/BalancingBuilderBot/bot back.JPG"
-        title="Rear assembly"
-        caption="The rear view shows the control electronics and wiring on the upright chassis."
       />
     </MediaGallery>
 

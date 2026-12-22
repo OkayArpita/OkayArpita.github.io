@@ -201,13 +201,22 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
       </div>
     </div>
 
-    <MediaGallery id="media" title="Media &amp; demonstrations">
+    <MediaGallery id="media" title="Scan acquisition &amp; reconstruction">
       <MediaCard
         src="/Projects/DentalIntraoralScanner/scanning.mp4"
         title="Scan acquisition"
         caption="The video follows the scanner as it collects overlapping views of a dental cast."
         loop
       />
+      <MediaCard
+        src="/Projects/DentalIntraoralScanner/scanned.mp4"
+        title="Reconstructed model"
+        caption="The screen recording shows the captured surfaces in the scanner’s processing software."
+        loop
+      />
+    </MediaGallery>
+
+    <MediaGallery title="Dental casts &amp; registration">
       <MediaCard
         src="/Projects/DentalIntraoralScanner/lower teeth full scan.jpg"
         title="Lower dental arch"
@@ -219,6 +228,14 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         caption="I scanned separate casts together to examine how the software registered distinct surfaces."
       />
       <MediaCard
+        src="/Projects/DentalIntraoralScanner/overlapping flaws.jpg"
+        title="Registration error"
+        caption="The overlapping surfaces appeared after interrupted tracking. I documented the mismatch for the design review."
+      />
+    </MediaGallery>
+
+    <MediaGallery title="Keyring tracking test">
+      <MediaCard
         src="/Projects/DentalIntraoralScanner/keyring.jpg"
         title="Keyring test object"
         caption="I used a keyring to test tracking on a shape outside the scanner’s intended dental application."
@@ -227,17 +244,6 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         src="/Projects/DentalIntraoralScanner/keyringscan.jpg"
         title="Keyring reconstruction"
         caption="The incomplete surface shows where the scanner struggled to retain the geometry of the keyring."
-      />
-      <MediaCard
-        src="/Projects/DentalIntraoralScanner/scanned.mp4"
-        title="Reconstructed model"
-        caption="The screen recording shows the captured surfaces in the scanner’s processing software."
-        loop
-      />
-      <MediaCard
-        src="/Projects/DentalIntraoralScanner/overlapping flaws.jpg"
-        title="Registration error"
-        caption="The overlapping surfaces appeared after interrupted tracking. I documented the mismatch for the design review."
       />
     </MediaGallery>
 

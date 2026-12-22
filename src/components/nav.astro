@@ -7,6 +7,7 @@ import projectsData from '../data/projects.json';
 import achievementsData from '../data/achievements.json';
 import publicationsData from '../data/publications.json';
 import techData from '../data/tech.json';
+import activities from '../data/volunteering.json';
 
 interface SubItem {
   label: string;
@@ -56,9 +57,15 @@ const navItems: NavItem[] = [
     icon: `mdi:trophy`,
     subItems: [
       ...achievementsData.map((item) => ({ label: item.event, href: item.link })),
-      { label: "Leadership & Mentorship", href: "/#leadership" },
-      { label: "Volunteering", href: "/#volunteering" }
+      { label: "Leadership & Mentorship", href: "/#leadership" }
     ]
+  },
+  {
+    label: "Volunteering",
+    mobileLabel: "Service",
+    href: "#volunteering",
+    icon: "mdi:hand-heart-outline",
+    subItems: activities.map(item => ({ label: item.title, href: `/#volunteer-${item.id}` }))
   },
   {
     label: "Tech",
@@ -84,14 +91,15 @@ const navItems: NavItem[] = [
   >
     <div class="container mx-auto flex justify-center items-center p-3 reveal-content" style="animation-delay: 700ms;">
       <ul
-        class="flex w-full justify-between gap-0.5 md:justify-center md:gap-3 lg:gap-5"
+        class="flex w-full justify-between gap-0.5 md:justify-center md:gap-3 lg:gap-4"
       >
         {
           navItems.map((item) => (
             <li class="flex-1 md:flex-none relative group/nav min-w-0">
               <a
                 href={item.href}
-                class="flex flex-col items-center gap-1 text-accent transition-colors text-xs md:text-sm lg:text-base relative group"
+                aria-label={item.label}
+                class="flex min-w-0 flex-col items-center gap-1 text-accent transition-colors text-xs md:text-[13px] lg:text-[15px] relative group"
               >
                 <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 nav-indicator hidden md:block" />
                 <span class="md:hidden flex items-center justify-center w-6 h-6">
@@ -101,12 +109,13 @@ const navItems: NavItem[] = [
                   />
                 </span>
                 <span class="hidden md:inline-block relative whitespace-nowrap">
-                  {item.label}
+                  <span class="lg:hidden">{item.mobileLabel ?? item.label}</span>
+                  <span class="hidden lg:inline">{item.label}</span>
                   {item.subItems && (
                     <Icon name="mdi:chevron-down" class="inline-block w-4 h-4 ml-0.5 opacity-50 relative top-0.5" />
                   )}
                 </span>
-                <span class="md:hidden text-[10px] sm:text-xs truncate max-w-full">{item.mobileLabel ?? item.label}</span>
+                <span class="md:hidden text-[9px] sm:text-xs truncate max-w-full">{item.mobileLabel ?? item.label}</span>
               </a>
               
               {item.subItems && item.subItems.length > 0 && (
@@ -296,7 +305,7 @@ const navItems: NavItem[] = [
       const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
       const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
 
-      const minWidth = Math.min(820, window.innerWidth * 0.92);
+      const minWidth = Math.min(910, window.innerWidth * 0.92);
       const maxWidth = Math.max(minWidth, window.innerWidth * 0.8);
       const currentWidth = maxWidth - (maxWidth - minWidth) * easeProgress;
 

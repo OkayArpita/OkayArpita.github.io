@@ -1,17 +1,24 @@
 [
   {
+    "id": "sih",
     "title": "Smart India Hackathon (SIH)",
+    "role": "Campus volunteer",
     "location": "KIET",
     "icon": "mdi:code-braces"
   },
   {
+    "id": "eysip",
     "title": "e-Yantra Summer Internship Program",
+    "role": "Programme volunteer",
+    "description": "Alongside my BETIC internship, I joined the e-Yantra team for technical workshops, mentoring sessions and a visit to the Kanheri Caves.",
     "location": "IIT Bombay · 2025",
     "icon": "mdi:robot-outline",
     "href": "/career/betic#eyantra-volunteer"
   },
   {
+    "id": "mathematics-day",
     "title": "Mathematics Day",
+    "role": "Event volunteer",
     "icon": "mdi:math-compass"
   }
 ]

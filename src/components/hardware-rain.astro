@@ -7,12 +7,65 @@ const lanes = [
   [55, 26, .43, 40], [64, 30, .21, 48], [73, 23, .02, 42],
   [81, 32, .35, 52], [89, 27, .17, 60], [96, 23, .47, 39],
 ];
-const parts = ['chip', 'uno', 'bracket', 'esp', 'gear', 'link'];
+// The shared 48-unit viewBox keeps the stroke weight consistent across disciplines.
+const drawings = {
+  hand: 'M13 39Q9 36 4 24Q3 19 8 21L14 27V10a3 3 0 0 1 6 0v11V6a3 3 0 0 1 6 0v15V9a3 3 0 0 1 6 0v14V15a3 3 0 0 1 6 0v15l-5 9v5H14v-5ZM14 39H33M14 16H38M17 25l4 11m2-11 1 11m5-11-2 11m8-11-5 11',
+  voice: 'M4 21v6m5-12v18m5-24v30m5-22v14m5-9v4m5-14v24m5-31v38m5-27v16m5-12v8',
+  slide: 'M3 12h42v24H3ZM13 12v24M18 18h12l10 3v6l-10 3H18ZM6 17h4m-4 4h4',
+  drop: 'M24 3Q10 22 10 29a14 14 0 0 0 28 0Q38 22 24 3ZM16 28q0 7 7 9',
+  pump: 'M4 17v14M4 24h15M14 13v22M14 17h23v14H14M37 21h4v6h-4m4-3h6M19 17v14m5-14v5m4-5v3m4-3v5',
+  pulse: 'M3 25h10l4-9 6 23 6-32 5 18h11M5 10h7M5 14h4M36 35h7',
+  tooth: 'M24 8C12 1 4 9 8 21S15 45 19 42C22 39 20 27 24 27S26 39 29 42C33 45 36 33 40 21S36 1 24 8ZM13 16q0-6 7-4',
+  scan: 'M5 15V5h10m18 0h10v10m0 18v10H33m-18 0H5V33M13 18l11-6 11 6v12l-11 6-11-6ZM13 18l11 6 11-6M24 24v12M2 24h44',
+  maze: 'M19 4H4v40h24m8 0h8V4H27v8h9v8H20v-8h-8v16h8v8h-8m16-16v16h8v-8',
+  wheel: 'M24 4a20 20 0 1 0 .01 0M24 10a14 14 0 1 0 .01 0M24 19a5 5 0 1 0 .01 0M24 10v9m0 10v9M10 24h9m10 0h9',
+  robot: 'M12 11h24v21H12ZM24 11V5m-3 0h6M6 23h6v15H6zM36 23h6v15h-6zM17 17h3v4h-3zM28 17h3v4h-3zM18 27h12M16 38h16',
+  magnet: 'M7 6h10v20a7 7 0 0 0 14 0V6h10v20a17 17 0 0 1-34 0ZM7 15h10m14 0h10M10 10h4m20 0h4m-2-2v4',
+  marker: 'M5 5h38v38H5ZM10 10h9v9h-9zM29 10h9v9h-9zM10 29h9v9h-9zM24 10v14H10m14 14v-9h8v9h6v-6m0-8h-9',
+  molecule: 'M24 12a9 9 0 1 0 .01 0M9 30a6 6 0 1 0 .01 0M39 30a6 6 0 1 0 .01 0M17 27l-4 5m18-5 4 5M20 21h8m-4-4v8',
+  book: 'M24 13Q15 7 4 10v26q11-3 20 3 9-6 20-3V10q-11-3-20 3v26M9 17l10 2M9 23l10 2m10-6 10-2m-10 8 10-2',
+  paper: 'M9 4h21l9 9v31H9ZM30 4v10h9M14 12h10M14 20h19M14 25h19M14 30h19M14 35h11',
+} as const;
+
+type Part = keyof typeof drawings | 'chip' | 'uno' | 'bracket' | 'esp' | 'gear' | 'link';
+const themes: Record<string, Part[]> = {
+  '/projects/oph': ['hand', 'link', 'voice', 'gear'],
+  '/projects/infusion': ['pump', 'esp', 'pulse', 'drop'],
+  '/projects/blood-smear': ['slide', 'uno', 'drop', 'gear'],
+  '/projects/scanner': ['scan', 'tooth', 'bracket'],
+  '/projects/posture-belt': ['pulse', 'chip', 'esp', 'link'],
+  '/projects/maze-solver': ['maze', 'robot', 'chip', 'wheel'],
+  '/projects/line-follower': ['wheel', 'chip', 'robot', 'bracket'],
+  '/projects/balancing-bot': ['robot', 'wheel', 'esp', 'link'],
+  '/career/epfl': ['hand', 'paper', 'voice', 'link'],
+  '/career/htic': ['pulse', 'pump', 'esp', 'bracket'],
+  '/career/betic': ['slide', 'scan', 'tooth', 'uno'],
+  '/career/aktu': ['book', 'chip', 'paper', 'uno'],
+  '/achievements/hmel': ['molecule', 'drop', 'gear'],
+  '/achievements/e-yantra': ['robot', 'maze', 'wheel', 'chip'],
+  '/achievements/betic': ['pulse', 'chip', 'bracket'],
+  '/publications/magnav': ['magnet', 'wheel', 'esp', 'paper'],
+  '/publications/lqr-aruco-fusion': ['marker', 'robot', 'wheel', 'paper'],
+  '/publications/accessible-prosthetics': ['hand', 'voice', 'link', 'paper'],
+  '/resume': ['paper', 'chip', 'book', 'gear', 'hand'],
+};
+themes['/achievements/e-yantra/2024-25'] = themes['/projects/balancing-bot'];
+themes['/achievements/e-yantra/2025-26'] = themes['/projects/maze-solver'];
+themes['/achievements/technoxian'] = themes['/projects/line-follower'];
+themes['/achievements/betic/medha'] = themes['/projects/posture-belt'];
+themes['/achievements/betic/medic'] = themes['/projects/posture-belt'];
+
+const route = Astro.url.pathname.replace(/\/$/, '');
+const mix = [...new Set(Object.values(themes).flat())];
+const parts = themes[route] ?? mix;
 ---
 
 <div class="hardware" aria-hidden="true">
   <svg width="0" height="0" class="absolute">
     <defs>
+      {Object.entries(drawings).map(([name, d]) => parts.includes(name as Part) && (
+        <path id={`part-${name}`} d={d} />
+      ))}
       <g id="part-chip">
         <rect x="11" y="11" width="26" height="26" rx="3" />
         <rect x="16" y="16" width="16" height="16" rx="1" />
@@ -63,7 +116,7 @@ const parts = ['chip', 'uno', 'bracket', 'esp', 'gear', 'link'];
         animationDelay: -(phase + offset / 2) * duration + 's',
         '--tilt': ((i * 17 + offset * 33) % 58 - 29) + 'deg',
       }}>
-      <use href={`#part-${parts[(i + offset * 3) % parts.length]}`} />
+      <use href={`#part-${parts[(i + offset * (parts === mix ? lanes.length : 1)) % parts.length]}`} />
     </svg>
   )))}
 </div>
