@@ -1,17 +1,16 @@
 [
   {
     "title": "Open Parametric Hand",
-    "category": "Robotics / 3D Design",
-    "description": "Working on this during my remote internship at CREATE Lab, EPFL. Mostly focusing on 3D design and rapid prototyping to build an open-source robotic hand.",
+    "category": "Assistive Robotics / Prosthetics",
+    "description": "I co-designed a five-finger hand at EPFL and integrated offline voice control. I now test how its fingers adapt to everyday objects.",
     "images": [
       "oph.jpg"
     ],
     "platforms": [],
     "tech": [
-      "3D Printing",
-      "CAD",
-      "Rapid Prototyping",
-      "Hardware Design"
+      "OpenSCAD",
+      "Tendon actuation",
+      "Embedded control"
     ],
     "link": "/projects/oph"
   },
@@ -93,7 +92,7 @@
   {
     "title": "Maze Solver Bot",
     "category": "Robotics",
-    "description": "Currently making this for e-Yantra 2025-26 stage 2. Writing the embedded firmware and control logic to navigate the maze.",
+    "description": "I built an FPGA-based robot for autonomous maze navigation. Our team placed 10th among 682 teams at e-Yantra 2025–26.",
     "images": [
       "maze-solver.png"
     ],
@@ -101,14 +100,14 @@
     "tech": [
       "Embedded Firmware",
       "Control Logic",
-      "STM32/Arduino"
+      "Verilog / DE0-Nano"
     ],
     "link": "/projects/maze-solver"
   },
   {
     "title": "Fastest Line Follower Robot",
     "category": "Robotics",
-    "description": "[YOUR LINE FOLLOWER DESCRIPTION GOES HERE. Mention the sensors and microcontroller you used.]",
+    "description": "I used a 16-channel infrared sensor array and an STM32 controller to steer a high-speed line follower with PID feedback.",
     "images": [
       "line-follower.jpg"
     ],

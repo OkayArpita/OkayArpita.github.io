@@ -36,7 +36,10 @@ const navItems: NavItem[] = [
     label: "Publications",
     href: "#publications",
     icon: `mdi:file-document-multiple-outline`,
-    subItems: publicationsData.map((group, index) => ({ label: group.category, href: `/#publications-${index}` }))
+    subItems: publicationsData.flatMap(group => group.items.map(paper => ({
+      label: paper.shortTitle,
+      href: `/publications/${paper.slug}`
+    })))
   },
   {
     label: "Projects",

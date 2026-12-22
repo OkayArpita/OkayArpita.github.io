@@ -4,6 +4,18 @@
     "icon": "mdi:file-document-check-outline",
     "items": [
       {
+        "slug": "magnav",
+        "shortTitle": "MagNav",
+        "role": "First author",
+        "status": "Accepted and presented",
+        "conference": "INSPECT 2026",
+        "conferenceUrl": "https://www.iitp.ac.in/~inspect-main/",
+        "location": "IIT Patna, India",
+        "context": "IIT Patna hosted the third edition of INSPECT, a conference on signal processing and communications. The organisers report that the previous edition selected 211 of 1,050 submissions, with proceedings published in IEEE Xplore.",
+        "question": "How can a two-wheeled robot follow a track when the lighting changes?",
+        "approach": "A balancing robot has to steer and stay upright at the same time. An infrared sensor can misread the track when sunlight falls across it, so we built a second way to sense the path. Five Hall-effect sensors measure the field from a magnetic strip beneath the robot.",
+        "experiment": "We ran two control loops on a dual-core ESP32. The inner loop uses inertial measurements to keep the robot upright. The outer loop steers from the magnetic readings. We fitted the same robot with an optical sensor and aimed a spotlight at one part of the track to compare the two methods.",
+        "result": "Under the spotlight, at more than 10,000 lux, the robot lost the path when using optical guidance. With magnetic guidance it followed the track through the same bright patch.",
         "logo": "INSPECT26.svg",
         "authors": [
           { "text": "A. Kumari", "bold": true },
@@ -13,11 +25,25 @@
         "title": "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots.",
         "venue": "2026 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT).",
         "preprint": {
+          "pdf": "https://arxiv.org/pdf/2609.36091",
           "label": "10.48550/arXiv.2609.36091",
           "url": "https://doi.org/10.48550/arXiv.2609.36091"
         }
       },
       {
+        "slug": "lqr-aruco-fusion",
+        "shortTitle": "LQR-ArUco Fusion",
+        "role": "Co-author",
+        "status": "Accepted and presented",
+        "conference": "CINS 2026",
+        "conferenceUrl": "https://www.cins2026.com/",
+        "location": "BITS Pilani, Dubai Campus, UAE",
+        "context": "CINS is the flagship conference of the Computer Science Department at BITS Pilani’s Dubai campus. Its fourth edition brought together researchers and practitioners working on computational intelligence and networked systems. Our paper explores how a robot can divide control between an external camera and its onboard electronics.",
+        "question": "How does a robot balance on two wheels while lifting a load on one side?",
+        "approach": "A two-wheeled robot makes small corrections to stay upright. Those movements accumulate as errors in its estimate of where it is. A side-mounted arm adds a second problem by shifting the load off centre as it lifts an object.",
+        "experiment": "We split the work by how quickly each decision needs to happen. An overhead camera tracks ArUco markers to guide the robot between waypoints. On the robot, a linear quadratic regulator (LQR) uses inertial sensors and wheel encoders to correct disturbances between camera updates.",
+        "result": "Across five navigation trials, the robot’s mean position error was 3.1 cm. Carrying 20 g, it recovered its balance in an average of 1.38 seconds after crossing a 5 mm bump. The heavier load exposed a limit. With 35 g on the side arm, the robot tipped over in three of ten trials.",
+        "project": { "name": "Balancing Builder Bot", "url": "/projects/balancing-bot" },
         "logo": "CINS26.svg",
         "authors": [
           { "text": "A. Chatterjee & ", "bold": false },
@@ -27,6 +53,7 @@
         "title": "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots.",
         "venue": "2026 IEEE International Conference on Computational Intelligence and Network Systems (CINS).",
         "preprint": {
+          "pdf": "https://arxiv.org/pdf/2609.35700",
           "label": "10.48550/arXiv.2609.35700",
           "url": "https://doi.org/10.48550/arXiv.2609.35700"
         }
@@ -38,6 +65,19 @@
     "icon": "mdi:file-clock-outline",
     "items": [
       {
+        "slug": "accessible-prosthetics",
+        "shortTitle": "Accessible Prosthetics",
+        "role": "Equal co-first author",
+        "status": "Under review",
+        "conference": "RoboSoft 2027",
+        "conferenceUrl": "https://www.ieee-ras.org/event/2027-ieee-10th-international-conference-on-soft-robotics-robosoft-72393/",
+        "location": "Brisbane, Australia · 5–9 April 2027",
+        "context": "The IEEE Robotics and Automation Society organises RoboSoft, an international conference dedicated to soft robotics. Its tenth edition covers compliant mechanisms, sensing, fabrication and control. Our submission connects two areas of the programme by exploring how a wearable hand can grasp objects.",
+        "question": "Can a spoken command guide a prosthetic hand around objects of different shapes?",
+        "approach": "Our team at EPFL’s CREATE Lab adapted the Open Parametric Hand for motorised grasping. Tendons pull the fingers closed, and compliant joints let them bend around the object. An offline voice interface lets the user select a grasp without a network connection.",
+        "experiment": "I co-designed the finger joints and tendon paths, built the motor and driver assembly, and integrated voice recognition. I then designed and ran benchtop trials with everyday objects to study grasp patterns, force transmission through the tendons and the hand’s response to spoken commands.",
+        "contribution": "Anupam Chatterjee and I share first authorship. I contributed the hardware design, experimental protocols and manuscript writing. We submitted the paper to IEEE RoboSoft 2027.",
+        "project": { "name": "Open Parametric Hand", "url": "/projects/oph" },
         "logo": "RoboSoft27.svg",
         "authors": [
           { "text": "A. Chatterjee*, ", "bold": false },
@@ -47,7 +87,7 @@
         "year": "2027",
         "title": "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control.",
         "venue": "Submitted to: 2027 IEEE International Conference on Soft Robotics (RoboSoft).",
-        "note": "(*Equal contribution)."
+        "note": "*Anupam Chatterjee and Arpita Kumari contributed equally as co-first authors."
       }
     ]
   }

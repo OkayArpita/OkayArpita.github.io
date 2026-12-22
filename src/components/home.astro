@@ -75,7 +75,7 @@ const profileImage = await resolveAssetImage(photoUrl);
     <h1 class="text-5xl md:text-7xl font-heading font-bold text-maintext tracking-tight">
       {name}
     </h1>
-    <br>
+    <p class="mt-4 mb-3 font-heading font-semibold text-lg md:text-xl text-accent">Soft and assistive robotics · CREATE Lab, EPFL</p>
     <p class="text-gray font-body text-lg leading-relaxed">{intro}</p>
   </div>
 
@@ -103,7 +103,7 @@ const profileImage = await resolveAssetImage(photoUrl);
                      opacity-100 translate-y-0 
                      /* Desktop: Hidden until hover */
                      md:opacity-0 md:translate-y-1 md:group-hover:opacity-100 md:group-hover:translate-y-0">
-          Downloads PDF file
+          Opens PDF in a new tab
         </span>
       </div>
       
@@ -111,9 +111,10 @@ const profileImage = await resolveAssetImage(photoUrl);
     </a>
 </div>
 
-  <div class="flex gap-6 mt-4 reveal-content" style="animation-delay: 500ms;">
+  <div class="flex gap-5 sm:gap-6 mt-4 reveal-content" style="animation-delay: 500ms;">
     {socials.filter((social) => social.url && social.url !== "#" && social.url !== "").map((social) => (
       <a 
+        aria-label={social.name}
         href={social.url} 
         target="_blank" 
         class="group relative flex flex-col items-center justify-center transition-all duration-300 hover:scale-110"

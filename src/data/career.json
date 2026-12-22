@@ -1,11 +1,11 @@
 [
   {
     "company": "CREATE Lab, EPFL",
-    "role": "Research Intern",
-    "period": "Mar 2026 - May 2026",
-    "type": "Remote Internship",
-    "description": "Designed and optimized CAD models for the Open Parametric Hand to improve modular prosthetic architectures. Developed parametric design strategies for robotic hand systems and executed rapid prototyping cycles using 3D printing to ensure scalable, cost-effective development.",
-    "skills": ["CAD Modelling", "Parametric Design", "3D Printing", "Hardware Optimization"],
+    "role": "Research Collaborator",
+    "period": "Mar 2026 – Present",
+    "type": "Research internship and ongoing collaboration",
+    "description": "I built a voice-controlled prosthetic hand during my internship from 23 March to 23 July 2026. Since then, I’ve continued testing grasps and writing up our findings as an equal co-first author of our IEEE RoboSoft 2027 submission.",
+    "skills": ["Soft robotics", "Tendon actuation", "Grasp testing", "Voice control"],
     "logo": "EPFL.svg",
     "link": "/career/epfl"
   },
@@ -32,9 +32,9 @@
   {
     "company": "Dr. A. P. J. Abdul Kalam Technical University",
     "role": "B.Tech in Electronics & Communication",
-    "period": "Oct 2023 - Jul 2027",
+    "period": "Oct 2023 – Aug 2027",
     "type": "Education",
-    "description": "Pursuing a Bachelor of Technology with a CGPA of 7.94/10. Coursework focuses on Embedded System Design, FPGA Architecture, Control Systems, Real-Time Systems, and Analog/Digital Electronics.",
+    "description": "Pursuing a Bachelor of Technology with a CGPA of 7.83/10. Coursework focuses on Embedded System Design, FPGA Architecture, Control Systems, Real-Time Systems, and Analog/Digital Electronics.",
     "skills": ["Control Systems", "Digital Electronics", "Microprocessors", "Signals & Systems"],
     "logo": "AKTU.svg",
     "link": "/career/aktu"

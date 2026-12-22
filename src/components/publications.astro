@@ -8,12 +8,16 @@ interface AuthorPart {
 }
 
 interface PublicationItem {
+  slug: string;
+  role: string;
+  conference: string;
   logo?: string;
   authors: AuthorPart[];
   year: string;
   title: string;
   venue: string;
   preprint?: {
+    pdf: string;
     label: string;
     url: string;
   };
@@ -37,13 +41,13 @@ const groups = publicationsData as PublicationGroup[];
         <span class="text-accent">/</span> Research Publications
       </h2>
       <p class="text-subtext font-body text-sm max-w-md">
-        Peer-reviewed conference papers and manuscripts in robotics and assistive hardware.
+        My work on prosthetic hands, robot sensing and balance control.
       </p>
     </div>
 
     <div class="space-y-10">
       {groups.map((group, index) => (
-        <div id={`publications-${index}`} class="space-y-4">
+        <div id={`publications-${index}`} class="space-y-4 scroll-mt-28">
           <h3 class="text-maintext font-body text-[11px] uppercase tracking-[0.4em] ml-1">
             {group.category}
           </h3>
@@ -55,7 +59,7 @@ const groups = publicationsData as PublicationGroup[];
                   {pub.logo ? (
                     <img
                       src={`/${pub.logo}`}
-                      alt={`${pub.title} conference logo`}
+                      alt={`${pub.conference} logo`}
                       class="w-16 h-16 object-contain rounded-md bg-white/5 p-1 border border-accent/20"
                     />
                   ) : (
@@ -68,7 +72,9 @@ const groups = publicationsData as PublicationGroup[];
                 <div class="flex-1 w-full space-y-2.5">
                   <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                     <h4 class="text-maintext font-heading font-bold text-lg md:text-xl leading-snug">
-                      {pub.title.replace(/\.$/, '')}
+                      <a class="hover:text-accent hover:underline" href={`/publications/${pub.slug}`}>
+                        {pub.title.replace(/\.$/, '')}
+                      </a>
                     </h4>
                     <span class="font-mono text-[11px] tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full whitespace-nowrap w-fit">
                       {pub.year}
@@ -86,19 +92,17 @@ const groups = publicationsData as PublicationGroup[];
                     {pub.note && <span class="text-subtext/80"> · {pub.note.replace(/\.$/, '')}</span>}
                   </p>
 
-                  {pub.preprint && (
-                    <div class="pt-1">
-                      <a
-                        href={pub.preprint.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 text-xs font-mono text-accent bg-accent/10 hover:bg-accent/20 border border-accent/20 px-3 py-1 rounded-full transition-colors"
-                      >
-                        <span>Preprint: {pub.preprint.label}</span>
-                        <Icon name="mdi:open-in-new" class="w-3.5 h-3.5 shrink-0" />
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm">
+                    <span class="text-subtext">{pub.role}</span>
+                    <a href={`/publications/${pub.slug}`} class="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+                      Paper details <Icon name="mdi:arrow-right" class="size-4" />
+                    </a>
+                    {pub.preprint && (
+                      <a href={pub.preprint.pdf} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+                        <Icon name="mdi:file-pdf-box" class="size-5" /> Preprint (PDF)
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

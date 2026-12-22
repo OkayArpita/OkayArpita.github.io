@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import publications from '../data/publications.json';
 import Nav from '../components/nav.astro';
 
 const title = "Arpita Kumari - Resume";
@@ -37,7 +38,7 @@ const title = "Arpita Kumari - Resume";
         </div>
         <div class="text-left md:text-right text-gray text-sm md:text-base">
           <p>Uttar Pradesh, India</p>
-          <p>Oct '23 - Jul '27 | CGPA: 7.94/10</p>
+          <p>Oct '23 – Aug '27 | CGPA: 7.83/10</p>
         </div>
       </div>
     </div>
@@ -46,13 +47,23 @@ const title = "Arpita Kumari - Resume";
     <div class="space-y-6">
       <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Fields of Interest</h2>
       <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray font-body list-disc list-inside">
-        <li>Control Systems (PID and LQR)</li>
-        <li>Sensor Fusion & State Estimation</li>
-        <li>Parametric Design and Additive Manufacturing</li>
-        <li>Embedded Systems for Diagnostic and Clinical Use</li>
-        <li>Distributed IoT and Hardware Monitoring</li>
-        <li>Assistive and Bionic Robotic Systems</li>
+        <li>Parametric CAD and programmable lattices</li>
+        <li>Underactuated and variable-stiffness mechanisms</li>
+        <li>Multimodal sensing and haptics</li>
+        <li>Embedded sensing and sensor fusion</li>
+        <li>Physiological interfaces and EMG decoding</li>
+        <li>Wearable assistive robotics and closed-loop reflexes</li>
       </ul>
+    </div>
+
+    <div class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Research Publications</h2>
+      {publications.map(group => group.items.map(paper => (
+        <div>
+          <a href={`/publications/${paper.slug}`} class="font-semibold text-accent hover:underline">{paper.title}</a>
+          <p class="mt-1 text-sm text-subtext">{paper.conference} · {paper.role} · {paper.status}</p>
+        </div>
+      )))}
     </div>
 
     <!-- Experience -->
@@ -65,18 +76,17 @@ const title = "Arpita Kumari - Resume";
           <div class="flex flex-col md:flex-row justify-between items-start gap-2">
             <div>
               <h3 class="text-xl font-bold text-maintext">CREATE Lab (Computational Robot Design and Fabrication Lab)</h3>
-              <p class="text-accent font-medium">Research Internship | Guide: Prof. Josie Hughes</p>
+              <p class="text-accent font-medium">Research Collaborator · Prof. Josie Hughes and Dr. Kieran Gilday</p>
             </div>
             <div class="text-left md:text-right text-gray text-sm md:text-base">
               <p>EPFL, Switzerland (Remote)</p>
-              <p>Mar '26 - May '26</p>
+              <p>Mar '26 – Present</p>
             </div>
           </div>
           <ul class="text-gray text-sm md:text-base space-y-2 list-disc list-outside ml-5 leading-relaxed">
-            <li>Designing and optimizing CAD models for the Open Parametric Hand, improving modular prosthetic architectures.</li>
-            <li>Developing parametric design strategies for robotic hand systems, incorporating anatomical tendon routing and multi-degree-of-freedom actuation.</li>
-            <li>Executing prototyping cycles using 3D printing and validating improvements.</li>
-            <li>Collaborating with interdisciplinary teams under guidance of Prof Josie Hughes.</li>
+            <li>During my internship from 23 March to 23 July 2026, I co-designed the Open Parametric Hand’s compliant joints and tendon paths, built the prototype and integrated five micro-gearmotors and offline voice control.</li>
+            <li>Since July, I’ve continued as a research collaborator, testing grasp patterns, tendon force transmission and voice response, and writing up our experiments.</li>
+            <li>Equal co-first author of the <a href="/publications/accessible-prosthetics" class="text-accent hover:underline">IEEE RoboSoft 2027 submission</a>, currently under review.</li>
           </ul>
         </div>
 

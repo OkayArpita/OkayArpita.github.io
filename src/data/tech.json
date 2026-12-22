@@ -6,7 +6,7 @@
         { "name": "STM32 & ESP32", "level": 3, "icon": "mdi:memory" },
         { "name": "FPGA (Verilog)", "level": 2, "icon": "mdi:cpu-32-bit" },
         { "name": "Arduino", "level": 3, "icon": "mdi:developer-board" },
-        { "name": "PCB Design (KiCAD)", "level": 2, "icon": "mdi:view-grid-outline" }
+        { "name": "PCB Design (KiCad)", "level": 2, "icon": "mdi:view-grid-outline" }
       ]
     },
     {
@@ -30,6 +30,7 @@
       "title": "Design & Prototyping",
       "skills": [
         { "name": "Autodesk Fusion", "level": 3, "icon": "mdi:cube-outline" },
+        { "name": "OpenSCAD", "level": 3, "icon": "mdi:cube-scan" },
         { "name": "3D Printing", "level": 3, "icon": "mdi:printer-3d" },
         { "name": "SolidWorks", "level": 2, "icon": "mdi:cube" }
       ]

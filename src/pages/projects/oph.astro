@@ -33,84 +33,56 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
+      <p class="mt-4 text-lg text-subtext">A five-finger prosthetic hand with offline voice control</p>
+      <a href="/publications/accessible-prosthetics" class="mt-3 inline-block font-semibold text-accent hover:underline">RoboSoft 2027 submission · Equal co-first author →</a>
     </div>
   </section>
 
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
-    <!-- Demonstrated At -->
     <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
-          <img src="/EPFL.svg" alt="Logo" class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-        </div>
-        <div class="text-center md:text-left pt-2">
-          <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            CREATE Lab, EPFL
-          </p>
-          <p class="text-maintext font-body text-base md:text-lg mt-2">
-            EPFL, Switzerland (Remote - Full Time)
-          </p>
-          <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Research Internship
-          </p>
-          <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Mar 2026 - Present<br/>
-            <span class="font-semibold text-maintext">Project:</span> Open Parametric Hand<br/>
-            <span class="font-semibold text-maintext">Guides:</span> Prof. Josie Hughes
-          </p>
-        </div>
-      </div>
-    </div>
-
-    
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span>
-        Project Summary
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The Voice-Controlled Open Parametric Hand (OPH) is a compact, lightweight, tendon-driven bionic hand designed to replicate the anatomical structure and movement of the human hand. Transitioning the manually operated OPH platform into a fully motorized system, this project integrates five micro metal gear motors and intelligent feedback-controlled actuation to enable advanced grasping and manipulation tasks through intuitive voice commands.
-        </p>
-      </div>
-    </div>
-
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span>
-        Why this Project is Important
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          This project is crucial for advancing accessible and highly functional bionic limbs. By shifting from a manually operated platform to a fully motorized, voice-controlled system, it vastly improves the ease of use and capability of prosthetics. Optimizing modular hardware architectures and creating scalable, cost-effective development workflows also ensures that this robotic hand can be rapidly prototyped and customized for diverse clinical and assistive use-cases.
-        </p>
-      </div>
-    </div>
-
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span>
-        Project Details
+      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
+        <span class="text-accent">/</span> My role
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          During my research internship under the guidance of Prof. Josie Hughes at CREATE Lab (EPFL), I focused heavily on 3D design and rapid prototyping to build this open-source robotic hand.
+        <a href="/career/epfl" class="font-heading text-xl font-bold text-accent hover:underline">CREATE Lab, EPFL · March 2026 – Present →</a>
+        <p class="leading-relaxed text-subtext">
+          I worked with Prof. Josie Hughes and Dr. Kieran Gilday to adapt the manually operated Open Parametric Hand for voice control. I co-designed and built the hardware during my research internship from 23 March to 23 July 2026. I now work with the lab as a research collaborator on experiments and manuscript writing.
         </p>
-        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
-          <li>Designing and optimizing CAD models for the OPH, improving its modular prosthetic architectures.</li>
-          <li>Developing parametric design strategies that incorporate anatomical tendon routing, multi-degree-of-freedom actuation, and performance tuning.</li>
-          <li>Executing iterative prototyping cycles utilizing 3D printing to validate improvements, refine mechanical performance, and maintain cost-effective development workflows.</li>
-          <li>Integrating five micro metal gear motors for intelligent feedback-controlled actuation, allowing the hand to perform advanced grasping through voice commands.</li>
-        </ul>
       </div>
+    </div>
+
+    <div class="space-y-5">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
+        <span class="text-accent">/</span> From a voice command to a grasp
+      </h2>
+      <p class="leading-relaxed text-subtext md:text-lg">
+        A cup and a bag handle call for different finger positions. The design challenge was to let the fingers conform to each object without putting a separate motor at every joint.
+      </p>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
+          <h3 class="font-heading text-xl font-bold">Compliant fingers and tendons</h3>
+          <p class="leading-relaxed text-subtext">I used OpenSCAD and Autodesk Fusion to adjust the joints, route the tendons and fit the motors inside the hand. I printed and assembled successive prototypes using nylon and multi-material printing. As a tendon pulls, the compliant joints let the finger bend around the object.</p>
+        </div>
+        <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
+          <h3 class="font-heading text-xl font-bold">Voice recognition and actuation</h3>
+          <p class="leading-relaxed text-subtext">I connected an offline voice-recognition module to the microcontroller and integrated the driver electronics for five micro-gearmotors. The controller translates a recognised command into a grasp and uses feedback to control the motors as they pull the tendons.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
+        <span class="text-accent">/</span> Testing the prototype
+      </h2>
+      <p class="leading-relaxed text-subtext md:text-lg">
+        After the hardware build, I designed benchtop experiments around three questions. Which grasps work for different everyday objects? How much force reaches the fingers through the tendons? How quickly does the hand respond to a voice command?
+      </p>
+      <p class="border-l-4 border-accent pl-5 leading-relaxed">
+        I continue to run trials and write up the results. Anupam Chatterjee and I share first authorship of the resulting
+        <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">IEEE RoboSoft 2027 manuscript</a>, currently under review.
+      </p>
     </div>
 
     <!-- Technology used -->
@@ -119,7 +91,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
         <span class="text-accent">/</span> Tech Stack
       </h2>
       <div class="flex flex-wrap gap-3 pt-2">
-        {["3D Printing", "CAD", "Rapid Prototyping", "Hardware Design", "Voice Control", "Micro Metal Gear Motors", "Parametric Design"].map((t) => (
+        {["OpenSCAD", "Autodesk Fusion", "Multi-material 3D printing", "Tendon actuation", "Closed-loop control", "Offline voice recognition"].map((t) => (
           <span class="rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
             {t}
           </span>

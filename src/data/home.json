@@ -2,7 +2,7 @@
   "name": "Arpita Kumari",
   "photoUrl": "Arpita.jpg",
   "intro": "Co-first author on EPFL's RoboSoft 2027 submission. I do CAD, KiCad, wiring & fix prototypes until they work.",
-  "webpageTitle": "Arpita Kumari - Portfolio",
+  "webpageTitle": "Arpita Kumari | Soft and Assistive Robotics",
   "resumeUrl": "/Curriculum_Vitae_Arpita.pdf",
   "socials": [
     {
@@ -15,6 +15,18 @@
       "name": "LinkedIn",
       "url": "https://linkedin.com/in/OkayArpita",
       "icon": "mdi:linkedin",
+      "showInContact": true
+    },
+    {
+      "name": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=41atav8AAAAJ&hl=en",
+      "icon": "mdi:school",
+      "showInContact": true
+    },
+    {
+      "name": "ORCID",
+      "url": "https://orcid.org/0009-0007-9219-1084",
+      "icon": "mdi:identifier",
       "showInContact": true
     },
     {
