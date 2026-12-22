@@ -15,6 +15,7 @@ interface SubItem {
 
 interface NavItem {
   label: string;
+  mobileLabel?: string;
   href: string;
   icon: string;
   subItems?: SubItem[];
@@ -34,6 +35,7 @@ const navItems: NavItem[] = [
   },
   {
     label: "Publications",
+    mobileLabel: "Papers",
     href: "#publications",
     icon: `mdi:file-document-multiple-outline`,
     subItems: publicationsData.flatMap(group => group.items.map(paper => ({
@@ -49,9 +51,14 @@ const navItems: NavItem[] = [
   },
   {
     label: "Achievements",
+    mobileLabel: "Awards",
     href: "#achievements",
     icon: `mdi:trophy`,
-    subItems: achievementsData.map((item) => ({ label: item.event, href: item.link }))
+    subItems: [
+      ...achievementsData.map((item) => ({ label: item.event, href: item.link })),
+      { label: "Leadership & Mentorship", href: "/#leadership" },
+      { label: "Volunteering", href: "/#volunteering" }
+    ]
   },
   {
     label: "Tech",
@@ -77,14 +84,14 @@ const navItems: NavItem[] = [
   >
     <div class="container mx-auto flex justify-center items-center p-3 reveal-content" style="animation-delay: 700ms;">
       <ul
-        class="flex w-full justify-between md:justify-center md:gap-5 gap-0.5"
+        class="flex w-full justify-between gap-0.5 md:justify-center md:gap-3 lg:gap-5"
       >
         {
           navItems.map((item) => (
             <li class="flex-1 md:flex-none relative group/nav min-w-0">
               <a
                 href={item.href}
-                class="flex flex-col items-center gap-1 text-accent transition-colors text-xs md:text-base relative group"
+                class="flex flex-col items-center gap-1 text-accent transition-colors text-xs md:text-sm lg:text-base relative group"
               >
                 <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 nav-indicator hidden md:block" />
                 <span class="md:hidden flex items-center justify-center w-6 h-6">
@@ -99,7 +106,7 @@ const navItems: NavItem[] = [
                     <Icon name="mdi:chevron-down" class="inline-block w-4 h-4 ml-0.5 opacity-50 relative top-0.5" />
                   )}
                 </span>
-                <span class="md:hidden text-[10px] sm:text-xs truncate max-w-full">{item.label}</span>
+                <span class="md:hidden text-[10px] sm:text-xs truncate max-w-full">{item.mobileLabel ?? item.label}</span>
               </a>
               
               {item.subItems && item.subItems.length > 0 && (

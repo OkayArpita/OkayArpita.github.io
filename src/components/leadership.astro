@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import leadershipData from '../data/leadership.json';
 
 interface LeadershipItem {
+  id?: string;
   organization: string;
   role: string;
   date: string;
@@ -30,7 +31,7 @@ const items = leadershipData as LeadershipItem[];
 
     <div class="space-y-8">
       {items.map((item) => (
-        <a href={item.url} target={item.url.startsWith('https:') ? '_blank' : undefined}
+        <a id={item.id} href={item.url} target={item.url.startsWith('https:') ? '_blank' : undefined}
           rel={item.url.startsWith('https:') ? 'noopener noreferrer' : undefined}
           class="leadership-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 md:p-8 rounded-r-2xl hover:bg-accent/10 transition-all duration-300">
           <div class="shrink-0 mt-1">
@@ -75,6 +76,10 @@ const items = leadershipData as LeadershipItem[];
 </section>
 
 <style>
+  .leadership-card {
+    scroll-margin-top: 8rem;
+  }
+
   .leadership-header,
   .leadership-card {
     transform: translateY(20px);

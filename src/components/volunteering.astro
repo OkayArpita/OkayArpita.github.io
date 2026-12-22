@@ -1,0 +1,30 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import activities from '../data/volunteering.json';
+---
+
+<section id="volunteering" class="section-container scroll-mt-12">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="mb-8 flex items-center gap-4 font-heading text-3xl font-bold md:text-4xl">
+      <span class="text-accent">/</span> Volunteering
+    </h2>
+    <ul class="divide-y divide-accent/15 border-y border-accent/15">
+      {activities.map(({ title, location, icon, href }) => (
+        <li class="relative flex items-center gap-4 py-5">
+          <Icon name={icon} class="size-6 shrink-0 text-accent" />
+          <div class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <h3 class="font-heading text-lg font-semibold">
+              {href ? (
+                <a href={href} class="achievement-tile inline-flex items-center gap-2 hover:text-accent after:absolute after:inset-0">
+                  {title}<Icon name="mdi:arrow-right" class="size-4 shrink-0 text-accent" />
+                </a>
+              ) : title}
+            </h3>
+            {location && <span class="text-sm text-subtext">{location}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

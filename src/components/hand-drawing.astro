@@ -1,0 +1,152 @@
+---
+import { Icon } from 'astro-icon/components';
+
+// A schematic of the tendon-driven hand. Each finger shares the same joint geometry.
+const fingers = [
+  { x: 211, y: 254, angle: -10, scale: 0.95 },
+  { x: 262, y: 242, angle: -2, scale: 1.03 },
+  { x: 313, y: 249, angle: 7, scale: 0.95 },
+  { x: 360, y: 266, angle: 16, scale: 0.78 },
+];
+const palm = 'M190 252 Q192 239 211 237 L259 225 Q264 224 270 226 L322 233 L368 252 Q380 258 378 275 L364 366 L328 432 L226 432 L181 391 L170 350 L186 321 Z';
+---
+
+<figure class="drawing">
+  <svg viewBox="0 -14 560 562" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+    aria-label="Schematic of the Open Parametric Hand with articulated fingers and tendon paths" role="img">
+    <defs>
+      <g id="oph-pivot">
+        <circle r="14" class="metal" />
+        <circle r="10" class="recess" />
+        <circle r="5" class="accent" />
+        <path d="M-2.7 0H2.7M0-2.7V2.7" class="fine" />
+      </g>
+      <g id="oph-link">
+        <path class="edge" d="M-15 -7L-12 -21V-54L-15 -71L11 -72L20 -66L17 -48V-19L21 -5L12 6Z"/>
+        <path class="metal" d="M-15 -7L-11 -21V-54L-15 -69L0 -78L15 -69L11 -54V-21L15 -7L0 4Z"/>
+        <rect class="recess" x="-6" y="-56" width="12" height="38" rx="5" />
+        <path class="accent" d="M0-55V-19"/>
+        <path class="fine" d="M-9-43H9M-9-33H9M11-21L17-18M11-54L17-51"/>
+        <use href="#oph-pivot" />
+      </g>
+      <g id="oph-tip">
+        <path class="edge" d="M0 -51L12-48L18-40L20-10L14 3H0Z"/>
+        <path class="metal" d="M-14-5L-12-41Q-12-52 0-53Q12-52 12-41L14-5Z"/>
+        <path class="fine" d="M-8-18V-39Q0-54 8-39V-18ZM-7-33H7M-7-28H7M-7-23H7"/>
+        <use href="#oph-pivot" />
+      </g>
+    </defs>
+
+    <!-- Construction geometry and angular scale -->
+    <g class="construction">
+      <circle cx="280" cy="275" r="213" stroke-dasharray="4 7" />
+      <path d="M39 275H521 M280 12V536" stroke-dasharray="18 5 2 5" />
+      <path d="M72 191A224 224 0 0 1 201 65M488 359A224 224 0 0 1 359 485"/>
+      {Array.from({ length: 13 }, (_, i) => (
+        <path transform={`rotate(${i * 4 - 68} 280 275)`} d={i % 3 === 0 ? 'M280 38V59 M280 491V512' : 'M280 45V51 M280 499V505'} />
+      ))}
+      <path d="M43 263V287M517 263V287M268 521H292" />
+    </g>
+    <g transform="rotate(11 280 275)" stroke-width="1.55">
+      <g class="part wrist">
+        <path class="edge" d="M215 424H345V451L329 465V496L314 504H230L218 492V460L210 450Z"/>
+        <path class="metal" d="M210 423H338V448L322 461V493L311 499H230L218 490V458L210 448Z"/>
+        <path d="M210 442H337L345 447M218 458H322L329 464M219 489H322L329 495" class="fine"/>
+        {[0,1,2,3,4].map(i => <rect x={229+i*18} y="464" width="10" height="19" rx="3" class="recess" />)}
+      </g>
+      <path d={palm} class="edge" transform="translate(7 5)"/>
+      <path d={palm} class="metal" />
+      <path class="fine" d="M202 266L266 241L364 274L352 362L322 422H231L191 384L180 351L198 322Z"/>
+      <path class="recess" d="M201 284L260 260L353 284L344 343L309 407H243L199 367Z"/>
+      {fingers.map(({x,y,angle,scale},i) => (
+        <g>
+          <path class="metal" d={`M${x-19} ${y}q19 -35 38 0l-6 38 -5 6h-16l-5-6Z`} />
+          <path class="cable" d={`M${x} ${y+16}Q${x} 337 ${249+i*20} 390V422`} />
+          <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${scale})`}>
+            <path class="guide" d="M0 20V-232" />
+            <g class="part proximal"><use href="#oph-link" /></g>
+            <g class="part middle"><use href="#oph-link" transform="translate(0 -75) scale(.94 .72)" /></g>
+            <g class="part tip"><use href="#oph-tip" transform="translate(0 -130) scale(.94)" /></g>
+          </g>
+        </g>
+      ))}
+      <path class="metal" d="M185 339L212 328L245 361L242 398L219 403L181 372Z"/>
+      <path class="cable" d="M193 357Q229 371 234 420"/>
+      <g transform="translate(188 355) rotate(-59)">
+        <path class="guide" d="M0 23V-199"/>
+        <g class="part proximal"><use href="#oph-link" transform="scale(1.18 .86)" /></g>
+        <g transform="translate(0 -65) rotate(12)">
+          <g class="part middle"><use href="#oph-link" transform="scale(1.1 .68)" /></g>
+          <g class="part tip"><use href="#oph-tip" transform="translate(0 -52) scale(1.08)" /></g>
+        </g>
+      </g>
+      <path class="metal" d="M220 395H324L318 421H225Z" />
+      {[0,1,2,3,4].map(i => (
+        <g transform={`translate(${232+i*18} 408)`}>
+          <rect x="-5" y="-9" width="10" height="18" rx="3" class="recess" />
+          <path class="accent" d="M0-6V6" />
+        </g>
+      ))}
+      <path d="M211 431H342" stroke-width="4" />
+      <path class="accent" d="M211 431H342" />
+    </g>
+    <g class="leaders">
+      <path d="M204 170L132 126H46 M300 332L430 363H516"/>
+      <circle cx="204" cy="170" r="3.5" />
+      <circle cx="300" cy="332" r="3.5" />
+      <text x="46" y="116">Joint</text>
+      <text x="516" y="353" text-anchor="end">Tendon</text>
+    </g>
+    <g class="axis" transform="translate(63 465)">
+      <path d="M0-34V0L32 9M0 0L-18 17" />
+      <text x="-4" y="-40">Z</text><text x="38" y="14">X</text><text x="-30" y="27">Y</text>
+    </g>
+  </svg>
+  <figcaption class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-xs font-medium lg:gap-x-6 lg:text-sm">
+    <span>Open Parametric Hand · Schematic</span>
+    <button type="button" aria-pressed="false" class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/35 bg-accent/5 px-4 py-2 text-accent hover:bg-accent/15 aria-pressed:bg-accent/20">
+      <Icon name="mdi:layers-triple-outline" class="size-4" /> Exploded view
+    </button>
+  </figcaption>
+</figure>
+
+<style>
+  .drawing {
+    --line: color-mix(in srgb, var(--color-accent) 63%, var(--color-maintext));
+    color: var(--color-maintext);
+  }
+  .drawing > svg {
+    width: 100%;
+    color: var(--line);
+    background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent);
+  }
+  .construction, .guide { stroke: var(--color-accent); opacity: .36; stroke-width: 1; }
+  .guide { stroke-dasharray: 4 6; }
+  .metal { fill: color-mix(in srgb, var(--color-accent) 9%, var(--color-background)); }
+  .edge { fill: color-mix(in srgb, var(--color-accent) 24%, var(--color-background)); }
+  .recess { fill: var(--color-background); stroke-width: 1; }
+  .fine { stroke-width: .9; opacity: .8; }
+  .accent, .cable { stroke: var(--color-accent); stroke-width: 2; }
+  .cable { stroke-width: 3; }
+  .axis, .leaders { stroke: var(--color-accent); stroke-width: 1.1; }
+  .leaders circle { fill: var(--color-accent); }
+  text { font: 13px ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; fill: var(--line); stroke: none; }
+  .part, .leaders { transition: transform .65s cubic-bezier(.22,.82,.26,1), opacity .25s; }
+  .drawing:has(button[aria-pressed=true]) {
+    .proximal { transform: translateY(-18px); }
+    .middle { transform: translateY(-35px); }
+    .tip { transform: translateY(-52px); }
+    .wrist { transform: translateY(32px); }
+    .leaders { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .part, .leaders { transition: none; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.drawing button');
+  toggle?.addEventListener('click', () => {
+    toggle.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true'));
+  });
+</script>

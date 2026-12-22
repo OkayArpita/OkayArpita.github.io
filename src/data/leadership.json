@@ -12,16 +12,17 @@
     ]
   },
   {
-    "organization": "e-Yantra Robotics Competition",
-    "role": "Student mentor · KIET",
+    "id": "mentoring",
+    "organization": "e-Yantra mentoring at KIET",
+    "role": "Student mentor",
     "date": "2025–26",
     "location": "Ghaziabad, India",
     "icon": "mdi:robot-outline",
-    "url": "/achievements/e-yantra#mentoring",
-    "linkLabel": "Mentoring sessions",
+    "url": "/achievements/e-yantra",
+    "linkLabel": "Competition editions",
     "highlights": [
-      "I organised a series of sessions for junior students and robotics enthusiasts at KIET. I shared lessons from competing twice and invited the two teams we mentored to share their experience.",
-      "One team placed second in the 2025–26 final. The other completed every competition task."
+      "I organised sessions for junior students and robotics enthusiasts at KIET. Drawing on two editions of eYRC, I showed how our teams moved from simulation to a working robot.",
+      "The two teams we mentored in 2025–26 shared their own experiences. One placed second in the final. The other completed every task."
     ]
   }
 ]

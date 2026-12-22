@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import HardwareRain from '../components/hardware-rain.astro';
 import { SITE_CONFIG } from '../config.ts';
 
 interface Props {
@@ -32,11 +33,7 @@ const defaultTheme = `${baseTheme}-dark`;
 
   </head>
   <body class="bg-container relative min-h-screen overflow-x-hidden antialiased">
-    <div 
-      id="matrix-container" 
-      class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"
-      style="mask-image: linear-gradient(to bottom, black 0%, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, black 80%, transparent 100%);"
-    ></div>
+    <HardwareRain />
 
     <main class="px-2 sm:px-12 md:px-14 lg:px-28 max-w-360 mx-auto relative z-0">
         <slot />
@@ -72,45 +69,6 @@ const defaultTheme = `${baseTheme}-dark`;
     </button>
 
     <script>
-      const container = document.getElementById('matrix-container');
-      const characters = "ARPITA";
-      // const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@&%";
-      const colors = ["#FF4500", "#32CD32", "#1E90FF", "#FFD700", "#8A2BE2", "#FF1493"];
-      
-      function createLetter() {
-        if (!container) return;
-
-        const span = document.createElement('span');
-        const char = characters[Math.floor(Math.random() * characters.length)];
-        // const color = colors[Math.floor(Math.random() * colors.length)];
-        const color = "var(--color-textrain)";
-        
-        const left = Math.random() * 100; 
-        const duration = 4 + Math.random() * 8;
-        // 4s to 10s
-        const size = 10 + Math.random() * 10;
-        // 10px to 20px
-        
-        span.innerText = char;
-        span.className = 'falling-letter';
-        span.style.left = `${left}vw`;
-        span.style.color = color;
-        span.style.fontSize = `${size}px`;
-        span.style.animationDuration = `${duration}s`;
-        // Add a slight glow effect
-        span.style.textShadow = `0 0 5px ${color}`;
-        
-        container.appendChild(span);
-        setTimeout(() => {
-          span.remove();
-        }, duration * 1000);
-      }
-
-      // Rain on all devices! Slightly slower on mobile for smooth performance.
-      const spawnRate = window.innerWidth > 768 ? 250 : 600; 
-      setInterval(createLetter, spawnRate);
-
-      
       // ** SCROLL TO TOP ** //
       const toTopBtn = document.getElementById('to-top');
       const progressCircle = document.getElementById('progress-circle');

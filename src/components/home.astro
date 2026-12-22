@@ -76,7 +76,7 @@ const profileImage = await resolveAssetImage(photoUrl);
       {name}
     </h1>
     <p class="mt-4 mb-3 font-heading font-semibold text-lg md:text-xl text-accent">Soft and assistive robotics · CREATE Lab, EPFL</p>
-    <p class="text-gray font-body text-lg leading-relaxed">{intro}</p>
+    <p class="mx-auto max-w-[58ch] text-balance font-body text-lg leading-relaxed">{intro}</p>
   </div>
 
   <div class="mt-8 mb-4 reveal-content" style="animation-delay: 400ms;">
@@ -84,25 +84,14 @@ const profileImage = await resolveAssetImage(photoUrl);
       href={resumeUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      class="group relative inline-flex items-center justify-center px-10 py-2 bg-white/5 border border-white/10 rounded-full text-maintext font-body transition-all duration-300
-
-             <!-- /* Mobile: Always active */ -->
-             border-accent/50 bg-accent/10 shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)]
-             
-             <!-- /* Desktop: Reset and hover */ -->
-             md:border-accent/50 md:bg-accent/10 md:shadow-none md:hover:border-accent/50 md:hover:bg-accent/10 md:hover:shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] 
-             hover:scale-105"
+      class="group relative inline-flex items-center justify-center rounded-full border border-accent/50 bg-accent/10 px-10 py-2 font-body text-maintext transition-transform duration-300 hover:scale-105"
     >
       <div class="flex flex-col items-center justify-center text-center">
         <span class="tracking-wide text-sm md:text-base font-medium transition-transform duration-300 md:translate-y-2 md:group-hover:translate-y-0">
           View CV
         </span>
         
-        <span class="text-[10px] text-subtext font-light whitespace-nowrap transition-all duration-300 
-                     /* Mobile: Always visible */
-                     opacity-100 translate-y-0 
-                     /* Desktop: Hidden until hover */
-                     md:opacity-0 md:translate-y-1 md:group-hover:opacity-100 md:group-hover:translate-y-0">
+        <span class="whitespace-nowrap text-[10px] font-light text-subtext transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
           Opens PDF in a new tab
         </span>
       </div>
@@ -157,6 +146,10 @@ const profileImage = await resolveAssetImage(photoUrl);
   .balloon-float {
     will-change: transform;
     animation: floating-balloon 8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .balloon-float { animation: none; }
   }
 
   @keyframes floating-balloon {

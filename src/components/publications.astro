@@ -95,9 +95,6 @@ const groups = publicationsData as PublicationGroup[];
 
                   <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm">
                     <span class="text-subtext">{pub.role}</span>
-                    <span class="inline-flex items-center gap-1 font-semibold text-accent group-hover:underline">
-                      Paper details <Icon name="mdi:arrow-right" class="size-4" />
-                    </span>
                     {pub.preprint && (
                       <PreprintLinks preprint={pub.preprint} title={pub.title} />
                     )}

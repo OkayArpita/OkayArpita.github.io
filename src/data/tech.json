@@ -34,6 +34,14 @@
         { "name": "3D Printing", "level": 3, "icon": "mdi:printer-3d" },
         { "name": "SolidWorks", "level": 2, "icon": "mdi:cube" }
       ]
+    },
+    {
+      "title": "Research video production",
+      "description": "I learned Photoshop and Premiere Pro to prepare the video for our IEEE RoboSoft 2027 submission.",
+      "skills": [
+        { "name": "Adobe Photoshop", "icon": "skill-icons:photoshop" },
+        { "name": "Adobe Premiere Pro", "icon": "skill-icons:premiere" }
+      ]
     }
   ]
 }

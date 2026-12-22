@@ -1,4 +1,5 @@
 ---
+import HandDrawing from '../../components/hand-drawing.astro';
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -63,14 +64,19 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       <p class="leading-relaxed text-subtext md:text-lg">
         A cup and a bag handle call for different finger positions. The design challenge was to let the fingers conform to each object without putting a separate motor at every joint.
       </p>
-      <div class="grid gap-5 md:grid-cols-2">
-        <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
-          <h3 class="font-heading text-xl font-bold">Compliant fingers and tendons</h3>
-          <p class="leading-relaxed text-subtext">I used OpenSCAD and Autodesk Fusion to adjust the joints, route the tendons and fit the motors inside the hand. I printed and assembled successive prototypes using nylon and multi-material printing. As a tendon pulls, the compliant joints let the finger bend around the object.</p>
+      <div class="grid items-center gap-6 lg:grid-cols-2">
+        <div class="mx-auto w-full max-w-md">
+          <HandDrawing />
         </div>
-        <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
-          <h3 class="font-heading text-xl font-bold">Voice recognition and actuation</h3>
-          <p class="leading-relaxed text-subtext">I connected an offline voice-recognition module to the microcontroller and integrated the driver electronics for five micro-gearmotors. The controller translates a recognised command into a grasp and uses feedback to control the motors as they pull the tendons.</p>
+        <div class="space-y-5">
+          <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
+            <h3 class="font-heading text-xl font-bold">Compliant fingers and tendons</h3>
+            <p class="leading-relaxed text-subtext">I used OpenSCAD and Autodesk Fusion to adjust the joints, route the tendons and fit the motors inside the hand. I printed and assembled successive prototypes using nylon and multi-material printing. As a tendon pulls, the compliant joints let the finger bend around the object.</p>
+          </div>
+          <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
+            <h3 class="font-heading text-xl font-bold">Voice recognition and actuation</h3>
+            <p class="leading-relaxed text-subtext">I connected an offline voice-recognition module to the microcontroller and integrated the driver electronics for five micro-gearmotors. The controller translates a recognised command into a grasp and uses feedback to control the motors as they pull the tendons.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -81,6 +87,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       </h2>
       <p class="leading-relaxed text-subtext md:text-lg">
         I tested how the fingers adapted to everyday objects, measured the force transmitted through the tendons and recorded how quickly the hand responded to spoken commands.
+        I also learned Adobe Photoshop and Premiere Pro to prepare our submission video.
       </p>
       <p class="border-l-4 border-accent pl-5 leading-relaxed">
         Anupam Chatterjee and I share first authorship of the
