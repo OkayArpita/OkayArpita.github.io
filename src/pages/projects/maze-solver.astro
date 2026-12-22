@@ -38,7 +38,7 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
-      <ProjectMediaLinks />
+      <ProjectMediaLinks cad />
     </div>
   </section>
 
@@ -285,7 +285,15 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       </div>
     </div>
 
-    <MediaGallery id="media" title="Logic, electronics &amp; chassis">
+    <MediaGallery id="cad" title="CAD design · Mobile manipulator" description="The chassis has to turn inside the maze while leaving room for the arm to reach beyond the front wheels.">
+      <MediaCard
+        src="/Projects/MazeSolverBot/cad-design.png"
+        title="Robot chassis"
+        caption="The assembly view shows the arm reaching into a bin, with the drive wheels beneath the electronics platform."
+      />
+    </MediaGallery>
+
+    <MediaGallery id="media" title="Logic &amp; electronics">
       <MediaCard
         src="/Projects/MazeSolverBot/quartus-simulation.jpg"
         title="Logic simulation"
@@ -295,11 +303,6 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
         src="/Projects/MazeSolverBot/custom-pcb.jpg"
         title="Interface board"
         caption="The custom PCB connects the DE0-Nano board to the sensors, motors and power supply."
-      />
-      <MediaCard
-        src="/Projects/MazeSolverBot/cad-design.png"
-        title="Robot chassis"
-        caption="The CAD model positions the ranging sensors and the arm that carries the moisture probe."
       />
     </MediaGallery>
 

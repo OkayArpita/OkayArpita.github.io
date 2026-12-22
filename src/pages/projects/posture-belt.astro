@@ -1,4 +1,5 @@
 ---
+import BeltDrawing from '../../components/belt-drawing.astro';
 import MediaCard from '../../components/media-card.astro';
 import ProjectMediaLinks from '../../components/project-media-links.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -37,7 +38,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
-      <ProjectMediaLinks />
+      <ProjectMediaLinks cad />
     </div>
   </section>
 
@@ -125,7 +126,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
           <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
             <p><strong>Objective:</strong> To evolve the hackathon proof-of-concept into a robust, ergonomically sound, and field-ready wearable product.</p>
             <p><strong>Implementation:</strong> Post-hackathon efforts focused on miniaturizing the embedded electronics, introducing a custom high-capacity Li-Po power architecture for completely wireless operation, and significantly improving the mechanical design. The structural shell was redesigned utilizing flexible TPU and rigid casings to comfortably conform to various body types.</p>
-            <p><strong>Outcome:</strong> The result is a sleek, patented wearable device that is ready for real-world application, accurately providing both preventive alerts and localized therapeutic massage without hindering natural movement.</p>
+            <p><strong>Outcome:</strong> Our first prototype won the Best Innovation Award at MEDHA 2024. The revised belt reached the MEDIC final at IIT Bombay and is the subject of published Indian patent application 202511041609.</p>
           </div>
         </div>
 
@@ -263,6 +264,14 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         </table>
       </div>
     </div>
+
+    <section id="cad" class="scroll-mt-28 space-y-4">
+      <h2 class="flex items-center gap-3 font-heading text-2xl font-bold md:text-3xl">
+        <span class="text-accent">/</span> CAD design · Wearable layout
+      </h2>
+      <p class="max-w-prose leading-relaxed text-subtext">The shoulder straps and waist belt hold the back panel in place. The panel carries two independent groups of vibration motors, one at the upper back and one at the lumbar region.</p>
+      <BeltDrawing />
+    </section>
 
     <MediaGallery id="media" title="Prototype &amp; feedback system">
       <MediaCard

@@ -2,7 +2,7 @@
   {
     "title": "Open Parametric Hand",
     "category": "Assistive Robotics / Prosthetics",
-    "description": "We built and tested a voice-controlled prosthetic hand as a fully remote team. Our IEEE RoboSoft 2027 submission is under review.",
+    "description": "I built a voice-controlled hand with EPFL’s CREATE Lab and share first authorship of our IEEE RoboSoft 2027 paper, now under review.",
     "images": [
       "oph.jpg"
     ],
@@ -17,7 +17,7 @@
   {
     "title": "Balancing Builder Bot",
     "category": "Robotics / Control",
-    "description": "Made a two-wheeled self-balancing robot for the e-Yantra competition where we placed 4th internationally. Handled the embedded firmware and LQR control logic after running simulations.",
+    "description": "Fourth worldwide among 1,008 teams at IIT Bombay’s e-Yantra competition. I implemented the control logic that kept our two-wheeled robot upright as it lifted blocks.",
     "images": [
       "balancing-bot.png"
     ],
@@ -77,7 +77,7 @@
   {
     "title": "Posture Pro Belt",
     "category": "Wearable Tech",
-    "description": "Led the R&D for a portable posture correction belt prototype for MEDHA 2024. Focused completely on the hardware-software integration.",
+    "description": "Our wearable won Best Innovation at MEDHA 2024 and reached the MEDIC final at IIT Bombay. I led the hardware and software integration for both prototypes.",
     "images": [
       "posture-belt.jpg"
     ],

@@ -37,7 +37,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
-      <ProjectMediaLinks />
+      <ProjectMediaLinks cad />
     </div>
   </section>
 
@@ -268,7 +268,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
 
     </div>
 
-    <MediaGallery id="media" title="Chassis &amp; assembly">
+    <MediaGallery id="cad" title="CAD design · Chassis &amp; assembly" description="The front sensor bar sits well ahead of the drive wheels. The top and angled views show how the narrow chassis connects the two while keeping the battery close to the axle.">
       <MediaCard
         src="/Projects/FastestLineFollowerRobot/cad-render-1.jpg"
         title="Chassis design"
@@ -281,7 +281,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       />
     </MediaGallery>
 
-    <MediaGallery title="Practice, competition &amp; track run">
+    <MediaGallery id="media" title="Practice, competition &amp; track run">
       <MediaCard
         src="/Projects/FastestLineFollowerRobot/home-made-practice-arena.jpg"
         title="Practice course"

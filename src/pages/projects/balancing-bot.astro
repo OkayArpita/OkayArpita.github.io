@@ -38,7 +38,7 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
-      <ProjectMediaLinks />
+      <ProjectMediaLinks cad />
     </div>
   </section>
 
@@ -255,6 +255,14 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       </div>
     </div>
 
+    <MediaGallery id="cad" title="CAD design · Geared gripper" description="The gripper has to reach a block beside the chassis without tipping the robot. Its moving mass changes the balance controller’s job as the arm extends.">
+      <MediaCard
+        src="/Projects/BalancingBuilderBot/Manipulator.png"
+        title="Arm and gripper"
+        caption="The two gears mesh so the jaws turn in opposite directions and close together around a block."
+      />
+    </MediaGallery>
+
     <MediaGallery id="media" title="Modelling &amp; control">
       <MediaCard
         src="/Projects/BalancingBuilderBot/InvertedPendulum.png"
@@ -289,19 +297,14 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
         title="Rear assembly"
         caption="The rear view shows the control electronics and wiring on the upright chassis."
       />
-      <MediaCard
-        src="/Projects/BalancingBuilderBot/Manipulator.png"
-        title="Arm and gripper"
-        caption="The printed arm reaches beside the chassis. Lifting a block shifts the load away from the centreline."
-      />
+    </MediaGallery>
+
+    <MediaGallery title="Control interface &amp; hardware run">
       <MediaCard
         src="/Projects/BalancingBuilderBot/ControllerApp.png"
         title="Android controller"
         caption="The interface sends drive and gripper commands over Bluetooth while balance control runs on the robot."
       />
-    </MediaGallery>
-
-    <MediaGallery title="Hardware demonstration">
       <MediaCard
         src="/Projects/BalancingBuilderBot/HardwareDemo.mp4"
         title="Hardware run"

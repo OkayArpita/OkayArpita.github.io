@@ -1,8 +1,15 @@
 ---
 import { Icon } from 'astro-icon/components';
+interface Props { cad?: boolean }
+const { cad = false } = Astro.props;
 ---
 
 <div role="group" aria-label="Project sections" class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold text-accent">
+  {cad && (
+    <a class="inline-flex items-center gap-2 hover:underline" href="#cad">
+      <Icon name="mdi:cube-outline" class="size-5" /> CAD design
+    </a>
+  )}
   <a class="inline-flex items-center gap-2 hover:underline" href="#media">
     <Icon name="mdi:play-circle-outline" class="size-5" /> Photos &amp; videos
   </a>

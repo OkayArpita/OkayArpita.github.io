@@ -4,7 +4,7 @@
     "role": "Research Collaborator",
     "period": "Mar 2026 – Present",
     "type": "Research internship and ongoing collaboration",
-    "description": "I built a voice-controlled prosthetic hand during my internship from 23 March to 23 July 2026. We completed the experiments and submitted our paper to IEEE RoboSoft 2027. I share first authorship.",
+    "description": "My EPFL internship grew into a research collaboration with CREATE Lab. I built a voice-controlled prosthetic hand, tested it under a 9 kg load and share first authorship of our IEEE RoboSoft 2027 submission.",
     "skills": ["Soft robotics", "Tendon actuation", "Grasp testing", "Voice control"],
     "logo": "EPFL.svg",
     "link": "/career/epfl"
@@ -14,7 +14,7 @@
     "role": "Research Intern",
     "period": "Sep 2025 - Nov 2025",
     "type": "Onsite Internship",
-    "description": "I worked across the ACT Lab and HTIC on a multichannel infusion system for ex vivo heart perfusion. I designed the system with Bluetooth control, PCB routing, electromechanical integration, and micro metal-gear motors with encoder-based calibration.",
+    "description": "At IIT Madras, I built two independently controlled syringe drives for Beat Back, a platform for preserving hearts outside the body. I took the system from CAD and PCB layout to bench testing across ACT Lab and HTIC.",
     "skills": ["Embedded C", "PCB Design (KiCAD)", "Electromechanical Integration", "IoT Telemetry"],
     "logo": "IIT_Madras.svg",
     "link": "/career/htic"
@@ -24,7 +24,7 @@
     "role": "Research Intern",
     "period": "May 2025 - Jul 2025",
     "type": "Onsite Internship",
-    "description": "Designed the actuation-control subsystem for an automated blood smear device for sickle-cell screening, achieving 100 mm/s linear motion. Conducted engineering analysis on the Helios 500 intraoral scanner to propose optical and board-level circuitry improvements.",
+    "description": "At IIT Bombay’s BETIC, I completed a working automated blood smear prototype four months ahead of schedule. I also investigated optical tracking errors in the Helios 500 dental scanner.",
     "skills": ["Embedded Hardware", "Motor Control", "C/C++", "Bench-level Testing"],
     "logo": "IIT_Bombay.svg",
     "link": "/career/betic"

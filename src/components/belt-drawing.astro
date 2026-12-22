@@ -1,0 +1,26 @@
+<figure class="mx-auto max-w-3xl rounded-2xl border border-accent/20 bg-accent/5 p-4">
+  <svg viewBox="0 0 560 320" role="img" aria-label="Rear view of the belt with shoulder straps, two vibration zones and waist support"
+    fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" class="w-full text-accent">
+    <path d="M280 6V312M20 237H540" stroke-dasharray="8 4 2 4" opacity=".4"/>
+    <g id="belt-half">
+      <path d="M280 24H229L207 73L221 181L212 201V289H280" fill="currentColor" fill-opacity=".08"/>
+      <path d="M229 24Q104 14 146 101L218 171L221 145L167 87Q139 40 219 46Z"/>
+      <path d="M214 192L47 179Q31 180 31 195V258Q31 270 49 270L212 282ZM44 193L201 204V269L44 257Z"/>
+      <path d="M69 196V258M193 202L191 268M233 34H280M223 277H280" stroke-dasharray="4 4"/>
+    </g>
+    <use href="#belt-half" transform="translate(560 0) scale(-1 1)" />
+    {[90, 220].map(y => (
+      <g transform={`translate(280 ${y})`}>
+        <rect x="-46" y="-28" width="92" height="56" rx="12" fill="currentColor" fill-opacity=".12"/>
+        <path d="M-36 0H36M0-21V21" stroke-dasharray="3 3"/>
+        {[-21,21].map(x => <circle cx={x} r="13" />)}
+      </g>
+    ))}
+    <path d="M326 90H510M326 220L398 149H510"/>
+    <g stroke="none" fill="currentColor" class="text-maintext" font-size="16">
+      <text x="441" y="81">Upper back</text>
+      <text x="441" y="140">Lower back</text>
+    </g>
+  </svg>
+  <figcaption class="text-center text-sm text-subtext">Rear layout based on the prototype photos. Motor positions are illustrative and not to scale.</figcaption>
+</figure>

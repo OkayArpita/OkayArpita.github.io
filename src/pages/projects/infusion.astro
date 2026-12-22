@@ -37,7 +37,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
         {title}
       </h1>
-      <ProjectMediaLinks />
+      <ProjectMediaLinks cad />
     </div>
   </section>
 
@@ -222,12 +222,15 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       </div>
     </div>
 
-    <MediaGallery id="media" title="Drive design &amp; electronics">
+    <MediaGallery id="cad" title="CAD design · Syringe drive" description="Each channel uses the same mechanical module. The guide rails keep the carriage aligned as it travels along the syringe axis.">
       <MediaCard
         src="/Projects/MultichannelInfusionSystem/CadRender - 1.jpg"
         title="Syringe drive"
-        caption="The CAD model shows the alignment of the motor, lead screw and plunger inside one module."
+        caption="The cutaway shows the syringe cradle, plunger carriage and drive screw in a single module."
       />
+    </MediaGallery>
+
+    <MediaGallery id="media" title="Controller electronics">
       <MediaCard
         src="/Projects/MultichannelInfusionSystem/Wiring Diagram.jpg"
         title="Control circuit"
