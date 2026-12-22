@@ -9,10 +9,10 @@ import localData from '../data/home.json';
       
       <div class="contact-header opacity-0 mb-16">
         <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
-            <span class="text-accent">/</span> Contact Me
+            <span class="text-accent">/</span> Contact
           </h2>
         <p class="text-subtext font-body text-sm max-w-md">
-          I’m interested in research collaborations on compliant mechanisms, sensing and wearable robotics.
+          I welcome research enquiries on compliant mechanisms, haptics and wearable robotics.
         </p>
       </div>
 
@@ -30,8 +30,8 @@ import localData from '../data/home.json';
               class="w-10 h-10 text-accent mb-4 mx-auto group-hover:scale-110 transition-transform" 
             />
             <h3 class="text-maintext font-bold mb-1">{social.name}</h3>
-            <p class="text-subtext text-xs truncate px-2">
-              {social.url.replace('https://', '').replace('mailto:', '').replace('wa.me/', '+')}
+            <p class="text-subtext text-xs [overflow-wrap:anywhere]">
+              {social.label ?? social.url.replace('mailto:', '')}
             </p>
           </a>
         ))}

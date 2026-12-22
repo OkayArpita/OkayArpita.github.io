@@ -1,6 +1,6 @@
 [
   {
-    "category": "Accepted & Presented Conference Papers",
+    "category": "Accepted and presented",
     "icon": "mdi:file-document-check-outline",
     "items": [
       {
@@ -11,11 +11,11 @@
         "conference": "INSPECT 2026",
         "conferenceUrl": "https://www.iitp.ac.in/~inspect-main/",
         "location": "IIT Patna, India",
-        "context": "IIT Patna hosted the third edition of INSPECT, a conference on signal processing and communications. The organisers report that the previous edition selected 211 of 1,050 submissions, with proceedings published in IEEE Xplore.",
-        "question": "How can a two-wheeled robot follow a track when the lighting changes?",
-        "approach": "A balancing robot has to steer and stay upright at the same time. An infrared sensor can misread the track when sunlight falls across it, so we built a second way to sense the path. Five Hall-effect sensors measure the field from a magnetic strip beneath the robot.",
-        "experiment": "We ran two control loops on a dual-core ESP32. The inner loop uses inertial measurements to keep the robot upright. The outer loop steers from the magnetic readings. We fitted the same robot with an optical sensor and aimed a spotlight at one part of the track to compare the two methods.",
-        "result": "Under the spotlight, at more than 10,000 lux, the robot lost the path when using optical guidance. With magnetic guidance it followed the track through the same bright patch.",
+        "context": "IIT Patna hosted the third edition. The organisers report 211 acceptances from 1,050 submissions in 2025, the previous edition. IEEE Xplore published those proceedings.",
+        "question": "Can a balancing robot follow a track in direct glare?",
+        "approach": "Glare can saturate infrared line sensors. We compared optical tracking with a magnetic strip sensed by five Hall-effect sensors on the same robot.",
+        "experiment": "On a dual-core ESP32, one loop stabilised the robot using inertial data. A second loop controlled steering. We illuminated one section of the track with a spotlight.",
+        "result": "Above 10,000 lux, the robot lost the optical line. It followed the magnetic track through the same section.",
         "logo": "INSPECT26.svg",
         "authors": [
           { "text": "A. Kumari", "bold": true },
@@ -38,11 +38,11 @@
         "conference": "CINS 2026",
         "conferenceUrl": "https://www.cins2026.com/",
         "location": "BITS Pilani, Dubai Campus, UAE",
-        "context": "CINS is the flagship conference of the Computer Science Department at BITS Pilani’s Dubai campus. Its fourth edition brought together researchers and practitioners working on computational intelligence and networked systems. Our paper explores how a robot can divide control between an external camera and its onboard electronics.",
-        "question": "How does a robot balance on two wheels while lifting a load on one side?",
-        "approach": "A two-wheeled robot makes small corrections to stay upright. Those movements accumulate as errors in its estimate of where it is. A side-mounted arm adds a second problem by shifting the load off centre as it lifts an object.",
-        "experiment": "We split the work by how quickly each decision needs to happen. An overhead camera tracks ArUco markers to guide the robot between waypoints. On the robot, a linear quadratic regulator (LQR) uses inertial sensors and wheel encoders to correct disturbances between camera updates.",
-        "result": "Across five navigation trials, the robot’s mean position error was 3.1 cm. Carrying 20 g, it recovered its balance in an average of 1.38 seconds after crossing a 5 mm bump. The heavier load exposed a limit. With 35 g on the side arm, the robot tipped over in three of ten trials.",
+        "context": "The Computer Science Department at BITS Pilani Dubai hosted the fourth edition of its flagship conference on computational intelligence and networked systems.",
+        "question": "How does a two-wheeled robot balance an off-centre load?",
+        "approach": "A side-mounted arm shifts the load off centre. Meanwhile, the wheel movements needed for balance introduce drift in the robot’s position estimate.",
+        "experiment": "An overhead camera used ArUco markers to guide the robot between waypoints. On board, a 1 kHz linear quadratic regulator used inertial and encoder data to correct disturbances between camera updates.",
+        "result": "Mean position error was 3.1 cm over five trials. With a 20 g load, the robot recovered from a 5 mm bump in 1.38 s on average. With 35 g, it tipped in three of ten trials.",
         "project": { "name": "Balancing Builder Bot", "url": "/projects/balancing-bot" },
         "logo": "CINS26.svg",
         "authors": [
@@ -61,22 +61,22 @@
     ]
   },
   {
-    "category": "Manuscripts Under Review",
+    "category": "Under review",
     "icon": "mdi:file-clock-outline",
     "items": [
       {
         "slug": "accessible-prosthetics",
         "shortTitle": "Accessible Prosthetics",
-        "role": "Equal co-first author",
+        "role": "Co-first author",
         "status": "Under review",
         "conference": "RoboSoft 2027",
         "conferenceUrl": "https://www.ieee-ras.org/event/2027-ieee-10th-international-conference-on-soft-robotics-robosoft-72393/",
         "location": "Brisbane, Australia · 5–9 April 2027",
-        "context": "The IEEE Robotics and Automation Society organises RoboSoft, an international conference dedicated to soft robotics. Its tenth edition covers compliant mechanisms, sensing, fabrication and control. Our submission connects two areas of the programme by exploring how a wearable hand can grasp objects.",
-        "question": "Can a spoken command guide a prosthetic hand around objects of different shapes?",
-        "approach": "Our team at EPFL’s CREATE Lab adapted the Open Parametric Hand for motorised grasping. Tendons pull the fingers closed, and compliant joints let them bend around the object. An offline voice interface lets the user select a grasp without a network connection.",
-        "experiment": "I co-designed the finger joints and tendon paths, built the motor and driver assembly, and integrated voice recognition. I then designed and ran benchtop trials with everyday objects to study grasp patterns, force transmission through the tendons and the hand’s response to spoken commands.",
-        "contribution": "Anupam Chatterjee and I share first authorship. I contributed the hardware design, experimental protocols and manuscript writing. We submitted the paper to IEEE RoboSoft 2027.",
+        "context": "The IEEE Robotics and Automation Society organises this specialist conference. Its tenth edition covers soft mechanisms, sensing, control and wearable robots.",
+        "question": "Can a prosthetic hand adapt its grasp to the object?",
+        "approach": "We adapted the Open Parametric Hand at EPFL. A spoken command selects a grasp. Tendons close the fingers, and compliant joints let them conform to the object.",
+        "experiment": "I co-designed the joints and tendon paths, built the motor drivers and integrated offline voice recognition. My bench tests cover grasp patterns, tendon force transmission and response time.",
+        "contribution": "Anupam Chatterjee and I share first authorship. I designed the experimental protocols and co-wrote the manuscript.",
         "project": { "name": "Open Parametric Hand", "url": "/projects/oph" },
         "logo": "RoboSoft27.svg",
         "authors": [
@@ -87,7 +87,7 @@
         "year": "2027",
         "title": "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control.",
         "venue": "Submitted to: 2027 IEEE International Conference on Soft Robotics (RoboSoft).",
-        "note": "*Anupam Chatterjee and Arpita Kumari contributed equally as co-first authors."
+        "note": "*Equal contribution."
       }
     ]
   }

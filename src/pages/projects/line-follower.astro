@@ -16,8 +16,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
     </a>
   </div>
   <Nav />
-  
-  
+
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
@@ -43,7 +42,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Competition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -57,72 +56,49 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
             All India Council for Robotics & Automation (AICRA), India
           </p>
           <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Developer / Competitor
+            Competitor
           </p>
           <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Aug 2025 to Sep 2025 (2 Months)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Fastest Line Follower Robot<br/>
-            <span class="font-semibold text-maintext">Guides:</span> AICRA Organizers
+            Aug 2025 – Sep 2025
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> Tracking at speed
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Developed an autonomous line follower for the Technoxian World Robotics Championship to navigate complex tracks at competitive speeds. The robot utilizes an STM32F103C8T6 embedded platform, infrared sensing, and encoder-based differential drive control.
-        </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The electronic system was assembled on a lightweight double-sided prototyping PCB (dot board) instead of using 3D-printed structural components to reduce overall weight and improve the power-to-weight ratio.
-        </p>
-      </div>
-    </div>
-
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          High-speed line following is a real-time embedded systems problem. Robots must execute sensing, computation, and actuation within milliseconds while maintaining stability on narrow tracks and sharp turns.
-        </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          This project involves embedded firmware development, sensor signal processing, closed-loop motion control, and lightweight hardware design. It highlights engineering trade-offs between mechanical design, power delivery, sensing accuracy, and system latency.
-        </p>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 text-base md:text-lg leading-relaxed">
+        <p>I built a differential-drive robot for TechnoXian. The controller estimates the line position from infrared measurements and corrects the wheel speeds on each pass.</p>
       </div>
     </div>
 
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
         
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Real-Time Motion Control</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Steering</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Designed a deterministic embedded control architecture on the STM32 platform. Implemented a PID-based trajectory tracking controller that estimates lateral position error and generates real-time steering corrections.
+            The PID controller uses the lateral distance between the line and the centre of the sensor array to set the steering correction.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">High-Density Reflectance Sensing</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Reflectance sensing</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Integrated a Pololu QTRX-16MD infrared reflectance sensor array to detect line position. Developed sensor calibration routines for reliable measurement under varying lighting conditions.
+            I calibrated the 16 channels of a Pololu QTRX-16MD against the track surface.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Embedded Hardware Architecture</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Circuit layout</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Assembled the electronic system on a prototyping PCB to minimize mass. Implemented power distribution using an MP1584 buck converter and TB6612FNG motor drivers for stable current delivery.
+            I assembled the sensor multiplexer, motor drivers and power supply on a lightweight prototyping board.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -131,7 +107,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">CAD Render</p>
-                <p class="text-gray text-xs mt-1">Mechanical design of the differential drive system.</p>
+                <p class="text-gray text-xs mt-1">Chassis</p>
               </div>
             </div>
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -140,30 +116,30 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">CAD Assembly</p>
-                <p class="text-gray text-xs mt-1">Full electromechanical assembly overview.</p>
+                <p class="text-gray text-xs mt-1">Drive and sensors</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Precision Locomotion System</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Wheel speed</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Developed a differential-drive platform using encoder-equipped micro metal gear motors. Encoder feedback enabled accurate wheel-speed synchronization and trajectory stability.
+            Magnetic encoders provide feedback for each geared motor.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Embedded Firmware Development</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Firmware</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Wrote modular firmware in C using STM32CubeIDE, implementing peripheral drivers, PWM-based motor control, sensor acquisition routines, and closed-loop control algorithms.
+            I wrote the sensor acquisition, PWM and control routines in C using STM32CubeIDE.
           </p>
         </div>
 
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">System Integration</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Track tests</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Iteratively tuned PID parameters, sensor calibration, and power distribution to minimize processing latency and improve dynamic response.
+            I tuned the controller on a practice track before the final.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -172,7 +148,6 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">At Technoxian</p>
-                <p class="text-gray text-xs mt-1">Robot deployed at the World Robotics Championship.</p>
               </div>
             </div>
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -184,7 +159,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">The Run</p>
-                <p class="text-gray text-xs mt-1">High-speed trajectory tracking demonstration.</p>
+                <p class="text-gray text-xs mt-1">Line tracking</p>
               </div>
             </div>
           </div>
@@ -193,14 +168,14 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       </div>
     </div>
     
-    <!-- Engineering Context & Challenges -->
+    <!-- Limits of calibration -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering Context & Challenges
+        <span class="text-accent">/</span> Limits of calibration
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          The robot was unable to perform as expected during the championship finals due to differences between the practice environment and the official competition arena. The official arena exhibited slight differences in track width, corner geometry, and surface characteristics. Since the sensor calibration and PID controller gains had been optimized specifically for the practice track, these dimensional variations led to unstable steering corrections at competition speeds.
+          The competition track differed in width and corner geometry. The gains I had tuned at home did not transfer reliably.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -209,21 +184,12 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">Practice Arena</p>
-              <p class="text-gray text-xs mt-1">Home-made track used for PID tuning.</p>
+              <p class="text-gray text-xs mt-1">PID tuning</p>
             </div>
           </div>
         </div>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-4 font-bold text-maintext">
-          Key Engineering Principles Highlighted:
-        </p>
-        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
-          <li>Validate autonomous systems on environments that closely replicate deployment conditions.</li>
-          <li>Implement adaptive sensor calibration and robust line-position estimation to accommodate geometric variations.</li>
-          <li>Design control algorithms that generalize across manufacturing tolerances rather than relying solely on environment-specific parameter tuning.</li>
-          <li>Incorporate systematic validation procedures before deployment in real-world environments.</li>
-        </ul>
         <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-4">
-          This experience reinforced that the performance of autonomous robotic systems depends heavily on the robustness of calibration, environmental adaptability, and system validation.
+          I would test across several line widths and bend radii before fixing the gains.
         </p>
       </div>
     </div>
@@ -232,7 +198,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
     <div class="space-y-8">
       <div class="space-y-4">
         <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-          <span class="text-accent">/</span> Tech Stack
+          <span class="text-accent">/</span> Tools and methods
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
@@ -268,7 +234,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
 
       <div class="space-y-4">
         <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-          <span class="text-accent">/</span> Hardware Stack
+          <span class="text-accent">/</span> Hardware
         </h2>
         <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
           <table class="w-full text-left text-sm md:text-base font-body border-collapse">
@@ -281,35 +247,35 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
             <tbody class="text-gray divide-y divide-accent/10">
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">STM32F103C8T6 (Blue Pill)</td>
-                <td class="py-3 px-4 leading-relaxed">Main real-time embedded controller</td>
+                <td class="py-3 px-4 leading-relaxed">PID control</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">Pololu QTRX-16MD</td>
-                <td class="py-3 px-4 leading-relaxed">16-channel infrared reflectance sensor array for line detection</td>
+                <td class="py-3 px-4 leading-relaxed">16-channel reflectance sensing</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">CD74HC4067</td>
-                <td class="py-3 px-4 leading-relaxed">16-channel analog multiplexer for sensor signal routing</td>
+                <td class="py-3 px-4 leading-relaxed">Sensor multiplexing</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">TB6612FNG ×2</td>
-                <td class="py-3 px-4 leading-relaxed">Independent H-bridge motor drivers for stable current delivery</td>
+                <td class="py-3 px-4 leading-relaxed">Independent motor drive</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">Micro Metal Gear Motors</td>
-                <td class="py-3 px-4 leading-relaxed">Differential-drive locomotion with magnetic encoder feedback</td>
+                <td class="py-3 px-4 leading-relaxed">Wheel drive and speed feedback</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">MP1584 Buck Converter</td>
-                <td class="py-3 px-4 leading-relaxed">High-efficiency DC-DC voltage regulation</td>
+                <td class="py-3 px-4 leading-relaxed">Supply regulation</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">11.1 V 360 mAh 30C 3S Li-Po</td>
-                <td class="py-3 px-4 leading-relaxed">High-current power source for motors and control electronics</td>
+                <td class="py-3 px-4 leading-relaxed">Battery supply</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">Double-Sided Dot Board</td>
-                <td class="py-3 px-4 leading-relaxed">Lightweight custom electronics integration platform</td>
+                <td class="py-3 px-4 leading-relaxed">Circuit assembly</td>
               </tr>
             </tbody>
           </table>
@@ -321,7 +287,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
     <!-- Certificates & Recognition -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
+        <span class="text-accent">/</span> Documentation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -331,7 +297,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">Participation Certificate</p>
-              <p class="text-gray text-xs mt-1">Technoxian World Robotics Championship.</p>
+              <p class="text-gray text-xs mt-1">TechnoXian 2025</p>
             </div>
           </div>
         </div>
@@ -364,5 +330,4 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
     100% { transform: translate(0, 0) rotate(0deg); }
   }
 </style>
-
 

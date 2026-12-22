@@ -42,7 +42,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
     <!-- Demonstrated At -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Demonstrated At
+        <span class="text-accent">/</span> Research setting
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
         <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
@@ -56,65 +56,37 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
             IIT Bombay, India
           </p>
           <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Electronics Engineering Intern (Onsite - Full-Time)
+            Research intern
           </p>
           <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> May 2025 to Jul 2025 (2 Months)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Helios 500 Intraoral Scanner Evaluation<br/>
-            <span class="font-semibold text-maintext">Guides:</span> Prof. Parag Bhargava and Dr. Bhanupratap Gaur
+            May 2025 – Jul 2025<br/>
+            <span class="font-semibold text-maintext">Supervisors</span> · Prof. Parag Bhargava and Dr. Bhanupratap Gaur
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Summary
+        <span class="text-accent">/</span> When tracking breaks
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          This project involved a comprehensive technical evaluation of the Helios 500 commercial dental intraoral scanner to establish baseline specifications for the research and development of an indigenous intraoral scanning system at BETIC, IIT Bombay.
-        </p>
-      </div>
-    </div>
-
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Why this Project is Important
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Digital intraoral scanning replaces physical dental impressions to enable faster, more accurate CAD/CAM workflows for dental restorations, orthodontic planning, and implantology. Technical benchmarking of commercial systems provides necessary baseline performance criteria for indigenous medical device design.
-        </p>
-      </div>
-    </div>
-
-    <!-- Engineering Context & Challenges -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering Context & Challenges
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-          Prior to obtaining the predicate device, the research team worked on developing a custom camera and structured light projection setup for image stitching and 3D reconstruction. The Helios 500 was acquired as a reference standard to identify hardware limitations and clarify system requirements.
-        </p>
+      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4 text-base md:text-lg leading-relaxed">
+        <p>I evaluated the Helios 500 as a reference for a dental scanning system at BETIC. I examined how scan interruptions affected the alignment of successive surfaces.</p>
       </div>
     </div>
 
     <!-- Project Details -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project Details
+        <span class="text-accent">/</span> Implementation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-12">
         
         <!-- Module 1 -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">1. Device Familiarisation &amp; Workflow Analysis</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Acquisition</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Evaluated the complete operational sequence of the Helios 500, including system initialization, optical calibration, real-time geometric mesh visualization, scanning workflow, and export options.
+            I followed the acquisition sequence from initialisation through surface reconstruction.
           </p>
           <div class="flex justify-center mt-4 w-full">
             <video controls autoplay loop muted playsinline class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/50">
@@ -128,9 +100,9 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
         <!-- Module 2 -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">2. Comparative Dental Scanning &amp; 3D Reconstruction</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Dental casts</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Tested the scanning system across different dental cast models to evaluate acquisition continuity, surface completeness, and geometric accuracy. Conducted a dual-cast simultaneous scan to evaluate the registration pipeline's capability to maintain separation and detail.
+            I scanned several casts, then placed two in the same field to test registration across separate surfaces.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -139,7 +111,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">Lower Teeth Full Scan</p>
-                <p class="text-gray text-xs mt-1">Reconstructed 3D geometry of lower dental cast model.</p>
+                <p class="text-gray text-xs mt-1">Lower dental arch</p>
               </div>
             </div>
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -147,8 +119,8 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
                 <img src="/Projects/DentalIntraoralScanner/two different dentures in one scan.jpg" alt="Two Dentures In One Scan" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">Two Dentures In One Scan</p>
-                <p class="text-gray text-xs mt-1">Registration of two independent dental cast models scanned simultaneously.</p>
+                <p class="text-maintext font-heading font-bold text-sm">Two dental casts</p>
+                <p class="text-gray text-xs mt-1">Registration across separate surfaces</p>
               </div>
             </div>
           </div>
@@ -158,9 +130,9 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
         <!-- Module 3 -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">3. Non-Dental Object Evaluation</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Non-dental geometry</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Tested the scanner on a keyring to evaluate tracking behavior on arbitrary geometries. The scanner struggled to produce a complete reconstruction, showing the dependence of commercial reconstruction algorithms on dental-specific anatomical markers.
+            The scanner produced an incomplete mesh of a keyring. This test probed tracking outside the intended dental geometry.
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -169,7 +141,6 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
                 <p class="text-maintext font-heading font-bold text-sm">Physical Keyring</p>
-                <p class="text-gray text-xs mt-1">Physical keyring used for non-dental geometry testing.</p>
               </div>
             </div>
             <div class="group relative overflow-hidden rounded-xl border border-accent/10 hover:border-accent/40 transition-all duration-500 bg-background/50 shadow-md flex flex-col">
@@ -177,8 +148,8 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
                 <img src="/Projects/DentalIntraoralScanner/keyringscan.jpg" alt="Keyring 3D Reconstruction Attempt" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
-                <p class="text-maintext font-heading font-bold text-sm">3D Reconstruction Attempt</p>
-                <p class="text-gray text-xs mt-1">Resulting reconstruction scan showing registration errors on flat areas.</p>
+                <p class="text-maintext font-heading font-bold text-sm">Keyring reconstruction</p>
+                <p class="text-gray text-xs mt-1">Gaps in the reconstructed surface</p>
               </div>
             </div>
           </div>
@@ -188,9 +159,9 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
         <!-- Module 4 -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">4. Software &amp; Post-Processing Evaluation</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mesh processing</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Analyzed software post-processing tools, including automated mesh trimming, removal of unwanted data points, AI-assisted gap filling for missing regions, and final export formats.
+            I assessed how trimming and removal of unwanted surfaces affected the reconstructed mesh.
           </p>
           <div class="flex justify-center mt-4 w-full">
             <video controls autoplay loop muted playsinline class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/50">
@@ -204,9 +175,9 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
         <!-- Module 5 -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">5. Performance Observation &amp; Failure Analysis</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Registration errors</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Identified operational limitations, such as temporary software freezes during acquisition. Documented failures of the tracking pipeline to resume scanning seamlessly from the point of interruption, which led to spatial overlaps and registration discrepancies.
+            After a software freeze, the scanner sometimes resumed at the wrong position. The resulting mesh contained overlapping surfaces.
           </p>
           <div class="space-y-2 max-w-xl mx-auto mt-4">
             <img src="/Projects/DentalIntraoralScanner/overlapping flaws.jpg" alt="Overlapping Flaws" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20" />
@@ -218,9 +189,9 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
         <!-- Module 6 -->
         <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">6. Technical Documentation &amp; Presentation</h3>
+          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Design review</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
-            Documented experimental workflows, software feature analysis, and operational findings. Presented the benchmarks and performance limitations to the development team to guide design improvements.
+            I presented the failure cases and proposed changes to the optics and acquisition electronics.
           </p>
         </div>
 
@@ -230,7 +201,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
     <!-- Tech Stack -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools and methods
       </h2>
       <div class="flex flex-wrap gap-4 pt-2">
         {[
@@ -255,12 +226,12 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
     <!-- Recognition (LOR) -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
+        <span class="text-accent">/</span> Documentation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex justify-center">
         <div class="mt-4 flex flex-col items-center justify-center w-full">
           <p class="text-gray font-body text-base md:text-lg leading-relaxed text-center mb-6">
-            Letter of Recommendation received from Dr. Bhanupratap Gaur.
+            Recommendation from Dr. Bhanupratap Gaur.
           </p>
           <img 
             src="/Projects/DentalIntraoralScanner/Dr. Bhanupratap Gaur - Letter of Recommendation.jpg" alt="Letter of Recommendation by Dr. Bhanupratap Gaur" class="rounded-lg border border-accent/20 shadow-md w-full max-h-64 object-contain bg-black/20"
@@ -307,5 +278,4 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
     100% { transform: translate(0, 0) rotate(0deg); }
   }
 </style>
-
 

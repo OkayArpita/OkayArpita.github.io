@@ -38,11 +38,8 @@ const groups = publicationsData as PublicationGroup[];
 
     <div class="publications-header opacity-0 mb-12">
       <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
-        <span class="text-accent">/</span> Research Publications
+        <span class="text-accent">/</span> Publications
       </h2>
-      <p class="text-subtext font-body text-sm max-w-md">
-        My work on prosthetic hands, robot sensing and balance control.
-      </p>
     </div>
 
     <div class="space-y-10">
@@ -89,13 +86,13 @@ const groups = publicationsData as PublicationGroup[];
                     {pub.authors.map((part) =>
                       part.bold ? <strong class="text-maintext font-bold">{part.text}</strong> : part.text
                     )}
-                    {pub.note && <span class="text-subtext/80"> · {pub.note.replace(/\.$/, '')}</span>}
+                    {pub.note && <span class="text-subtext/80"> · {pub.note}</span>}
                   </p>
 
                   <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm">
                     <span class="text-subtext">{pub.role}</span>
                     <a href={`/publications/${pub.slug}`} class="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
-                      Paper details <Icon name="mdi:arrow-right" class="size-4" />
+                      Read study <Icon name="mdi:arrow-right" class="size-4" />
                     </a>
                     {pub.preprint && (
                       <a href={pub.preprint.pdf} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-accent hover:underline">

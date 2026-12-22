@@ -1,30 +1,34 @@
 {
   "name": "Arpita Kumari",
   "photoUrl": "Arpita.jpg",
-  "intro": "Co-first author on EPFL's RoboSoft 2027 submission. I do CAD, KiCad, wiring & fix prototypes until they work.",
+  "intro": "I design and test tendon-driven prosthetic hands. I’m a co-first author of a study on voice-controlled grasping, under review at IEEE RoboSoft 2027.",
   "webpageTitle": "Arpita Kumari | Soft and Assistive Robotics",
   "resumeUrl": "/Curriculum_Vitae_Arpita.pdf",
   "socials": [
     {
       "name": "GitHub",
+      "label": "@OkayArpita",
       "url": "https://github.com/OkayArpita",
       "icon": "mdi:github",
       "showInContact": true
     },
     {
       "name": "LinkedIn",
+      "label": "Arpita Kumari",
       "url": "https://linkedin.com/in/OkayArpita",
       "icon": "mdi:linkedin",
       "showInContact": true
     },
     {
       "name": "Google Scholar",
+      "label": "Papers and citations",
       "url": "https://scholar.google.com/citations?user=41atav8AAAAJ&hl=en",
       "icon": "mdi:school",
       "showInContact": true
     },
     {
       "name": "ORCID",
+      "label": "0009-0007-9219-1084",
       "url": "https://orcid.org/0009-0007-9219-1084",
       "icon": "mdi:identifier",
       "showInContact": true

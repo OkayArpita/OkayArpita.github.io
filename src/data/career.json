@@ -4,7 +4,7 @@
     "role": "Research Collaborator",
     "period": "Mar 2026 – Present",
     "type": "Research internship and ongoing collaboration",
-    "description": "I built a voice-controlled prosthetic hand during my internship from 23 March to 23 July 2026. Since then, I’ve continued testing grasps and writing up our findings as an equal co-first author of our IEEE RoboSoft 2027 submission.",
+    "description": "I built the Open Parametric Hand prototype during my internship from 23 March to 23 July 2026. I now test grasp patterns and report the results with the CREATE Lab team.",
     "skills": ["Soft robotics", "Tendon actuation", "Grasp testing", "Voice control"],
     "logo": "EPFL.svg",
     "link": "/career/epfl"
@@ -12,19 +12,19 @@
   {
     "company": "HTIC, IIT Madras",
     "role": "Research Intern",
-    "period": "Sep 2025 - Nov 2025",
+    "period": "Sep 2025 – Nov 2025",
     "type": "Onsite Internship",
-    "description": "Led full system development for a multi-channel infusion system used in an ex vivo cardiac revival platform. Designed a programmable architecture featuring Bluetooth control, PCB routing, electromechanical integration, and micro metal-gear motors with encoder-based calibration.",
-    "skills": ["Embedded C", "PCB Design (KiCAD)", "Electromechanical Integration", "IoT Telemetry"],
+    "description": "I designed the electronics, firmware and syringe drives for a two-channel infusion prototype at the ACT Lab and HTIC.",
+    "skills": ["Embedded C", "PCB Design (KiCad)", "Mechatronics", "IoT Telemetry"],
     "logo": "IIT_Madras.svg",
     "link": "/career/htic"
   },
   {
     "company": "BETIC, IIT Bombay",
     "role": "Research Intern",
-    "period": "May 2025 - Jul 2025",
+    "period": "May 2025 – Jul 2025",
     "type": "Onsite Internship",
-    "description": "Designed the actuation-control subsystem for an automated blood smear device for sickle-cell screening, achieving 100 mm/s linear motion. Conducted engineering analysis on the Helios 500 intraoral scanner to propose optical and board-level circuitry improvements.",
+    "description": "I developed the drive for a blood smear device and evaluated tracking errors in a dental scanner.",
     "skills": ["Embedded Hardware", "Motor Control", "C/C++", "Bench-level Testing"],
     "logo": "IIT_Bombay.svg",
     "link": "/career/betic"
@@ -34,7 +34,7 @@
     "role": "B.Tech in Electronics & Communication",
     "period": "Oct 2023 – Aug 2027",
     "type": "Education",
-    "description": "Pursuing a Bachelor of Technology with a CGPA of 7.83/10. Coursework focuses on Embedded System Design, FPGA Architecture, Control Systems, Real-Time Systems, and Analog/Digital Electronics.",
+    "description": "KIET Group of Institutions · CGPA 7.83/10",
     "skills": ["Control Systems", "Digital Electronics", "Microprocessors", "Signals & Systems"],
     "logo": "AKTU.svg",
     "link": "/career/aktu"

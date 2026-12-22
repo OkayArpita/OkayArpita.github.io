@@ -15,8 +15,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
     </a>
   </div>
   <Nav />
-  
-  
+
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
@@ -48,7 +47,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <a href="/career/epfl" class="font-heading text-xl font-bold text-accent hover:underline">CREATE Lab, EPFL · March 2026 – Present →</a>
         <p class="leading-relaxed text-subtext">
-          I worked with Prof. Josie Hughes and Dr. Kieran Gilday to adapt the manually operated Open Parametric Hand for voice control. I co-designed and built the hardware during my research internship from 23 March to 23 July 2026. I now work with the lab as a research collaborator on experiments and manuscript writing.
+          I co-designed and built the hand during my internship with Prof. Josie Hughes and Dr. Kieran Gilday, from 23 March to 23 July 2026. I now run the grasp experiments as a research collaborator.
         </p>
       </div>
     </div>
@@ -58,16 +57,16 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
         <span class="text-accent">/</span> From a voice command to a grasp
       </h2>
       <p class="leading-relaxed text-subtext md:text-lg">
-        A cup and a bag handle call for different finger positions. The design challenge was to let the fingers conform to each object without putting a separate motor at every joint.
+        A cup and a bag handle require different grasps. How can the fingers adapt without a motor at every joint?
       </p>
       <div class="grid gap-5 md:grid-cols-2">
         <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
           <h3 class="font-heading text-xl font-bold">Compliant fingers and tendons</h3>
-          <p class="leading-relaxed text-subtext">I used OpenSCAD and Autodesk Fusion to adjust the joints, route the tendons and fit the motors inside the hand. I printed and assembled successive prototypes using nylon and multi-material printing. As a tendon pulls, the compliant joints let the finger bend around the object.</p>
+          <p class="leading-relaxed text-subtext">I modelled the joints and tendon paths in OpenSCAD and Fusion, then printed and assembled the fingers. As the tendons pull, the joints bend around the object.</p>
         </div>
         <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
           <h3 class="font-heading text-xl font-bold">Voice recognition and actuation</h3>
-          <p class="leading-relaxed text-subtext">I connected an offline voice-recognition module to the microcontroller and integrated the driver electronics for five micro-gearmotors. The controller translates a recognised command into a grasp and uses feedback to control the motors as they pull the tendons.</p>
+          <p class="leading-relaxed text-subtext">I connected the offline speech module to the microcontroller and built the drivers for five gearmotors. Each recognised command selects a grasp.</p>
         </div>
       </div>
     </div>
@@ -77,10 +76,10 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
         <span class="text-accent">/</span> Testing the prototype
       </h2>
       <p class="leading-relaxed text-subtext md:text-lg">
-        After the hardware build, I designed benchtop experiments around three questions. Which grasps work for different everyday objects? How much force reaches the fingers through the tendons? How quickly does the hand respond to a voice command?
+        I compare grasp patterns across everyday objects, measure tendon force transmission and time the response to spoken commands.
       </p>
       <p class="border-l-4 border-accent pl-5 leading-relaxed">
-        I continue to run trials and write up the results. Anupam Chatterjee and I share first authorship of the resulting
+        Anupam Chatterjee and I share first authorship of the
         <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">IEEE RoboSoft 2027 manuscript</a>, currently under review.
       </p>
     </div>
@@ -88,7 +87,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
     <!-- Technology used -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tech Stack
+        <span class="text-accent">/</span> Tools and methods
       </h2>
       <div class="flex flex-wrap gap-3 pt-2">
         {["OpenSCAD", "Autodesk Fusion", "Multi-material 3D printing", "Tendon actuation", "Closed-loop control", "Offline voice recognition"].map((t) => (
@@ -99,12 +98,10 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
       </div>
     </div>
 
-
-
     <!-- Media & Gallery -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Media & Gallery
+        <span class="text-accent">/</span> Prototype and tests
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -115,7 +112,6 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">The Hand</p>
-              <p class="text-gray text-xs mt-1">Prototype Display</p>
             </div>
           </div>
           
@@ -125,7 +121,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">Bag Weight Test</p>
-              <p class="text-gray text-xs mt-1">Load Validation</p>
+              <p class="text-gray text-xs mt-1">Load test</p>
             </div>
           </div>
           
@@ -135,7 +131,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">Demo Video</p>
-              <p class="text-gray text-xs mt-1">Voice & Gesture Control</p>
+              <p class="text-gray text-xs mt-1">Offline voice control</p>
             </div>
           </div>
           
@@ -145,7 +141,6 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
             </div>
             <div class="p-4 border-t border-accent/5 flex-grow flex flex-col justify-center">
               <p class="text-maintext font-heading font-bold text-sm">OPH Project Page</p>
-              <p class="text-gray text-xs mt-1">Proud to be featured by EPFL.</p>
             </div>
           </a>
           
@@ -156,7 +151,7 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
     <!-- Certificates & Recognition -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Certificates & Recognition
+        <span class="text-accent">/</span> Documentation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 flex justify-center">
         <img 
@@ -192,5 +187,4 @@ const profileImage = await resolveAssetImage("oph@dp.jpg");
     100% { transform: translate(0, 0) rotate(0deg); }
   }
 </style>
-
 
