@@ -1,4 +1,5 @@
 ---
+import { sprites, palette, pixels } from './pixel-robots';
 import { workshop } from "./workshop";
 // Two parts per lane, half a cycle apart. Leave the centre clear for text.
 const lanes = [
@@ -135,7 +136,8 @@ themes['/achievements/betic/medic'] = themes['/projects/posture-belt'];
 
 const route = Astro.url.pathname.replace(/\/$/, '');
 const mix = [...new Set(Object.values(themes).flat())];
-const parts = themes[route] ?? mix;
+const robots = Object.keys(sprites).map(name => 'pixel-' + name);
+const parts = route === '' ? [...robots, ...mix] : themes[route] ?? mix;
 const notation = {
   beta: 'β', delta: 'Δ', partial: '∂', rate: 'd/dt', integral: '∫', theta: 'θ',
   gradient: '∇', sum: 'Σ', omega: 'ω', change: 'δ', pi: 'π', lambda: 'λ',
@@ -150,15 +152,30 @@ const mathSlots = route === '/volunteering/mathematics-day'
 const slotCount = lanes.length * 2;
 const initialPart = (lane: number, offset: number) => {
   const index = lane * 2 + offset;
+  const robotSlot = [2, 8, 16, 21].indexOf(index);
+  if (!route && robotSlot >= 0) return robots[robotSlot];
   const mathIndex = mathSlots.indexOf(index);
   if (mathIndex >= 0) return symbols[mathIndex];
-  return parts[parts.length > slotCount ? Math.floor(index * parts.length / slotCount) : index % parts.length];
+  const pool = route ? parts : mix;
+  return pool[pool.length > slotCount ? Math.floor(index * pool.length / slotCount) : index % pool.length];
 };
 ---
 
 <div class="hardware" data-parts={parts.join(" ")} data-symbols={symbols.join(" ")} aria-hidden="true">
   <svg width="0" height="0" class="absolute">
     <defs>
+      {!route && Object.entries(sprites).map(([name, rows]) => (
+        <>
+          <g id={`pixel-${name}`} stroke="none" shape-rendering="crispEdges">
+            {Object.entries(palette).map(([colour, fill]) => (
+              <path fill={fill} d={pixels(rows, colour)} />
+            ))}
+          </g>
+          <use id={`part-pixel-${name}`} href={`#pixel-${name}`} opacity=".62"
+            transform={`translate(${24 - rows[0].length} ${24 - rows.length}) scale(2)`} />
+        </>
+      ))}
+
       {Object.entries(notation).map(([name, label]) => {
         const [top, bottom] = label.split('/');
         return (

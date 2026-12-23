@@ -1,6 +1,6 @@
 ---
 import MediaCard from '../../components/media-card.astro';
-import ProjectMediaLinks from '../../components/project-media-links.astro';
+import ProjectHeader from '../../components/project-header.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -33,45 +33,16 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
     </div>
     
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <ProjectMediaLinks />
-    </div>
+    <ProjectHeader
+      title={title}
+      role="Team lead · Research and development"
+      dates="Sep 2024 – Oct 2024"
+      links={[["MEDHA 2024 · IIT Bombay", "/achievements/betic/medha"], ["MEDIC 2024 · IIT Bombay", "/achievements/betic/medic"]]}
+    />
   </section>
 
   <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- Demonstrated At -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition
-      </h2>
-      <div class="relative bg-accent/5 hover:border-accent/40 transition-colors border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
-          <img src="/BETIC.svg" alt="BETIC Logo" class="w-full h-full object-contain p-1" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-        </div>
-        <div class="text-center md:text-left pt-2">
-          <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            <a href="/achievements/betic/medha" class="achievement-tile hover:underline after:absolute after:inset-0 after:rounded-2xl">Medical Device Hackathon (MEDHA 2024) →</a>
-            <a href="/achievements/betic/medic" class="achievement-tile relative z-10 mt-2 block hover:underline">Medical Device Innovation Camp (MEDIC 2024) →</a>
-          </p>
-          <p class="text-maintext font-body text-base md:text-lg mt-2">
-            BETIC, IIT Bombay, India
-          </p>
-          <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Team Lead & R&D Lead
-          </p>
-          <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Sep 2024 to Oct 2024 (1 Month)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Posture Pro Belt<br/>
-            <span class="font-semibold text-maintext">Guides:</span> BETIC Mentors
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
     <!-- Project Summary -->
     <div class="space-y-4">
@@ -108,11 +79,11 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
         <span class="text-accent">/</span> Prototype development
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
+      <div class="grid gap-5 md:grid-cols-2">
         
         <!-- MEDHA Phase -->
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">MEDHA 2024 · First prototype</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">MEDHA 2024 · First prototype</h3>
           <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
             <p>During the 36-hour Medical Device Hackathon, we set out to demonstrate the full sequence from a change in trunk angle to feedback the wearer could perceive.</p>
             <p>We mounted an MPU6050 on a preliminary harness and connected it to a development board, a buzzer and vibration motors. This let us demonstrate the alert and motor responses while wearing the prototype.</p>
@@ -121,8 +92,8 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         </div>
 
         <!-- Medic Phase -->
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">MEDIC 2024 · Wearable prototype</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">MEDIC 2024 · Wearable prototype</h3>
           <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
             <p>For the Medical Device Innovation Camp, we focused on what would change when the electronics moved from the bench onto the belt.</p>
             <p>We reduced the space occupied by the controller, integrated a rechargeable battery and combined flexible TPU with rigid enclosures. The revised assembly could operate without an external power cable.</p>
@@ -138,45 +109,45 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
         <span class="text-accent">/</span> Design & implementation
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
+      <div class="grid gap-5 md:grid-cols-2">
         
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Estimating trunk inclination</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Estimating trunk inclination</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             The MPU6050 measures acceleration and angular velocity along three axes. The Arduino Nano uses these signals to estimate the forward inclination of the torso relative to vertical.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Choosing the alert threshold</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Choosing the alert threshold</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             We set the prototype to sound a buzzer when forward inclination exceeded 25°. This was a design setting for the demonstration. A single angle cannot distinguish a deliberate reach from a sustained change in sitting posture.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Independent vibration zones</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Independent vibration zones</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             We arranged coin vibration motors in two groups along the back panel. Separate control of the thoracic and lumbar groups allowed us to activate either region without moving the belt.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Power and charging</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Power and charging</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             A 5,000 mAh lithium-polymer battery powers the belt. A buck converter regulates the supply to the electronics, and a TP4056 module provides USB charging.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mechanical layout</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Mechanical layout</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             I used Autodesk Fusion and SolidWorks to lay out the sensor, controller and motor groups. The shoulder straps and waist belt secure the back panel, while rigid housings protect the electronics at the points where the fabric flexes.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Proposed evaluation and future work</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Proposed evaluation and future work</h3>
           <p class="text-gray text-base leading-relaxed md:text-lg">
             The next step would be to calibrate the reference angle for each wearer and compare the fixed threshold with a classifier trained on labelled movements. A useful test would measure how often each method triggers an alert during an intentional forward reach.
           </p>

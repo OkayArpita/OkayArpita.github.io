@@ -1,6 +1,6 @@
 ---
 import MediaCard from '../../components/media-card.astro';
-import ProjectMediaLinks from '../../components/project-media-links.astro';
+import ProjectHeader from '../../components/project-header.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -34,44 +34,17 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
     </div>
     
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <ProjectMediaLinks cad />
-    </div>
+    <ProjectHeader
+      title={title}
+      role="FPGA and embedded systems developer"
+      dates="Aug 2025 – Mar 2026"
+      links={[["eYRC 2025–26 · IIT Bombay", "/achievements/e-yantra/2025-26"]]}
+      cad
+    />
   </section>
 
   <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- Demonstrated At -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition
-      </h2>
-      <div class="relative bg-accent/5 hover:border-accent/40 transition-colors border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
-          <img src="/eYantra.svg" alt="Logo" class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-        </div>
-        <div class="text-center md:text-left pt-2">
-          <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            <a href="/achievements/e-yantra/2025-26" class="achievement-tile hover:underline after:absolute after:inset-0 after:rounded-2xl">e-Yantra Robotics Competition (eYRC 2025-26) →</a>
-          </p>
-          <p class="text-maintext font-body text-base md:text-lg mt-2">
-            Department of Computer Science & Engineering, IIT Bombay, India
-          </p>
-          <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            FPGA & Embedded Systems Developer
-          </p>
-          <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Aug 2025 to Mar 2026 (8 Months)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Maze Solver Bot<br/>
-            <span class="font-semibold text-maintext">Guides:</span> e-Yantra Lab Mentors
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
     <!-- Project Summary -->
     <div class="space-y-4">
@@ -119,45 +92,45 @@ const profileImage = await resolveAssetImage("maze-solver@dp.jpg");
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
         <span class="text-accent">/</span> Design & implementation
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
+      <div class="grid gap-5 md:grid-cols-2">
         
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">FPGA Control Architecture</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">FPGA Control Architecture</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             A custom CPU coordinates the hardware modules for ultrasonic ranging, infrared detection, encoder feedback, motor PWM and UART telemetry. Each module handles its own timing.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Autonomous Maze Navigation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Autonomous Maze Navigation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Implemented a wall-following and maze-exploration algorithm on the FPGA. The robot uses ultrasonic sensors to detect walls, processes path updates, and synchronizes coordinates with the Central Control Unit.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Environmental Monitoring System</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Environmental Monitoring System</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a servo-actuated mechanical arm carrying a capacitive soil moisture sensor. The arm aligns the sensor at checkpoints detected by infrared sensors to capture agricultural telemetry.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Electronic System Design</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Electronic System Design</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a custom PCB in KiCad for power distribution, voltage regulation, FPGA I/O breakout, and motor driver isolation to ensure electrical reliability.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mechanical Design & Fabrication</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Mechanical Design & Fabrication</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Modeled the chassis, sensor mounts, and servo mechanisms in Autodesk Fusion. Optimized structural components for weight distribution and fabricated them using 3D printing.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">System Integration & Validation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">System Integration & Validation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Assembled and validated the electromechanical subsystems, control logic, and wireless communication, testing navigation reliability under competition arena constraints.
           </p>

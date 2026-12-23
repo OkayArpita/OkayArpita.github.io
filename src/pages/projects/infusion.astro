@@ -1,7 +1,6 @@
 ---
-import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
-import ProjectMediaLinks from '../../components/project-media-links.astro';
+import ProjectHeader from '../../components/project-header.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -34,44 +33,18 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
     </div>
     
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <ProjectMediaLinks cad />
-    </div>
+    <ProjectHeader
+      title={title}
+      role="Research intern"
+      dates="Sep 2025 – Nov 2025 · On site"
+      guides="Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M."
+      links={[["ACT Lab & HTIC · IIT Madras", "/career/htic"]]}
+      cad
+    />
   </section>
 
   <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- Demonstrated At -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Research setting
-      </h2>
-      <div class="relative bg-accent/5 hover:border-accent/40 transition-colors border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
-          <img src="/IIT_Madras.svg" alt="Logo" class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-        </div>
-        <div class="text-center md:text-left pt-2">
-          <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            <a href="/career/htic" class="achievement-tile hover:underline after:absolute after:inset-0 after:rounded-2xl">ACT Lab and HTIC, IIT Madras →</a>
-          </p>
-          <p class="text-maintext font-body text-base md:text-lg mt-2">
-            Advanced Cardiovascular Technologies Lab · Healthcare Technology Innovation Centre
-          </p>
-          <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Research intern
-          </p>
-          <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Sep 2025 to Nov 2025 (2 Months)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Beat Back - Ex Vivo Heart Revival and Preservation Platform<br/>
-            <span class="font-semibold text-maintext">Guides:</span> <Faculty text="Prof. Jayaraj Joseph" />, <Faculty text="Dr. Raj Kiran V." /> and <Faculty text="Dr. Nabeel P. M." />
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
     <!-- Project Summary -->
     <div class="space-y-4">
@@ -102,31 +75,31 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
         <span class="text-accent">/</span> Design & implementation
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
+      <div class="grid gap-5 md:grid-cols-2">
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Modular System Architecture</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Modular System Architecture</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             The prototype uses an ESP32 with Bluetooth control. I designed the architecture to accommodate up to five modules and built two for bench testing. Integration with the platform’s NI LabVIEW controller was planned as a subsequent step.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Compact Electromechanical Design</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Compact Electromechanical Design</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed the syringe-actuation mechanisms using Autodesk Fusion and fabricated them via resin 3D printing. Each module measures 16.3 cm x 3.5 cm and uses a 12V N20 geared DC motor with an integrated encoder and a 100mm M4 lead screw to translate rotary motion into linear syringe displacement. Limit switches provide mechanical end-position detection.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Custom Control Electronics</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Custom Control Electronics</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Assembled a compact dual-layer motherboard containing the ESP32 microcontroller, a TB6612FNG dual-channel motor driver, and an MP1584 DC-DC buck converter. This unified board independently drives multiple modules while utilizing a shared power subsystem.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">System Integration & Testing</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">System Integration & Testing</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Integrated mechanical and electronic subsystems into a two-channel functional prototype. <strong>Validated independent channel actuation</strong>, linear translation accuracy, limit-switch feedback, and wireless ESP32 coordination.
           </p>

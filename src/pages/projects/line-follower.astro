@@ -1,6 +1,6 @@
 ---
 import MediaCard from '../../components/media-card.astro';
-import ProjectMediaLinks from '../../components/project-media-links.astro';
+import ProjectHeader from '../../components/project-header.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/nav.astro';
@@ -33,44 +33,17 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
     </div>
     
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <ProjectMediaLinks cad />
-    </div>
+    <ProjectHeader
+      title={title}
+      role="Robot developer · Competitor"
+      dates="Aug 2025 – Sep 2025"
+      links={[["TechnoXian World Robotics Championship", "/achievements/technoxian"]]}
+      cad
+    />
   </section>
 
   <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- Demonstrated At -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition
-      </h2>
-      <div class="relative bg-accent/5 hover:border-accent/40 transition-colors border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
-          <img src="/Technoxian.svg" alt="Logo" class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-        </div>
-        <div class="text-center md:text-left pt-2">
-          <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            <a href="/achievements/technoxian" class="achievement-tile hover:underline after:absolute after:inset-0 after:rounded-2xl">Technoxian World Robotics Championship →</a>
-          </p>
-          <p class="text-maintext font-body text-base md:text-lg mt-2">
-            All India Council for Robotics & Automation (AICRA), India
-          </p>
-          <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Developer / Competitor
-          </p>
-          <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Aug 2025 to Sep 2025 (2 Months)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Fastest Line Follower Robot<br/>
-            <span class="font-semibold text-maintext">Guides:</span> AICRA Organizers
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
     <!-- Project Summary -->
     <div class="space-y-4">
@@ -107,45 +80,45 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
         <span class="text-accent">/</span> Design & implementation
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
+      <div class="grid gap-5 md:grid-cols-2">
         
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Real-Time Motion Control</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Real-Time Motion Control</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a deterministic embedded control architecture on the STM32 platform. Implemented a PID-based trajectory tracking controller that estimates lateral position error and generates real-time steering corrections.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">High-Density Reflectance Sensing</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">High-Density Reflectance Sensing</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Integrated a Pololu QTRX-16MD infrared reflectance sensor array to detect line position. Developed sensor calibration routines for reliable measurement under varying lighting conditions.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Embedded Hardware Architecture</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Embedded Hardware Architecture</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Assembled the electronic system on a prototyping PCB to minimize mass. Implemented power distribution using an MP1584 buck converter and TB6612FNG motor drivers for stable current delivery.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Precision Locomotion System</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Precision Locomotion System</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Developed a differential-drive platform using encoder-equipped micro metal gear motors. Encoder feedback enabled accurate wheel-speed synchronization and trajectory stability.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Embedded Firmware Development</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Embedded Firmware Development</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Wrote modular firmware in C using STM32CubeIDE, implementing peripheral drivers, PWM-based motor control, sensor acquisition routines, and closed-loop control algorithms.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">System Integration</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">System Integration</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Iteratively tuned PID parameters, sensor calibration, and power distribution to minimize processing latency and improve dynamic response.
           </p>

@@ -1,6 +1,6 @@
 ---
 import MediaCard from '../../components/media-card.astro';
-import ProjectMediaLinks from '../../components/project-media-links.astro';
+import ProjectHeader from '../../components/project-header.astro';
 import MediaGallery from '../../components/media-gallery.astro';
 import RecordViewer from '../../components/record-viewer.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -34,46 +34,18 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
     </div>
     
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <ProjectMediaLinks cad />
-    </div>
+    <ProjectHeader
+      title={title}
+      role="Finalist · Balancing Builder"
+      dates="Aug 2024 – Mar 2025"
+      links={[["eYRC 2024–25 · IIT Bombay", "/achievements/e-yantra/2024-25"]]}
+      cad
+    />
   </section>
 
   <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
 
-    <!-- Demonstrated At -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition
-      </h2>
-      <div class="relative bg-accent/5 hover:border-accent/40 transition-colors border border-accent/10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div class="flex-shrink-0 bg-white w-24 h-24 rounded-xl shadow-md border border-accent/20 overflow-hidden flex items-center justify-center p-0">
-          <img src="/eYantra.svg" alt="Logo" class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
-        </div>
-        <div class="text-center md:text-left pt-2">
-          <p class="text-maintext font-heading text-xl md:text-2xl font-bold text-accent">
-            <a href="/achievements/e-yantra/2024-25" class="achievement-tile hover:underline after:absolute after:inset-0 after:rounded-2xl">e-Yantra Robotics Competition (eYRC 2024-25) →</a>
-          </p>
-          <p class="text-maintext font-body text-base md:text-lg mt-2">
-            IIT Bombay, India
-          </p>
-          <p class="text-subtext font-body text-base md:text-lg mt-2 font-semibold">
-            Competitor (Stage 3 Finalist)
-          </p>
-          <p class="text-gray font-body text-base md:text-lg mt-1">
-            <span class="font-semibold text-maintext">Duration:</span> Aug 2024 to Mar 2025 (8 Months)<br/>
-            <span class="font-semibold text-maintext">Project:</span> Balancing Builder Bot<br/>
-            <span class="font-semibold text-maintext">Guides:</span> e-Yantra Lab Mentors
-          </p>
-        </div>
-      </div>
-    </div>
-
-    
     <!-- Project Summary -->
     <div class="space-y-4">
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
@@ -103,17 +75,17 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
       <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
         <span class="text-accent">/</span> Design & implementation
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-10">
+      <div class="grid gap-5 md:grid-cols-2">
         
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Dynamic Stabilization</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Dynamic Stabilization</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             I <strong>designed and tuned PID and LQR controllers</strong> for the balancing platform. I compared how each controller responded to changes in pitch as the arm moved and the payload changed.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">State Estimation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">State Estimation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             I combined accelerometer and gyroscope measurements from the MPU6050 to estimate the tilt angle used by the balance controller.
           </p>
@@ -137,29 +109,29 @@ const profileImage = await resolveAssetImage("balancing-bot@dp.jpg");
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Mobile Manipulation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Mobile Manipulation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Designed a lightweight 3D-printed robotic arm and servo-driven gripper capable of picking, transporting, and placing construction blocks while minimizing the impact on the robot's stability.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Wireless Teleoperation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Wireless Teleoperation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Developed a custom Android application using MIT App Inventor to wirelessly control both the robot's locomotion and manipulator via Bluetooth UART communication. The interface enabled intuitive real-time operation while the balancing controller maintained platform stability.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Simulation & Hardware Validation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Simulation & Hardware Validation</h3>
           <p class="text-gray font-body text-base md:text-lg leading-relaxed">
             Developed and validated the robot in CoppeliaSim before deploying the control algorithms to the physical platform, allowing efficient controller tuning and system verification prior to hardware implementation.
           </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-heading font-bold text-maintext text-accent">Implementation</h3>
+        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
+          <h3 class="text-xl font-heading font-bold text-accent">Implementation</h3>
           <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
             <li>Physics-based simulation in CoppeliaSim</li>
             <li>Hardware implementation on a custom-built two-wheeled balancing robot</li>
