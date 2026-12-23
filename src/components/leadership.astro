@@ -8,8 +8,8 @@ interface LeadershipItem {
   role: string;
   date: string;
   location: string;
-  url: string;
-  linkLabel: string;
+  url?: string;
+  linkLabel?: string;
   icon?: string;
   highlights: string[];
 }
@@ -30,10 +30,12 @@ const items = leadershipData as LeadershipItem[];
     </div>
 
     <div class="space-y-8">
-      {items.map((item) => (
-        <a id={item.id} href={item.url} target={item.url.startsWith('https:') ? '_blank' : undefined}
-          rel={item.url.startsWith('https:') ? 'noopener noreferrer' : undefined}
-          class="leadership-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 md:p-8 rounded-r-2xl hover:bg-accent/10 transition-all duration-300">
+      {items.map((item) => {
+        const Card = item.url ? "a" : "article";
+        return (
+        <Card id={item.id} href={item.url} target={item.url?.startsWith('https:') ? '_blank' : undefined}
+          rel={item.url?.startsWith('https:') ? 'noopener noreferrer' : undefined}
+          class="leadership-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 md:p-8 rounded-r-2xl [&[href]]:hover:bg-accent/10 transition-all duration-300">
           <div class="shrink-0 mt-1">
             <div class="w-16 h-16 flex items-center justify-center rounded-md bg-accent/10 border border-accent/20 text-accent">
               <Icon name={item.icon || "mdi:account-group-outline"} class="w-8 h-8" />
@@ -63,13 +65,14 @@ const items = leadershipData as LeadershipItem[];
                 </li>
               ))}
             </ul>
-            <span class="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:underline">
+            {item.url && <span class="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:underline">
               {item.linkLabel}
-              <Icon name={item.url.startsWith('https:') ? 'mdi:open-in-new' : 'mdi:arrow-right'} class="size-4" />
-            </span>
+              <Icon name={item.url?.startsWith('https:') ? 'mdi:open-in-new' : 'mdi:arrow-right'} class="size-4" />
+            </span>}
           </div>
-        </a>
-      ))}
+        </Card>
+        );
+      })}
     </div>
 
   </div>

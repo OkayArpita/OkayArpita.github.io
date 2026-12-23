@@ -41,24 +41,6 @@
       }
     ]
   },
-  "aktu-transcript": {
-    "title": "Academic transcript",
-    "description": "Dr. A.P.J. Abdul Kalam Technical University · B.Tech. in Electronics and Communication Engineering",
-    "pages": [
-      {
-        "src": "/Career/AKTU/Result_page-0001.jpg",
-        "label": "Academic transcript, page 1"
-      },
-      {
-        "src": "/Career/AKTU/Result_page-0002.jpg",
-        "label": "Academic transcript, page 2"
-      },
-      {
-        "src": "/Career/AKTU/Result_page-0003.jpg",
-        "label": "Academic transcript, page 3"
-      }
-    ]
-  },
   "iit-madras": {
     "title": "IIT Madras internship certificates",
     "description": "ACT Lab and HTIC documented the same internship on the infusion system, September–November 2025.",
