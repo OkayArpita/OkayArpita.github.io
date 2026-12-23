@@ -5,26 +5,22 @@
     "role": "Campus volunteer",
     "location": "KIET · 2024 & 2025",
     "icon": "mdi:code-braces",
-    "intro": "Smart India Hackathon (SIH) is a national competition in which student teams develop hardware and software solutions to problems proposed by government agencies and industry. KIET hosted teams as a nodal centre in two consecutive years.",
-    "related": [
-      {
-        "title": "My studies at KIET",
-        "href": "/career/aktu"
-      },
-      {
-        "title": "My experience as a hackathon participant at MEDHA",
-        "href": "/achievements/betic/medha"
-      }
-    ],
-    "description": "I worked on the bill of materials team for the hardware edition and managed registration for the software edition.",
+    "intro": "Smart India Hackathon brings student teams together to solve problems proposed by government agencies and industry. KIET hosted the hardware edition in 2024 and the software edition in 2025.",
+    "description": "I supported hardware teams with components in 2024 and managed registration for the software edition in 2025.",
     "editions": [
       {
-        "title": "2024 · Hardware edition",
-        "detail": "I volunteered on the bill of materials (BOM) team, which coordinated the components teams needed to build their prototypes."
+        "year": "2024",
+        "title": "Hardware edition",
+        "role": "Bill of materials team",
+        "detail": "I helped coordinate the components teams needed to build their prototypes at KIET.",
+        "icon": "mdi:memory"
       },
       {
-        "title": "2025 · Software edition",
-        "detail": "I managed the registration desk, checking in participating teams as they arrived at KIET."
+        "year": "2025",
+        "title": "Software edition",
+        "role": "Registration desk",
+        "detail": "I managed the registration desk and checked in the teams arriving at KIET.",
+        "icon": "mdi:badge-account-horizontal-outline"
       }
     ]
   },
@@ -32,20 +28,10 @@
     "id": "eysip",
     "title": "e-Yantra Summer Internship Program",
     "role": "Programme volunteer",
-    "description": "Alongside my BETIC internship, I joined the e-Yantra team for technical workshops, mentoring sessions and a visit to the Kanheri Caves.",
+    "description": "I joined technical workshops and mentoring sessions at IIT Bombay alongside my BETIC internship.",
     "location": "IIT Bombay · 2025",
     "icon": "mdi:robot-outline",
     "intro": "Prof. Kavi Arya invited me to volunteer with e-Yantra during my research internship at BETIC, IIT Bombay. I joined the interns for technical workshops and mentoring sessions, including a design session with Satish Gokhale and a workshop on version control. We also visited the Kanheri Caves together.",
-    "related": [
-      {
-        "title": "BETIC summer internship",
-        "href": "/career/betic#eyantra-volunteer"
-      },
-      {
-        "title": "Mentoring e-Yantra teams at KIET",
-        "href": "/#mentoring"
-      }
-    ],
     "href": "/career/betic#eyantra-volunteer"
   },
   {
@@ -53,18 +39,22 @@
     "title": "National Mathematics Day",
     "role": "Event coordinator",
     "icon": "mdi:math-compass",
-    "intro": "I managed KIET’s National Mathematics Day competition, bringing together students from nearby schools and our college. Participants presented their mathematical ideas in three categories: posters, models and papers.",
-    "related": [
+    "intro": "I coordinated KIET’s National Mathematics Day competition. Students from nearby schools joined KIET students to present mathematical ideas in three formats.",
+    "location": "KIET",
+    "description": "I organised a poster, model and paper competition for college students and pupils from nearby schools.",
+    "formats": [
       {
-        "title": "Inverted pendulum model and feedback control",
-        "href": "/projects/balancing-bot#media"
+        "title": "Posters",
+        "icon": "mdi:presentation"
       },
       {
-        "title": "Research paper on LQR and ArUco tracking",
-        "href": "/publications/lqr-aruco-fusion"
+        "title": "Models",
+        "icon": "mdi:cube-outline"
+      },
+      {
+        "title": "Papers",
+        "icon": "mdi:file-document-outline"
       }
-    ],
-    "location": "KIET",
-    "description": "I coordinated a mathematics competition for students from KIET and nearby schools."
+    ]
   }
 ]

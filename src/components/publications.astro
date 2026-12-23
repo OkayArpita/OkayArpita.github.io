@@ -15,9 +15,7 @@ interface PublicationItem {
   conference: string;
   logo?: string;
   authors: AuthorPart[];
-  year: string;
   title: string;
-  venue: string;
   preprint?: {
     pdf: string;
     label: string;
@@ -35,29 +33,29 @@ interface PublicationGroup {
 const groups = publicationsData as PublicationGroup[];
 ---
 
-<section id="publications" class="section-container">
-  <div class="container mx-auto max-w-4xl">
+<section id="publications" class="section-container scroll-mt-5">
+  <div class="container mx-auto max-w-5xl">
 
     <div class="publications-header opacity-0 mb-12">
       <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
-        <span class="text-accent">/</span> Research Publications
+        <span class="text-accent">/</span> Papers &amp; patent
       </h2>
-      <p class="text-subtext font-body text-sm max-w-md">
-        Conference papers and a patent application in robotics and wearable technology.
+      <p class="text-subtext font-body text-base max-w-2xl">
+        Conference papers, work under review and a published patent application.
       </p>
     </div>
 
-    <div class="space-y-10">
+    <div class="space-y-8">
       {groups.map((group, index) => (
         <div id={`publications-${index}`} class="space-y-4 scroll-mt-28">
-          <h3 class="text-maintext font-body text-[11px] uppercase tracking-[0.4em] ml-1">
+          <h3 class="text-maintext font-body text-[11px] uppercase tracking-[0.16em] ml-1">
             {group.category}
           </h3>
 
-          <div class="space-y-6">
+          <div class="space-y-4">
             {group.items.map((pub) => (
-              <div class="publication-card opacity-0 group flex flex-col sm:flex-row items-start gap-6 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 rounded-r-2xl hover:bg-accent/10 transition-all duration-300">
-                <div class="shrink-0 mt-1">
+              <div class="publication-card opacity-0 group flex items-start gap-5 bg-accent/5 border border-white/5 border-l-4 border-l-accent p-6 rounded-r-2xl hover:bg-accent/10 transition-all duration-300">
+                <div class="hidden sm:block shrink-0 mt-1">
                   {pub.logo ? (
                     <img
                       src={`/${pub.logo}`}
@@ -72,19 +70,14 @@ const groups = publicationsData as PublicationGroup[];
                 </div>
 
                 <div class="flex-1 w-full space-y-2.5">
-                  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
-                    <h4 class="text-maintext font-heading font-bold text-lg md:text-xl leading-snug">
-                      <a class="after:absolute after:inset-0 hover:text-accent hover:underline" href={`/publications/${pub.slug}`}>
-                        {pub.title.replace(/\.$/, '')}
-                      </a>
-                    </h4>
-                    <span class="font-mono text-[11px] tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full whitespace-nowrap w-fit">
-                      {pub.year}
-                    </span>
-                  </div>
+                  <h4 class="text-maintext font-heading font-bold text-lg md:text-xl leading-snug">
+                    <a class="after:absolute after:inset-0 hover:text-accent hover:underline" href={`/publications/${pub.slug}`}>
+                      {pub.title.replace(/\.$/, '')}
+                    </a>
+                  </h4>
 
                   <p class="text-accent text-sm font-semibold">
-                    {pub.venue.replace(/\.$/, '')}
+                    {pub.conference} · {pub.role}
                   </p>
 
                   <p class="text-subtext font-body text-sm">
@@ -94,12 +87,11 @@ const groups = publicationsData as PublicationGroup[];
                     {pub.note && <span class="text-subtext/80"> · {pub.note.replace(/\.$/, '')}</span>}
                   </p>
 
-                  <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm">
-                    <span class="text-subtext">{pub.role}</span>
-                    {pub.preprint && (
+                  {pub.preprint && (
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-sm">
                       <PreprintLinks preprint={pub.preprint} title={pub.title} />
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -107,7 +99,7 @@ const groups = publicationsData as PublicationGroup[];
         </div>
       ))}
       <div id="patent" class="scroll-mt-32 space-y-4">
-        <h3 class="ml-1 text-[11px] uppercase tracking-[0.4em]">Patent application</h3>
+        <h3 class="ml-1 text-[11px] uppercase tracking-[0.16em]">Patent application</h3>
         <article class="publication-card flex flex-col gap-6 rounded-r-2xl border border-white/5 border-l-4 border-l-accent bg-accent/5 p-6 opacity-0 hover:bg-accent/10 sm:flex-row">
           <div class="flex size-16 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent/10 text-accent">
             <Icon name="mdi:certificate-outline" class="size-9" />
@@ -120,7 +112,7 @@ const groups = publicationsData as PublicationGroup[];
             </h4>
             <p class="font-semibold text-accent">Indian patent application 202511041609 A · Published 16 May 2025</p>
             <p><strong class="text-maintext">Arpita Kumari</strong>, Varnika Tyagi, Pooja Singh, Satyam Bansal, Abhay, <Faculty text="Prof. Vibhav Sachan" />, <Faculty text="Prof. Ruchita Gautam" /> and <Faculty text="Prof. Sachin Kumar Tyagi" /></p>
-            <p>KIET Group of Institutions filed the application on 29 April 2025. The Patent Office Journal published it in issue 20/2025, page 45730.</p>
+
             <div class="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-accent">
               <a href="/Projects/PostureProBelt/Patent%20Publication%20(Posture%20Pro%20Belt).jpg" target="_blank" rel="noopener noreferrer" class="hover:underline">Journal entry ↗</a>
               <a href="/projects/posture-belt" class="relative z-10 hover:underline">Posture Pro Belt →</a>

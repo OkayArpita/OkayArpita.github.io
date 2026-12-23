@@ -29,7 +29,8 @@ const navItems: NavItem[] = [
     icon: `mdi:home`,
   },
   {
-    label: "Career",
+    label: "Experience",
+    mobileLabel: "Career",
     href: "#career",
     icon: `mdi:work`,
     subItems: careerData.map((item) => ({ label: item.company, href: item.link }))
@@ -65,7 +66,7 @@ const navItems: NavItem[] = [
     mobileLabel: "Service",
     href: "#volunteering",
     icon: "mdi:hand-heart-outline",
-    subItems: activities.map(item => ({ label: item.title, href: `/volunteering/${item.id}` }))
+    subItems: activities.map(item => ({ label: item.title, href: item.href ?? `/volunteering/${item.id}` }))
   },
   {
     label: "Tech",
@@ -167,7 +168,7 @@ const navItems: NavItem[] = [
   }
 
    nav.scrolling {
-    background-color: color-mix(in srgb, var(--color-background), transparent 75%);
+    background-color: color-mix(in srgb, var(--color-background), transparent 9%);
     border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
     
     border-radius: 9999px;
@@ -214,6 +215,14 @@ const navItems: NavItem[] = [
     filter: drop-shadow(0 0 8px var(--color-maintext));
   }
 
+  @media (min-width: 768px) {
+    #main-nav { max-width: calc(100% - 9rem); }
+  }
+  @media (min-width: 768px) and (max-width: 899px) {
+    #main-nav > div > ul { gap: .6rem; }
+    #main-nav > div > ul > li > a { font-size: .75rem; }
+    #main-nav > div > ul > li > a svg { display: none; }
+  }
   @media (max-width: 767px) {
     nav {
       width: 100% !important;
@@ -314,7 +323,7 @@ const navItems: NavItem[] = [
       }
     } else {
       nav?.classList.remove("scrolling");
-      // nav?.style.setProperty("width", "80%");
+      nav?.style.removeProperty("width");
     }
     if (window.innerWidth < 768) {
       // Small buffer (e.g. 10px) to prevent accidental hiding on "jittery" scrolls
@@ -329,6 +338,7 @@ const navItems: NavItem[] = [
       }
     }
 
+    markCurrentSection();
     lastScrollY = currentScrollY;
     rafId = null;
   }
@@ -362,29 +372,27 @@ const navItems: NavItem[] = [
     });
   });
 
-  //highlight section by observing visible one on the screen by 50%
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.5 };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
+  // Track the reading position even when a section is taller than the viewport.
+  const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("#main-nav a[href^='#']"))
+    .map(link => ({link, section: document.getElementById(link.hash.slice(1))}));
+  function markCurrentSection() {
+    const marker = window.innerHeight * 0.3;
+    let active: HTMLAnchorElement | undefined;
+    for (const {link, section} of sectionLinks) {
+      if (section && section.getBoundingClientRect().top <= marker) active = link;
+    }
+    for (const {link} of sectionLinks) {
+      link.classList.toggle('active', link === active);
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  markCurrentSection();
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      nav?.classList.remove('nav-hidden');
+      themeWrapper?.classList.remove('theme-hidden');
+    }
+    updateNav();
   });
 </script>
