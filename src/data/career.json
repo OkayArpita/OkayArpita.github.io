@@ -4,7 +4,7 @@
     "role": "Research Collaborator",
     "period": "Mar 2026 – Present",
     "type": "Research internship and ongoing collaboration",
-    "description": "My research internship continued as a remote collaboration on grasp mechanics, tendon force transmission and the RoboSoft manuscript.",
+    "description": "My EPFL internship grew into a research collaboration with CREATE Lab. I built a voice-controlled prosthetic hand, tested it under a 9 kg load and share first authorship of our IEEE RoboSoft 2027 submission.",
     "skills": ["Soft robotics", "Tendon actuation", "Grasp testing", "Voice control"],
     "logo": "EPFL.svg",
     "link": "/career/epfl"
@@ -12,9 +12,9 @@
   {
     "company": "ACT Lab & HTIC, IIT Madras",
     "role": "Research Intern",
-    "period": "Sep 2025 – Nov 2025",
+    "period": "Sep 2025 - Nov 2025",
     "type": "Onsite Internship",
-    "description": "I designed the electronics and built two independently controlled syringe drives for Beat Back, an ex vivo heart preservation platform.",
+    "description": "At IIT Madras, I built two independently controlled syringe drives for Beat Back, a platform for preserving hearts outside the body. I took the system from CAD and PCB layout to bench testing across ACT Lab and HTIC.",
     "skills": ["Embedded C", "PCB Design (KiCAD)", "Electromechanical Integration", "IoT Telemetry"],
     "logo": "IIT_Madras.svg",
     "link": "/career/htic"
@@ -22,9 +22,9 @@
   {
     "company": "BETIC, IIT Bombay",
     "role": "Research Intern",
-    "period": "May 2025 – Jul 2025",
+    "period": "May 2025 - Jul 2025",
     "type": "Onsite Internship",
-    "description": "I automated blood smear preparation and investigated optical tracking errors in the Helios 500 intraoral scanner.",
+    "description": "At IIT Bombay’s BETIC, I completed a working automated blood smear prototype four months ahead of schedule. I also investigated optical tracking errors in the Helios 500 dental scanner.",
     "skills": ["Embedded Hardware", "Motor Control", "C/C++", "Bench-level Testing"],
     "logo": "IIT_Bombay.svg",
     "link": "/career/betic"
@@ -34,7 +34,7 @@
     "role": "B.Tech in Electronics & Communication",
     "period": "Oct 2023 – Aug 2027",
     "type": "Education",
-    "description": "KIET Group of Institutions · CGPA 7.83/10. My coursework spans control systems, embedded electronics and FPGA design.",
+    "description": "Pursuing a Bachelor of Technology with a CGPA of 7.83/10. Coursework focuses on Embedded System Design, FPGA Architecture, Control Systems, Real-Time Systems, and Analog/Digital Electronics.",
     "skills": ["Control Systems", "Digital Electronics", "Microprocessors", "Signals & Systems"],
     "logo": "AKTU.svg",
     "link": "/career/aktu"
