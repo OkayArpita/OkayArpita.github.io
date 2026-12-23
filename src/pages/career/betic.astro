@@ -1,4 +1,5 @@
 ---
+import Recommendation from '../../components/recommendation.astro';
 import Faculty from "../../components/faculty.astro";
 import EysipGallery from '../../components/eysip-gallery.astro';
 import MediaCard from '../../components/media-card.astro';
@@ -122,6 +123,11 @@ const title = "BETIC, IIT Bombay";
         </ul>
       </div>
     </div>
+
+    <Recommendation
+      text="Prof. Parag Bhargava wrote me a letter of recommendation following my work on the actuation and control system for BETIC’s automatic blood smear device."
+      href="/projects/blood-smear#recognition"
+    />
 
     <MediaGallery title="BETIC lab &amp; project work">
       <MediaCard

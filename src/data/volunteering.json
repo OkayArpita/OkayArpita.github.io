@@ -3,9 +3,9 @@
     "id": "sih",
     "title": "Smart India Hackathon (SIH)",
     "role": "Campus volunteer",
-    "location": "KIET",
+    "location": "KIET · 2024 & 2025",
     "icon": "mdi:code-braces",
-    "intro": "I volunteered at KIET for the campus edition of the Smart India Hackathon (SIH). The event brings students from different disciplines together to develop solutions to practical problems.",
+    "intro": "Smart India Hackathon (SIH) is a national competition in which student teams develop hardware and software solutions to problems proposed by government agencies and industry. KIET hosted teams as a nodal centre in two consecutive years.",
     "related": [
       {
         "title": "My studies at KIET",
@@ -14,6 +14,17 @@
       {
         "title": "My experience as a hackathon participant at MEDHA",
         "href": "/achievements/betic/medha"
+      }
+    ],
+    "description": "I worked on the bill of materials team for the hardware edition and managed registration for the software edition.",
+    "editions": [
+      {
+        "title": "2024 · Hardware edition",
+        "detail": "I volunteered on the bill of materials (BOM) team, which coordinated the components teams needed to build their prototypes."
+      },
+      {
+        "title": "2025 · Software edition",
+        "detail": "I managed the registration desk, checking in participating teams as they arrived at KIET."
       }
     ]
   },
@@ -34,14 +45,15 @@
         "title": "Mentoring e-Yantra teams at KIET",
         "href": "/#mentoring"
       }
-    ]
+    ],
+    "href": "/career/betic#eyantra-volunteer"
   },
   {
     "id": "mathematics-day",
-    "title": "Mathematics Day",
-    "role": "Event volunteer",
+    "title": "National Mathematics Day",
+    "role": "Event coordinator",
     "icon": "mdi:math-compass",
-    "intro": "I volunteered for Mathematics Day, a celebration of mathematics and its applications. In my own work, the connection to mathematics is most visible in the control of a two-wheeled robot.",
+    "intro": "I managed KIET’s National Mathematics Day competition, bringing together students from nearby schools and our college. Participants presented their mathematical ideas in three categories: posters, models and papers.",
     "related": [
       {
         "title": "Inverted pendulum model and feedback control",
@@ -51,6 +63,8 @@
         "title": "Research paper on LQR and ArUco tracking",
         "href": "/publications/lqr-aruco-fusion"
       }
-    ]
+    ],
+    "location": "KIET",
+    "description": "I coordinated a mathematics competition for students from KIET and nearby schools."
   }
 ]

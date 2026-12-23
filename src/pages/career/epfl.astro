@@ -1,4 +1,5 @@
 ---
+import Recommendation from '../../components/recommendation.astro';
 import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
 import MediaGallery from '../../components/media-gallery.astro';
@@ -99,9 +100,13 @@ const title = "CREATE Lab, EPFL";
       <p class="text-base md:text-lg leading-relaxed">
         Anupam Chatterjee and I are equal co-first authors of
         <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control</a>.
-        We submitted the paper with <Faculty text="Dr. Kieran Gilday" /> and <Faculty text="Prof. Josie Hughes" /> to IEEE RoboSoft 2027. We are awaiting the decision, expected on 30 January 2027.
+        We submitted the paper to IEEE RoboSoft 2027. A decision is expected on 30 January 2027.
       </p>
     </div>
+
+    <Recommendation
+      text="I received letters of recommendation from Prof. Josie Hughes and Dr. Kieran Gilday, who supervised my work on the voice-controlled Open Parametric Hand from hardware development through experiments and our RoboSoft submission."
+    />
 
     <MediaGallery title="Components, assembly &amp; testing">
       <MediaCard
