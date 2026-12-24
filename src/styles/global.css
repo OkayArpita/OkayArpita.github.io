@@ -67,22 +67,25 @@
     --color-textrain: #9eb9da;
   }
 
-  /* Modern Innovator - Dark */
-  [data-theme="innovator-dark"] {
-    --color-background: #0B0F0E;
-    --color-accent: #BEF264;
-    --color-maintext: #FFFFFF;
-    --color-subtext: #c4c3c3;
-    --color-textrain: #567b6c;
-  }
-
-  /* Modern Innovator - Light */
   [data-theme="innovator-light"] {
-    --color-background: #F0FDF4;
-    --color-accent: #06aa73;
-    --color-maintext: #064E3B;
-    --color-subtext: #4B5563;
-    --color-textrain: #7fbc9e;
+    color-scheme: light;
+    --color-background: #fafaf9;
+    --color-accent: #254ac1;
+    --color-maintext: #14171d;
+    --color-subtext: #505663;
+    --color-textrain: #919aaa;
+    --paper: #fff;
+    --hero-tone: #faf9f6;
+  }
+  [data-theme="innovator-dark"] {
+    color-scheme: dark;
+    --color-background: #101319;
+    --color-accent: #9bb5ff;
+    --color-maintext: #f6f7fa;
+    --color-subtext: #b8bfcc;
+    --color-textrain: #525c73;
+    --paper: #191e27;
+    --hero-tone: #10131a;
   }
 
   /* Executive Minimalist - Dark */
@@ -111,16 +114,10 @@
 
   body {
     @apply font-body antialiased text-maintext;
-    background: linear-gradient(
-      135deg,    
-      color-mix(in srgb, var(--color-background), black 16%) 0%,
-      var(--color-background) 50%,
-      color-mix(in srgb, var(--color-background), white 16%) 100%
-    );
-    background-attachment: fixed;
+    background: var(--color-background);
     min-height: 100vh;
     /*Transition for theme switching*/
-    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+    transition: background-color .18s ease;
   }
 }
 
@@ -148,4 +145,21 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: color-mix(in srgb, var(--color-accent), transparent 25%);
+}
+
+:root {
+  --header-height: 4.75rem;
+  --page-edge: max(5vw, (100vw - 90rem) / 2);
+  --line: color-mix(in srgb, var(--color-maintext) 17%, transparent);
+  scroll-padding-top: var(--header-height);
+}
+@media (max-width: 850px) {
+  :root { --header-height: 4rem; }
+}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+main > .fixed.top-4.left-4 { position: absolute; top: calc(var(--header-height) + 1rem); left: 1rem; }
+main > .fixed.top-4.left-4 a { width: 2.5rem; height: 2.5rem; }
+main > .site-header + :is(section, article):not(#home) { padding-top: calc(var(--header-height) + 4.5rem); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

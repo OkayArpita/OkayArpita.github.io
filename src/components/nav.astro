@@ -1,390 +1,189 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
 import ThemeToggle from './theme-toggle.astro';
+import Monogram from './monogram.astro';
+import career from '../data/career.json';
+import projects from '../data/projects.json';
+import achievements from '../data/achievements.json';
+import publications from '../data/publications.json';
+import skills from '../data/tech.json';
+import service from '../data/volunteering.json';
+import previews from '../data/navigation-images.json';
+import { resolveAssetImage } from '../utils/images';
 
-import careerData from '../data/career.json';
-import projectsData from '../data/projects.json';
-import achievementsData from '../data/achievements.json';
-import publicationsData from '../data/publications.json';
-import techData from '../data/tech.json';
-import activities from '../data/volunteering.json';
-
-interface SubItem {
-  label: string;
-  href: string;
-}
-
-interface NavItem {
-  label: string;
-  mobileLabel?: string;
-  href: string;
-  icon: string;
-  subItems?: SubItem[];
-}
-
-const navItems: NavItem[] = [
-  {
-    label: "Home",
-    href: "#home",
-    icon: `mdi:home`,
-  },
-  {
-    label: "Career",
-    href: "#career",
-    icon: `mdi:work`,
-    subItems: careerData.map((item) => ({ label: item.company, href: item.link }))
-  },
-  {
-    label: "Publications",
-    mobileLabel: "Papers",
-    href: "#publications",
-    icon: `mdi:file-document-multiple-outline`,
-    subItems: publicationsData.flatMap(group => group.items.map(paper => ({
-      label: paper.shortTitle,
-      href: `/publications/${paper.slug}`
-    }))).concat({ label: "Posture Pro Belt patent application", href: "/#patent" })
-  },
-  {
-    label: "Projects",
-    href: "#projects",
-    icon: `mdi:computer`,
-    subItems: projectsData.map((item) => ({ label: item.title, href: item.link }))
-  },
-  {
-    label: "Achievements",
-    mobileLabel: "Awards",
-    href: "#achievements",
-    icon: `mdi:trophy`,
-    subItems: [
-      ...achievementsData.map((item) => ({ label: item.event, href: item.link })),
-      { label: "Leadership & Mentorship", href: "/#leadership" }
-    ]
-  },
-  {
-    label: "Volunteering",
-    mobileLabel: "Service",
-    href: "#volunteering",
-    icon: "mdi:hand-heart-outline",
-    subItems: activities.map(item => ({ label: item.title, href: `/volunteering/${item.id}` }))
-  },
-  {
-    label: "Tech",
-    href: "#tech",
-    icon: `mdi:code-tags`,
-    subItems: techData.categories.map((cat, index) => ({ label: cat.title, href: `/#tech-${index}` }))
-  },
-  {
-    label: "Contact",
-    href: "#contact",
-    icon: `mdi:message`,
-  }
+const links = projects.map(p => ({label:p.title, href:p.link, key:p.link.split('/').pop()!}));
+const covers = new Map(await Promise.all(Object.entries(previews).map(async ([key,path]) =>
+  [key, await resolveAssetImage(path)] as const)));
+const papers = publications.flatMap(g => g.items.map(p => ({
+  label:p.shortTitle, href:'/publications/'+p.slug,
+  logo:p.logo
+})));
+const menus = [
+  {label:'Research', href:'/#publications', overview:'Papers & patent',
+   tiles:[...papers, {label:'Posture Pro Belt patent',href:'/#patent',logo:'Patent.svg'}], links:[]},
+  {label:'Projects', href:'/#projects', overview:'All projects', tiles:links.slice(0,4), links:links.slice(4)},
+  {label:'Experience', href:'/#career', overview:'Career & education',
+   tiles:career.map((c,i) => ({label:i === 3 ? 'AKTU · KIET' : c.company, href:c.link, logo:c.logo})),
+   links:[{label:'Technical skills',href:'/#tech'}, ...skills.categories.map((s,i)=>({label:s.title,href:'/#tech-'+i}))]},
+  {label:'Community',href:'/#achievements',overview:'Achievements',
+   tiles:achievements.map(a=>({label:a.event,href:a.link,logo:a.logo})),
+   links:[{label:'Leadership & mentoring',href:'/#leadership'},{label:'Volunteering',href:'/#volunteering'},
+     ...service.map(s=>({label:s.title,href:'/volunteering/'+s.id}))]}
 ];
 ---
-<div id="theme-toggle-wrapper" class="fixed top-4 right-4 z-50 md:top-4 md:right-4 reveal-content" style="animation-delay: 700ms;">
-  <ThemeToggle />
-</div>
-
-<div class="flex justify-center w-full">
-  <nav
-    id="main-nav"
-    class="fixed left-1/2 -translate-x-1/2 z-20 border-[1.2px] border-transparent transition-all duration-500 ease-in-out md:top-6 md:bottom-auto bottom-0 w-[80%]"
-  >
-    <div class="container mx-auto flex justify-center items-center p-3 reveal-content" style="animation-delay: 700ms;">
-      <ul
-        class="flex w-full justify-between gap-0.5 md:justify-center md:gap-3 lg:gap-4"
-      >
-        {
-          navItems.map((item) => (
-            <li class="flex-1 md:flex-none relative group/nav min-w-0">
-              <a
-                href={item.href}
-                aria-label={item.label}
-                class="flex min-w-0 flex-col items-center gap-1 text-accent transition-colors text-xs md:text-[13px] lg:text-[15px] relative group"
-              >
-                <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 nav-indicator hidden md:block" />
-                <span class="md:hidden flex items-center justify-center w-6 h-6">
-                  <Icon 
-                    name={item.icon} 
-                    class="nav-icon w-full h-full text-accent/50 group-hover:text-accent transition-colors duration-300" 
-                  />
-                </span>
-                <span class="hidden md:inline-block relative whitespace-nowrap">
-                  <span class="lg:hidden">{item.mobileLabel ?? item.label}</span>
-                  <span class="hidden lg:inline">{item.label}</span>
-                  {item.subItems && (
-                    <Icon name="mdi:chevron-down" class="inline-block w-4 h-4 ml-0.5 opacity-50 relative top-0.5" />
-                  )}
-                </span>
-                <span class="md:hidden text-[9px] sm:text-xs truncate max-w-full">{item.mobileLabel ?? item.label}</span>
-              </a>
-              
-              {item.subItems && item.subItems.length > 0 && (
-                <div class="absolute top-full left-1/2 -translate-x-1/2 pt-6 hidden md:block opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all duration-300 z-[60]">
-                  <ul class="bg-background/95 backdrop-blur-xl border border-accent/20 rounded-2xl shadow-xl p-3 min-w-[220px] flex flex-col gap-1 relative before:content-[''] before:absolute before:-top-2 before:left-1/2 before:-translate-x-1/2 before:border-8 before:border-transparent before:border-b-accent/20">
-                    <div class="absolute -top-[1px] left-1/2 -translate-x-1/2 w-8 h-[1px] bg-accent/40 rounded-full blur-[1px]"></div>
-                    {item.subItems.map((subItem) => (
-                      <li>
-                        <a href={subItem.href} class="block px-4 py-2.5 text-sm font-medium text-subtext hover:text-maintext hover:bg-accent/10 rounded-xl transition-all duration-200 whitespace-nowrap">
-                          {subItem.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/#home" aria-label="Arpita Kumari home"><Monogram /></a>
+    <nav aria-label="Main navigation" id="main-nav">
+      <a class="top-link" href="/#home">Home</a>
+      {menus.map((menu,i) => (
+        <div class="group-menu">
+          <button type="button" aria-expanded="false" class="top-link" aria-controls={'panel-'+i}>
+            {menu.label}<Icon name="mdi:plus" />
+          </button>
+          <div id={'panel-'+i} class="panel" hidden>
+            <div class="tiles">
+              {menu.tiles.map(tile => {
+                const image = 'key' in tile && covers.get(tile.key);
+                return <a class="tile" href={tile.href}>
+                  <span>{tile.label}<Icon name="mdi:arrow-top-right" /></span>
+                  {image ? <Image src={image} alt="" width={490} height={326} fit="cover" /> :
+                    'logo' in tile && <img class="seal" src={'/'+tile.logo} alt="" width="490" height="326" loading="lazy" />}
+                </a>
+              })}
+            </div>
+            <div class="menu-links">
+              <a href={menu.href}>{menu.overview} <Icon name="mdi:arrow-right" /></a>
+              {menu.links.map(l => <a href={l.href}>{l.label}</a>)}
+            </div>
+          </div>
+        </div>
+      ))}
+    </nav>
+    <div class="utilities">
+      <ThemeToggle />
+      <a class="contact" href="#contact">Contact <Icon name="mdi:arrow-top-right" /></a>
+      <button class="mobile-trigger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+        <Icon name="mdi:menu" class="menu-icon" /><Icon name="mdi:close" class="close-icon" />
+      </button>
     </div>
-  </nav>
-</div>
+  </div>
+</header>
 
 <style>
-    /* Reveal whole section when website loads */
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  .site-header {
+    position:fixed; inset:0 0 auto; z-index:100; background:var(--color-background);
+    border-bottom:1px solid var(--line);
   }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .bar,.utilities,nav,.top-link,.contact,.brand,.menu-links,.menu-links a { display:flex; align-items:center; }
+  .bar { padding-inline:var(--page-edge); height:var(--header-height); justify-content:space-between; }
+  .brand {flex:none;}
+  .brand:hover,.top-link:hover,.top-link[aria-expanded=true],.panel a:hover,.panel a:focus-visible {color:var(--color-accent);}
+  nav { gap:clamp(1.15rem,2.6vw,3rem); margin-left:6%; height:100%; }
+  .group-menu,.top-link {height:100%;}
+  .top-link,.contact {cursor:pointer; text-transform:uppercase; letter-spacing:.035em; font-size:.755rem; font-weight:610; gap:.45rem;}
+  .top-link svg { font-size:1rem; stroke-width:1px; opacity:.72; transition:transform .2s; }
+  .top-link[aria-expanded=true] svg {transform:rotate(45deg);}
+  .utilities { gap:clamp(.8rem,1.4vw,1.5rem); }
+  .contact {gap:2rem; border:1px solid currentColor; border-radius:.32rem; padding:.65rem 1.1rem; transition:background .2s,color .2s;}
+  .contact svg {font-size:1rem;}
+  .contact:hover {color:var(--color-background); background:var(--color-maintext);}
+  .mobile-trigger,[hidden] {display:none;}
+  .panel {
+    position:absolute; top:100%; left:max(2.5vw, (100vw - 96rem)/2); right:max(2.5vw, (100vw - 96rem)/2);
+    max-height:calc(100dvh - var(--header-height) - 1rem); overflow-y:auto;
+    background:var(--paper); border:1px solid var(--line); border-radius:.45rem;
+    box-shadow:0 18px 48px #02061721; padding:1.5rem .75rem 0;
   }
-
-  nav {
-    background-color: transparent;
-    border-color: transparent;
-    backdrop-filter: blur(0px);
-    transition:
-      background-color 0.4s ease,
-      backdrop-filter 0.4s ease,
-      border-radius 0.4s ease,
-      border-color 0.4s ease,
-      width 0.4s ease;
+  .site-header:has(.panel:not([hidden]))::after {
+    content:""; position:fixed; inset:var(--header-height) 0 0; background:#080d1b40; z-index:-1; pointer-events:none;
   }
-
-   nav.scrolling {
-    background-color: color-mix(in srgb, var(--color-background), transparent 75%);
-    border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
-    
-    border-radius: 9999px;
-    backdrop-filter: blur(10px);
-  }
-
-  nav a.active .nav-indicator {
-    transform: translateY(-50%) scale(1);
-    opacity: 0;
-  }
-
-  /* Base state for the link text */
-  nav a {
-    transition: transform 0.3s ease, color 0.3s ease, font-weight 0.3s ease;
-  }
-
-  /* Active state */
-  nav a.active {
-    color: var(--color-maintext) !important;
-    font-weight: 700;
-    transform: scale(1.1);
-  }
-
-  /* Glow effect */
-  nav a.active span {
-    text-shadow: 0 0 10px color-mix(in srgb, var(--color-maintext) 30%, transparent);
-  }
-
-  /* Ensure the scale doesn't jitter the layout */
-  nav li {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  /* Icon style for mobile view */
-  .nav-icon {
-    transition: transform 0.3s ease, color 0.3s ease, filter 0.3s ease;
-  }
-
-  nav a.active .nav-icon {
-    color: var(--color-maintext) !important;
-    transform: scale(1.2);
-    filter: drop-shadow(0 0 8px var(--color-maintext));
-  }
-
-  @media (max-width: 767px) {
-    nav {
-      width: 100% !important;
-      bottom: 0;
-      border-radius: 1.5rem 1.5rem 0 0;
-      background-color: color-mix(in srgb, var(--color-background), transparent 10%);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid color-mix(in srgb, var(--color-maintext) 15%, transparent);
-    }
-
-    nav.scrolling {
-      border-radius: 1.5rem 1.5rem 0 0;
-      width: 100% !important;
-    }
-
-    /* Hiding bottom bar while scroling on mobile */
-    #main-nav {
-      /* Force Hardware Acceleration (Fixes the white flash) */
-      will-change: transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      /* Force it into its own GPU layer permanently */
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
-      
-      /* Smooth transition */
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-
-      /* Ensure no default background is fighting the blur */
-      background-clip: padding-box;
-    }
-
-    #main-nav.nav-hidden {
-      /* transform: translateY(110%) !important; */
-      transform: translate3d(0, 110%, 0) !important;
-      
-      /* Optional: Turn off blur when hidden to save GPU cycles */
-      backdrop-filter: blur(0px);
-    }
-
-    /* Hiding theme-toggle while scroling on mobile */
-    #theme-toggle-wrapper {
-      will-change: transform;
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    /* Slide the button UP out of view */
-    #theme-toggle-wrapper.theme-hidden {
-      transform: translateY(-150%) !important;
-    }
-  }
-
-  /* Hover effect */
-  nav a:not(.active):hover {
-    color: var(--color-maintext) !important;
-  }
-
-  nav a:not(.active):hover span {
-    transform: scale(0.95);
-    text-shadow: 0 0 15px var(--color-accent-60);
-  }
-  
-  nav a:not(.active):hover .nav-icon {
-    transform: scale(0.95);
-    color: var(--color-maintext) !important;
-  }
-
-  @media (max-width: 767px) {
-    body {
-      padding-bottom: 70px;
-    }
+  .tiles {display:grid; grid-template-columns:repeat(4,minmax(0,1fr));}
+  .tile {display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:0 1.25rem;}
+  .tile + .tile {border-left:1px dashed var(--line);}
+  .tile span {display:flex;justify-content:space-between;gap:.6rem;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.25;letter-spacing:-.03em;font-weight:550;}
+  .tile svg {flex:none;}
+  .tile img {width:100%;aspect-ratio:1.65;object-fit:cover; border-radius:.35rem; transition:opacity .25s;}
+  .tile .seal {object-fit:contain; padding:clamp(.75rem,1.6vw,2rem); background:#fff; border:1px solid #181d2712;}
+  .tile:hover img {opacity:.85;}
+  .menu-links {gap:.85rem 2rem;flex-wrap:wrap;padding:1.2rem 1.25rem;margin-top:1.4rem;border-top:1px solid var(--line); font-size:.87rem;}
+  .menu-links a:first-child {gap:.6rem; font-weight:650; color:var(--color-accent);}
+  .menu-links a:hover { text-decoration:underline; text-underline-offset:4px; }
+  @media (max-width: 920px) {
+    .brand :global(svg) {width:48px;}
+    .utilities {gap:.7rem;}
+    .mobile-trigger {display:grid;place-items:center;cursor:pointer;font-size:1.55rem;width:2rem;height:2.75rem;}
+    .mobile-trigger[aria-expanded=true] .menu-icon,.mobile-trigger[aria-expanded=false] .close-icon {display:none;}
+    .contact {font-size:.67rem;gap:.65rem;padding:.55rem .7rem;}
+    nav {display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);margin:0;
+      padding:.5rem var(--page-edge) 1.5rem;height:auto;max-height:calc(100dvh - var(--header-height));overflow:auto;box-shadow:0 15px 25px #0002;}
+    .site-header[data-open] nav {display:block;}
+    .group-menu,.top-link {height:auto;}
+    .top-link {width:100%;justify-content:space-between;font-size:.9rem;padding:1rem 0;border-bottom:1px solid var(--line);}
+    .panel {position:static;border:none;box-shadow:none;padding:1rem 0 0;max-height:none;}
+    .tiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+    .tile {padding:0;gap:.6rem;}
+    .tile span {font-size:.875rem;}
+    .tile + .tile {border:none;}
+    .menu-links {padding:1rem 0;gap:.9rem 1.35rem;}
+    .menu-links a:first-child {width:100%;}
   }
 </style>
-
 <script>
-  //scroll morphing effect, changing width & border radius
-  const nav = document.getElementById("main-nav");
-  const themeWrapper = document.getElementById("theme-toggle-wrapper");
-
-  const maxScroll = 1000;
-  let lastScrollY = window.scrollY;
-  let rafId: number | null = null;
-
-  function updateNav() {
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY > 0) {
-      nav?.classList.add("scrolling");
-
-      const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
-      const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
-
-      const minWidth = Math.min(910, window.innerWidth * 0.92);
-      const maxWidth = Math.max(minWidth, window.innerWidth * 0.8);
-      const currentWidth = maxWidth - (maxWidth - minWidth) * easeProgress;
-
-      if (window.innerWidth >= 768) {
-        nav?.style.setProperty("width", `${currentWidth}px`);
-      }
-    } else {
-      nav?.classList.remove("scrolling");
-      // nav?.style.setProperty("width", "80%");
-    }
-    if (window.innerWidth < 768) {
-      // Small buffer (e.g. 10px) to prevent accidental hiding on "jittery" scrolls
-      if (currentScrollY > lastScrollY && currentScrollY > 50) {
-        // Scrolling Down - Hide Nav & theme-toggle
-        nav?.classList.add("nav-hidden");
-        themeWrapper?.classList.add("theme-hidden");
-      } else {
-        // Scrolling Up - Show Nav & theme-toggle
-        nav?.classList.remove("nav-hidden");
-        themeWrapper?.classList.remove("theme-hidden");
-      }
-    }
-
-    lastScrollY = currentScrollY;
-    rafId = null;
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const mobile = header.querySelector<HTMLButtonElement>('.mobile-trigger')!;
+  const groups = header.querySelectorAll<HTMLElement>('.group-menu');
+  const desktop = matchMedia('(min-width: 921px)');
+  let closeTimer: number | undefined;
+  function expand(selected?: HTMLElement) {
+    clearTimeout(closeTimer);
+    groups.forEach(group => {
+      const open = group === selected;
+      group.querySelector('button')!.setAttribute('aria-expanded', String(open));
+      group.querySelector<HTMLElement>('.panel')!.hidden = !open;
+    });
   }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateNav);
-      }
-    },
-    { passive: true }
-  );
-
-  //smooth scrolling to a linked section
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      const target = e.currentTarget as HTMLAnchorElement;
-      const targetId = target.getAttribute("href")?.substring(1) || "";
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        targetElement.scrollIntoView({
-          behavior: "smooth",
-        });
-      } else {
-        // If target element is not on this page (e.g. we are on a project detail page),
-        // let the default link behavior take over (which goes to e.g. /#projects)
-        target.setAttribute('href', '/#' + targetId);
-      }
+  function close() {
+    expand();
+    header.removeAttribute('data-open');
+    mobile.setAttribute('aria-expanded','false');
+  }
+  mobile.addEventListener('click', () => {
+    if (header.hasAttribute('data-open')) return close();
+    header.dataset.open = '';
+    mobile.setAttribute('aria-expanded','true');
+  });
+  groups.forEach(group => {
+    const trigger = group.querySelector('button')!;
+    let hovered = false;
+    group.addEventListener('pointerenter', e => {
+      hovered = desktop.matches && e.pointerType === 'mouse';
+      if (hovered) expand(group);
+    });
+    group.addEventListener('pointerleave', () => { hovered = false; });
+    trigger.addEventListener('click', e => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      expand(expanded && !(hovered && e.detail) ? undefined : group);
+      hovered = false;
     });
   });
-
-  //highlight section by observing visible one on the screen by 50%
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.5 };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
+  header.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  header.addEventListener('pointerleave', () => {
+    if (desktop.matches) closeTimer = window.setTimeout(() => expand(), 150);
   });
+  header.querySelectorAll('.brand, .utilities, a.top-link').forEach(link => {
+    link.addEventListener('pointerenter', () => { if (desktop.matches) expand(); });
+  });
+  header.addEventListener('click',e => { if (e.target instanceof Element && e.target.closest('a')) close(); });
+  header.addEventListener('focusout', e => { if (!header.contains(e.relatedTarget as Node)) close(); });
+  document.addEventListener('pointerdown', e => { if (!header.contains(e.target as Node)) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const trigger = header.querySelector<HTMLButtonElement>('.top-link[aria-expanded=true]');
+    if (trigger) { expand(); trigger.focus(); }
+    else if (header.hasAttribute('data-open')) { close(); mobile.focus(); }
+  });
+  desktop.addEventListener('change',close);
+  window.addEventListener('pageshow',close);
 </script>

@@ -41,132 +41,164 @@ const { name, photoUrl, intro, resumeUrl, socials } = data;
 const profileImage = await resolveAssetImage(photoUrl);
 ---
 
-<section id="home" class="flex flex-col items-center justify-center section-container md:pt-30 gap-1 min-h-[80vh] text-center">
-  <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-    <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)]">
-      <!-- Use Astro Image tag for optimization, fallback to img-->
-      {profileImage ? (
-        <Image
-          src={profileImage}
-          alt={name}
-          class="w-full h-full object-cover scale-110"
-          loading="eager"
-        />
-      ) : (
-        <img
-          src={photoUrl || "/placeholder.jpeg"}
-          alt={name}
-          class="w-full h-full object-cover scale-110"
-          onerror="this.onerror=null;this.src='/placeholder.jpeg';"
-          loading="eager"
-        />
-      )}
+
+<section id="home" aria-labelledby="intro-name">
+  <div class="film">
+    <video id="prototype" autoplay muted playsinline loop preload="auto" poster="/hand-poster.jpg"
+      aria-label="The Open Parametric Hand moving its fingers through a series of grasps" src="/hand-loop.mp4"></video>
+  </div>
+  <div class="profile">
+    <div class="portrait">
+      {profileImage ? <Image src={profileImage} width={360} height={360} alt={name} loading="eager" />
+        : <img src={photoUrl} alt={name} />}
     </div>
-    <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
-  </div>
-
-    <div class="reveal-content" style="animation-delay: 200ms;">
-    <p class="font-body font-light text-gray leading-relaxed">
-      Hello, I'm
-    </p>
-  </div>
-
-  <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-    <h1 class="text-5xl md:text-7xl font-heading font-bold text-maintext tracking-tight">
-      {name}
-    </h1>
-    <p class="mt-4 mb-3 font-heading font-semibold text-lg md:text-xl text-accent">Soft and assistive robotics · CREATE Lab, EPFL</p>
-    <p class="mx-auto max-w-[58ch] text-balance font-body text-lg leading-relaxed">{intro}</p>
-  </div>
-
-  <div class="mt-8 mb-4 reveal-content" style="animation-delay: 400ms;">
-    <a 
-      href={resumeUrl} 
-      target="_blank" 
-      rel="noopener noreferrer"
-      class="group relative inline-flex items-center justify-center rounded-full border border-accent/50 bg-accent/10 px-10 py-2 font-body text-maintext transition-transform duration-300 hover:scale-105"
-    >
-      <div class="flex flex-col items-center justify-center text-center">
-        <span class="tracking-wide text-sm md:text-base font-medium transition-transform duration-300 md:translate-y-2 md:group-hover:translate-y-0">
-          View CV
-        </span>
-        
-        <span class="whitespace-nowrap text-[10px] font-light text-subtext transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-          Opens PDF in a new tab
-        </span>
-      </div>
-      
-      <div class="absolute inset-0 rounded-full blur-md bg-accent/20 -z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
-    </a>
-</div>
-
-  <div class="flex gap-5 sm:gap-6 mt-4 reveal-content" style="animation-delay: 500ms;">
-    {socials.filter((social) => social.url && social.url !== "#" && social.url !== "").map((social) => (
-      <a 
-        aria-label={social.name}
-        href={social.url} 
-        target="_blank" 
-        class="group relative flex flex-col items-center justify-center transition-all duration-300 hover:scale-110"
-      >
-        <Icon 
-        name={social.icon} 
-        class="w-8 h-8 text-maintext group-hover:text-accent transition-colors duration-300" 
-      />
-
-      <span class="absolute -bottom-6 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 text-xs text-accent font-body">
-        {social.name}
-      </span>
+    <h1 id="intro-name">{name}</h1>
+    <p class="role">Soft &amp; assistive robotics <span>·</span> <a href="/career/epfl">CREATE Lab, EPFL</a></p>
+    <p class="pitch">{intro}</p>
+    <div class="actions">
+      <a href={resumeUrl} target="_blank" rel="noopener noreferrer" class="cv" aria-label="View CV (PDF in new tab)">
+        View CV <Icon name="mdi:arrow-top-right" />
       </a>
-    ))}
+      <div class="socials">
+        {socials.filter(s => s.url && s.url !== '#').map(s =>
+          <a href={s.url} title={s.name} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+            {s.name === 'ORCID' ? <span class="orcid">iD</span> : <Icon name={s.icon} />}
+          </a>)}
+      </div>
+    </div>
+  </div>
+  <a class="scroll" href="#career"><Icon name="mdi:arrow-down" /> Explore</a>
+  <div class="caption">
+    <a href="/projects/oph">Open Parametric Hand <Icon name="mdi:arrow-top-right" /></a>
+    <button aria-controls="prototype" type="button" aria-label="Pause video">
+      <svg class="progress" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" pathLength="1" /></svg>
+      <Icon name="mdi:pause" class="pause" /><Icon name="mdi:play" class="play" />
+    </button>
   </div>
 </section>
-
-
-<style is:global>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+<style>
+  #home {
+    position: relative;
+    isolation: isolate;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-top: var(--header-height);
+    min-height: max(38rem, min(calc(100svh - var(--header-height)), 60vw));
+    display: flex;
+    align-items: center;
+    background: var(--hero-tone);
+    padding: 3.5rem max(7.6vw, (100vw - 85rem) / 2) 6rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
   }
-
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .film, .film::after { position:absolute; inset:0; }
+  .film { z-index:-1; }
+  video { width:100%; height:100%; object-fit:cover; object-position:74% top; }
+  .film::after {
+    content:"";
+    background:linear-gradient(90deg, var(--hero-tone) 0%, color-mix(in srgb, var(--hero-tone) 96%,transparent) 23%, color-mix(in srgb, var(--hero-tone) 83%, transparent) 42%, transparent 64%);
   }
-  
-  /* profile photo floating animation */
-
-  /* When combined, the animation rule automatically merges these transforms */
-  .avatar-container {
-    animation: float 5s ease-in-out infinite alternate, wobble 7s ease-in-out infinite alternate;
+  :global([data-theme$="-dark"]) .film video { filter: brightness(.79) saturate(.88); }
+  :global([data-theme$="-dark"]) .film::after {
+    background:linear-gradient(90deg, var(--hero-tone) 10%, #10131af7 31%, #10131ad9 45%, transparent 67%),
+      linear-gradient(0deg, #080d18a6, transparent 30%);
   }
-
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
+  .profile { max-width: 51vw; }
+  .portrait {
+    width: clamp(7.25rem, min(11.5vw, 18svh), 11.75rem);
+    aspect-ratio:1;
+    border-radius:50%;
+    overflow:hidden;
+    margin-bottom:clamp(1.5rem, 3.6vh, 3rem);
+    box-shadow:0 0 0 4px #ffffffbf, 0 6px 25px #15191d1a;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .balloon-float { animation: none; }
+  .portrait img { width:100%; height:100%; object-fit:cover; transform:scale(1.07); }
+  h1 { font: 630 clamp(3.7rem,6.35vw,7.35rem)/1.04 var(--font-body); letter-spacing:-.074em; margin-left:-.045em; }
+  .role { margin-top: 1.1rem; font-size:clamp(1rem,1.42vw,1.55rem); font-weight:580; letter-spacing:-.028em; }
+  .role span { margin-inline:.2em; }
+  .role a { color:var(--color-accent); white-space:nowrap; }
+  .pitch { margin:1.05rem 0 0; max-width:min(42vw,46ch); font-size:clamp(1rem,1.32vw,1.32rem); line-height:1.58; color:var(--color-subtext); letter-spacing:-.013em; text-wrap:balance; }
+  .actions,.socials,.actions a,.scroll,.caption,.caption a { display:flex; align-items:center; }
+  .actions { gap:clamp(1rem,2vw,2rem); margin-top:clamp(1.7rem,4vh,2.75rem); }
+  .actions .cv { background:var(--color-maintext); color:var(--color-background); border-radius:.4rem; padding:1rem 1.45rem; font-weight:570; gap:1.6rem; line-height:1.3; transition:background-color .2s; }
+  .cv svg { font-size:1.15rem; }
+  .actions .cv:hover { background:var(--color-accent); }
+  .socials { gap:clamp(.35rem,1vw,1rem); }
+  .socials a { justify-content:center; font-size:1.52rem; width:2rem; height:2.6rem; }
+  .socials a:hover,.scroll:hover {color:var(--color-accent)}
+  .role a:hover,.caption a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .orcid { display:grid; place-content:center; background:var(--color-maintext); color:var(--color-background); font-weight:600; font-size:.83rem; border-radius:50%; width:1.27rem; height:1.27rem; letter-spacing:-.06em; }
+  .socials a:hover .orcid {background:var(--color-accent)}
+  .scroll,.caption { position:absolute; bottom:2rem; font-size:.75rem; font-weight:550; height:2.75rem; }
+  .scroll { gap:.75rem; letter-spacing:.09em; text-transform:uppercase; }
+  .scroll svg { font-size:1.2rem; }
+  .caption { right:var(--page-edge); gap:1rem; }
+  .caption a { gap:.5rem; font-size:.85rem; }
+  .caption button { display:grid; place-items:center; position:relative; border-radius:50%; width:2.75rem; height:2.75rem; box-shadow:inset 0 0 0 1px currentColor; cursor:pointer; font-size:1.2rem; background:color-mix(in srgb,var(--hero-tone) 72%,transparent); }
+  .caption button:hover { background:var(--paper); }
+  .progress { position:absolute; inset:0; width:100%; transform:rotate(-90deg); fill:none; stroke:var(--color-accent); stroke-width:2.5; stroke-dasharray:1; stroke-dashoffset:1; }
+  button:not(.paused) .play, button.paused .pause {display:none;}
+  @media (min-width: 761px) {
+    .caption a { background:color-mix(in srgb,var(--hero-tone) 93%,transparent); padding:.7rem .95rem; border-radius:.35rem; }
+    .caption { gap:.6rem; }
   }
-
-  @keyframes floating-balloon {
-    0% {
-      transform: translate(0, 0) rotate(0deg);
+  @media (min-aspect-ratio: 2/1) and (min-width: 761px) {
+    .film {left:auto; width: min(100%, max(70rem, 187svh));}
+  }
+  @media (max-width: 970px) {
+    .role span {display:none;}
+    .role a {display:block;}
+    #home {padding-inline: var(--page-edge);}
+  }
+  @media (max-width: 760px) {
+    #home { --scene:clamp(17rem,78vw,24rem); flex-direction:column; align-items:stretch; padding:calc(var(--scene) - .65rem) 6vw 2.5rem; min-height:0; }
+    .film { height:var(--scene); mask-image:linear-gradient(black 75%, transparent); }
+    .film video { object-position:77% top; }
+    .film::after, :global([data-theme$="-dark"]) .film::after {
+      background:linear-gradient(0deg,var(--hero-tone) 0%,transparent 27%),linear-gradient(90deg,var(--hero-tone),transparent 65%);
     }
-    33% {
-      /* Moves up and slightly right */
-      transform: translate(3px, -8px) rotate(1deg);
-    }
-    66% {
-      /* Drifts left and stays elevated */
-      transform: translate(-3px, -4px) rotate(-1deg);
-    }
-    100% {
-      /* Returns to start */
-      transform: translate(0, 0) rotate(0deg);
-    }
+    .portrait { position:absolute; top:calc(var(--scene)*.34); width:clamp(5.4rem,23vw,8.5rem); left:9vw; }
+    h1 {font-size:clamp(2.6rem,11.8vw,4.4rem);}
+    .profile,.pitch {max-width:100%;}
+    .role {margin-top:.75rem;}
+    .role a {display:inline;}
+    .role span {display:inline;}
+    .pitch {margin-top:.8rem; font-size:1rem;}
+    .scroll {display:none;}
+    .actions {gap:.85rem; flex-wrap:wrap; margin-top:1.4rem;}
+    .actions .cv {padding:.85rem 1rem; gap:.7rem; font-size:.9rem;}
+    .socials {gap:.18rem;}
+    .socials a {font-size:1.4rem;}
+    .caption {position:static; margin-top:1.6rem; height:auto;}
+    .caption button {position:absolute; top:.85rem; right:1rem; width:2.35rem; height:2.35rem;}
+    .caption a {color:var(--color-accent);}
+  }
+  @media (max-width: 360px) {
+    .actions {gap:.45rem;}
+    .actions .cv {padding:.75rem; gap:.45rem;}
+    .socials {gap:0;}
+    .socials a {width:1.8rem;}
+    .role span {display:none;}
+    .role a {display:block;}
   }
 </style>
+<script>
+  const film = document.querySelector<HTMLVideoElement>('#prototype')!;
+  const button = document.querySelector<HTMLButtonElement>('#home .caption button')!;
+  const progress = button.querySelector<SVGCircleElement>('circle')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    button.classList.toggle('paused', film.paused);
+    button.setAttribute('aria-label', film.paused ? 'Play video' : 'Pause video');
+  };
+  film.muted = true;
+  film.addEventListener('play', sync);
+  film.addEventListener('pause', sync);
+  film.addEventListener('timeupdate', () => {
+    if (film.duration) progress.style.strokeDashoffset = String(1 - film.currentTime / film.duration);
+  });
+  button.addEventListener('click', () => film.paused ? film.play().catch(sync) : film.pause());
+  if (reduced.matches) { film.autoplay = false; film.pause(); }
+  reduced.addEventListener('change', () => { if (reduced.matches) film.pause(); });
+  sync();
+</script>

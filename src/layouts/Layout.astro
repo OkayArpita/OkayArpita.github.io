@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import HardwareRain from '../components/hardware-rain.astro';
+import Footer from '../components/contact.astro';
 import { SITE_CONFIG } from '../config.ts';
 
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
 
 const { title } = Astro.props;
 const baseTheme = SITE_CONFIG.baseTheme;
-const defaultTheme = `${baseTheme}-dark`;
 ---
 
 <!doctype html>
@@ -21,132 +20,28 @@ const defaultTheme = `${baseTheme}-dark`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <title>{title}</title>
 
-    <script is:inline define:vars={{ baseTheme, defaultTheme }}>
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme && savedTheme.startsWith(baseTheme)) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-      } else {
-        document.documentElement.setAttribute('data-theme', defaultTheme);
-        localStorage.setItem('theme', defaultTheme);
+    <script is:inline define:vars={{ baseTheme }}>
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme() {
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const preferred = baseTheme + (system.matches ? '-dark' : '-light');
+        document.documentElement.dataset.theme =
+          [baseTheme + '-dark', baseTheme + '-light'].includes(saved) ? saved : preferred;
       }
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      window.addEventListener('pageshow', applyTheme);
+      window.addEventListener('storage', applyTheme);
     </script>
-
   </head>
-  <body class="bg-container relative min-h-screen overflow-x-hidden antialiased">
-    <HardwareRain />
-
-    <main class="px-2 sm:px-12 md:px-14 lg:px-28 max-w-360 mx-auto relative z-0">
+  <body id="page-top" class="bg-container relative min-h-screen overflow-x-hidden antialiased">
+    <main class="px-2 sm:px-12 md:px-14 lg:px-28 max-w-360 mx-auto relative">
         <slot />
     </main>
-
-    <button
-      id="to-top"
-      class="fixed bottom-8 right-8 z-50 p-0 rounded-full bg-background border border-accent/10 shadow-2xl transition-all duration-500 translate-y-20 opacity-0 group flex items-center justify-center cursor-pointer"
-      aria-label="Back to top"
-    >
-      <svg class="w-14 h-14 -rotate-90">
-        <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="3" class="text-accent/5"></circle>
-     
-        <circle
-          id="progress-circle"
-          cx="28" cy="28" r="24"
-          fill="none"
-          stroke="currentColor" 
-          stroke-width="3"
-          stroke-dasharray="150.7"
-          stroke-dashoffset="150.7"
-          stroke-linecap="round"
-          class="text-accent transition-all duration-100"
-  
-        ></circle>
-      </svg>
-      
-      <div class="absolute text-accent group-hover:scale-110 transition-transform">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z"></path>
-        </svg>
-      </div>
-    </button>
+    <Footer />
 
     <script>
-      // ** SCROLL TO TOP ** //
-      const toTopBtn = document.getElementById('to-top');
-      const progressCircle = document.getElementById('progress-circle');
-      const circumference = 150.796; // 2 * pi * 24
-      const arrowIcon = toTopBtn?.querySelector('.absolute');
-      
-      function handleScroll() {
-        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercentage = window.scrollY / scrollHeight;
-        
-        // Update the Circle Progress
-        const offset = circumference - (scrollPercentage * circumference);
-        if (progressCircle) {
-          progressCircle.style.strokeDashoffset = offset.toString();
-        }
-
-        // Visibility Logic (Appear at 50%)
-        if (scrollPercentage > 0.5) {
-          toTopBtn?.classList.remove('translate-y-20', 'opacity-0');
-          toTopBtn?.classList.add('translate-y-0', 'opacity-100');
-        } else {
-          toTopBtn?.classList.add('translate-y-20', 'opacity-0');
-          toTopBtn?.classList.remove('translate-y-0', 'opacity-100');
-        }
-
-        // Bounce Logic at 98%
-        if (scrollPercentage > 0.98) {
-          arrowIcon?.classList.add('animate-bounce-twice');
-        } else {
-          arrowIcon?.classList.remove('animate-bounce-twice');
-        }
-      }
-
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      
-      toTopBtn?.addEventListener('click', () => {
-      arrowIcon?.classList.add('launching');
-
-      const startPosition = window.scrollY;
-      const duration = 750;
-      let startTime: number | null = null;
-      let requestID: number; // storing the ID here
-
-      const stopAnimation = () => {
-        cancelAnimationFrame(requestID);
-        arrowIcon?.classList.remove('launching');
-        // Remove listeners once stopped
-        window.removeEventListener('wheel', stopAnimation);
-        window.removeEventListener('touchmove', stopAnimation);
-      };
-
-      function easeOutQuad(t: number, b: number, c: number, d: number) {
-        t /= d;
-        return -c * t * (t - 2) + b;
-      }
-
-      function animation(currentTime: number) {
-        if (startTime === null) startTime = currentTime;
-        const timeElapsed = currentTime - startTime;
- 
-        const run = easeOutQuad(timeElapsed, startPosition, -startPosition, duration);
-        
-        window.scrollTo(0, run);
-
-        if (timeElapsed < duration) {
-          requestID = requestAnimationFrame(animation);
-        } else {
-          stopAnimation();
-        }
-      }
-
-      // Listen for any user interruption
-      window.addEventListener('wheel', stopAnimation, { once: true });
-      window.addEventListener('touchmove', stopAnimation, { once: true });
-
-      requestID = requestAnimationFrame(animation);
-    });
-
       // ** FULLSCREEN IMAGE LIGHTBOX ** //
       const dialog = document.createElement('dialog');
       dialog.className = 'fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/90 z-[9999] p-0 flex items-center justify-center opacity-0 transition-opacity duration-300 backdrop-blur-sm cursor-zoom-out border-none pointer-events-none';
@@ -266,8 +161,8 @@ const defaultTheme = `${baseTheme}-dark`;
       const initGlobalCursorBadge = () => {
         const badge = document.getElementById('global-cursor-badge');
         const selector = '.achievement-tile, .career-tile, .publication-card, .leadership-card, a:has(img), a:has(video)';
-        const cards = document.querySelectorAll(selector);
-        if (!badge || cards.length === 0) return;
+        const cards = Array.from(document.querySelectorAll(selector)).filter(card => !card.closest('header.site-header, #home, #contact'));
+        if (!badge || !cards.length || !matchMedia('(hover:hover)').matches) return;
 
         let mouseX = 0, mouseY = 0;
         let badgeX = 0, badgeY = 0;
