@@ -1,6 +1,19 @@
 @import "tailwindcss";
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/inter';
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/googlesansflex/latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Google Sans Code";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/fonts/googlesanscode/latin.woff2") format("woff2");
+}
 
 @theme {
   /* Base Colors - Theme used in @layer base{...} */
@@ -11,9 +24,9 @@
   --color-textrain: #7d7b9c;
 
   /* Fonts */
-  --font-heading: "Aeonik", "Inter Variable", sans-serif;
-  --font-mono: "Aeonik Fono", "Space Grotesk Variable", monospace;
-  --font-body: "Aeonik", "Inter Variable", sans-serif;
+  --font-heading: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, monospace;
+  --font-body: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
 
   /* Custom Animations */
   --animate-bounce-twice: double-bounce-pause 5.6s ease-in-out infinite;

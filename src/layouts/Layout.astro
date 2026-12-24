@@ -10,19 +10,6 @@ interface Props {
 const { title } = Astro.props;
 const baseTheme = SITE_CONFIG.baseTheme;
 
-// Optional licensed webfonts. The bundled fallback remains available offline.
-const fonts = import.meta.glob<string>('../assets/fonts/Aeonik*.woff2', {
-  eager: true, query: '?url', import: 'default',
-});
-const faces = Object.entries(fonts).map(([path, url]) => {
-  const match = path.match(/\/(Aeonik|AeonikFono)-(Regular|Medium|SemiBold|Bold|Variable)\.woff2$/i);
-  if (!match) return '';
-  const family = match[1].toLowerCase() === 'aeonik' ? 'Aeonik' : 'Aeonik Fono';
-  const weights: Record<string, string> = {
-    regular: '400', medium: '500', semibold: '600', bold: '700', variable: '100 900',
-  };
-  return `@font-face{font-family:"${family}";src:url("${url}") format("woff2");font-weight:${weights[match[2].toLowerCase()]};font-display:swap}`;
-}).join('');
 ---
 
 <!doctype html>
@@ -33,7 +20,7 @@ const faces = Object.entries(fonts).map(([path, url]) => {
     <link rel="icon" href="/favicon.ico?v=ak" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ak" sizes="any" />
     <title>{title}</title>
-    {faces && <style is:inline set:html={faces} />}
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/googlesansflex/latin.woff2" crossorigin />
 
     <script is:inline define:vars={{ baseTheme }}>
       const system = matchMedia('(prefers-color-scheme: dark)');
@@ -176,7 +163,7 @@ const faces = Object.entries(fonts).map(([path, url]) => {
       const initGlobalCursorBadge = () => {
         const badge = document.getElementById('global-cursor-badge');
         const selector = '.achievement-tile, .career-tile, .publication-card, .leadership-card, a:has(img), a:has(video)';
-        const cards = Array.from(document.querySelectorAll(selector)).filter(card => !card.closest('header.site-header, #home, #contact'));
+        const cards = Array.from(document.querySelectorAll(selector)).filter(card => !card.closest('header.site-header, #home, #contact, .portfolio'));
         if (!badge || !cards.length || !matchMedia('(hover:hover)').matches) return;
 
         let mouseX = 0, mouseY = 0;

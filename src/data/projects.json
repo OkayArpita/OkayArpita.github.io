@@ -28,6 +28,7 @@
       "Microcontrollers",
       "C++"
     ],
+    "cover": "balancing-bot@dp.jpg",
     "link": "/projects/balancing-bot"
   },
   {
@@ -43,6 +44,7 @@
       "Embedded Systems",
       "PCB Design"
     ],
+    "cover": "infusion@dp.jpg",
     "link": "/projects/infusion"
   },
   {
@@ -72,6 +74,7 @@
       "Hardware Design",
       "Firmware"
     ],
+    "cover": "scanner@dp.jpg",
     "link": "/projects/scanner"
   },
   {
@@ -87,6 +90,7 @@
       "Sensors",
       "Hardware-Software Integration"
     ],
+    "cover": "posture-belt@dp.jpg",
     "link": "/projects/posture-belt"
   },
   {
@@ -102,6 +106,7 @@
       "Control Logic",
       "Verilog / DE0-Nano"
     ],
+    "cover": "maze-solver@dp.jpg",
     "link": "/projects/maze-solver"
   },
   {
@@ -117,6 +122,7 @@
       "Sensors",
       "Microcontrollers"
     ],
+    "cover": "line-follower@dp.jpg",
     "link": "/projects/line-follower"
   }
 ]

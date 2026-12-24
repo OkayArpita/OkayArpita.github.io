@@ -1,38 +1,17 @@
 ---
+import Section from './portfolio-section.astro';
 import { Icon } from 'astro-icon/components';
-
-import activities from '../data/volunteering.json';
+import service from '../data/volunteering.json';
 ---
-
-<section id="volunteering" class="section-container scroll-mt-12">
-  <div class="mx-auto max-w-4xl">
-    <div class="mb-12">
-      <h2 class="mb-2 flex items-center gap-4 font-heading text-3xl font-bold md:text-4xl">
-        <span class="text-accent">/</span> Volunteering
-      </h2>
-      <p class="max-w-md text-sm text-subtext">Student programmes in engineering, robotics and mathematics.</p>
-    </div>
-
-    <ul class="space-y-6">
-      {activities.map(({ id, title, role, location, icon, description, href }) => (
-        <li id={`volunteer-${id}`} class="relative scroll-mt-32 rounded-r-2xl border border-white/5 border-l-4 border-l-accent bg-accent/5 p-6 transition-colors target:bg-accent/10 has-[a]:hover:bg-accent/10">
-          <div class="flex flex-col items-start gap-5 sm:flex-row">
-            <div class="flex size-16 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent/10">
-              <Icon name={icon} class="size-8 text-accent" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-heading text-xl font-bold">
-                <a href={href ?? `/volunteering/${id}`} class="achievement-tile inline-flex items-center gap-2 hover:text-accent after:absolute after:inset-0">
-                    {title}<Icon name="mdi:arrow-right" class="size-4 shrink-0 text-accent" />
-                </a>
-              </h3>
-              <p class="mt-1 text-sm font-semibold text-accent md:text-base">{role}</p>
-              {description && <p class="mt-3 text-sm leading-relaxed text-subtext md:text-base">{description}</p>}
-            </div>
-            {location && <span class="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs text-accent">{location}</span>}
-          </div>
-        </li>
-      ))}
-    </ul>
+<Section id="volunteering" title="Volunteering" index="06">
+  <div class="community service">
+    {service.map(item => (
+      <a id={'volunteer-'+item.id} href={item.href ?? '/volunteering/'+item.id}>
+        <p class="meta">{item.location}</p>
+        <h3>{item.title}<Icon name="mdi:arrow-top-right" class="out" /></h3>
+        <h4>{item.role}</h4>
+        <p>{item.description}</p>
+      </a>
+    ))}
   </div>
-</section>
+</Section>

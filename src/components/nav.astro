@@ -43,20 +43,22 @@ const menus = [
           <button type="button" aria-expanded="false" class="top-link" aria-controls={'panel-'+i}>
             {menu.label}<Icon name="mdi:plus" />
           </button>
-          <div id={'panel-'+i} class="panel" hidden>
-            <div class="tiles">
-              {menu.tiles.map(tile => {
-                const image = 'key' in tile && covers.get(tile.key);
-                return <a class="tile" href={tile.href}>
-                  <span>{tile.label}<Icon name="mdi:arrow-top-right" /></span>
-                  {image ? <Image src={image} alt="" width={490} height={326} fit="cover" /> :
-                    'logo' in tile && <img class="seal" src={'/'+tile.logo} alt="" width="490" height="326" loading="lazy" />}
-                </a>
-              })}
-            </div>
-            <div class="menu-links">
-              <a href={menu.href}>{menu.overview} <Icon name="mdi:arrow-right" /></a>
-              {menu.links.map(l => <a href={l.href}>{l.label}</a>)}
+          <div id={'panel-'+i} class="panel" inert>
+            <div class="menu-surface">
+              <div class="tiles">
+                {menu.tiles.map(tile => {
+                  const image = 'key' in tile && covers.get(tile.key);
+                  return <a class="tile" href={tile.href}>
+                    <span>{tile.label}<Icon name="mdi:arrow-top-right" /></span>
+                    {image ? <Image src={image} alt="" width={490} height={326} fit="cover" /> :
+                      'logo' in tile && <img class="seal" src={'/'+tile.logo} alt="" width="490" height="326" loading="lazy" />}
+                  </a>
+                })}
+              </div>
+              <div class="menu-links">
+                <a href={menu.href}>{menu.overview} <Icon name="mdi:arrow-right" /></a>
+                {menu.links.map(l => <a href={l.href}>{l.label}</a>)}
+              </div>
             </div>
           </div>
         </div>
@@ -84,28 +86,46 @@ const menus = [
   nav { gap:clamp(1.15rem,2.6vw,3rem); margin-left:6%; height:100%; }
   .group-menu,.top-link {height:100%;}
   .top-link {cursor:pointer; text-transform:uppercase; font:500 .75rem/1.2 var(--font-mono); letter-spacing:normal; gap:.45rem; transition:color .2s var(--ease-action);}
-  .top-link svg { font-size:1rem; stroke-width:1px; opacity:.72; transition:transform .2s; }
-  .top-link[aria-expanded=true] svg {transform:rotate(45deg);}
+  .top-link svg { font-size:1rem; stroke-width:1px; opacity:.72; transition:transform .4s var(--ease-action); }
+  .top-link[aria-expanded=true] svg {transform:rotate(90deg);}
   .utilities { gap:clamp(.8rem,1.4vw,1.5rem); }
-  .mobile-trigger,[hidden] {display:none;}
+  .mobile-trigger {display:none;}
   .panel {
+    --closed:inset(0% 50% 100% 50%);
     position:absolute; top:100%; left:max(2.5vw, (100vw - 96rem)/2); right:max(2.5vw, (100vw - 96rem)/2);
+    padding-top:.5rem;
+    clip-path:inset(0% 0% 0% 0%);
+    visibility:visible; z-index:2;
+    transition:clip-path .55s var(--ease-action), visibility 0s;
+  }
+  .panel[inert] {
+    pointer-events:none;
+    clip-path:var(--closed);
+    visibility:hidden; z-index:1;
+    transition:clip-path .3s var(--ease-action), visibility 0s .3s;
+  }
+  .menu-surface {
     max-height:calc(100dvh - var(--header-height) - 1rem); overflow-y:auto;
-    background:var(--paper); border:1px solid var(--line); border-radius:.45rem;
-    box-shadow:0 18px 48px #02061721; padding:1.5rem .75rem 0;
+    background:var(--paper); border:1px solid var(--line); border-radius:.35rem;
+    padding:1rem .75rem 0;
   }
-  .site-header:has(.panel:not([hidden]))::after {
-    content:""; position:fixed; inset:var(--header-height) 0 0; background:#080d1b40; z-index:-1; pointer-events:none;
+  .site-header::after {
+    content:""; position:fixed; inset:var(--header-height) 0 0;
+    background:color-mix(in srgb,var(--color-background) 75%,transparent);
+    filter:brightness(.8); z-index:-1; pointer-events:none;
+    opacity:0; transition:opacity .4s var(--ease-action);
   }
+  .site-header:has(.panel:not([inert]))::after {opacity:1;}
   .tiles {display:grid; grid-template-columns:repeat(4,minmax(0,1fr));}
-  .tile {display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:0 1.25rem;}
+  .tile {display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:1rem 1.25rem; border-radius:.25rem; transition:background-color .4s var(--ease-action),color .4s var(--ease-action);}
   .tile + .tile {border-left:1px dashed var(--line);}
   .tile span {display:flex;justify-content:space-between;gap:.6rem;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.25;letter-spacing:-.03em;font-weight:550;}
   .tile svg {flex:none;}
-  .tile img {width:100%;aspect-ratio:1.65;object-fit:cover; border-radius:.35rem; transition:opacity .25s;}
-  .tile .seal {object-fit:contain; padding:clamp(.75rem,1.6vw,2rem); background:#fff; border:1px solid #181d2712;}
-  .tile:hover img {opacity:.85;}
-  .menu-links {gap:.85rem 2rem;flex-wrap:wrap;padding:1.2rem 1.25rem;margin-top:1.4rem;border-top:1px solid var(--line); font-size:.87rem;}
+  .tile img {width:100%;aspect-ratio:1.65;object-fit:cover; border-radius:.35rem; filter:brightness(.85); transition:filter .6s var(--ease-action);}
+  .tile .seal {filter:none;object-fit:contain; padding:clamp(.75rem,1.6vw,2rem); background:#fff; border:1px solid #181d2712;}
+  .tile:is(:hover,:focus-visible) {background:var(--color-maintext);color:var(--color-background);}
+  .tile:is(:hover,:focus-visible) img {filter:brightness(1);}
+  .menu-links {gap:.85rem 2rem;flex-wrap:wrap;padding:1.2rem 1.25rem;margin-top:1rem;border-top:1px solid var(--line); font-size:.87rem;}
   .menu-links a:first-child {gap:.6rem; font-weight:650; color:var(--color-accent);}
   .menu-links a:hover { text-decoration:underline; text-underline-offset:4px; }
   @media (max-width: 920px) {
@@ -114,18 +134,29 @@ const menus = [
     .mobile-trigger {display:grid;place-items:center;cursor:pointer;font-size:1.55rem;width:2rem;height:2.75rem;}
     .mobile-trigger[aria-expanded=true] .menu-icon,.mobile-trigger[aria-expanded=false] .close-icon {display:none;}
     .utilities :global(.contact) {gap:.65rem;padding:.55rem .7rem;}
-    nav {display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);margin:0;
+    nav {display:block;visibility:hidden;clip-path:inset(0 0 100%);transition:clip-path .4s var(--ease-action),visibility 0s .4s;
+      position:absolute;top:100%;left:0;right:0;background:var(--paper);margin:0;
       padding:.5rem var(--page-edge) 1.5rem;height:auto;max-height:calc(100dvh - var(--header-height));overflow:auto;box-shadow:0 15px 25px #0002;}
-    .site-header[data-open] nav {display:block;}
+    .site-header[data-open] nav {visibility:visible;clip-path:inset(0);transition-delay:0s;}
     .group-menu,.top-link {height:auto;}
     .top-link {width:100%;justify-content:space-between;font-size:.9rem;padding:1rem 0;border-bottom:1px solid var(--line);}
-    .panel {position:static;border:none;box-shadow:none;padding:1rem 0 0;max-height:none;}
+    .panel {
+      --closed:inset(0% 0% 100% 0%);display:grid;grid-template-rows:1fr;
+      position:static;padding:0;transition-property:grid-template-rows,clip-path,visibility;
+      transition-duration:.48s,.48s,0s;transition-timing-function:var(--ease-action);
+    }
+    .panel[inert] {grid-template-rows:0fr;transition-duration:.3s,.3s,0s;transition-delay:0s,0s,.3s;}
+    .menu-surface {min-height:0;overflow:hidden;max-height:none;border:none;padding:0;border-radius:0;}
+    .menu-surface .tiles {padding-top:1rem;}
     .tiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
-    .tile {padding:0;gap:.6rem;}
+    .tile {padding:.35rem;gap:.6rem;}
     .tile span {font-size:.875rem;}
     .tile + .tile {border:none;}
     .menu-links {padding:1rem 0;gap:.9rem 1.35rem;}
     .menu-links a:first-child {width:100%;}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .site-header *, .site-header::after {transition:none!important;}
   }
 </style>
 <script>
@@ -139,7 +170,7 @@ const menus = [
     groups.forEach(group => {
       const open = group === selected;
       group.querySelector('button')!.setAttribute('aria-expanded', String(open));
-      group.querySelector<HTMLElement>('.panel')!.hidden = !open;
+      group.querySelector<HTMLElement>('.panel')!.inert = !open;
     });
   }
   function close() {

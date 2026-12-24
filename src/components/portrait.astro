@@ -5,95 +5,112 @@ interface Props { name: string; photoUrl: string }
 const { name, photoUrl } = Astro.props;
 const profileImage = await resolveAssetImage(photoUrl);
 ---
-<div class="portrait">
-  <div class="light" aria-hidden="true"></div>
-  <div class="photo">
+<button type="button" class="portrait" aria-label="Multicolour portrait glow" aria-pressed="false"
+  title="Toggle colour glow">
+  <span class="light" aria-hidden="true">
+    <span class="spectrum"></span>
+  </span>
+  <span class="photo">
     {profileImage ? <Image src={profileImage} width={420} height={420} alt={name} loading="eager" fetchpriority="high" />
       : <img src={photoUrl} alt={name} />}
-  </div>
-</div>
+  </span>
+</button>
 
 <style>
   .portrait {
-    position:relative;
-    isolation:isolate;
-    width:clamp(8rem,min(12vw,19svh),12rem);
-    aspect-ratio:1;
+    display:block; position:relative; isolation:isolate; cursor:pointer; border-radius:50%;
+    width:clamp(8rem,min(12vw,19svh),12rem); aspect-ratio:1;
     margin-bottom:clamp(1.5rem,3.4vh,2.75rem);
-    --glow:78 126 255;
+    --light:#fff;
+    --shadow:rgb(28 42 64 / .45);
+    --colour-strength:.83;
   }
-  :global([data-theme$="-dark"]) .portrait {--glow:205 220 255;}
+  :global([data-theme$="-dark"]) .portrait {
+    --shadow:white;
+    --colour-strength:1;
+  }
   .photo {
-    position:absolute; inset:0;
-    border-radius:50%; overflow:hidden;
-    box-shadow:0 0 0 1.5px #ffffffbc, 0 .5rem 1.5rem #0e213929;
+    position:absolute; inset:0; border-radius:50%; overflow:hidden;
+    box-shadow:0 0 0 1px #ffffff4a;
   }
   img {width:100%; height:100%; object-fit:cover; transform:scale(1.07);}
+  /* The edge of the portrait is one third of the light field radius.
+     Both gradients fall away from that same edge. */
   .light {
-    position:absolute;
-    inset:-70%;
-    pointer-events:none;
-    transform:rotate(-45deg);
-    background:
-      radial-gradient(ellipse 8% 15% at 70% 50%, white 18%, #fffb 42%,transparent),
-      radial-gradient(ellipse 20% 31% at 66% 50%, rgb(var(--glow) / .95),rgb(var(--glow) / .38) 45%,transparent),
-      radial-gradient(ellipse 42% 41% at 57% 50%,rgb(var(--glow) / .47),transparent),
-      radial-gradient(ellipse 19% 24% at 35% 50%,rgb(var(--glow) / .38),transparent);
+    position:absolute; inset:-100%; pointer-events:none;
+    background:radial-gradient(circle closest-side,var(--light) 33.6%,var(--shadow) 38%,var(--shadow) 60%,transparent);
+    mask-image:
+      radial-gradient(circle closest-side,black 33.3%,#000b 35%,#0007 39%,#0004 45%,#0002 55%,#0000000a 70%,transparent 96%),
+      radial-gradient(circle at var(--x,55%) var(--y,35%),black 4%,#000d 14%,#0006 28%,#0001 48%,transparent 64%);
+    mask-composite:intersect;
   }
+  .spectrum,.light::after {position:absolute;inset:0;}
+  .spectrum {
+    background:conic-gradient(from 0deg,#b571fe,#736cff 40deg,#4c87ff 80deg,#73caff 130deg,
+      #66edbc 172deg,#ffe6cb 207deg,#ff91ae 235deg,#ff408d 270deg,#ec49cb 320deg,#b571fe);
+    opacity:0; transition:opacity .6s ease;
+  }
+  .portrait[aria-pressed="true"] .spectrum {opacity:var(--colour-strength);}
   .light::after {
-    content:"";position:absolute;inset:0;
+    content:"";
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='135'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h135v135H0z'/%3E%3C/svg%3E");
-    opacity:.36;
-    mask-image:radial-gradient(ellipse 34% 38% at 63% 50%,black,transparent);
+    opacity:.24; mix-blend-mode:overlay;
   }
   @media(max-width:760px) {
     .portrait {width:clamp(7.5rem,36vw,11.5rem);margin-bottom:clamp(1rem,4.5vw,1.5rem);}
   }
+  @media(prefers-reduced-motion:reduce) {.spectrum {transition:none;}}
 </style>
+
 <script>
-  const portrait = document.querySelector<HTMLElement>('.portrait')!;
+  const portrait = document.querySelector<HTMLButtonElement>('.portrait')!;
   const light = portrait.querySelector<HTMLElement>('.light')!;
-  const hero = portrait.closest('section')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let frame = 0;
-  let angle = -Math.PI / 4;
-  let target = angle;
   let last = 0;
-  let following = false;
-  let proximity = 0;
-  let intensity = 0;
+  let angle = -Math.PI / 2;
+  let x = 0, y = -18;
+  let pointer: { x:number; y:number } | null = null;
 
+  portrait.addEventListener('click', () => {
+    portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true'));
+  });
+
+  // Move the light source, never the colour map. At the centre the rim lights evenly.
+  const hero = portrait.closest('section')!;
   hero.addEventListener('pointermove', e => {
     if (!visible || reduced.matches) return;
     const box = portrait.getBoundingClientRect();
     const dx = e.clientX - box.left - box.width / 2;
     const dy = e.clientY - box.top - box.height / 2;
-    target = Math.atan2(dy,dx);
-    proximity = Math.max(0,1 - Math.hypot(dx,dy) / (box.width * 2.4));
-    following = true;
+    const distance = Math.hypot(dx,dy);
+    if (distance > box.width * 1.65) {pointer = null; return;}
+    const scale = Math.min(40 / box.width, 23 / Math.max(distance,1));
+    pointer = { x:dx * scale, y:dy * scale };
+    angle = Math.atan2(dy,dx);
   });
-  hero.addEventListener('pointerleave', () => { following = false; });
+  hero.addEventListener('pointerleave', () => { pointer = null; });
+  hero.addEventListener('pointerup', e => { if (e.pointerType === 'touch') pointer = null; });
 
-  function animate(now: number) {
-    const dt = Math.min(now - last, 50);
+  function illuminate(now:number) {
+    const dt = Math.min(now - last, 64);
     last = now;
-    if (following) {
-      // Follow the shortest arc even when the cursor crosses the left edge.
-      const delta = target - angle;
-      angle += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.exp(-dt / 110));
-    } else {
-      angle += dt * .00042;
-    }
-    intensity += ((following ? proximity : .2) - intensity) * (1 - Math.exp(-dt / 180));
-    light.style.transform = `rotate(${angle}rad) scale(${1 + .065 * intensity})`;
-    light.style.opacity = String(.79 + .21 * intensity);
-    frame = requestAnimationFrame(animate);
+    if (!pointer) angle += dt * .0003;
+    const radius = 17 + 5 * Math.sin(3 * angle);
+    const targetX = pointer?.x ?? radius * Math.cos(angle);
+    const targetY = pointer?.y ?? radius * Math.sin(angle);
+    const ease = 1 - Math.exp(-dt / 110);
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    light.style.setProperty('--x', (50 + x).toFixed(2) + '%');
+    light.style.setProperty('--y', (50 + y).toFixed(2) + '%');
+    frame = requestAnimationFrame(illuminate);
   }
   function updateMotion() {
     cancelAnimationFrame(frame);
-    if (visible && !reduced.matches && !document.hidden) frame = requestAnimationFrame(animate);
-    else following = false;
+    if (visible && !reduced.matches && !document.hidden) frame = requestAnimationFrame(illuminate);
+    else pointer = null;
   }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
