@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  label: string;
+  primary?: boolean;
+}
+const { label, primary, class: classes, ...attrs } = Astro.props;
+---
+<a class:list={['action-link', { primary }, classes]} {...attrs}>
+  <span class="window">
+    <span class="label">{label}<span aria-hidden="true">{label}</span></span>
+  </span>
+  <Icon name={attrs.download != null ? 'mdi:download-outline' : 'mdi:arrow-right'} />
+</a>
+<style>
+  .action-link {
+    --ink:var(--color-maintext);
+    --surface:var(--color-background);
+    display:inline-flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:clamp(.8rem,2vw,2rem);
+    max-width:100%;
+    padding:.625rem 1rem;
+    background:var(--surface);
+    color:var(--ink);
+    border:1px solid var(--ink);
+    border-radius:.25rem;
+    font:500 .75rem/1 var(--font-mono);
+    text-transform:uppercase;
+    letter-spacing:normal;
+    text-decoration:none;
+    transition:color .4s var(--ease-action),background-color .4s var(--ease-action),border-color .4s var(--ease-action);
+  }
+  .window {overflow:hidden;overflow-wrap:anywhere;}
+  .label {display:block;position:relative; padding-block:.12em;}
+  .label span {position:absolute;inset:100% 0 auto;padding-block:inherit;}
+  .action-link svg {flex:none; width:1rem; height:1rem;}
+  .action-link:not([download]) svg {transform:rotate(-45deg);}
+  .action-link:is(:hover,:focus-visible),.action-link.primary {color:var(--surface);background:var(--ink);}
+  .action-link.primary:is(:hover,:focus-visible) {color:var(--ink);background:var(--surface);}
+  @media (prefers-reduced-motion:no-preference) {
+    .label,svg {transition:transform .8s var(--ease-action);}
+    .action-link:is(:hover,:focus-visible) .label {transform:translateY(-100%);}
+    .action-link:not([download]):is(:hover,:focus-visible) svg {transform:rotate(0);}
+    .action-link[download]:is(:hover,:focus-visible) svg {transform:translateY(2px);}
+  }
+</style>

@@ -1,8 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
 import localData from '../data/home.json';
-import { resolveAssetImage } from '../utils/images';
-import { Image } from 'astro:assets';
+import Portrait from './portrait.astro';
+import ActionLink from './action-link.astro';
 
 //Data Definitions
 interface Social {
@@ -38,7 +38,7 @@ if (isApiLive && BASE_URL) {
 }
 
 const { name, photoUrl, intro, resumeUrl, socials } = data;
-const profileImage = await resolveAssetImage(photoUrl);
+const [first, ...last] = name.trim().split(' ');
 ---
 
 
@@ -48,21 +48,16 @@ const profileImage = await resolveAssetImage(photoUrl);
       aria-label="The Open Parametric Hand moving its fingers through a series of grasps" src="/hand-loop.mp4"></video>
   </div>
   <div class="profile">
-    <div class="portrait">
-      {profileImage ? <Image src={profileImage} width={360} height={360} alt={name} loading="eager" />
-        : <img src={photoUrl} alt={name} />}
-    </div>
-    <h1 id="intro-name">{name}</h1>
-    <p class="role">Soft &amp; assistive robotics <span>·</span> <a href="/career/epfl">CREATE Lab, EPFL</a></p>
+    <Portrait {name} {photoUrl} />
+    <h1 id="intro-name">{first} <span>{last.join(' ')}</span></h1>
+    <p class="role">Soft &amp; assistive robotics <span>·</span> <a href="/career/epfl">CREATE Lab, <img src="/epfl-wordmark.svg" width="372" height="110" alt="EPFL" /></a></p>
     <p class="pitch">{intro}</p>
     <div class="actions">
-      <a href={resumeUrl} target="_blank" rel="noopener noreferrer" class="cv" aria-label="View CV (PDF in new tab)">
-        View CV <Icon name="mdi:arrow-top-right" />
-      </a>
+      <ActionLink href={resumeUrl} download="Arpita-Kumari-CV.pdf" class="cv" label="Download CV" primary />
       <div class="socials">
         {socials.filter(s => s.url && s.url !== '#').map(s =>
           <a href={s.url} title={s.name} aria-label={s.name} target="_blank" rel="noopener noreferrer">
-            {s.name === 'ORCID' ? <span class="orcid">iD</span> : <Icon name={s.icon} />}
+            <Icon name={s.icon} />
           </a>)}
       </div>
     </div>
@@ -104,33 +99,23 @@ const profileImage = await resolveAssetImage(photoUrl);
       linear-gradient(0deg, #080d18a6, transparent 30%);
   }
   .profile { max-width: 51vw; }
-  .portrait {
-    width: clamp(7.25rem, min(11.5vw, 18svh), 11.75rem);
-    aspect-ratio:1;
-    border-radius:50%;
-    overflow:hidden;
-    margin-bottom:clamp(1.5rem, 3.6vh, 3rem);
-    box-shadow:0 0 0 4px #ffffffbf, 0 6px 25px #15191d1a;
-  }
-  .portrait img { width:100%; height:100%; object-fit:cover; transform:scale(1.07); }
-  h1 { font: 630 clamp(3.7rem,6.35vw,7.35rem)/1.04 var(--font-body); letter-spacing:-.074em; margin-left:-.045em; }
-  .role { margin-top: 1.1rem; font-size:clamp(1rem,1.42vw,1.55rem); font-weight:580; letter-spacing:-.028em; }
+  h1 { font:600 clamp(3.45rem,6.15vw,7.15rem)/.97 var(--font-heading); letter-spacing:-.02em; margin-left:-.045em; }
+  .role img {display:inline-block; width:2.85em; height:auto; vertical-align:-.06em; margin-left:.1em;}
+  .role { margin-top: 1.1rem; font-size:clamp(1rem,1.42vw,1.55rem); font-weight:550; letter-spacing:-.015em; }
   .role span { margin-inline:.2em; }
   .role a { color:var(--color-accent); white-space:nowrap; }
-  .pitch { margin:1.05rem 0 0; max-width:min(42vw,46ch); font-size:clamp(1rem,1.32vw,1.32rem); line-height:1.58; color:var(--color-subtext); letter-spacing:-.013em; text-wrap:balance; }
-  .actions,.socials,.actions a,.scroll,.caption,.caption a { display:flex; align-items:center; }
+  .pitch { margin:1.05rem 0 0; max-width:min(42vw,46ch); font-weight:450; font-size:clamp(1rem,1.32vw,1.32rem); line-height:1.48; color:var(--color-subtext); letter-spacing:-.01em; text-wrap:balance; }
+  .actions,.socials,.socials a,.scroll,.caption,.caption a { display:flex; align-items:center; }
   .actions { gap:clamp(1rem,2vw,2rem); margin-top:clamp(1.7rem,4vh,2.75rem); }
-  .actions .cv { background:var(--color-maintext); color:var(--color-background); border-radius:.4rem; padding:1rem 1.45rem; font-weight:570; gap:1.6rem; line-height:1.3; transition:background-color .2s; }
-  .cv svg { font-size:1.15rem; }
-  .actions .cv:hover { background:var(--color-accent); }
-  .socials { gap:clamp(.35rem,1vw,1rem); }
-  .socials a { justify-content:center; font-size:1.52rem; width:2rem; height:2.6rem; }
-  .socials a:hover,.scroll:hover {color:var(--color-accent)}
-  .role a:hover,.caption a:hover { text-decoration:underline; text-underline-offset:4px; }
-  .orcid { display:grid; place-content:center; background:var(--color-maintext); color:var(--color-background); font-weight:600; font-size:.83rem; border-radius:50%; width:1.27rem; height:1.27rem; letter-spacing:-.06em; }
-  .socials a:hover .orcid {background:var(--color-accent)}
+  .actions :global(.cv) {min-height:3rem; padding-inline:1.2rem;}
+  .socials {gap:clamp(.3rem,.8vw,1rem);}
+  .socials a {justify-content:center; width:2.25rem; height:2.75rem;}
+  .socials svg {width:1.45rem;height:1.45rem;transition:transform .4s var(--ease-action);}
+  .socials a:is(:hover,:focus-visible) svg {transform:translateY(-3px);}
+  .scroll:hover {color:var(--color-accent);}
+  .role a:hover,.caption a:hover {text-decoration:underline; text-underline-offset:4px;}
   .scroll,.caption { position:absolute; bottom:2rem; font-size:.75rem; font-weight:550; height:2.75rem; }
-  .scroll { gap:.75rem; letter-spacing:.09em; text-transform:uppercase; }
+  .scroll { gap:.75rem; font:500 .75rem/1.2 var(--font-mono); text-transform:uppercase; }
   .scroll svg { font-size:1.2rem; }
   .caption { right:var(--page-edge); gap:1rem; }
   .caption a { gap:.5rem; font-size:.85rem; }
@@ -151,35 +136,37 @@ const profileImage = await resolveAssetImage(photoUrl);
     #home {padding-inline: var(--page-edge);}
   }
   @media (max-width: 760px) {
-    #home { --scene:clamp(17rem,78vw,24rem); flex-direction:column; align-items:stretch; padding:calc(var(--scene) - .65rem) 6vw 2.5rem; min-height:0; }
+    #home { --scene:clamp(17rem,78vw,24rem); flex-direction:column; align-items:stretch; padding:clamp(2.25rem,11vw,4rem) 6vw 2.5rem; min-height:0; }
     .film { height:var(--scene); mask-image:linear-gradient(black 75%, transparent); }
     .film video { object-position:77% top; }
     .film::after, :global([data-theme$="-dark"]) .film::after {
       background:linear-gradient(0deg,var(--hero-tone) 0%,transparent 27%),linear-gradient(90deg,var(--hero-tone),transparent 65%);
     }
-    .portrait { position:absolute; top:calc(var(--scene)*.34); width:clamp(5.4rem,23vw,8.5rem); left:9vw; }
-    h1 {font-size:clamp(2.6rem,11.8vw,4.4rem);}
+    h1 {font-size:clamp(2.5rem,12.5vw,4.5rem);}
+    h1 span {display:block;}
     .profile,.pitch {max-width:100%;}
-    .role {margin-top:.75rem;}
+    .role {margin-top:1.1rem;}
     .role a {display:inline;}
     .role span {display:inline;}
     .pitch {margin-top:.8rem; font-size:1rem;}
     .scroll {display:none;}
-    .actions {gap:.85rem; flex-wrap:wrap; margin-top:1.4rem;}
-    .actions .cv {padding:.85rem 1rem; gap:.7rem; font-size:.9rem;}
+    .actions {gap:.7rem; flex-wrap:wrap; margin-top:1.4rem;}
+    .actions :global(.cv) {padding:.75rem .85rem; gap:.7rem; min-height:2.75rem;}
     .socials {gap:.18rem;}
-    .socials a {font-size:1.4rem;}
+    .socials a {width:2.1rem;}
     .caption {position:static; margin-top:1.6rem; height:auto;}
     .caption button {position:absolute; top:.85rem; right:1rem; width:2.35rem; height:2.35rem;}
     .caption a {color:var(--color-accent);}
   }
-  @media (max-width: 360px) {
-    .actions {gap:.45rem;}
-    .actions .cv {padding:.75rem; gap:.45rem;}
-    .socials {gap:0;}
-    .socials a {width:1.8rem;}
+  @media (max-width: 430px) {
     .role span {display:none;}
-    .role a {display:block;}
+    .role a {display:block; width:fit-content;}
+    .role {line-height:1.6;}
+  }
+  @media (max-width: 389px) {
+    .actions {flex-direction:column; align-items:flex-start;gap:.7rem;}
+    .socials {margin-left:-.5rem;gap:.5rem;}
+    .caption {margin-top:1rem;}
   }
 </style>
 <script>

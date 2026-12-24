@@ -8,31 +8,31 @@
     {
       "name": "GitHub",
       "url": "https://github.com/OkayArpita",
-      "icon": "mdi:github",
+      "icon": "github",
       "showInContact": true
     },
     {
       "name": "LinkedIn",
       "url": "https://linkedin.com/in/OkayArpita",
-      "icon": "mdi:linkedin",
+      "icon": "linkedin",
       "showInContact": true
     },
     {
       "name": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=41atav8AAAAJ&hl=en",
-      "icon": "mdi:school",
+      "icon": "scholar",
       "showInContact": true
     },
     {
       "name": "ORCID",
       "url": "https://orcid.org/0009-0007-9219-1084",
-      "icon": "mdi:identifier",
+      "icon": "orcid",
       "showInContact": true
     },
     {
       "name": "Email",
       "url": "mailto:arpita.2327ec1129@kiet.edu",
-      "icon": "mdi:email",
+      "icon": "gmail",
       "showInContact": true
     }
   ]

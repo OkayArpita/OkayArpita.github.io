@@ -1,4 +1,5 @@
 ---
+import ActionLink from "./action-link.astro";
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import ThemeToggle from './theme-toggle.astro';
@@ -63,7 +64,7 @@ const menus = [
     </nav>
     <div class="utilities">
       <ThemeToggle />
-      <a class="contact" href="#contact">Contact <Icon name="mdi:arrow-top-right" /></a>
+      <ActionLink class="contact" href="#contact" label="Contact" />
       <button class="mobile-trigger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
         <Icon name="mdi:menu" class="menu-icon" /><Icon name="mdi:close" class="close-icon" />
       </button>
@@ -76,19 +77,16 @@ const menus = [
     position:fixed; inset:0 0 auto; z-index:100; background:var(--color-background);
     border-bottom:1px solid var(--line);
   }
-  .bar,.utilities,nav,.top-link,.contact,.brand,.menu-links,.menu-links a { display:flex; align-items:center; }
+  .bar,.utilities,nav,.top-link,.brand,.menu-links,.menu-links a { display:flex; align-items:center; }
   .bar { padding-inline:var(--page-edge); height:var(--header-height); justify-content:space-between; }
   .brand {flex:none;}
   .brand:hover,.top-link:hover,.top-link[aria-expanded=true],.panel a:hover,.panel a:focus-visible {color:var(--color-accent);}
   nav { gap:clamp(1.15rem,2.6vw,3rem); margin-left:6%; height:100%; }
   .group-menu,.top-link {height:100%;}
-  .top-link,.contact {cursor:pointer; text-transform:uppercase; letter-spacing:.035em; font-size:.755rem; font-weight:610; gap:.45rem;}
+  .top-link {cursor:pointer; text-transform:uppercase; font:500 .75rem/1.2 var(--font-mono); letter-spacing:normal; gap:.45rem; transition:color .2s var(--ease-action);}
   .top-link svg { font-size:1rem; stroke-width:1px; opacity:.72; transition:transform .2s; }
   .top-link[aria-expanded=true] svg {transform:rotate(45deg);}
   .utilities { gap:clamp(.8rem,1.4vw,1.5rem); }
-  .contact {gap:2rem; border:1px solid currentColor; border-radius:.32rem; padding:.65rem 1.1rem; transition:background .2s,color .2s;}
-  .contact svg {font-size:1rem;}
-  .contact:hover {color:var(--color-background); background:var(--color-maintext);}
   .mobile-trigger,[hidden] {display:none;}
   .panel {
     position:absolute; top:100%; left:max(2.5vw, (100vw - 96rem)/2); right:max(2.5vw, (100vw - 96rem)/2);
@@ -115,7 +113,7 @@ const menus = [
     .utilities {gap:.7rem;}
     .mobile-trigger {display:grid;place-items:center;cursor:pointer;font-size:1.55rem;width:2rem;height:2.75rem;}
     .mobile-trigger[aria-expanded=true] .menu-icon,.mobile-trigger[aria-expanded=false] .close-icon {display:none;}
-    .contact {font-size:.67rem;gap:.65rem;padding:.55rem .7rem;}
+    .utilities :global(.contact) {gap:.65rem;padding:.55rem .7rem;}
     nav {display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);margin:0;
       padding:.5rem var(--page-edge) 1.5rem;height:auto;max-height:calc(100dvh - var(--header-height));overflow:auto;box-shadow:0 15px 25px #0002;}
     .site-header[data-open] nav {display:block;}

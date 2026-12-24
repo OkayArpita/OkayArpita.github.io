@@ -14,7 +14,14 @@ const sections = [
     <div class="identity">
       <a class="signature" href="/#home"><Monogram />{profile.name}</a>
       <p>I’m interested in research collaborations on compliant mechanisms, sensing and wearable robotics.</p>
-      <a class="mail" href={email.url}>{email.url.slice(7)} <Icon name="mdi:arrow-top-right" /></a>
+      <div class="email-row">
+        <a class="mail" href={email.url}>{email.url.slice(7)}</a>
+        <button type="button" class="copy" title="Copy email address" aria-label="Copy email address">
+          <Icon name="mdi:content-copy" class="copy-icon" />
+          <Icon name="mdi:check" class="check-icon" />
+        </button>
+        <span role="status" aria-live="polite"></span>
+      </div>
     </div>
     <div>
       <h2>Portfolio</h2>
@@ -35,22 +42,58 @@ const sections = [
 <style>
   footer { background:color-mix(in srgb,var(--color-background),var(--color-maintext) 4%); border-top:1px solid var(--line); position:relative; }
   .columns,.base { max-width:90rem; width:90%; margin:auto; }
-  .columns { display:grid; grid-template-columns:1.7fr 1.2fr .65fr; gap:3rem; padding-block:clamp(3.4rem,6vw,6rem); }
-  h2 { font-size:.74rem; font-weight:650; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1.5rem; color:var(--color-subtext); }
+  .columns { display:grid; grid-template-columns:1.55fr 1.25fr .7fr; gap:3rem; padding-block:clamp(3.4rem,6vw,6rem); }
+  h2 { font:500 .75rem/1.2 var(--font-mono); letter-spacing:.035em; text-transform:uppercase; margin-bottom:1.5rem; color:var(--color-subtext); }
   a { display:inline-flex; gap:.55rem;align-items:center;width:fit-content; }
   a:hover {color:var(--color-accent);text-decoration:underline;text-underline-offset:4px;}
   .signature {gap:1rem; font-size:1.45rem; font-weight:620; letter-spacing:-.055em;}
   .signature :global(svg) {width:2.9rem;}
   p {max-width:39ch; line-height:1.65;color:var(--color-subtext); margin:1.2rem 0 1.6rem;}
-  .mail { font-size:clamp(1rem,1.5vw,1.4rem);font-weight:550;letter-spacing:-.02em; color:var(--color-accent); }
+  .email-row {position:relative;display:flex;align-items:center;gap:.5rem;}
+  .copy {
+    display:grid;place-items:center;flex:none;
+    width:2.5rem;height:2.5rem;cursor:pointer;
+    border:1px solid var(--line);border-radius:.25rem;
+    transition:color .4s var(--ease-action),background-color .4s var(--ease-action);
+  }
+  .copy:is(:hover,:focus-visible,[data-copied]) {background:var(--color-maintext);color:var(--color-background);}
+  .copy:not([data-copied]) .check-icon,.copy[data-copied] .copy-icon {display:none;}
+  [role="status"] {position:absolute;top:100%;font-size:.8rem;color:var(--color-subtext);}
+  .mail {overflow-wrap:anywhere; font-size:clamp(1rem,1.5vw,1.4rem);font-weight:550;letter-spacing:-.02em; color:var(--color-accent); }
   nav,.profiles {display:grid;gap:.85rem 1.6rem; font-size:.92rem;}
   nav {grid-template-rows:repeat(4,auto);grid-auto-flow:column;}
   .profiles svg {opacity:.6;}
   .base {border-top:1px solid var(--line);display:flex;justify-content:space-between;padding-block:1.5rem; font-size:.8rem;color:var(--color-subtext);}
   @media(max-width:920px){
-    .columns {grid-template-columns:1fr 1fr;gap:2.6rem 1rem;}
+    .columns {grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1rem;}
     .identity {grid-column:1/-1;}
     nav {grid-auto-flow:row;}
     p {max-width:54ch;}
   }
 </style>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#contact .copy')!;
+  const mail = document.querySelector<HTMLAnchorElement>('#contact .mail')!;
+  const status = document.querySelector<HTMLElement>('#contact [role="status"]')!;
+  let clearFeedback: number;
+  copy.addEventListener('click', async () => {
+    clearTimeout(clearFeedback);
+    try {
+      await navigator.clipboard.writeText(mail.textContent.trim());
+      copy.toggleAttribute('data-copied',true);
+      status.textContent = 'Email copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(mail);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = 'Email selected. Use Copy to save it.';
+    }
+    clearFeedback = window.setTimeout(() => {
+      copy.removeAttribute('data-copied');
+      status.textContent = '';
+    }, 3000);
+  });
+</script>

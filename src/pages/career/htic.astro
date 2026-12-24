@@ -1,4 +1,5 @@
 ---
+import ActionLink from "../../components/action-link.astro";
 import Recommendation from '../../components/recommendation.astro';
 import Faculty from "../../components/faculty.astro";
 import MediaCard from '../../components/media-card.astro';
@@ -43,10 +44,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
         </span>
       </div>
       <div class="mt-4">
-        <a href="/projects/infusion" class="inline-flex items-center gap-2 text-accent hover:text-maintext transition-colors text-sm font-semibold border border-accent/20 rounded-full px-4 py-2 hover:bg-accent/10">
-          View the multichannel infusion system project
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <ActionLink href="/projects/infusion" label="View the multichannel infusion system project" />
       </div>
     </div>
   </section>

@@ -1,4 +1,5 @@
 ---
+import ActionLink from "../../components/action-link.astro";
 import type { InferGetStaticPropsType } from 'astro';
 import { Icon } from 'astro-icon/components';
 import Nav from '../../components/nav.astro';
@@ -70,9 +71,7 @@ const project = 'project' in paper ? paper.project : undefined;
       <section class="mb-10 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="font-heading text-2xl font-bold">Full preprint</h2>
-          <a href={preprint.pdf} download class="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
-            <Icon name="mdi:download" class="size-5" /> Download PDF
-          </a>
+          <ActionLink href={preprint.pdf} download label="Download PDF" />
         </div>
         <object data={preprint.pdf} type="application/pdf" aria-label={`${paper.shortTitle} preprint`}
           class="hidden h-[75vh] min-h-96 w-full rounded-xl border border-accent/20 md:block">
@@ -88,9 +87,7 @@ const project = 'project' in paper ? paper.project : undefined;
         </a>
       )}
       {project && (
-        <a href={project.url} class="inline-flex items-center gap-2 rounded-full border border-accent/40 px-4 py-2 font-semibold text-accent hover:bg-accent/10">
-          {project.name} <Icon name="mdi:arrow-right" class="size-5" />
-        </a>
+        <ActionLink href={project.url} label={project.name} />
       )}
     </footer>
   </article>

@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Arpita Kumari</title>
-  <rect width="64" height="64" rx="14" fill="#0B0F0E"/>
-  <g stroke="#BEF264" stroke-width="4" stroke-linecap="round">
-    <path d="M20 6v8m12-8v8m12-8v8M20 50v8m12-8v8m12-8v8"/>
-    <path d="M6 20h8M6 32h8M6 44h8m36-24h8m-8 12h8m-8 12h8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76">
+  <rect width="76" height="76" rx="14" fill="#14171d"/>
+  <g fill="#faf9f6" transform="translate(5 20)">
+  <path d="M0 34 15 2h9l14 32H27l-3-8H13l-3.5 8H0Zm15.8-15h5.7l-2.7-7.5L15.8 19Z" fill-rule="evenodd"/>
+  <path d="M33 2h9v12L53 2h12L50 17l16 17H53L42 21v13h-3L33 20Z"/>
   </g>
-  <rect x="12" y="12" width="40" height="40" rx="6" fill="#BEF264"/>
-  <path fill="#0B0F0E" fill-rule="evenodd" d="M18 46 28 18h8l10 28h-7l-2-6H27l-2 6Zm11-12h6l-3-10Z"/>
 </svg>
