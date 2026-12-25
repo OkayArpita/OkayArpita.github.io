@@ -13,9 +13,9 @@ import { categories } from '../data/tech.json';
       <ul>
         {category.skills.map(skill => (
           <li>
-            {['solidworks','fusion'].includes(skill.icon)
+            {skill.icon === 'solidworks'
               ? <img class="wordmark no-fullscreen" src={'/'+skill.icon+'.svg'} alt={skill.name} loading="lazy" />
-              : <><span class:list={['tool-mark', {brand: !skill.icon.startsWith('mdi:')}]}><Icon name={skill.icon} /></span>{skill.name}</>}
+              : <><span class="tool-mark" data-icon={skill.icon}><Icon name={skill.icon} /></span>{skill.name}</>}
           </li>
         ))}
       </ul>

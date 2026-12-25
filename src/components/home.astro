@@ -44,6 +44,7 @@ const [first, ...last] = name.trim().split(' ');
 
 <section id="home" aria-labelledby="intro-name">
   <div class="film">
+    <div class="aurora" aria-hidden="true"></div>
     <video id="prototype" autoplay muted playsinline loop preload="auto" poster="/hand-poster.jpg"
       aria-label="The Open Parametric Hand moving its fingers through a series of grasps" src="/hand-loop.mp4"></video>
   </div>
@@ -98,9 +99,35 @@ const [first, ...last] = name.trim().split(' ');
     background:linear-gradient(90deg, var(--hero-tone) 10%, #10131af7 31%, #10131ad9 45%, transparent 67%),
       linear-gradient(0deg, #080d18a6, transparent 30%);
   }
+  .aurora {
+    position:absolute; z-index:1; pointer-events:none;
+    left:51%; top:-16%; width:26%; height:132%;
+    transform:translateX(-50%); opacity:.48;
+    filter:blur(clamp(14px,2vw,38px));
+    mask-image:linear-gradient(to right,transparent,black 35%,black 62%,transparent);
+  }
+  .aurora::before,.aurora::after {
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 23% 39% at 43% 19%,#ff6299,transparent),
+      radial-gradient(ellipse 27% 42% at 52% 42%,#946dff,transparent),
+      radial-gradient(ellipse 23% 32% at 58% 64%,#278aff,transparent),
+      radial-gradient(ellipse 23% 34% at 46% 85%,#25e6ba,transparent);
+    transform:skewX(-4deg);
+  }
+  .aurora::after {inset:-8% 12%;opacity:.65;transform:skewX(6deg) scaleY(-1);}
+  :global([data-theme$="-dark"]) .aurora {mix-blend-mode:screen;opacity:.58;}
+  @media(prefers-reduced-motion:no-preference) {
+    .aurora::before {animation:curtain 12s ease-in-out infinite alternate;}
+    .aurora::after {animation:curtain 17s ease-in-out -9s infinite alternate-reverse;}
+  }
+  @keyframes curtain {
+    from {transform:translate(-4%, -9%) skewX(4deg) scaleY(1.06);}
+    to {transform:translate(6%, 12%) skewX(-5deg) scaleY(.95);}
+  }
   .profile { max-width: 51vw; }
   h1 { font:600 clamp(3.45rem,6.15vw,7.15rem)/.97 var(--font-heading); letter-spacing:-.02em; margin-left:-.045em; }
-  .role img {display:inline-block; width:2.85em; height:auto; vertical-align:-.06em; margin-left:.1em;}
+  .role img {display:inline-block; width:3.35em; height:auto; vertical-align:-.12em; margin-left:.1em;}
   .role { margin-top: 1.1rem; font-size:clamp(1rem,1.42vw,1.55rem); font-weight:550; letter-spacing:-.015em; }
   .role span { margin-inline:.2em; }
   .role a { color:var(--color-accent); white-space:nowrap; }
@@ -139,6 +166,8 @@ const [first, ...last] = name.trim().split(' ');
     #home { --scene:clamp(17rem,78vw,24rem); flex-direction:column; align-items:stretch; padding:clamp(2.25rem,11vw,4rem) 6vw 2.5rem; min-height:0; }
     .film { height:var(--scene); mask-image:linear-gradient(black 75%, transparent); }
     .film video { object-position:77% top; }
+    .aurora {left:48%; width:37%; top:-4%;height:102%; filter:blur(13px);}
+    .aurora::after {display:none;}
     .film::after, :global([data-theme$="-dark"]) .film::after {
       background:linear-gradient(0deg,var(--hero-tone) 0%,transparent 27%),linear-gradient(90deg,var(--hero-tone),transparent 65%);
     }

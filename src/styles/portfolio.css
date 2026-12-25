@@ -43,10 +43,10 @@
   border-top:1px solid var(--line);
 }
 .portfolio .record:last-child {padding-bottom:0;}
-.portfolio .affiliation {display:flex;align-items:flex-start;gap:clamp(.85rem,1.4vw,1.45rem);}
+.portfolio .affiliation {display:flex;align-items:center;gap:clamp(.85rem,1.4vw,1.45rem);}
 .portfolio .seal {
   flex:none;
-  width:clamp(3rem,4.75vw,4.5rem);
+  width:clamp(4.25rem,6.65vw,6.25rem);
   height:auto;
   aspect-ratio:1;
   background:white;
@@ -89,9 +89,10 @@
 .skill-line li {display:flex;align-items:center;gap:.65rem;line-height:1.25;font-weight:500;}
 .tool-mark {display:grid;place-items:center;flex:none;color:var(--color-accent);width:2.25rem;height:2.25rem;}
 .tool-mark svg {width:1.8rem;height:1.8rem;}
-.tool-mark.brand {background:#fff;border-radius:.4rem;}
+.tool-mark[data-icon="arduino"] svg {width:2.2rem;height:2.2rem;}
+[data-theme$="-dark"] .tool-mark[data-icon]:is([data-icon="kicad"],[data-icon="openscad"],[data-icon="verilog"],[data-icon="cplusplus"]) {filter:brightness(1.55);}
 .wordmark {width:min(100%,8rem);height:2.4rem;object-fit:contain;border-radius:.35rem;}
-[data-theme$="-dark"] .wordmark {padding:.3rem .45rem;background:#fff;}
+[data-theme$="-dark"] .wordmark {filter:brightness(1.42);}
 @media(max-width:1020px) {
   .section-inner {width:90%;}
   .portfolio .work {grid-column:span 3;}
@@ -104,7 +105,8 @@
   .portfolio .section-line {gap:.7rem;}
   .section-line h2 {font-size:clamp(1.8rem,8.35vw,2.75rem);}
   .portfolio .record {grid-template-columns:1fr;gap:1rem;}
-  .portfolio .affiliation {padding-right:1.75rem;align-items:center;}
+  .portfolio .affiliation {padding-right:1.5rem;gap:.85rem;}
+  .portfolio .seal {width:clamp(3.8rem,17vw,5rem);}
   .portfolio .affiliation .meta {margin-top:.2rem;}
   .portfolio .record .out {position:absolute;right:0;top:var(--entry);}
   .portfolio .record h3 {font-size:1.17rem;}

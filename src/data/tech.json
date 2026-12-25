@@ -16,7 +16,7 @@
         {
           "name": "FPGA (Verilog)",
           "level": 2,
-          "icon": "mdi:cpu-32-bit"
+          "icon": "verilog"
         },
         {
           "name": "Arduino",

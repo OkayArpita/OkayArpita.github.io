@@ -10,6 +10,7 @@ const profileImage = await resolveAssetImage(photoUrl);
   <span class="light" aria-hidden="true">
     <span class="spectrum"></span>
   </span>
+  <canvas width="576" height="576" aria-hidden="true"></canvas>
   <span class="photo">
     {profileImage ? <Image src={profileImage} width={420} height={420} alt={name} loading="eager" fetchpriority="high" />
       : <img src={photoUrl} alt={name} />}
@@ -29,6 +30,9 @@ const profileImage = await resolveAssetImage(photoUrl);
     --shadow:white;
     --colour-strength:1;
   }
+  canvas {display:none;position:absolute;inset:-100%;width:300%;height:300%;max-width:none;pointer-events:none;}
+  .portrait[data-rendered] canvas {display:block;}
+  .portrait[data-rendered] .light {display:none;}
   .photo {
     position:absolute; inset:0; border-radius:50%; overflow:hidden;
     box-shadow:0 0 0 1px #ffffff4a;
@@ -63,59 +67,77 @@ const profileImage = await resolveAssetImage(photoUrl);
 </style>
 
 <script>
+  import { makeGlow } from './portrait-glow';
+
   const portrait = document.querySelector<HTMLButtonElement>('.portrait')!;
   const light = portrait.querySelector<HTMLElement>('.light')!;
+  const canvas = portrait.querySelector('canvas')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let frame = 0;
-  let last = 0;
-  let angle = -Math.PI / 2;
-  let x = 0, y = -18;
-  let pointer: { x:number; y:number } | null = null;
-
-  portrait.addEventListener('click', () => {
-    portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true'));
-  });
-
-  // Move the light source, never the colour map. At the centre the rim lights evenly.
   const hero = portrait.closest('section')!;
-  hero.addEventListener('pointermove', e => {
-    if (!visible || reduced.matches) return;
-    const box = portrait.getBoundingClientRect();
-    const dx = e.clientX - box.left - box.width / 2;
-    const dy = e.clientY - box.top - box.height / 2;
-    const distance = Math.hypot(dx,dy);
-    if (distance > box.width * 1.65) {pointer = null; return;}
-    const scale = Math.min(40 / box.width, 23 / Math.max(distance,1));
-    pointer = { x:dx * scale, y:dy * scale };
-    angle = Math.atan2(dy,dx);
-  });
-  hero.addEventListener('pointerleave', () => { pointer = null; });
-  hero.addEventListener('pointerup', e => { if (e.pointerType === 'touch') pointer = null; });
+  let draw = makeGlow(canvas);
+  let visible = false, tracked = false;
+  let frame = 0, last = 0, angle = -1.7;
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+  let hover = 0, colour = 0, targetColour = 0;
 
   function illuminate(now:number) {
-    const dt = Math.min(now - last, 64);
+    const moving = !reduced.matches;
+    if (moving) frame = requestAnimationFrame(illuminate);
+    // Keep the ambient render inexpensive while the hero video is playing.
+    if (moving && now - last < 1000 / (tracked ? 55 : 30)) return;
+    const dt = Math.min(now - last, 64) / 1000;
     last = now;
-    if (!pointer) angle += dt * .0003;
-    const radius = 17 + 5 * Math.sin(3 * angle);
-    const targetX = pointer?.x ?? radius * Math.cos(angle);
-    const targetY = pointer?.y ?? radius * Math.sin(angle);
-    const ease = 1 - Math.exp(-dt / 110);
+    angle -= dt * .2;
+    const ease = 1 - Math.exp(-dt * 10);
     x += (targetX - x) * ease;
     y += (targetY - y) * ease;
-    light.style.setProperty('--x', (50 + x).toFixed(2) + '%');
-    light.style.setProperty('--y', (50 + y).toFixed(2) + '%');
-    frame = requestAnimationFrame(illuminate);
+    hover += (Number(tracked) - hover) * (1 - Math.exp(-dt * 5));
+    const step = moving ? dt / .5 : 1;
+    colour += Math.max(-step, Math.min(step, targetColour - colour));
+    if (draw) {
+      draw(x,y,angle,hover,colour,document.documentElement.dataset.theme?.endsWith('-dark') ?? false);
+      portrait.toggleAttribute('data-rendered', true);
+    } else {
+      const radius = 18 * (1-hover);
+      light.style.setProperty('--x', (50 + 18*x*hover + radius*Math.cos(angle))+'%');
+      light.style.setProperty('--y', (50 + 18*y*hover + radius*Math.sin(angle))+'%');
+    }
   }
   function updateMotion() {
     cancelAnimationFrame(frame);
-    if (visible && !reduced.matches && !document.hidden) frame = requestAnimationFrame(illuminate);
-    else pointer = null;
+    if (visible && !document.hidden) illuminate(performance.now());
+    else tracked = false;
   }
+
+  portrait.addEventListener('click', () => {
+    targetColour = 1 - targetColour;
+    portrait.setAttribute('aria-pressed', String(Boolean(targetColour)));
+    updateMotion();
+  });
+  hero.addEventListener('pointermove', event => {
+    if (!visible || reduced.matches) return;
+    const box = portrait.getBoundingClientRect();
+    const dx = (event.clientX-box.left)*2/box.width - 1;
+    const dy = (event.clientY-box.top)*2/box.height - 1;
+    const distance = Math.hypot(dx,dy);
+    tracked = distance < 3.5;
+    const scale = Math.min(1,1.22 / Math.max(distance,.001));
+    targetX = dx*scale;
+    targetY = dy*scale;
+  });
+  hero.addEventListener('pointerleave', () => {tracked = false;});
+  hero.addEventListener('pointerup', e => {if (e.pointerType === 'touch') tracked = false;});
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    draw = undefined;
+    portrait.removeAttribute('data-rendered');
+  });
+  canvas.addEventListener('webglcontextrestored', () => {draw = makeGlow(canvas);updateMotion();});
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     updateMotion();
   }).observe(portrait);
-  reduced.addEventListener('change', updateMotion);
-  document.addEventListener('visibilitychange', updateMotion);
+  new MutationObserver(updateMotion).observe(document.documentElement,{attributeFilter:['data-theme']});
+  reduced.addEventListener('change',updateMotion);
+  document.addEventListener('visibilitychange',updateMotion);
 </script>
