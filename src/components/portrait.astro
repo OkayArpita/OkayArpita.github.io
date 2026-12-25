@@ -10,7 +10,7 @@ const profileImage = await resolveAssetImage(photoUrl);
   <span class="light" aria-hidden="true">
     <span class="spectrum"></span>
   </span>
-  <canvas width="576" height="576" aria-hidden="true"></canvas>
+  <canvas width="384" height="384" aria-hidden="true"></canvas>
   <span class="photo">
     {profileImage ? <Image src={profileImage} width={420} height={420} alt={name} loading="eager" fetchpriority="high" />
       : <img src={photoUrl} alt={name} />}
@@ -69,6 +69,9 @@ const profileImage = await resolveAssetImage(photoUrl);
 <script>
   import { makeGlow } from './portrait-glow';
 
+  import { createLeds } from './portrait-leds';
+
+  const updateLeds = createLeds();
   const portrait = document.querySelector<HTMLButtonElement>('.portrait')!;
   const light = portrait.querySelector<HTMLElement>('.light')!;
   const canvas = portrait.querySelector('canvas')!;
@@ -77,8 +80,8 @@ const profileImage = await resolveAssetImage(photoUrl);
   let draw = makeGlow(canvas);
   let visible = false, tracked = false;
   let frame = 0, last = 0, angle = -1.7;
-  let x = 0, y = 0, targetX = 0, targetY = 0;
-  let hover = 0, colour = 0, targetColour = 0;
+  let x = 0, y = 0;
+  let hover = 0, targetColour = 0;
 
   function illuminate(now:number) {
     const moving = !reduced.matches;
@@ -87,17 +90,13 @@ const profileImage = await resolveAssetImage(photoUrl);
     if (moving && now - last < 1000 / (tracked ? 55 : 30)) return;
     const dt = Math.min(now - last, 64) / 1000;
     last = now;
-    angle -= dt * .2;
-    const ease = 1 - Math.exp(-dt * 10);
-    x += (targetX - x) * ease;
-    y += (targetY - y) * ease;
-    hover += (Number(tracked) - hover) * (1 - Math.exp(-dt * 5));
-    const step = moving ? dt / .5 : 1;
-    colour += Math.max(-step, Math.min(step, targetColour - colour));
     if (draw) {
-      draw(x,y,angle,hover,colour,document.documentElement.dataset.theme?.endsWith('-dark') ?? false);
+      const {rgb,colour} = updateLeds(moving ? dt : 0, x, y, tracked && moving, targetColour, !moving);
+      draw(rgb,colour,document.documentElement.dataset.theme?.endsWith('-dark') ?? false);
       portrait.toggleAttribute('data-rendered', true);
     } else {
+      angle -= dt * .2;
+      hover += (Number(tracked) - hover) * (1 - Math.exp(-dt * 5));
       const radius = 18 * (1-hover);
       light.style.setProperty('--x', (50 + 18*x*hover + radius*Math.cos(angle))+'%');
       light.style.setProperty('--y', (50 + 18*y*hover + radius*Math.sin(angle))+'%');
@@ -120,10 +119,10 @@ const profileImage = await resolveAssetImage(photoUrl);
     const dx = (event.clientX-box.left)*2/box.width - 1;
     const dy = (event.clientY-box.top)*2/box.height - 1;
     const distance = Math.hypot(dx,dy);
-    tracked = distance < 3.5;
-    const scale = Math.min(1,1.22 / Math.max(distance,.001));
-    targetX = dx*scale;
-    targetY = dy*scale;
+    tracked = event.pointerType === 'mouse' && distance < 3;
+    const scale = draw ? 1 : Math.min(1,1.22 / Math.max(distance,.001));
+    x = dx*scale;
+    y = dy*scale;
   });
   hero.addEventListener('pointerleave', () => {tracked = false;});
   hero.addEventListener('pointerup', e => {if (e.pointerType === 'touch') tracked = false;});

@@ -44,9 +44,30 @@ const [first, ...last] = name.trim().split(' ');
 
 <section id="home" aria-labelledby="intro-name">
   <div class="film">
-    <div class="aurora" aria-hidden="true"></div>
     <video id="prototype" autoplay muted playsinline loop preload="auto" poster="/hand-poster.jpg"
       aria-label="The Open Parametric Hand moving its fingers through a series of grasps" src="/hand-loop.mp4"></video>
+    <svg class="aurora" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ribbon" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset=".14" stop-color="#ff7eae" />
+          <stop offset=".42" stop-color="#9778ff" />
+          <stop offset=".62" stop-color="#469cff" />
+          <stop offset=".86" stop-color="#3ce2bd" />
+        </linearGradient>
+        <filter id="veil" x="-45%" y="-25%" width="190%" height="150%">
+          <feGaussianBlur stdDeviation="49 30" />
+        </filter>
+        <filter id="diffuse" x="-180%" y="-25%" width="460%" height="150%">
+          <feGaussianBlur stdDeviation="22 27" />
+        </filter>
+      </defs>
+      <path fill="currentColor" filter="url(#veil)"
+        d="M-180 -140H470 C370 22 635 64 507 246 S629 378 508 540 Q435 627 523 740 H-180Z" />
+      <g fill="none" stroke="url(#ribbon)" filter="url(#diffuse)">
+        <path class="wave" stroke-width="48" d="M470 -140 C370 22 635 64 507 246 S629 378 508 540 Q435 627 523 740" />
+        <path class="wave echo" stroke-width="32" d="M544 -140 C610 42 417 102 533 281 S445 427 511 575 Q595 678 525 740" />
+      </g>
+    </svg>
   </div>
   <div class="profile">
     <Portrait {name} {photoUrl} />
@@ -87,43 +108,23 @@ const [first, ...last] = name.trim().split(' ');
     overflow: hidden;
     border-bottom: 1px solid var(--line);
   }
-  .film, .film::after { position:absolute; inset:0; }
-  .film { z-index:-1; }
-  video { width:100%; height:100%; object-fit:cover; object-position:74% top; }
-  .film::after {
-    content:"";
-    background:linear-gradient(90deg, var(--hero-tone) 0%, color-mix(in srgb, var(--hero-tone) 96%,transparent) 23%, color-mix(in srgb, var(--hero-tone) 83%, transparent) 42%, transparent 64%);
-  }
-  :global([data-theme$="-dark"]) .film video { filter: brightness(.79) saturate(.88); }
+  .film,.aurora {position:absolute; inset:0;}
+  .film {z-index:-1;}
+  video {width:100%; height:100%; object-fit:cover; object-position:74% top;}
+  :global([data-theme$="-dark"]) .film video {filter:brightness(.79) saturate(.88);}
   :global([data-theme$="-dark"]) .film::after {
-    background:linear-gradient(90deg, var(--hero-tone) 10%, #10131af7 31%, #10131ad9 45%, transparent 67%),
-      linear-gradient(0deg, #080d18a6, transparent 30%);
+    content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d18a6,transparent 30%);
   }
-  .aurora {
-    position:absolute; z-index:1; pointer-events:none;
-    left:51%; top:-16%; width:26%; height:132%;
-    transform:translateX(-50%); opacity:.48;
-    filter:blur(clamp(14px,2vw,38px));
-    mask-image:linear-gradient(to right,transparent,black 35%,black 62%,transparent);
-  }
-  .aurora::before,.aurora::after {
-    content:""; position:absolute; inset:0;
-    background:
-      radial-gradient(ellipse 23% 39% at 43% 19%,#ff6299,transparent),
-      radial-gradient(ellipse 27% 42% at 52% 42%,#946dff,transparent),
-      radial-gradient(ellipse 23% 32% at 58% 64%,#278aff,transparent),
-      radial-gradient(ellipse 23% 34% at 46% 85%,#25e6ba,transparent);
-    transform:skewX(-4deg);
-  }
-  .aurora::after {inset:-8% 12%;opacity:.65;transform:skewX(6deg) scaleY(-1);}
-  :global([data-theme$="-dark"]) .aurora {mix-blend-mode:screen;opacity:.58;}
+  .aurora {height:100%; width:100%; color:var(--hero-tone); pointer-events:none; z-index:1;}
+  .wave {opacity:.53;}
+  .echo {opacity:.34;}
   @media(prefers-reduced-motion:no-preference) {
-    .aurora::before {animation:curtain 12s ease-in-out infinite alternate;}
-    .aurora::after {animation:curtain 17s ease-in-out -9s infinite alternate-reverse;}
+    .wave {animation:curtain 12s ease-in-out infinite alternate;}
+    .echo {animation:curtain 17s ease-in-out -9s infinite alternate-reverse;}
   }
   @keyframes curtain {
-    from {transform:translate(-4%, -9%) skewX(4deg) scaleY(1.06);}
-    to {transform:translate(6%, 12%) skewX(-5deg) scaleY(.95);}
+    from {transform:translate(-1.8%,-8%);}
+    to {transform:translate(1.4%,9%);}
   }
   .profile { max-width: 51vw; }
   h1 { font:600 clamp(3.45rem,6.15vw,7.15rem)/.97 var(--font-heading); letter-spacing:-.02em; margin-left:-.045em; }
@@ -166,10 +167,10 @@ const [first, ...last] = name.trim().split(' ');
     #home { --scene:clamp(17rem,78vw,24rem); flex-direction:column; align-items:stretch; padding:clamp(2.25rem,11vw,4rem) 6vw 2.5rem; min-height:0; }
     .film { height:var(--scene); mask-image:linear-gradient(black 75%, transparent); }
     .film video { object-position:77% top; }
-    .aurora {left:48%; width:37%; top:-4%;height:102%; filter:blur(13px);}
-    .aurora::after {display:none;}
-    .film::after, :global([data-theme$="-dark"]) .film::after {
-      background:linear-gradient(0deg,var(--hero-tone) 0%,transparent 27%),linear-gradient(90deg,var(--hero-tone),transparent 65%);
+    .aurora {left:-12%;width:110%;max-width:none;}
+    .film::after,:global([data-theme$="-dark"]) .film::after {
+      content:"";position:absolute;inset:0;z-index:2;
+      background:linear-gradient(0deg,var(--hero-tone),transparent 28%);
     }
     h1 {font-size:clamp(2.5rem,12.5vw,4.5rem);}
     h1 span {display:block;}

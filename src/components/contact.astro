@@ -43,14 +43,14 @@ const sections = [
       <svg viewBox="0 0 1200 157" focusable="false">
         <defs>
           <linearGradient id="name-fade" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stop-color="#fff" stop-opacity=".31" />
-            <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+            <stop offset="0%" stop-color="currentColor" stop-opacity=".31" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <text fill="url(#name-fade)" x="600" y="160" text-anchor="middle" textLength="1190" lengthAdjust="spacingAndGlyphs">{profile.name}</text>
+        <text fill="url(#name-fade)" x="600" y="164" text-anchor="middle" textLength="1190" lengthAdjust="spacingAndGlyphs">{profile.name}</text>
       </svg>
       <svg class="lit-name" viewBox="0 0 1200 157" focusable="false">
-        <text fill="#ffac67" x="600" y="160" text-anchor="middle" textLength="1190" lengthAdjust="spacingAndGlyphs">{profile.name}</text>
+        <text fill="var(--color-accent)" x="600" y="164" text-anchor="middle" textLength="1190" lengthAdjust="spacingAndGlyphs">{profile.name}</text>
       </svg>
     </div>
   </div>
@@ -58,28 +58,32 @@ const sections = [
 
 <style>
   footer {
-    --color-maintext:#fafafa;
-    --color-subtext:#b5b4be;
-    --color-accent:#ffae69;
-    --line:#ffffff24;
-    --color-background:#0c0c0f;
+    --halo:color-mix(in srgb,var(--color-accent) 18%,transparent);
+    --glint:color-mix(in srgb,var(--color-accent) 36%,transparent);
+    --panel:var(--paper);
+    --intensity:.54;
     --pad:clamp(1.3rem,4vw,3.5rem);
     color:var(--color-maintext);
     position:relative; isolation:isolate; overflow:hidden;
     padding:clamp(6rem,11vw,10rem) clamp(.85rem,2.6vw,2.5rem) clamp(.85rem,2.6vw,2.5rem);
-    background:#050506;
+    background:var(--color-background);
+  }
+  :global([data-theme$="-dark"]) footer {
+    --panel:#10141e;
+    --intensity:.86;
   }
   .horizon {
     position:absolute;z-index:-1;inset:0;
-    background:radial-gradient(ellipse 94% 102% at 50% 94%,#ff9f45 5%,#e8551c 45%,#3d1006 73%,transparent 94%);
+    opacity:var(--intensity);
+    background:radial-gradient(ellipse 92% 94% at 50% 97%,#79e5fc 6%,#6997fe 41%,#785ef1a3 68%,transparent 94%);
     mask-image:linear-gradient(transparent,#000 30%);
   }
   .horizon::before,.horizon::after {
     content:"";position:absolute;bottom:-15%;width:85%;height:115%;
-    background:radial-gradient(ellipse closest-side,#ffb966,transparent);
+    background:radial-gradient(ellipse closest-side,#8de2ff,transparent);
     left:-17%;opacity:.72;
   }
-  .horizon::after {left:auto;right:-15%;background:radial-gradient(ellipse closest-side,#ef5212,transparent);}
+  .horizon::after {left:auto;right:-15%;background:radial-gradient(ellipse closest-side,#9883ff,transparent);}
   footer::before {
     content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
@@ -89,18 +93,18 @@ const sections = [
     position:relative;isolation:isolate;max-width:85rem;margin:auto;
     padding:0 var(--pad);overflow:hidden;
     border-radius:clamp(1.2rem,2.2vw,1.75rem);
-    border:1px solid #ffebd72e;
-    background:radial-gradient(ellipse 58% 68% at top,#ff9f451b,transparent),#0c0c0f;
-    box-shadow:0 18px 60px #0701004a;
+    border:1px solid var(--glint);
+    background:radial-gradient(ellipse 58% 68% at top,var(--halo),transparent),var(--panel);
+    box-shadow:0 18px 60px #16284b26;
   }
   .contact-card::before {
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(32rem circle at var(--mx) var(--my),#ff9f451c,transparent);
+    background:radial-gradient(32rem circle at var(--mx) var(--my),var(--halo),transparent);
     transition:opacity .55s;opacity:0;
   }
   .contact-card::after {
     content:"";position:absolute;inset:0 0 auto;height:1px;
-    background:linear-gradient(90deg,transparent 5%,#ffc89688,#fff0ce,#ffc89688,transparent 95%);
+    background:linear-gradient(90deg,transparent 5%,var(--glint),#def6ff,var(--glint),transparent 95%);
   }
   .contact-card:hover::before {opacity:1;}
   .word-art {position:relative;margin-top:clamp(.75rem,2vw,2rem);}
@@ -118,10 +122,10 @@ const sections = [
   }
   @media(prefers-reduced-motion:no-preference) {
     nav a:hover,.profiles a:hover {transform:translateX(.35rem);}
-    .horizon::before {animation:ember 14s ease-in-out infinite alternate;}
-    .horizon::after {animation:ember 17s ease-in-out -6s infinite alternate-reverse;}
+    .horizon::before {animation:drift 14s ease-in-out infinite alternate;}
+    .horizon::after {animation:drift 17s ease-in-out -6s infinite alternate-reverse;}
   }
-  @keyframes ember {to {transform:translate(12%,-9%) scale(1.1);opacity:.95;}}
+  @keyframes drift {to {transform:translate(12%,-9%) scale(1.1);opacity:.95;}}
   .columns,.base { width:100%;margin:auto; }
   .columns { display:grid; grid-template-columns:1.5fr 1.2fr .65fr;gap:clamp(1.25rem,3vw,3rem); padding-block:var(--pad); }
   h2 { font:500 .75rem/1.2 var(--font-mono); letter-spacing:.035em; text-transform:uppercase; margin-bottom:1.5rem; color:var(--color-subtext); }
