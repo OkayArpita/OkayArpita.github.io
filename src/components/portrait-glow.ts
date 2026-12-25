@@ -1,3 +1,5 @@
+import { createPass } from './webgl-pass';
+
 // Circular light field for the portrait. Positions are measured in portrait radii.
 const vertex = `#version 300 es
 out vec2 position;
@@ -74,29 +76,17 @@ void main() {
   vec3 tint = rgb / max(.0001,alpha);
   float ink = (1. - dark) * (1. - colour);
   tint = mix(tint,vec3(.15,.19,.31),ink);
-  pixel = vec4(tint,alpha * (1. - .48*ink) * (1. - smoothstep(.75,2.,gap)));
+  // Supply premultiplied pixels directly. Straight RGB would leave white
+  // in nearly transparent pixels on compositors that skip the conversion.
+  alpha *= (1. - .48*ink) * (1. - smoothstep(.75,2.,gap));
+  pixel = vec4(tint * alpha, alpha);
 }`;
 
 // CSS handles browsers without WebGL2, including a lost graphics context.
 export function makeGlow(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext('webgl2', { antialias:false, depth:false, premultipliedAlpha:false });
-  const program = gl?.createProgram();
-  if (!gl || !program) return;
-  for (const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return;
-    gl.shaderSource(shader,source);
-    gl.compileShader(shader);
-    gl.attachShader(program,shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return;
-  }
-  gl.useProgram(program);
-  const uniform = (name:string) => gl.getUniformLocation(program,name);
+  const pass = createPass(canvas, vertex, fragment);
+  if (!pass) return;
+  const {gl, uniform} = pass;
   const leds = uniform('leds[0]'), colour = uniform('colour'), dark = uniform('dark');
   return (rgb:Float32Array, tint:number, isDark:boolean) => {
     gl.uniform3fv(leds,rgb);

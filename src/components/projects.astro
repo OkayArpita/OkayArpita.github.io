@@ -8,3 +8,9 @@ import projects from '../data/projects.json';
     {projects.map((project,index) => <ProjectCard project={project} featured={index < 2} />)}
   </div>
 </Section>
+
+<script>
+  import { mountFoil } from './project-foil';
+  const gallery = document.querySelector<HTMLElement>('.project-gallery');
+  if (gallery) mountFoil(gallery);
+</script>

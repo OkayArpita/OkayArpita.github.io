@@ -31,7 +31,10 @@ const profileImage = await resolveAssetImage(photoUrl);
     --colour-strength:1;
   }
   canvas {display:none;position:absolute;inset:-100%;width:300%;height:300%;max-width:none;pointer-events:none;}
-  .portrait[data-rendered] canvas {display:block;}
+  .portrait[data-rendered] canvas {
+    display:block;
+    mask-image:radial-gradient(closest-side,#000 38%,#000e 50%,#0008 70%,transparent);
+  }
   .portrait[data-rendered] .light {display:none;}
   .photo {
     position:absolute; inset:0; border-radius:50%; overflow:hidden;
