@@ -4,11 +4,11 @@
     "description": "Balancing Builder at IIT Bombay · Fourth place among 1,008 teams",
     "pages": [
       {
-        "src": "/Projects/BalancingBuilderBot/eYRC24_Certificate_1.jpg",
+        "src": "projects/balancing-bot/e-yrc24-certificate-1.jpg",
         "label": "Certificate of Merit"
       },
       {
-        "src": "/Projects/BalancingBuilderBot/eYRC24_Certificate_2.png",
+        "src": "projects/balancing-bot/e-yrc24-certificate-2.png",
         "label": "Balancing Builder theme and certification levels"
       }
     ]
@@ -18,11 +18,11 @@
     "description": "Maze Solver Bot · Level 2 completion and certification criteria",
     "pages": [
       {
-        "src": "/Projects/MazeSolverBot/certificate-page-1.jpg",
+        "src": "achievements/eyrc-2025-26/certificate-of-completion-page-0001.jpg",
         "label": "Level 2 certificate"
       },
       {
-        "src": "/Projects/MazeSolverBot/certificate-page-2.jpg",
+        "src": "achievements/eyrc-2025-26/certificate-of-completion-page-0002.jpg",
         "label": "Maze Solver Bot theme and certification levels"
       }
     ]
@@ -32,11 +32,11 @@
     "description": "Two merit certificates from IIT Bombay for coursework in embedded systems and ROS 2.",
     "pages": [
       {
-        "src": "/Career/AKTU/Basics of Embedded Systems and Robotics (Merit)_page-0001.jpg",
+        "src": "career/aktu/basics-of-embedded-systems-and-robotics-merit-page-0001.jpg",
         "label": "Basics of Embedded Systems and Robotics"
       },
       {
-        "src": "/Career/AKTU/ROS2 MOOC (Merit)_page-0001.jpg",
+        "src": "career/aktu/ros2-mooc-merit-page-0001.jpg",
         "label": "ROS 2 for Robotics"
       }
     ]
@@ -46,11 +46,11 @@
     "description": "ACT Lab and HTIC documented the same internship on the infusion system, September–November 2025.",
     "pages": [
       {
-        "src": "/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg",
+        "src": "career/iit-madras/internship-certificate-act-lab-page-0001.jpg",
         "label": "ACT Lab internship certificate"
       },
       {
-        "src": "/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg",
+        "src": "career/iit-madras/internship-certificate-htic-page-0001.jpg",
         "label": "HTIC internship certificate"
       }
     ]
@@ -60,11 +60,11 @@
     "description": "BETIC, IIT Bombay · Best Innovation Award and participation in the Medical Device Hackathon",
     "pages": [
       {
-        "src": "/Achievements/medha/medha-2024-best-innovation-certificate.jpg",
+        "src": "achievements/medha/medha-2024-best-innovation-certificate.jpg",
         "label": "Best Innovation Award"
       },
       {
-        "src": "/Achievements/medha/medha-2024-certi.jpg",
+        "src": "achievements/medha/medha-2024-certi.jpg",
         "label": "Participation certificate"
       }
     ]
@@ -74,15 +74,15 @@
     "description": "Indian patent application 202511041609 and certificates from MEDHA and MEDIC 2024.",
     "pages": [
       {
-        "src": "/Projects/PostureProBelt/Patent Publication (Posture Pro Belt).jpg",
+        "src": "projects/posture-belt/patent-publication-posture-pro-belt.jpg",
         "label": "Published patent application"
       },
       {
-        "src": "/Projects/PostureProBelt/MEDHA 2024 (Ar)_page-0001.jpg",
+        "src": "achievements/medha/medha-2024-best-innovation-certificate.jpg",
         "label": "MEDHA Best Innovation Award"
       },
       {
-        "src": "/Projects/PostureProBelt/MEDIC 2024.jpg",
+        "src": "achievements/medic/certificate-medic-2024-ar.jpg",
         "label": "MEDIC certificate"
       }
     ]
@@ -92,11 +92,11 @@
     "description": "Prof. Parag Bhargava’s assessment of the blood smear device and my BETIC internship certificate.",
     "pages": [
       {
-        "src": "/Projects/Automaticbloodsmeardevice/Letter of Recommendation by Prof. Parag Bhargava.jpg",
+        "src": "projects/blood-smear/letter-of-recommendation-by-prof-parag-bhargava.jpg",
         "label": "Letter from Prof. Parag Bhargava"
       },
       {
-        "src": "/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg",
+        "src": "projects/blood-smear/internship-certificate.jpg",
         "label": "BETIC internship certificate"
       }
     ]
@@ -106,11 +106,11 @@
     "description": "Dr. Bhanupratap Gaur’s assessment of my scanner evaluation and my BETIC internship certificate.",
     "pages": [
       {
-        "src": "/Projects/DentalIntraoralScanner/Dr. Bhanupratap Gaur - Letter of Recommendation.jpg",
+        "src": "projects/scanner/dr-bhanupratap-gaur-letter-of-recommendation.jpg",
         "label": "Letter from Dr. Bhanupratap Gaur"
       },
       {
-        "src": "/Projects/Automaticbloodsmeardevice/Internship Certificate.jpg",
+        "src": "projects/blood-smear/internship-certificate.jpg",
         "label": "BETIC internship certificate"
       }
     ]

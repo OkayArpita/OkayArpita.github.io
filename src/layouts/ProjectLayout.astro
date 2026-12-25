@@ -1,0 +1,53 @@
+---
+import DetailLayout from './DetailLayout.astro';
+import { Image } from 'astro:assets';
+import { resolveAssetImage } from '../lib/images';
+import ProjectHeader from '../components/projects/ProjectHeader.astro';
+import projects from '../data/projects.json';
+
+interface Props {
+  slug: string;
+}
+const project = projects.find((item) => item.slug === Astro.props.slug);
+if (!project) throw new Error('Missing project data for ' + Astro.props.slug);
+const profileImage = await resolveAssetImage(project.portrait);
+---
+
+<DetailLayout title={project.title} back="/#projects" label="Back to projects">
+  <section
+    class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center"
+  >
+    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
+      <div
+        class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center"
+      >
+        {
+          profileImage ? (
+            <Image
+              src={profileImage}
+              alt={project.title}
+              class="w-full h-full object-cover"
+              loading="eager"
+            />
+          ) : (
+            <img src="/placeholder.jpeg" alt={project.title} class="w-full h-full object-cover" />
+          )
+        }
+      </div>
+      <div
+        class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"
+      >
+      </div>
+    </div>
+
+    <ProjectHeader
+      title={project.title}
+      role={project.role}
+      dates={project.dates}
+      guides={project.guides}
+      links={project.links}
+      cad={project.cadGallery}
+    />
+  </section>
+  <slot />
+</DetailLayout>

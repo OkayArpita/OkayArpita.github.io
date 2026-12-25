@@ -1,0 +1,45 @@
+---
+import Section from './PortfolioSection.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+import projects from '../../data/projects.json';
+
+const filters = ['All', ...new Set(projects.map((p) => p.topic))];
+---
+
+<Section id="projects" title="Projects">
+  <div slot="controls" class="project-filters" role="group" aria-label="Filter projects" hidden>
+    {
+      filters.map((label, i) => (
+        <button type="button" aria-pressed={i === 0} data-filter={label}>
+          {label}
+        </button>
+      ))
+    }
+    <span class="sr-only" role="status"></span>
+  </div>
+  <div class="project-gallery">
+    {projects.map((project) => <ProjectCard {project} />)}
+  </div>
+</Section>
+
+<script>
+  import { mountFoil } from '../effects/project-foil';
+  const gallery = document.querySelector<HTMLElement>('.project-gallery')!;
+  const filters = document.querySelector<HTMLElement>('.project-filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const cards = gallery.querySelectorAll<HTMLElement>('.work');
+  filters.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = button.dataset.filter !== 'All' && card.dataset.topic !== button.dataset.filter;
+        if (!card.hidden) count++;
+      }
+      gallery.dataset.count = String(count);
+      filters.querySelector('[role=status]')!.textContent = count + ' projects shown';
+    });
+  }
+  mountFoil(gallery);
+</script>

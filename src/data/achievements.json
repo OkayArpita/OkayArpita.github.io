@@ -9,16 +9,24 @@
         "event": "Maze Solver Bot",
         "award": "10th worldwide out of 682 teams",
         "year": "Aug 2025 - Feb 2026",
-        "description": "We built an autonomous robot with an FPGA controller for maze navigation and wall tracking."
+        "description": "We built an autonomous robot with an FPGA controller for maze navigation and wall tracking.",
+        "shortAward": "10th worldwide out of 682 teams",
+        "shortEvent": "Maze Solver Bot"
       },
       {
         "slug": "2024-25",
         "event": "Balancing Builder",
         "award": "4th worldwide out of 1,008 teams",
         "year": "Sep 2024 - Mar 2025",
-        "description": "We used a linear quadratic regulator to keep the robot upright as it moved and handled blocks."
+        "description": "We used a linear quadratic regulator to keep the robot upright as it moved and handled blocks.",
+        "shortAward": "4th worldwide out of 1,008 teams",
+        "shortEvent": "Balancing Builder"
       }
-    ]
+    ],
+    "slug": "e-yantra",
+    "legacyId": "achievement-0",
+    "photo": "achievements/eyrc-2024-25/bb-finalists.jpg",
+    "shortTitle": "e-Yantra Robotics Competition"
   },
   {
     "event": "HMEL Innovation Challenge",
@@ -28,9 +36,15 @@
       {
         "award": "1st Runner-Up among 300+ teams",
         "year": "Jul 2025 - Nov 2025",
-        "description": "Proposed Dynamic Floating Hydrogen Islands - an integrated offshore infrastructure concept for renewable-powered green hydrogen production."
+        "description": "Proposed Dynamic Floating Hydrogen Islands - an integrated offshore infrastructure concept for renewable-powered green hydrogen production.",
+        "shortAward": "1st Runner-Up among 300+ teams",
+        "shortEvent": ""
       }
-    ]
+    ],
+    "slug": "hmel",
+    "legacyId": "achievement-1",
+    "photo": "achievements/hmel/felicitation.jpg",
+    "shortTitle": "HMEL Innovation Challenge"
   },
   {
     "event": "TechnoXian - World Robotics Championship",
@@ -40,9 +54,15 @@
       {
         "award": "Participant",
         "year": "Aug 2025 - Sep 2025",
-        "description": "Designed and built a high-speed autonomous line-following robot capable of maintaining accurate path tracking under aggressive operating conditions."
+        "description": "Designed and built a high-speed autonomous line-following robot capable of maintaining accurate path tracking under aggressive operating conditions.",
+        "shortAward": "Participant",
+        "shortEvent": ""
       }
-    ]
+    ],
+    "slug": "technoxian",
+    "legacyId": "achievement-2",
+    "photo": "achievements/technoxian/me-at-technoxian.jpg",
+    "shortTitle": "TechnoXian"
   },
   {
     "event": "BETIC, IIT Bombay",
@@ -53,14 +73,24 @@
         "event": "Medical Device Innovation Challenge (MEDIC 2024)",
         "award": "Finalist",
         "year": "October 2024",
-        "description": "Showcased the PosturePro belt, a portable posture correction prototype, recognized as a finalist for its impactful application in biomedical hardware."
+        "description": "Showcased the PosturePro belt, a portable posture correction prototype, recognized as a finalist for its impactful application in biomedical hardware.",
+        "shortAward": "Finalist",
+        "shortEvent": "MEDIC 2024",
+        "slug": "medic"
       },
       {
         "event": "Medical Device Hackathon (MEDHA 2024)",
         "award": "Best Innovation Award Winner",
         "year": "September 2024",
-        "description": "Led the R&D for a portable posture correction belt prototype, focusing on the hardware-software integration."
+        "description": "Led the R&D for a portable posture correction belt prototype, focusing on the hardware-software integration.",
+        "shortAward": "Best Innovation",
+        "shortEvent": "MEDHA 2024",
+        "slug": "medha"
       }
-    ]
+    ],
+    "slug": "betic",
+    "legacyId": "achievement-3",
+    "photo": "achievements/medic/pitch-at-iitb-2.jpg",
+    "shortTitle": "BETIC, IIT Bombay"
   }
 ]

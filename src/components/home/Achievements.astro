@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-icon/components';
+import Section from './PortfolioSection.astro';
+import achievements from '../../data/achievements.json';
+
+import { mediaSource } from '../../lib/media';
+---
+
+<Section id="achievements" title="Achievements">
+  {
+    achievements.map((award) => (
+      <a class="award" id={'achievement-' + award.slug} href={award.link}>
+        <div class="award-photo" id={award.legacyId}>
+          <img
+            src={mediaSource(award.photo).src}
+            srcset={mediaSource(award.photo).srcset}
+            sizes="(max-width:680px) 88vw, (max-width:1100px) 44vw, 22vw"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <h3>
+          {award.shortTitle} <Icon name="mdi:arrow-top-right" class="out" />
+        </h3>
+        {award.editions.map((edition: (typeof achievements)[number]['editions'][number]) => (
+          <p>
+            <strong>{edition.shortAward}</strong>
+            <span>
+              {edition.shortEvent && edition.shortEvent + ' · '}
+              {edition.year.replace(' - ', ' – ')}
+            </span>
+          </p>
+        ))}
+      </a>
+    ))
+  }
+</Section>

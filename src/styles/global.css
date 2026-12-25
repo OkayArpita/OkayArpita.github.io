@@ -1,87 +1,73 @@
-@import "tailwindcss";
+@import 'tailwindcss' source('../');
 @font-face {
-  font-family: "Google Sans Flex";
+  font-family: 'Google Sans Flex';
   font-style: normal;
   font-weight: 100 1000;
   font-display: swap;
-  src: url("/fonts/googlesansflex/latin.woff2") format("woff2");
+  src: url('/fonts/googlesansflex/latin.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: "Google Sans Code";
+  font-family: 'Google Sans Code';
   font-style: normal;
   font-weight: 300 800;
   font-display: swap;
-  src: url("/fonts/googlesanscode/latin.woff2") format("woff2");
+  src: url('/fonts/googlesanscode/latin.woff2') format('woff2');
 }
 
 @theme {
   /* Base Colors - Theme used in @layer base{...} */
-  --color-background: #0F0D29;
-  --color-accent: #A78BFA;
-  --color-maintext: #FFFFFF;
+  --color-background: #0f0d29;
+  --color-accent: #a78bfa;
+  --color-maintext: #ffffff;
   --color-subtext: #b2bed1;
   --color-textrain: #7d7b9c;
 
   /* Fonts */
-  --font-heading: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
-  --font-mono: "Google Sans Code", ui-monospace, monospace;
-  --font-body: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
-
-  /* Custom Animations */
-  --animate-bounce-twice: double-bounce-pause 5.6s ease-in-out infinite;
-
-  @keyframes double-bounce-pause {
-    0%, 5.3%, 10.7%, 100% { transform: translateY(0); }
-    2.6% { transform: translateY(-8px); }
-    8% { transform: translateY(-8px); }
-  }
-
-  @keyframes launch {
-    0% { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-50px) scale(0.5); opacity: 0; }
-  }
+  --font-heading: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, monospace;
+  --font-body: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
 }
 
 @layer base {
   /* Default Theme - Dark */
   :root,
-  [data-theme="default-dark"] {
-    --color-background: #0F0D29;
-    --color-accent: #A78BFA;
-    --color-maintext: #FFFFFF;
+  [data-theme='default-dark'] {
+    --color-background: #0f0d29;
+    --color-accent: #a78bfa;
+    --color-maintext: #ffffff;
     --color-subtext: #b2bed1;
     --color-textrain: #7d7b9c;
   }
 
   /* Default Theme - Light */
-  [data-theme="default-light"] {
-    --color-background: #F5F3FF;
-    --color-accent: #7C3AED;
-    --color-maintext: #1E1B4B;
-    --color-subtext: #4B5563;
+  [data-theme='default-light'] {
+    --color-background: #f5f3ff;
+    --color-accent: #7c3aed;
+    --color-maintext: #1e1b4b;
+    --color-subtext: #4b5563;
     --color-textrain: #97a7dc;
   }
 
   /* Strategic Architect - Dark */
-  [data-theme="strategic-dark"] {
-    --color-background: #0F172A;
-    --color-accent: #38BDF8;
-    --color-maintext: #F1F5F9;
+  [data-theme='strategic-dark'] {
+    --color-background: #0f172a;
+    --color-accent: #38bdf8;
+    --color-maintext: #f1f5f9;
     --color-subtext: #a0adbf;
     --color-textrain: #4d5b6f;
   }
 
   /* Strategic Architect - Light */
-  [data-theme="strategic-light"] {
-    --color-background: #F8FAFC;
-    --color-accent: #0284C7;
-    --color-maintext: #0F172A;
+  [data-theme='strategic-light'] {
+    --color-background: #f8fafc;
+    --color-accent: #0284c7;
+    --color-maintext: #0f172a;
     --color-subtext: #475569;
     --color-textrain: #9eb9da;
   }
 
-  [data-theme="innovator-light"] {
+  [data-theme='innovator-light'] {
     color-scheme: light;
     --color-background: #fafaf9;
     --color-accent: #254ac1;
@@ -91,7 +77,7 @@
     --paper: #fff;
     --hero-tone: #faf9f6;
   }
-  [data-theme="innovator-dark"] {
+  [data-theme='innovator-dark'] {
     color-scheme: dark;
     --color-background: #101319;
     --color-accent: #9bb5ff;
@@ -103,23 +89,22 @@
   }
 
   /* Executive Minimalist - Dark */
-  [data-theme="executive-dark"] {
+  [data-theme='executive-dark'] {
     --color-background: #121212;
-    --color-accent: #EAB308;
-    --color-maintext: #FAFAF9;
+    --color-accent: #eab308;
+    --color-maintext: #fafaf9;
     --color-subtext: #dad0c9;
     --color-textrain: #777271;
   }
 
   /* Executive Minimalist - Light */
-  [data-theme="executive-light"] {
-    --color-background: #FCF8F1;
-    --color-accent: #B45309;
-    --color-maintext: #1C1917;
+  [data-theme='executive-light'] {
+    --color-background: #fcf8f1;
+    --color-accent: #b45309;
+    --color-maintext: #1c1917;
     --color-subtext: #71665f;
     --color-textrain: #e2a787;
   }
-
 
   /* Core Element Styles */
   *::selection {
@@ -128,22 +113,17 @@
 
   body {
     @apply font-body antialiased text-maintext;
-    letter-spacing: -.01em;
+    letter-spacing: -0.01em;
     background: var(--color-background);
     min-height: 100vh;
     /*Transition for theme switching*/
-    transition: background-color .18s ease;
+    transition: background-color 0.18s ease;
   }
 }
 
 @layer components {
   .section-container {
     @apply py-12 md:py-20 px-4 md:px-0;
-  }
-
-  
-  .launching {
-    animation: launch 0.5s ease-in forwards;
   }
 }
 
@@ -163,19 +143,35 @@
 }
 
 :root {
-  --ease-action: cubic-bezier(.15, 1, .3, 1);
+  --ease-action: cubic-bezier(0.15, 1, 0.3, 1);
   --header-height: 4.75rem;
   --page-edge: max(5vw, (100vw - 90rem) / 2);
   --line: color-mix(in srgb, var(--color-maintext) 17%, transparent);
   scroll-padding-top: var(--header-height);
 }
 @media (max-width: 850px) {
-  :root { --header-height: 4rem; }
+  :root {
+    --header-height: 4rem;
+  }
 }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-main > .fixed.top-4.left-4 { position: absolute; top: calc(var(--header-height) + 1rem); left: 1rem; }
-main > .fixed.top-4.left-4 a { width: 2.5rem; height: 2.5rem; }
-main > .site-header + :is(section, article):not(#home) { padding-top: calc(var(--header-height) + 4.5rem); }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+main > .fixed.top-4.left-4 {
+  position: absolute;
+  top: calc(var(--header-height) + 1rem);
+  left: 1rem;
+}
+main > .fixed.top-4.left-4 a {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+main > .site-header + :is(section, article):not(#home) {
+  padding-top: calc(var(--header-height) + 4.5rem);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 }

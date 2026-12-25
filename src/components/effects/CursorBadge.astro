@@ -1,0 +1,67 @@
+<!-- Global Project Cursor Badge -->
+<div id="global-cursor-badge" aria-hidden="true" class="global-cursor-badge">
+  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+    <path d="M8 5v14l11-7z"></path>
+  </svg>
+  <span>Open</span>
+</div>
+
+<style>
+  .global-cursor-badge {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.4),
+      0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
+  }
+  .global-cursor-badge[data-visible] {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .global-cursor-badge {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const badge = document.getElementById('global-cursor-badge')!;
+  const selector =
+    '.achievement-tile, .career-tile, .publication-card, .leadership-card, a:has(img), a:has(video)';
+  if (matchMedia('(hover:hover)').matches) {
+    const hide = () => badge.removeAttribute('data-visible');
+    for (const card of document.querySelectorAll<HTMLElement>(selector)) {
+      if (
+        card.closest('header.site-header, #home, #contact, .portfolio') ||
+        card.parentElement?.closest(selector)
+      )
+        continue;
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        badge.style.left = event.clientX + 'px';
+        badge.style.top = event.clientY + 'px';
+        badge.dataset.visible = '';
+      });
+      card.addEventListener('pointerleave', hide);
+    }
+    window.addEventListener('blur', hide);
+  }
+</script>

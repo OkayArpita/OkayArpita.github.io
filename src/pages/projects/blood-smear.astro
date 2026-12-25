@@ -1,46 +1,11 @@
 ---
-import MediaCard from '../../components/media-card.astro';
-import ProjectHeader from '../../components/project-header.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import RecordViewer from '../../components/record-viewer.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import { resolveAssetImage } from '../../utils/images';
-
-const title = "Automatic Blood Smear Device";
-const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#projects" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
-        {profileImage ? (
-          <Image src={profileImage} alt={title} class="w-full h-full object-cover" loading="eager" />
-        ) : (
-          <img src="/placeholder.jpeg" alt={title} class="w-full h-full object-cover" />
-        )}
-      </div>
-      <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
-    </div>
-    
-    <ProjectHeader
-      title={title}
-      role="Electronics engineering intern"
-      dates="May 2025 – Jul 2025 · On site"
-      guides="Prof. Parag Bhargava and Dr. Bhanupratap Gaur"
-      links={[["BETIC · IIT Bombay", "/career/betic"]]}
-    />
-  </section>
+<ProjectLayout slug="blood-smear">
 
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
@@ -51,7 +16,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
         <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           During an eight-week electronics internship at BETIC, IIT Bombay, I developed an early prototype into an <strong>automated proof of concept</strong> for a blood smear device. I worked on the drive, firmware, vibration control and enclosure. I completed the prototype four months ahead of schedule.
         </p>
       </div>
@@ -63,10 +28,10 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
         <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The device was part of a project on sickle-cell anaemia screening. The engineering question concerned the consistency of the mechanical motion used to prepare slides for microscopy.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The early prototype left visible streaks. I focused on the relationship between mechanical vibration and the appearance of the slides. The project evaluated the device’s operation and did not establish diagnostic accuracy.
         </p>
       </div>
@@ -78,17 +43,17 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
         <span class="text-accent">/</span> Engineering challenges
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The initial prototype had mechanical vibration, visible striations, incomplete automation, and unoptimized motion. To resolve these issues, the key targets were:
         </p>
-        <ul class="list-disc list-inside text-gray font-body text-base md:text-lg space-y-2">
+        <ul class="list-disc list-inside font-body text-base md:text-lg space-y-2">
           <li>Achieving the required smear length</li>
           <li>Eliminating system-induced mechanical vibration and visible striations</li>
           <li>Reaching a linear spreading velocity of 100 mm/s</li>
           <li>Automating the complete process</li>
           <li>Integrating a controlled jerk motion for improved neck gripping</li>
         </ul>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-4 font-semibold text-accent">
+        <p class="font-body text-base md:text-lg leading-relaxed mt-4 font-semibold text-accent">
           Prototype Modification &rarr; Firmware Tuning &rarr; Smear Trial &rarr; Result Evaluation &rarr; Parameter Refinement
         </p>
       </div>
@@ -103,49 +68,49 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
         
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Electromechanical Actuation System</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Used a 12 V planetary-geared DC motor with an incremental encoder. Iteratively refined the actuation mechanism to achieve a stable 100 mm/s linear spreading velocity.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Embedded Firmware and Motion Control</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Developed C/C++ firmware on an Arduino UNO R4 to control motor actuation, PWM speed, encoder feedback, and the complete automated cycle.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Vibration Suppression and Striation Removal</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Tuned motor parameters and mechanical alignment to suppress vibrations during the spreading stroke. This successfully eliminated visible striations and improved the consistency of the blood film.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Smear-Length and Velocity Optimization</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Calibrated motor-control parameters to simultaneously achieve the required smear length and a linear spreading velocity of 100 mm/s, while maintaining smooth motion.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Jerk-Motion Integration</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Added a controlled jerk motion phase into the firmware to improve mechanical gripping at the neck region without compromising spreading stability.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Complete Process Automation</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Coordinated the full sequence (initialization, positioning, gripping, spreading, and return) into a single automated cycle, eliminating manual intervention.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Product Enclosure</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Designed a compact 3D-printed enclosure around the electromechanical architecture to package the system into a product-oriented form factor.
           </p>
         </div>
@@ -166,7 +131,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
               <th class="py-3 px-4 text-accent font-bold">Result</th>
             </tr>
           </thead>
-          <tbody class="text-gray divide-y divide-accent/10">
+          <tbody class="divide-y divide-accent/10">
             <tr><td class="py-3 px-4 font-semibold text-maintext">Required Smear Length</td><td class="py-3 px-4 leading-relaxed">Achieved</td></tr>
             <tr><td class="py-3 px-4 font-semibold text-maintext">System Vibration</td><td class="py-3 px-4 leading-relaxed">Suppressed</td></tr>
             <tr><td class="py-3 px-4 font-semibold text-maintext">Smear Striations</td><td class="py-3 px-4 leading-relaxed">Eliminated</td></tr>
@@ -218,7 +183,7 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
               <th class="py-3 px-4 text-accent font-bold">Purpose</th>
             </tr>
           </thead>
-          <tbody class="text-gray divide-y divide-accent/10">
+          <tbody class="divide-y divide-accent/10">
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">Arduino UNO R4</td>
               <td class="py-3 px-4 leading-relaxed">Primary controller for automated sequence and sensor inputs</td>
@@ -250,17 +215,17 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
 
     <MediaGallery id="media" title="Drive, prototype &amp; trial results" description="The prototype had a visible problem. Vibration in the drive left streaks on the slides. These trials helped me assess the mechanical changes.">
       <MediaCard
-        src="/Projects/Automaticbloodsmeardevice/Blood smear Demo Video.mp4"
+        src="projects/blood-smear/blood-smear-demo-video.mp4"
         title="Drive mechanism"
         caption="I used encoder feedback to check whether the carriage moved at the speed set in the firmware."
       />
       <MediaCard
-        src="/Projects/Automaticbloodsmeardevice/final prototype demo.mov"
+        src="projects/blood-smear/final-prototype-demo.mov"
         title="Complete prototype"
         caption="The assembled prototype brings the drive, grip and controller together. The video shows a full automated cycle and the carriage returning to its starting position."
       />
       <MediaCard
-        src="/Projects/Automaticbloodsmeardevice/blood trails.jpg"
+        src="projects/blood-smear/blood-trails.jpg"
         title="Smear trials"
         alt="Three numbered slides from the device trials on 20 June 2025"
         caption="In the 20 June 2025 trials, the first slide shows a dark streak along the left edge. The next two show a more even film."
@@ -270,30 +235,4 @@ const profileImage = await resolveAssetImage("blood-smear@dp.jpg");
     <RecordViewer id="recognition" record="blood-smear" />
 
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
-
-
+</ProjectLayout>

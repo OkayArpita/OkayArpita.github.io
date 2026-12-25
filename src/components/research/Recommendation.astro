@@ -1,0 +1,24 @@
+---
+import Faculty from './Faculty.astro';
+import { Icon } from 'astro-icon/components';
+interface Props {
+  text: string;
+  href?: string;
+}
+const { text, href } = Astro.props;
+---
+
+<aside class="flex items-start gap-4 rounded-r-2xl border-l-4 border-accent bg-accent/5 p-6 md:p-8">
+  <Icon name="mdi:email-outline" class="mt-1 size-6 shrink-0 text-accent" />
+  <div class="space-y-2">
+    <h2 class="font-heading text-xl font-bold text-accent">Research recommendation</h2>
+    <p class="leading-relaxed text-maintext md:text-lg"><Faculty text={text} /></p>
+    {
+      href && (
+        <a class="inline-block text-sm font-semibold text-accent hover:underline" href={href}>
+          Read the recommendation →
+        </a>
+      )
+    }
+  </div>
+</aside>

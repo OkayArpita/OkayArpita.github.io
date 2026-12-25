@@ -1,105 +1,50 @@
-# CareerPortfolio: Data-Driven Astro SSG
-Live Demo: [careerportofio.netlify.app](https://careerportofio.netlify.app)
+# Arpita Kumari | Soft and assistive robotics
 
-[![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)](https://astro.build/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Contributions Welcome](https://img.shields.io/badge/🤝_Contributions-Welcome-blue)](CONTRIBUTING.md)
+[Portfolio](https://okayarpita.github.io/) · [Projects](https://okayarpita.github.io/#projects) · [Papers and patent](https://okayarpita.github.io/#publications)
 
-A high-performance, responsive portfolio built with **Astro**, **Tailwind CSS**, and **Native Browser Animations**. Designed to be 100% data-driven and easy to customize as a reusable template.
+This is a static Astro portfolio. It uses TypeScript, Tailwind CSS, local fonts and Astro Icon. All content lives in the repository. There is no API configuration or server database.
 
-## 🌟 Highlights
-- **Zero-JS by Default:** Leveraging Astro's islands architecture.
-- **JSON-First:** Update your information in `src/data/` without touching any code.
-- **Built-in Themes**: Switch between multiple professional color palettes and light/dark modes from a single config file.
-- **Fully Responsive:** Optimized for mobile, tablet, and desktop.
-- **Performance:** Optimized for perfect Lighthouse scores.
+## Develop
 
-## 🛠️ Tech Stack
-- **Frontend:** [Astro](https://astro.build/) (Static Site Generation)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Icons:** [Iconify](https://iconify.design/) via `astro-icon`
-- **Deployment:** [Netlify](https://www.netlify.com)
-- **Backend:** [FastAPI](https://fastapi.tiangolo.com/) *(Works without backend - open source release coming soon)*
+Use Node.js 22.12 or a later supported release and npm. CI uses Node 22. Run from the repository root.
 
-## 🚀 Getting Started
-Follow these instructions to get a local copy up and running.
-
-### Prerequisites
-Make sure you have **Astro v6** and **Node.js** (v22.12.0 or higher) installed on your machine.
-
-### Installation
-1. Click **Use this template** on this repository.
-2. Choose **Create a new repository**.
-3. Clone your new repository: `git clone <your-repo-url>`
-4. Navigate to your repo: `cd <your-repo-name>`
-5. Install dependencies: `npm install`
-6. Start development server: `npm run dev`
-7. Update your content in `/src/data/`
-8. Build and deploy on your preferred platform
-
-
-## 🛠️ How to Customize
-To make this portfolio yours, simply edit the JSON files in `src/data/`.
-
-### 🎨 Switching Themes
-This template comes with multiple built-in color palettes. To change the theme of your portfolio, open `src/config.ts` and update the `baseTheme` variable to one of the available options:
-
-```typescript
-export const SITE_CONFIG = {
-  // Options: 'default', 'strategic', 'innovator', 'executive'
-  baseTheme: 'default', 
-};
-```
-*(The template will automatically handle the dark/light mode toggles for whichever base theme you choose!)*
-
-### 📁 Directory Structure
-```
-├── public/              # Global static assets (placeholder.jpg, favicon)
-├── src/
-│   ├── assets/          # Project & Profile images (Supports automatic Astro optimization)
-│   ├── components/      # Reusable Astro components
-│   ├── data/            # JSON files for project data
-│   ├── layouts/         # Layout templates with Meta tags
-│   ├── pages/           # Site routes (index.astro)
-│   └── styles/          # global css styles
-│   └── config.ts        # Global site configuration
-├── astro.config.mjs     # Astro configuration
-└── tsconfig.json        # Typescript configuration
+```sh
+npm ci
+npm run dev
 ```
 
+The initial start generates responsive images with Sharp and prepares original public URLs. The cache lives in `.astro/media-cache`. Allow additional disk space for these files, dependencies and the production build.
 
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Check Astro and strict TypeScript |
+| `npm run build` | Create the static site in `dist/` |
+| `npm run preview` | Serve that build locally |
+| `npm test` | Check generated pages, local links, anchors, metadata, media integrity and content relationships |
+| `npm run verify` | Run diagnostics, build and static tests |
+| `npm run format:check` | Check shared source and test formatting |
+| `npm run test:browser` | Run the Chromium regression suite against the built site |
 
+After the first install run `npx playwright install chromium` before the browser suite. Its server uses port 4379. Keep FFmpeg available only when regenerating videos.
 
-#### Useful commands and links for reference:
+## Repository guide
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- `src/pages/` contains public routes and original project, award and research narratives.
+- `src/layouts/` holds the shared shell, detail page and project layouts.
+- `src/components/` groups home sections, projects, research, navigation, media and visual effects.
+- `src/data/` supplies profile, CV link, projects, institutions, research, awards and community entries.
+- `src/lib/` centralizes asset lookup, publication state, route selection and model URL validation.
+- `src/assets/` contains Astro-optimized portraits and thumbnails. `src/icons/` contains local brand SVGs.
+- `media/originals/` holds published files with consistent source names. `media/legacy-urls.json` preserves their public addresses, including historical aliases.
+- `public/` holds directly served files, including fonts, web video copies, posters, papers and certificate PDFs.
+- `scripts/` prepares media and the sitemap. `tests/` covers the production output and browser behavior.
 
-Tailwind CSS: `npx astro add tailwind`
+See [the maintenance guide](CONTRIBUTING.md) for project, CAD, media and publication updates.
 
-Inter font: `npm install @fontsource-variable/inter` 
+## Publishing
 
-Space Grotesk font: `npm install @fontsource-variable/space-grotesk`
+Pull requests to `master` run the verification workflow. A push to `master`, or a manual run from that branch, can deploy the verified artifact through GitHub Pages. Keep `astro.config.mjs`, the sitemap and `public/robots.txt` aligned with the repository domain.
 
-Astro-icon: `npx astro add astro-icon`
+## Attribution
 
-Material Desing Icons: `npm install @iconify-json/mdi`
-
-https://docs.astro.build/en/guides/styling/#add-tailwind-4
-
-https://www.astroicon.dev
-
-https://icon-sets.iconify.design/mdi/?category=Material
-
-## 🤝 Contributing
-Contributions are welcome!  
-Please read the [Contributing Guide](CONTRIBUTING.md) before opening a PR.
-
-## 📝 License
-This project is licensed under the [MIT License](LICENSE)
+Retain [the original license](LICENSE), font licenses under `public/fonts/`, and the Devicon and VGPU notices under `public/`. Only publish photographs, certificates, preprints, recommendations and design files cleared for public viewing.

@@ -1,0 +1,39 @@
+{
+  "name": "Arpita Kumari",
+  "photoUrl": "profile/arpita.jpg",
+  "intro": "I design and test robotic hands and medical devices. I’m a co-first author of EPFL’s {submission}.",
+  "webpageTitle": "Arpita Kumari | Soft and Assistive Robotics",
+  "resumeUrl": "/Curriculum_Vitae_Arpita.pdf",
+  "socials": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/OkayArpita",
+      "icon": "github",
+      "showInContact": true
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/OkayArpita",
+      "icon": "linkedin",
+      "showInContact": true
+    },
+    {
+      "name": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=41atav8AAAAJ&hl=en",
+      "icon": "scholar",
+      "showInContact": true
+    },
+    {
+      "name": "ORCID",
+      "url": "https://orcid.org/0009-0007-9219-1084",
+      "icon": "orcid",
+      "showInContact": true
+    },
+    {
+      "name": "Email",
+      "url": "mailto:arpita.2327ec1129@kiet.edu",
+      "icon": "gmail",
+      "showInContact": true
+    }
+  ]
+}

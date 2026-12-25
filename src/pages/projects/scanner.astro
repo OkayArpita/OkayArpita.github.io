@@ -1,46 +1,11 @@
 ---
-import MediaCard from '../../components/media-card.astro';
-import ProjectHeader from '../../components/project-header.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import RecordViewer from '../../components/record-viewer.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import { resolveAssetImage } from '../../utils/images';
-
-const title = "Dental Intraoral Scanner";
-const profileImage = await resolveAssetImage("scanner@dp.jpg");
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#projects" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
-        {profileImage ? (
-          <Image src={profileImage} alt={title} class="w-full h-full object-cover" loading="eager" />
-        ) : (
-          <img src="/placeholder.jpeg" alt={title} class="w-full h-full object-cover" />
-        )}
-      </div>
-      <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
-    </div>
-    
-    <ProjectHeader
-      title={title}
-      role="Electronics engineering intern"
-      dates="May 2025 – Jul 2025 · On site"
-      guides="Prof. Parag Bhargava and Dr. Bhanupratap Gaur"
-      links={[["BETIC · IIT Bombay", "/career/betic"]]}
-    />
-  </section>
+<ProjectLayout slug="scanner">
 
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
@@ -51,7 +16,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           At BETIC, IIT Bombay, I <strong>evaluated the Helios 500 intraoral scanner</strong> as a reference for a scanner under development in the lab. I examined the optics, electronics and reconstruction software, with particular attention to what happened when the scanner lost tracking.
         </p>
       </div>
@@ -63,7 +28,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           A scanner must combine overlapping views of a dental arch into a single surface. A registration error can place the same feature in two positions. I used these mismatches to identify where the prototype design would need closer evaluation.
         </p>
       </div>
@@ -75,7 +40,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <span class="text-accent">/</span> Engineering challenges
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The team had already developed a camera and structured-light projection setup for image stitching and 3D reconstruction. The Helios 500 gave us a commercial reference against which to assess the hardware and define requirements for the next prototype.
         </p>
       </div>
@@ -91,7 +56,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <!-- Module 1 -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">1. Device Familiarisation &amp; Workflow Analysis</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Evaluated the complete operational sequence of the Helios 500, including system initialization, optical calibration, real-time geometric mesh visualization, scanning workflow, and export options.
           </p>
         </div>
@@ -101,7 +66,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <!-- Module 2 -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">2. Comparative Dental Scanning &amp; 3D Reconstruction</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Tested the scanning system across different dental cast models to evaluate acquisition continuity, surface completeness, and geometric accuracy. Conducted a dual-cast simultaneous scan to evaluate the registration pipeline's capability to maintain separation and detail.
           </p>
         </div>
@@ -111,7 +76,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <!-- Module 3 -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">3. Non-Dental Object Evaluation</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Tested the scanner on a keyring to evaluate tracking behavior on arbitrary geometries. The scanner struggled to produce a complete reconstruction, showing the dependence of commercial reconstruction algorithms on dental-specific anatomical markers.
           </p>
         </div>
@@ -121,7 +86,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <!-- Module 4 -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">4. Software &amp; Post-Processing Evaluation</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Analyzed software post-processing tools, including automated mesh trimming, removal of unwanted data points, AI-assisted gap filling for missing regions, and final export formats.
           </p>
         </div>
@@ -131,7 +96,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <!-- Module 5 -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">5. Performance Observation &amp; Failure Analysis</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Identified operational limitations, such as temporary software freezes during acquisition. Documented failures of the tracking pipeline to resume scanning seamlessly from the point of interruption, which led to spatial overlaps and registration discrepancies.
           </p>
         </div>
@@ -141,7 +106,7 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
         <!-- Module 6 -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">6. Technical Documentation &amp; Presentation</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Documented experimental workflows, software feature analysis, and operational findings. Presented the benchmarks and performance limitations to the development team to guide design improvements.
           </p>
         </div>
@@ -176,13 +141,13 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
     <MediaGallery id="media" title="Scan acquisition &amp; reconstruction">
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/scanning.mp4"
+        src="projects/scanner/scanning.mp4"
         title="Scan acquisition"
         caption="The video follows the scanner as it collects overlapping views of a dental cast."
         loop
       />
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/scanned.mp4"
+        src="projects/scanner/scanned.mp4"
         title="Reconstructed model"
         caption="The screen recording shows the captured surfaces in the scanner’s processing software."
         loop
@@ -191,17 +156,17 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
     <MediaGallery title="Dental casts &amp; registration">
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/lower teeth full scan.jpg"
+        src="projects/scanner/lower-teeth-full-scan.jpg"
         title="Lower dental arch"
         caption="The reconstruction shows the surface coverage obtained from a single cast."
       />
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/two different dentures in one scan.jpg"
+        src="projects/scanner/two-different-dentures-in-one-scan.jpg"
         title="Two casts in one scan"
         caption="I scanned separate casts together to examine how the software registered distinct surfaces."
       />
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/overlapping flaws.jpg"
+        src="projects/scanner/overlapping-flaws.jpg"
         title="Registration error"
         caption="The overlapping surfaces appeared after interrupted tracking. I documented the mismatch for the design review."
       />
@@ -209,12 +174,12 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
 
     <MediaGallery title="Keyring tracking test">
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/keyring.jpg"
+        src="projects/scanner/keyring.jpg"
         title="Keyring test object"
         caption="I used a keyring to test tracking on a shape outside the scanner’s intended dental application."
       />
       <MediaCard
-        src="/Projects/DentalIntraoralScanner/keyringscan.jpg"
+        src="projects/scanner/keyringscan.jpg"
         title="Keyring reconstruction"
         caption="The incomplete surface shows where the scanner struggled to retain the geometry of the keyring."
       />
@@ -223,30 +188,4 @@ const profileImage = await resolveAssetImage("scanner@dp.jpg");
     <RecordViewer id="recognition" record="scanner" />
 
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
-
-
+</ProjectLayout>

@@ -3,23 +3,37 @@
   "type": "module",
   "version": "0.1.6",
   "scripts": {
-    "dev": "astro dev --host",
+    "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "preview": "node scripts/preview.mjs",
+    "astro": "astro",
+    "check": "astro check",
+    "test": "node tests/site.mjs",
+    "verify": "npm run check && npm run build && npm test",
+    "media:video": "node scripts/encode-videos.mjs",
+    "format:check": "prettier --check \"src/components/**/*.{astro,ts}\" \"src/lib/*.ts\" \"src/layouts/*.astro\" \"src/styles/*.css\" \"src/data/*.json\" \"scripts/*.mjs\" \"tests/*.mjs\" \"*.mjs\"",
+    "test:browser": "playwright test"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource-variable/space-grotesk": "^5.2.10",
-    "@iconify-json/devicon-plain": "^1.2.57",
     "@iconify-json/mdi": "^1.2.3",
-    "@iconify-json/skill-icons": "^1.2.3",
-    "@iconify-json/vscode-icons": "^1.2.43",
     "@tailwindcss/vite": "^4.2.0",
     "astro": "^6.1.3",
     "astro-icon": "^1.1.5",
-    "tailwindcss": "^4.2.0",
+    "tailwindcss": "^4.2.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22.20.8",
+    "cheerio": "1.2.0",
+    "prettier": "3.8.1",
+    "prettier-plugin-astro": "0.14.1",
+    "sharp": "0.34.5",
+    "sirv": "^3.0.2",
     "typescript": "^5.9.3"
   }
 }

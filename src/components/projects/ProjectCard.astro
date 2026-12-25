@@ -1,0 +1,31 @@
+---
+import { researchText } from '../../lib/research';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import FusionViewer from '../media/FusionViewer.astro';
+import { resolveAssetImage } from '../../lib/images';
+import type projects from '../../data/projects.json';
+interface Props {
+  project: (typeof projects)[number];
+}
+const { project } = Astro.props;
+const { featured, topic } = project;
+const image = await resolveAssetImage(project.usePortraitForCard ? project.portrait : project.thumbnail);
+---
+
+<article class:list={['work', { featured }]} data-topic={topic}>
+  <div class="project-face">
+    <a href={project.link}>
+      <div class="cover">
+        {image && <Image src={image} alt="" width={featured ? 1200 : 900} loading="lazy" />}
+      </div>
+      <div class="project-copy">
+        <span class="meta">{project.category}</span>
+        <h3>{project.title}<Icon name="mdi:arrow-top-right" class="out" /></h3>
+        <p>{researchText(project.description)}</p>
+      </div>
+      <p class="methods">{project.tech.join(' · ')}</p>
+    </a>
+    <FusionViewer projectPath={project.link} title={project.title} />
+  </div>
+</article>

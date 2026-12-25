@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/navigation/SiteHeader.astro'
+import ActionLink from '../components/navigation/ActionLink.astro'
+---
+<Layout title="Page not found | Arpita Kumari">
+  <Nav />
+  <section class="min-h-[65vh] space-y-6 text-center">
+    <p class="font-mono text-accent">404</p>
+    <h1 class="font-heading text-4xl font-bold">Page not found</h1>
+    <ActionLink href="/#projects" label="Explore projects" primary />
+  </section>
+</Layout>

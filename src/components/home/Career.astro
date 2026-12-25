@@ -1,0 +1,9 @@
+---
+import Section from './PortfolioSection.astro';
+import CareerCard from './CareerCard.astro';
+import career from '../../data/career.json';
+---
+
+<Section id="career" title="Research & education">
+  {career.map((item) => <CareerCard item={item} />)}
+</Section>

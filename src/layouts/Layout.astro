@@ -1,6 +1,9 @@
 ---
-import '../styles/global.css'
-import Footer from '../components/contact.astro';
+import '../styles/global.css';
+import Lightbox from '../components/media/Lightbox.astro';
+import CursorBadge from '../components/effects/CursorBadge.astro';
+import PageMetadata from '../components/navigation/PageMetadata.astro';
+import Footer from '../components/navigation/Footer.astro';
 import { SITE_CONFIG } from '../config.ts';
 
 interface Props {
@@ -9,7 +12,6 @@ interface Props {
 
 const { title } = Astro.props;
 const baseTheme = SITE_CONFIG.baseTheme;
-
 ---
 
 <!doctype html>
@@ -20,16 +22,34 @@ const baseTheme = SITE_CONFIG.baseTheme;
     <link rel="icon" href="/favicon.ico?v=ak" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ak" sizes="any" />
     <title>{title}</title>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/googlesansflex/latin.woff2" crossorigin />
+    {
+      Astro.url.pathname.startsWith('/404') ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <PageMetadata {title} />
+      )
+    }
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/googlesansflex/latin.woff2"
+      crossorigin
+    />
 
     <script is:inline define:vars={{ baseTheme }}>
       const system = matchMedia('(prefers-color-scheme: dark)');
       function applyTheme() {
         let saved;
-        try { saved = localStorage.getItem('theme'); } catch {}
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
         const preferred = baseTheme + (system.matches ? '-dark' : '-light');
-        document.documentElement.dataset.theme =
-          [baseTheme + '-dark', baseTheme + '-light'].includes(saved) ? saved : preferred;
+        document.documentElement.dataset.theme = [baseTheme + '-dark', baseTheme + '-light'].includes(
+          saved,
+        )
+          ? saved
+          : preferred;
       }
       applyTheme();
       system.addEventListener('change', applyTheme);
@@ -37,184 +57,13 @@ const baseTheme = SITE_CONFIG.baseTheme;
       window.addEventListener('storage', applyTheme);
     </script>
   </head>
-  <body id="page-top" class="bg-container relative min-h-screen overflow-x-hidden antialiased">
+  <body id="page-top" class="relative min-h-screen overflow-x-hidden antialiased">
     <main class="px-2 sm:px-12 md:px-14 lg:px-28 max-w-360 mx-auto relative">
-        <slot />
+      <slot />
     </main>
     <Footer />
 
-    <script>
-      // ** FULLSCREEN IMAGE LIGHTBOX ** //
-      const dialog = document.createElement('dialog');
-      dialog.className = 'fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/90 z-[9999] p-0 flex items-center justify-center opacity-0 transition-opacity duration-300 backdrop-blur-sm cursor-zoom-out border-none pointer-events-none';
-      
-      const dialogImg = document.createElement('img');
-      dialogImg.className = 'max-w-[95vw] max-h-[95vh] object-contain scale-95 transition-transform duration-300 pointer-events-none';
-      
-      const closeBtn = document.createElement('button');
-      closeBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
-      closeBtn.className = 'fixed top-4 right-4 md:top-6 md:right-6 text-white hover:text-accent p-2.5 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 transition-all cursor-pointer z-[10000] shadow-lg flex items-center justify-center';
-      closeBtn.setAttribute('aria-label', 'Close fullscreen image');
-
-      dialog.appendChild(dialogImg);
-      dialog.appendChild(closeBtn);
-      document.body.appendChild(dialog);
-
-      const style = document.createElement('style');
-      style.textContent = `
-        img:not(a img, button img, .no-fullscreen) { cursor: zoom-in; }
-        dialog[open] { opacity: 1; pointer-events: auto; }
-        dialog[open] img { transform: scale(1); }
-        dialog img[data-rotate-left] { rotate: -90deg; max-width: 95vh; max-height: 95vw; }
-        dialog::backdrop { background: transparent; }
-      `;
-      document.head.appendChild(style);
-
-      document.body.addEventListener('click', (e) => {
-        const source = e.target;
-        const target = source instanceof Element
-          ? source.closest('[data-gallery-zoom]')?.querySelector('img') ?? source
-          : source;
-        if (target instanceof HTMLImageElement && !target.closest('button') && target !== dialogImg && !target.classList.contains('no-fullscreen')) {
-          
-          const parentLink = target.closest('a');
-          if (parentLink) {
-            const href = parentLink.getAttribute('href');
-            // If the link points to an image file, prevent opening in a new tab and use lightbox instead
-            if (href && /\.(jpe?g|png|webp|gif)$/i.test(href.split('?')[0])) {
-              e.preventDefault();
-            } else {
-              // For external links or PDFs, allow normal navigation
-              return;
-            }
-          }
-
-          dialogImg.src = target.src;
-          dialogImg.alt = target.alt;
-          dialogImg.toggleAttribute('data-rotate-left', target.hasAttribute('data-rotate-left'));
-          dialog.showModal();
-          setTimeout(() => {
-            dialog.classList.add('opacity-100');
-            dialogImg.classList.add('scale-100');
-          }, 10);
-        }
-      });
-
-      dialog.addEventListener('click', () => {
-        dialog.classList.remove('opacity-100');
-        dialogImg.classList.remove('scale-100');
-        setTimeout(() => {
-          dialog.close();
-          dialogImg.src = '';
-        }, 300);
-      });
-
-    // Navigation with Left Arrow key to navigate to home page
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') {
-        const target = event.target;
-        if (target instanceof HTMLElement && (
-          target.tagName === 'INPUT' || 
-          target.tagName === 'TEXTAREA' || 
-          target.isContentEditable
-        )) {
-          return;
-        }
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          window.history.back();
-        } else {
-          window.location.href = window.location.pathname.startsWith('/publications/') ? '/#publications' : '/#projects';
-        }
-      }
-    });
-    </script>
-    <!-- Global Project Cursor Badge -->
-    <div id="global-cursor-badge" class="global-cursor-badge">
-      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-        <path d="M8 5v14l11-7z" />
-      </svg>
-      <span>Open</span>
-    </div>
-
-    <style>
-      .global-cursor-badge {
-        position: fixed;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        z-index: 9999;
-        background-color: #ffffff;
-        color: #000000;
-        font-weight: 700;
-        font-size: 0.875rem;
-        padding: 0.625rem 1.25rem;
-        border-radius: 9999px;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.5);
-        will-change: transform, opacity;
-      }
-    </style>
-
-    <script>
-      const initGlobalCursorBadge = () => {
-        const badge = document.getElementById('global-cursor-badge');
-        const selector = '.achievement-tile, .career-tile, .publication-card, .leadership-card, a:has(img), a:has(video)';
-        const cards = Array.from(document.querySelectorAll(selector)).filter(card => !card.closest('header.site-header, #home, #contact, .portfolio'));
-        if (!badge || !cards.length || !matchMedia('(hover:hover)').matches) return;
-
-        let mouseX = 0, mouseY = 0;
-        let badgeX = 0, badgeY = 0;
-        let currentScale = 0.5, targetScale = 0.5;
-        let currentOpacity = 0, targetOpacity = 0;
-
-        const onMouseMove = (e: MouseEvent) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-        };
-        window.addEventListener('mousemove', onMouseMove);
-
-        cards.forEach(card => {
-          // A preprint logo inside a publication shares the card's hover state.
-          if (card.parentElement?.closest(selector)) return;
-          card.addEventListener('mouseenter', () => { targetScale = 1; targetOpacity = 1; });
-          card.addEventListener('mouseleave', () => { targetScale = 0.5; targetOpacity = 0; });
-        });
-
-        let animationFrameId: number;
-        const animate = () => {
-          badgeX = mouseX;
-          badgeY = mouseY;
-          currentScale += (targetScale - currentScale) * 0.15;
-          currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-          if (badge) {
-            badge.style.opacity = currentOpacity.toFixed(3);
-            badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-          }
-
-          animationFrameId = requestAnimationFrame(animate);
-        };
-        animate();
-
-        return () => {
-          window.removeEventListener('mousemove', onMouseMove);
-          cancelAnimationFrame(animationFrameId);
-        };
-      };
-
-      let cleanupGlobalCursor: (() => void) | null = null;
-      const setupGlobalCursor = () => {
-        if (cleanupGlobalCursor) cleanupGlobalCursor();
-        cleanupGlobalCursor = initGlobalCursorBadge();
-      };
-
-      window.addEventListener('load', setupGlobalCursor);
-      document.addEventListener('astro:after-swap', setupGlobalCursor);
-      setupGlobalCursor();
-    </script>
+    <Lightbox />
+    <CursorBadge />
   </body>
 </html>

@@ -1,25 +1,17 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
-import MediaCard from '../../components/media-card.astro';
-import MediaGallery from '../../components/media-gallery.astro';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
 
 const title = "HMEL Innovation Challenge";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#achievements" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/#achievements" label="Back to achievements">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
         <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <a href="https://www.hmel.in/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
         <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/HMEL.svg" alt={title} class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
+          <img src="/HMEL.svg" alt={title} class="w-full h-full object-cover" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
       </a>
@@ -45,7 +37,7 @@ const title = "HMEL Innovation Challenge";
         <span class="text-accent">/</span> Achievement Overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           Awarded National Second Prize (1st Runner-Up) in the HMEL QUEST 2025 Innovation Challenge for proposing Dynamic Floating Hydrogen Islands - an integrated offshore infrastructure concept for renewable-powered green hydrogen production. The project was recognized for its innovation, technical feasibility, and sustainability.
         </p>
       </div>
@@ -57,7 +49,7 @@ const title = "HMEL Innovation Challenge";
         <span class="text-accent">/</span> About HMEL
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           HPCL-Mittal Energy Limited (HMEL) is a joint venture between HPCL and Mittal Energy Investments, operating one of India's most advanced integrated refinery and petrochemical complexes in Bathinda, Punjab. The company actively drives innovation in refining, petrochemicals, renewable energy, decarbonization, and green hydrogen technologies.
         </p>
       </div>
@@ -69,7 +61,7 @@ const title = "HMEL Innovation Challenge";
         <span class="text-accent">/</span> About the Competition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           QUEST 2025 was the third edition of HMEL's nationwide innovation challenge, inviting engineering students to solve real-world energy problems across 8 technology tracks, including Hydrogen Technology, Renewable Energy, AI & ML, Decarbonization, Nuclear Technology, and Energy Storage. Our team competed in the Hydrogen Technology track.
         </p>
       </div>
@@ -81,19 +73,19 @@ const title = "HMEL Innovation Challenge";
         <span class="text-accent">/</span> Competition Journey & Experience
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed mb-4">
+        <p class="font-body text-base md:text-lg leading-relaxed mb-4">
           The competition consisted of two stages:
         </p>
-        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
+        <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
           <li><strong>Ideation Round:</strong> Submission of an original engineering proposal.</li>
           <li><strong>Final Presentation Round:</strong> Shortlisted teams presented and defended their solutions before HMEL's R&D experts through an online technical presentation.</li>
         </ul>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-4">
+        <p class="font-body text-base md:text-lg leading-relaxed mt-4">
           Our solution successfully progressed to the final stage and secured the National Second Prize.
         </p>
       </div>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
+        <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
           <li>Conducted technical research and literature review</li>
           <li>Performed feasibility analysis and scientific fact verification</li>
           <li>Developed technical documentation and presentation</li>
@@ -101,7 +93,7 @@ const title = "HMEL Innovation Challenge";
         </ul>
       </div>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           HMEL invited all winning teams to its Guru Gobind Singh Refinery in Bathinda, Punjab, for the national felicitation ceremony. The event included interactions with Mr. Prabh Das (MD & CEO) and senior R&D leadership, a guided refinery tour, and the presentation of the cash award, certificate, and commemorative memento. Travel, accommodation, and hospitality were fully sponsored by HMEL.
         </p>
       </div>
@@ -114,13 +106,13 @@ const title = "HMEL Innovation Challenge";
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
         <ul class="list-none space-y-3">
-          <li class="flex items-center gap-3 text-gray font-body text-base md:text-lg">
+          <li class="flex items-center gap-3 font-body text-base md:text-lg">
             <span class="text-xl">🏆</span> <span><strong>National Second Prize (1st Runner-Up)</strong></span>
           </li>
-          <li class="flex items-center gap-3 text-gray font-body text-base md:text-lg">
+          <li class="flex items-center gap-3 font-body text-base md:text-lg">
             <span class="text-xl">💰</span> <span><strong>₹1,00,000 Cash Prize</strong></span>
           </li>
-          <li class="flex items-center gap-3 text-gray font-body text-base md:text-lg">
+          <li class="flex items-center gap-3 font-body text-base md:text-lg">
             <span class="text-xl">🏅</span> <span>Recognized for an innovative and technically feasible green hydrogen solution</span>
           </li>
         </ul>
@@ -129,19 +121,19 @@ const title = "HMEL Innovation Challenge";
 
     <MediaGallery title="Journey &amp; refinery visit">
       <MediaCard
-        src="/Achievements/hmel/sponsored travel by hmel.jpg"
+        src="achievements/hmel/sponsored-travel-by-hmel.jpg"
         alt="Standing beside the plane on the airport tarmac"
         title="Travel to Bathinda"
         caption="HMEL sponsored our travel for the award ceremony"
       />
       <MediaCard
-        src="/Achievements/hmel/refinery tour.jpg"
+        src="achievements/hmel/refinery-tour.jpg"
         alt="Pipes and processing equipment at the Bathinda refinery"
         title="Refinery Tour"
         caption="A view of the plant during our guided tour"
       />
       <MediaCard
-        src="/Achievements/hmel/their control room.jpg"
+        src="achievements/hmel/their-control-room.jpg"
         alt="QUEST participants gathered in the refinery control room"
         title="Control Room"
         caption="Inside the refinery’s operations centre"
@@ -150,19 +142,19 @@ const title = "HMEL Innovation Challenge";
 
     <MediaGallery title="Award ceremony &amp; teams">
       <MediaCard
-        src="/Achievements/hmel/felicitation.jpg"
+        src="achievements/hmel/felicitation.jpg"
         alt="Our team receiving the second prize on stage at HMEL"
         title="Award Ceremony"
         caption="Receiving the award at Guru Gobind Singh Refinery"
       />
       <MediaCard
-        src="/Achievements/hmel/team.jpg"
+        src="achievements/hmel/team.jpg"
         alt="Anupam Chatterjee and Arpita Kumari holding the award and prize cheque"
         title="Our Team"
         caption="Anupam Chatterjee and I after the ceremony"
       />
       <MediaCard
-        src="/Achievements/hmel/all the teams.jpg"
+        src="achievements/hmel/all-the-teams.jpg"
         alt="QUEST teams and HMEL representatives gathered outside the building"
         title="QUEST 2025 Teams"
         caption="With the other winning teams and our hosts at HMEL"
@@ -171,26 +163,26 @@ const title = "HMEL Innovation Challenge";
 
     <MediaGallery title="Results &amp; awards">
       <MediaCard
-        src="/Achievements/hmel/runner up list.jpg"
+        src="achievements/hmel/runner-up-list.jpg"
         alt="QUEST runners-up list featuring our team from KIET Group of Institutions"
         title="National Results"
         caption="Our team on the QUEST 2025 runners-up list"
       />
       <MediaCard
-        src="/Achievements/hmel/Certificate of Achievement.jpg"
+        src="achievements/hmel/certificate-of-achievement.jpg"
         alt="HMEL certificate of achievement for second prize in QUEST 2025"
         title="Certificate of Achievement"
         caption="National second prize in the Hydrogen Technology track"
         rotateLeft
       />
       <MediaCard
-        src="/Achievements/hmel/checq.jpg"
+        src="achievements/hmel/checq.jpg"
         alt="HMEL prize cheque for ₹1,00,000 awarded to Anupam Chatterjee and Arpita Kumari"
         title="Prize Cheque"
         caption="Our ₹1,00,000 prize for Dynamic Floating Hydrogen Islands"
       />
       <MediaCard
-        src="/Achievements/hmel/goodies.jpg"
+        src="achievements/hmel/goodies.jpg"
         alt="HMEL award plaque, certificate, prize cheque and gifts"
         title="Awards and Mementos"
         caption="What we brought home from Bathinda"
@@ -199,156 +191,23 @@ const title = "HMEL Innovation Challenge";
 
     <MediaGallery title="Press &amp; coverage">
       <MediaCard
-        src="/Achievements/hmel/newspaper article.png"
+        src="achievements/hmel/newspaper-article.png"
         alt="Hindi newspaper clipping about the KIET team’s award at QUEST 2025"
         title="Newspaper Coverage"
         caption="Local press coverage of our second-place finish"
       />
       <MediaCard
-        src="/Achievements/hmel/kiet linkedin post.png"
+        src="achievements/hmel/kiet-linkedin-post.png"
         alt="KIET LinkedIn post featuring photos of the prize presentation"
         title="KIET on LinkedIn"
         caption="Our institute’s announcement of the result"
       />
       <MediaCard
-        src="/Achievements/hmel/my linkedin post.png"
+        src="achievements/hmel/my-linkedin-post.png"
         alt="My LinkedIn post with photos from the QUEST award ceremony"
         title="My LinkedIn Post"
         caption="My account of the competition and the trip to HMEL"
       />
     </MediaGallery>
   </section>
-
-  <!-- Project Cursor Badge -->
-  <div id="project-cursor-badge" style="display:none;" class="project-cursor-badge">
-    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <span>Open</span>
-  </div>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-
-  /* Project Cursor Badge */
-  .project-cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-  }
-</style>
-
-<script>
-  const initCursorBadge = () => { return;
-    const badge = document.getElementById('project-cursor-badge');
-    const cards = document.querySelectorAll('.achievement-tile');
-    if (!badge || cards.length === 0) return;
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let badgeX = 0;
-    let badgeY = 0;
-    let currentScale = 0.5;
-    let targetScale = 0.5;
-    let currentOpacity = 0;
-    let targetOpacity = 0;
-    let isHovering = false;
-
-    // Track mouse coordinates globally
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-
-    // Mouse entering and leaving cards
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        isHovering = true;
-        targetScale = 1;
-        targetOpacity = 1;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        isHovering = false;
-        targetScale = 0.5;
-        targetOpacity = 0;
-      });
-    });
-
-    let animationFrameId: number;
-
-    const animate = () => {
-      // Smoothen coordinates with a LERP factor (0.15)
-      badgeX = mouseX;
-      badgeY = mouseY;
-
-      // Smoothen scale and opacity
-      currentScale += (targetScale - currentScale) * 0.15;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-      badge.style.opacity = currentOpacity.toFixed(3);
-      badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    // Return cleanup function to run on navigation/unmount
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  };
-
-  let cleanupCursor: (() => void) | null = null;
-
-  const setupAll = () => {
-    if (cleanupCursor) {
-      cleanupCursor();
-    }
-    cleanupCursor = initCursorBadge();
-  };
-
-  window.addEventListener('load', setupAll);
-  document.addEventListener('astro:after-swap', setupAll);
-  setupAll();
-</script>
+</DetailLayout>

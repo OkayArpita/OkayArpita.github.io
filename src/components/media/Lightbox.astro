@@ -1,0 +1,88 @@
+<dialog
+  id="image-viewer"
+  aria-label="Fullscreen image"
+  class="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-black/90 z-[9999] p-0 items-center justify-center backdrop-blur-sm cursor-zoom-out border-none"
+>
+  <img alt="" class="max-w-[95vw] max-h-[95vh] object-contain pointer-events-none" />
+  <button
+    aria-label="Close fullscreen image"
+    class="fixed top-4 right-4 md:top-6 md:right-6 text-white hover:text-accent p-2.5 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 transition-all cursor-pointer z-[10000] shadow-lg flex items-center justify-center"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="28"
+      height="28"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg
+    >
+  </button>
+</dialog>
+<style>
+  :global(img:not(a img, button img, .no-fullscreen)) {
+    cursor: zoom-in;
+  }
+  dialog[open] {
+    display: flex;
+  }
+  dialog::backdrop {
+    background: transparent;
+  }
+  img[data-rotate-left] {
+    rotate: -90deg;
+    max-width: 95vh;
+    max-height: 95vw;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      animation: fade 0.25s ease;
+    }
+    dialog[open] img {
+      animation: zoom 0.25s ease;
+    }
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes zoom {
+      from {
+        transform: scale(0.95);
+      }
+    }
+  }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#image-viewer')!;
+  const preview = dialog.querySelector('img')!;
+  document.addEventListener('click', (event) => {
+    if (
+      !(event.target instanceof Element) ||
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link = event.target.closest('a');
+    const image = link?.hasAttribute('data-gallery-zoom') ? link.querySelector('img') : event.target;
+    if (!(image instanceof HTMLImageElement) || image.closest('button,dialog,.no-fullscreen')) return;
+    if (
+      link &&
+      !link.hasAttribute('data-gallery-zoom') &&
+      !/\.(jpe?g|png|webp|gif)$/i.test(link.pathname)
+    )
+      return;
+    event.preventDefault();
+    preview.src = link?.href || image.dataset.original || image.src;
+    preview.alt = image.alt;
+    preview.toggleAttribute('data-rotate-left', image.hasAttribute('data-rotate-left'));
+    dialog.showModal();
+  });
+  dialog.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => preview.removeAttribute('src'));
+</script>

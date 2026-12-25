@@ -1,0 +1,88 @@
+---
+import profile from '../../data/profile.json';
+import projects from '../../data/projects.json';
+import career from '../../data/career.json';
+import awards from '../../data/achievements.json';
+import volunteering from '../../data/volunteering.json';
+import { papers, researchText } from '../../lib/research';
+import { resolveAssetImage } from '../../lib/images';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const canonical = new URL(path + '/', Astro.site).href;
+const project = projects.find((item) => item.link === path);
+const role = career.find((item) => item.link === path);
+const activity = volunteering.find((item) => '/volunteering/' + item.id === path);
+const award = awards.find((item) => path === item.link || path.startsWith(item.link + '/'));
+const paper = papers.find((item) => '/publications/' + item.slug === path);
+const edition = award?.editions.find((item) => 'slug' in item && path === award.link + '/' + item.slug);
+const description = researchText(
+  project?.description ??
+    role?.description ??
+    activity?.intro ??
+    (paper && paper.title + ' ' + paper.role + ' at ' + paper.conference + '. ' + paper.status + '.') ??
+    edition?.description ??
+    (award && award.shortTitle + ' | ' + award.editions.map((item) => item.award).join(' and ')) ??
+    (path ? title + ' | ' + profile.intro : profile.intro),
+);
+const previewProject = project ?? projects.find((item) => item.link === paper?.project?.url);
+const preview = previewProject
+  ? (
+      await getImage({
+        src: await resolveAssetImage(previewProject.thumbnail),
+        width: 1200,
+        format: 'jpg',
+      })
+    ).src
+  : '/hand-poster.jpg';
+const image = new URL(preview, Astro.site).href;
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: profile.name,
+  url: Astro.site?.href,
+  sameAs: profile.socials.map((item) => item.url).filter((url) => url.startsWith('https://')),
+};
+const metadata = {
+  '@context': 'https://schema.org',
+  url: canonical,
+  description,
+  image,
+  ...(paper
+    ? {
+        '@type': paper.preprint ? 'ScholarlyArticle' : 'CreativeWork',
+        name: paper.title,
+        author: paper.authors
+          .map((part) => part.text.replace(/\*/g, ''))
+          .join('')
+          .split(/, (?:& )?| & /)
+          .map((name) => ({ '@type': 'Person', name })),
+        creativeWorkStatus: paper.status,
+        sameAs: paper.preprint?.url,
+      }
+    : path
+      ? { '@type': project ? 'CreativeWork' : 'WebPage', name: title, author: person }
+      : { '@type': 'ProfilePage', name: title, mainEntity: person }),
+};
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content={paper ? 'article' : 'website'} />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(metadata).replace(/</g, '\\u003c')}
+/>

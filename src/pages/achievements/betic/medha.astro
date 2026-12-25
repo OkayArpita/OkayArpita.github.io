@@ -1,27 +1,19 @@
 ---
-import ActionLink from "../../../components/action-link.astro";
-import MediaCard from '../../../components/media-card.astro';
-import MediaGallery from '../../../components/media-gallery.astro';
-import RecordViewer from '../../../components/record-viewer.astro';
-import Layout from '../../../layouts/Layout.astro';
-import Nav from '../../../components/nav.astro';
+import ActionLink from "../../../components/navigation/ActionLink.astro";
+import MediaCard from '../../../components/media/MediaCard.astro';
+import MediaGallery from '../../../components/media/MediaGallery.astro';
+import RecordViewer from '../../../components/media/RecordViewer.astro';
+import DetailLayout from '../../../layouts/DetailLayout.astro';
 
 const title = "Medical Device Hackathon (MEDHA 2024)";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/achievements/betic" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/achievements/betic" label="Back to BETIC">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
         <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <a href="https://www.betic.org/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
         <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/BETIC.svg" alt={title} class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
+          <img src="/BETIC.svg" alt={title} class="w-full h-full object-cover" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
       </a>
@@ -47,7 +39,7 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
         <span class="text-accent">/</span> About the Competition
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           Medical Device Hackathon (MEDHA) is BETIC's flagship <strong>36-hour innovation hackathon</strong> that introduces participants to need-driven medical device development. Multidisciplinary teams work on real clinical problem statements provided by doctors and rapidly prototype practical engineering solutions under expert mentorship.
         </p>
       </div>
@@ -59,13 +51,13 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
         <span class="text-accent">/</span> The Challenge
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed font-semibold text-maintext">
+        <p class="font-body text-base md:text-lg leading-relaxed font-semibold text-maintext">
           The organisers gave our team a 36-hour design brief.
         </p>
         <blockquote class="border-l-4 border-accent pl-4 py-1 italic text-accent font-heading text-lg md:text-xl my-4">
           "Design a portable device for back pain relief."
         </blockquote>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           We proposed a belt that measures forward inclination, alerts the wearer when the angle exceeds a preset threshold and provides vibration at the upper and lower back.
         </p>
       </div>
@@ -81,7 +73,7 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
           <span class="text-2xl mt-1">🏆</span>
           <div>
             <h4 class="text-lg md:text-xl font-heading font-bold text-maintext">Best Innovation Award</h4>
-            <p class="text-gray font-body text-base mt-1">The MEDHA jury awarded our team Best Innovation for the Posture Pro Belt.</p>
+            <p class="font-body text-base mt-1">The MEDHA jury awarded our team Best Innovation for the Posture Pro Belt.</p>
           </div>
         </div>
         
@@ -89,7 +81,7 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
           <span class="text-2xl mt-1">🚀</span>
           <div>
             <h4 class="text-lg md:text-xl font-heading font-bold text-maintext">Posture Pro Belt Proof-of-Concept</h4>
-            <p class="text-gray font-body text-base mt-1">We demonstrated how the tilt sensor, controller and feedback system worked together on a wearable harness.</p>
+            <p class="font-body text-base mt-1">We demonstrated how the tilt sensor, controller and feedback system worked together on a wearable harness.</p>
           </div>
         </div>
 
@@ -97,7 +89,7 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
           <span class="text-2xl mt-1">🎯</span>
           <div>
             <h4 class="text-lg md:text-xl font-heading font-bold text-maintext">MEDIC 2024 Selection</h4>
-            <p class="text-gray font-body text-base mt-1">Selected as one of only two teams to continue development through the MEDIC 2024 Medical Device Innovation Program.</p>
+            <p class="font-body text-base mt-1">Selected as one of only two teams to continue development through the MEDIC 2024 Medical Device Innovation Program.</p>
           </div>
         </div>
 
@@ -111,13 +103,13 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
 
     <MediaGallery title="Prototype &amp; demonstration">
       <MediaCard
-        src="/Projects/PostureProBelt/medha prototype and concept.png"
+        src="projects/posture-belt/medha-prototype-and-concept.png"
         alt="Posture Pro Belt Prototype"
         title="Prototype"
         caption="Initial 3-in-1 posture belt concept showing sensor placement and massage nodes."
       />
       <MediaCard
-        src="/Projects/PostureProBelt/medhaDemo.mp4"
+        src="projects/posture-belt/medha-demo.mp4"
         title="Demonstration"
         caption="Live demo of real-time posture vibration alert and motor activation."
         loop
@@ -126,12 +118,12 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
 
     <MediaGallery title="Pitch &amp; slides">
       <MediaCard
-        src="/Achievements/medha/my-pitch.mp4"
+        src="achievements/medha/my-pitch.mp4"
         title="Posture Pro Belt pitch"
         caption="In our MEDHA 2024 pitch, I explain how the belt detects a change in posture and alerts the wearer."
       />
       <MediaCard
-        src="/Achievements/medha/project-presentation-thumbnail.png"
+        src="achievements/medha/project-presentation-thumbnail.png"
         alt="MEDHA Project Presentation"
         title="Project presentation (PDF)"
         caption="Official presentation slides outlining the clinical challenge and design"
@@ -150,7 +142,7 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
         href="https://www.betic.org/"
       />
       <MediaCard
-        src="/Achievements/medha/my linkedin post.png"
+        src="achievements/medha/my-linkedin-post.png"
         alt="Personal LinkedIn Post"
         title="Personal LinkedIn Post"
         caption="Sharing the Best Innovation Award victory at MEDHA 2024 on LinkedIn"
@@ -158,138 +150,4 @@ const title = "Medical Device Hackathon (MEDHA 2024)";
       />
     </MediaGallery>
   </section>
-
-  <!-- Project Cursor Badge -->
-  <div id="project-cursor-badge" style="display:none;" class="project-cursor-badge">
-    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <span>Open</span>
-  </div>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-
-  /* Project Cursor Badge */
-  .project-cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-  }
-</style>
-
-<script>
-  const initCursorBadge = () => { return;
-    const badge = document.getElementById('project-cursor-badge');
-    const cards = document.querySelectorAll('.achievement-tile');
-    if (!badge || cards.length === 0) return;
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let badgeX = 0;
-    let badgeY = 0;
-    let currentScale = 0.5;
-    let targetScale = 0.5;
-    let currentOpacity = 0;
-    let targetOpacity = 0;
-    let isHovering = false;
-
-    // Track mouse coordinates globally
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-
-    // Mouse entering and leaving cards
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        isHovering = true;
-        targetScale = 1;
-        targetOpacity = 1;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        isHovering = false;
-        targetScale = 0.5;
-        targetOpacity = 0;
-      });
-    });
-
-    let animationFrameId: number;
-
-    const animate = () => {
-      // Smoothen coordinates with a LERP factor (0.15)
-      badgeX = mouseX;
-      badgeY = mouseY;
-
-      // Smoothen scale and opacity
-      currentScale += (targetScale - currentScale) * 0.15;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-      badge.style.opacity = currentOpacity.toFixed(3);
-      badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    // Return cleanup function to run on navigation/unmount
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  };
-
-  let cleanupCursor: (() => void) | null = null;
-
-  const setupAll = () => {
-    if (cleanupCursor) {
-      cleanupCursor();
-    }
-    cleanupCursor = initCursorBadge();
-  };
-
-  window.addEventListener('load', setupAll);
-  document.addEventListener('astro:after-swap', setupAll);
-  setupAll();
-</script>
-
+</DetailLayout>

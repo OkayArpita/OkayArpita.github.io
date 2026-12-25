@@ -1,0 +1,81 @@
+---
+import { mediaSource } from '../../lib/media';
+import Faculty from '../research/Faculty.astro';
+import { Icon } from 'astro-icon/components';
+import records from '../../data/records.json';
+
+interface Props {
+  record: keyof typeof records;
+  id?: string;
+}
+
+const { record, id } = Astro.props;
+const { title, description, pages } = records[record];
+const pdf = `/records/${record}.pdf`;
+---
+
+<section id={id} class="scroll-mt-28 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h2 class="flex items-center gap-3 font-heading text-2xl font-bold text-maintext md:text-3xl">
+      <span class="text-accent">/</span>
+      {title}
+    </h2>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-accent">
+      <span class="font-normal text-subtext">{pages.length} pages</span>
+      <a
+        href={pdf}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${title} PDF`}
+        class="inline-flex items-center gap-1.5 hover:underline"
+      >
+        <Icon name="mdi:file-pdf-box" class="size-5" /> Open PDF
+      </a>
+      <a
+        href={pdf}
+        download
+        aria-label={`Download ${title} PDF`}
+        class="inline-flex items-center gap-1.5 hover:underline"
+      >
+        <Icon name="mdi:download" class="size-5" /> Download
+      </a>
+    </div>
+  </div>
+  <p class="leading-relaxed text-subtext"><Faculty text={description} /></p>
+  <object
+    data={pdf}
+    type="application/pdf"
+    aria-label={title}
+    class="hidden h-[75vh] min-h-96 w-full rounded-xl border border-accent/20 md:block"
+  >
+    <a class="text-accent underline" href={pdf}>{title} (PDF)</a>
+  </object>
+  <!-- Some mobile PDF viewers show only the first page of an embedded document. -->
+  <div
+    role="region"
+    aria-label={title}
+    tabindex="0"
+    class="max-h-[70svh] space-y-3 overflow-y-auto rounded-xl border border-accent/20 bg-accent/5 p-2 md:hidden"
+  >
+    {
+      pages.map(({ src, label }, index) => (
+        <a
+          href={mediaSource(src).original}
+          data-gallery-zoom
+          class="block"
+          aria-label={`Enlarge page ${index + 1} · ${label}`}
+        >
+          <img
+            src={mediaSource(src).src}
+            srcset={mediaSource(src).srcset}
+            sizes="95vw"
+            alt={label}
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded shadow"
+          />
+        </a>
+      ))
+    }
+  </div>
+</section>

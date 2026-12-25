@@ -1,29 +1,21 @@
 ---
-import ActionLink from "../../components/action-link.astro";
-import Recommendation from '../../components/recommendation.astro';
-import Faculty from "../../components/faculty.astro";
-import MediaCard from '../../components/media-card.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import RecordViewer from '../../components/record-viewer.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import ActionLink from "../../components/navigation/ActionLink.astro";
+import Recommendation from '../../components/research/Recommendation.astro';
+import Faculty from "../../components/research/Faculty.astro";
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import DetailLayout from '../../layouts/DetailLayout.astro';
 
 const title = "ACT Lab and HTIC, IIT Madras";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#career" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/#career" label="Back to research and education">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <a href="https://www.iitm.ac.in/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer">
         <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/IIT_Madras.svg" alt={title} class="w-full h-full object-cover" onerror="this.src='/Career/IIT MADRAS/at iitm.png'; this.onerror=null;" />
+          <img src="/IIT_Madras.svg" alt={title} class="w-full h-full object-cover" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
       </a>
@@ -34,7 +26,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
         <a href="https://sites.google.com/ee.iitm.ac.in/actlab/home" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">ACT Lab</a> and <a href="https://www.hticiitm.org/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">HTIC</a>, IIT Madras
       </h1>
       <p class="text-accent font-semibold mt-2 text-lg">Academic Research Intern</p>
-      <p class="text-gray text-sm mt-1">September 2025 - November 2025 | Onsite (Full-Time)</p>
+      <p class="text-sm mt-1">September 2025 - November 2025 | Onsite (Full-Time)</p>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">
           Supervisors: 
@@ -58,7 +50,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
         <span class="text-accent">/</span> About IIT Madras
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The Indian Institute of Technology Madras (IIT Madras) is one of India's leading institutions for engineering, science, and technology. The institute has consistently secured the No. 1 position in the NIRF Engineering Rankings since their inception and is also ranked No. 1 Overall among higher education institutions in India. Internationally, IIT Madras is ranked 170th in the QS World University Rankings 2027, reflecting its strong research, academic, and innovation ecosystem.
         </p>
       </div>
@@ -70,13 +62,13 @@ const title = "ACT Lab and HTIC, IIT Madras";
         <span class="text-accent">/</span> One project across ACT Lab and HTIC
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           My research internship was with the Advanced Cardiovascular Technologies Lab (ACT Lab) in IIT Madras’s Department of Electrical Engineering. I built the infusion prototype at the Healthcare Technology Innovation Centre (HTIC).
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           I worked with the same supervisors across both groups. <Faculty text="Prof. Jayaraj Joseph" />, <Faculty text="Dr. Raj Kiran V." /> and <Faculty text="Dr. Nabeel P. M." /> guided the work from the pump design through bench testing.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           HTIC is a multidisciplinary R&D centre established as a joint initiative of IIT Madras and the Department of Biotechnology (DBT), Government of India. It brings together engineers, clinicians, researchers, hospitals, industry, and government agencies to develop healthcare technologies addressing real clinical needs.
         </p>
       </div>
@@ -88,10 +80,10 @@ const title = "ACT Lab and HTIC, IIT Madras";
         <span class="text-accent">/</span> Research Experience
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           As a Research Intern, I contributed to the development of a <strong>Multi-Channel Infusion System</strong> for India's first Ex Vivo Cardiac Revival Platform, designed to enable precise delivery of cardioplegic drugs and perfusates during heart preservation research.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           Working within a multidisciplinary team, I was involved in embedded firmware development, custom PCB design, electromechanical integration, CAD modelling, rapid prototyping, system calibration, and validation. The internship provided practical exposure to the complete medical device development workflow-from engineering design and hardware integration to testing and clinical-oriented product development.
         </p>
         <div class="flex items-center gap-3 text-accent text-sm md:text-base font-semibold border-t border-accent/10 pt-4">
@@ -107,7 +99,7 @@ const title = "ACT Lab and HTIC, IIT Madras";
         <span class="text-accent">/</span> Research Impact
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <ul class="list-disc list-outside ml-5 space-y-3 text-gray font-body text-base md:text-lg leading-relaxed">
+        <ul class="list-disc list-outside ml-5 space-y-3 font-body text-base md:text-lg leading-relaxed">
           <li>Contributed to the development of a critical subsystem for India's first ex vivo cardiac revival platform.</li>
           <li>Worked across both an academic research laboratory (ACT Lab) and a translational medical technology centre (HTIC).</li>
           <li>Collaborated with researchers, clinicians, and engineers in a multidisciplinary R&D environment.</li>
@@ -123,13 +115,13 @@ const title = "ACT Lab and HTIC, IIT Madras";
 
     <MediaGallery title="Components &amp; integration">
       <MediaCard
-        src="/Career/IIT MADRAS/componenet procurement.jpg"
+        src="career/iit-madras/component-procurement.jpg"
         alt="Component Procurement"
         title="Component Procurement"
         caption="Sourcing parts for the two syringe drives and their control electronics."
       />
       <MediaCard
-        src="/Career/IIT MADRAS/working.jpg"
+        src="career/iit-madras/working.jpg"
         alt="Working"
         title="In the Lab"
         caption="Integrating the electronics and checking the assembled infusion system."
@@ -138,13 +130,13 @@ const title = "ACT Lab and HTIC, IIT Madras";
 
     <MediaGallery title="Prototype &amp; research team">
       <MediaCard
-        src="/Career/IIT MADRAS/me with infusion system.jpg"
+        src="career/iit-madras/me-with-infusion-system.jpg"
         alt="With Infusion System"
         title="Infusion System"
         caption="The two-channel infusion prototype I built for the cardiac revival platform."
       />
       <MediaCard
-        src="/Career/IIT MADRAS/Teamhtic.jpg"
+        src="career/iit-madras/teamhtic.jpg"
         alt="HTIC Team"
         title="Team HTIC"
         caption="The HTIC team I worked with on the cardiac revival platform."
@@ -153,14 +145,14 @@ const title = "ACT Lab and HTIC, IIT Madras";
 
     <MediaGallery title="ACT Lab &amp; HTIC">
       <MediaCard
-        src="/Career/IIT MADRAS/at iitm.png"
+        src="career/iit-madras/at-iitm.png"
         alt="At IIT Madras"
         title="ACT Lab"
         caption="The cardiovascular technologies group in the Department of Electrical Engineering."
         href="https://sites.google.com/ee.iitm.ac.in/actlab/home"
       />
       <MediaCard
-        src="/Career/IIT MADRAS/at htic .jpg"
+        src="career/iit-madras/at-htic.jpg"
         alt="At HTIC"
         title="At HTIC"
         caption="Healthcare Technology Innovation Centre"
@@ -170,26 +162,26 @@ const title = "ACT Lab and HTIC, IIT Madras";
 
     <MediaGallery title="Campus &amp; internship reflections">
       <MediaCard
-        src="/Career/IIT MADRAS/iit madras.jpg"
+        src="career/iit-madras/iit-madras.jpg"
         alt="IIT Madras Campus"
         title="IIT Madras Campus"
         caption="IIT Madras, home to the Advanced Cardiovascular Technologies Lab."
         href="https://www.iitm.ac.in/"
       />
       <MediaCard
-        src="/Career/IIT MADRAS/at iitm research park.jpg"
+        src="career/iit-madras/at-iitm-research-park.jpg"
         alt="IITM Research Park"
         title="IITM Research Park"
         caption="The research park where HTIC is based."
       />
       <MediaCard
-        src="/Career/IIT MADRAS/campus exploration.jpg"
+        src="career/iit-madras/campus-exploration.jpg"
         alt="Campus Exploration"
         title="Campus Exploration"
         caption="Life at IIT Madras"
       />
       <MediaCard
-        src="/Career/IIT MADRAS/linkedin.png"
+        src="career/iit-madras/linkedin.png"
         alt="LinkedIn Post"
         title="LinkedIn Feature"
         caption="My account of the joint ACT Lab and HTIC internship."
@@ -199,25 +191,4 @@ const title = "ACT Lab and HTIC, IIT Madras";
 
     <RecordViewer record="iit-madras" />
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
+</DetailLayout>

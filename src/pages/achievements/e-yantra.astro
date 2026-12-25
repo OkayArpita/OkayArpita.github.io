@@ -1,31 +1,23 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import DetailLayout from '../../layouts/DetailLayout.astro';
 import { Icon } from 'astro-icon/components';
 import achievements from '../../data/achievements.json';
 
 const competition = achievements.find(item => item.link === '/achievements/e-yantra');
-const editions = competition?.editions.flatMap(edition => {
+const editions = competition?.editions.flatMap((edition:typeof achievements[number]["editions"][number]) => {
   if (!('slug' in edition) || !('event' in edition)) return [];
   return [{ ...edition, slug: String(edition.slug), event: String(edition.event) }];
 }).reverse() ?? [];
 
 const title = "e-Yantra Robotics Competition";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#achievements" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/#achievements" label="Back to achievements">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
         <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <a href="https://www.e-yantra.org/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
         <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/eYantra.svg" alt={title} class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
+          <img src="/eYantra.svg" alt={title} class="w-full h-full object-cover" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
       </a>
@@ -74,28 +66,4 @@ const title = "e-Yantra Robotics Competition";
       <Icon name="mdi:arrow-right" class="size-6 shrink-0 text-accent" />
     </a>
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
+</DetailLayout>

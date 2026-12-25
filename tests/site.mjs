@@ -1,0 +1,160 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { load } from 'cheerio';
+import { createHash } from 'node:crypto';
+
+const data = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const projects = data('src/data/projects.json');
+const service = data('src/data/volunteering.json');
+const papers = data('src/data/publications.json').flatMap((g) => g.items);
+const aliases = data('media/legacy-urls.json');
+const origin = 'https://okayarpita.github.io';
+const files = new Set(readdirSync('dist', { recursive: true }).map((p) => p.replaceAll('\\', '/')));
+// A shared route directory can acquire the lowercase spelling on NTFS.
+// Reconstruct its manifest case while still checking the actual file name.
+if (process.platform === 'win32') {
+  const normalize = (name) => name.replace(/^.*\//, (dir) => dir.toLowerCase());
+  const physical = new Set([...files].map(normalize));
+  for (const alias of Object.keys(aliases)) {
+    const name = alias.slice(1);
+    if (physical.has(normalize(name))) files.add(name);
+  }
+}
+const pages = new Map();
+const fingerprint = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+function unique(items, label) {
+  assert.equal(items.length, new Set(items).size, 'Repeated ' + label);
+  assert(items.every(Boolean), 'Blank ' + label);
+}
+for (const file of files) {
+  if (!file.endsWith('/index.html') && file !== 'index.html' && file !== '404.html') continue;
+  // NTFS merges public/Career and the /career route. Linux CI checks exact case.
+  const route = '/' + file.replace(/index\.html$/, '').replace(/\/$/, '');
+  const key = process.platform === 'win32' ? route.toLowerCase() : route;
+  const $ = load(readFileSync('dist/' + file, 'utf8'));
+  unique(
+    $('[id]')
+      .toArray()
+      .map((el) => el.attribs.id),
+    key + ' id',
+  );
+  assert.equal($('h1').length, 1, key + ' main heading');
+  assert.equal($('img:not([alt])').length, 0, key + ' missing alt');
+  assert.equal($('.fixed.top-4.left-4 > a:not([aria-label])').length, 0, key + ' unnamed Back link');
+  if (key !== '/404.html') {
+    assert.equal($('link[rel="canonical"]').attr('href'), origin + (key === '/' ? '/' : key + '/'));
+    for (const selector of [
+      'meta[name="description"]',
+      'meta[property="og:title"]',
+      'meta[property="og:image"]',
+    ]) {
+      const value = $(selector).attr('content');
+      assert(value && !value.includes('undefined') && !value.includes('{'), key + ' ' + selector);
+    }
+    assert(JSON.parse($('script[type="application/ld+json"]').html()).name);
+  }
+  assert.equal(
+    $('video[data-gallery-video]:not([controls][playsinline][muted][preload="none"][poster])').length,
+    0,
+    key + ' missing media controls or poster',
+  );
+  pages.set(key, $);
+}
+for (const route of data('tests/published-routes.json')) {
+  assert(pages.has(route), 'Missing published page ' + route);
+}
+const home = pages.get('/');
+assert(home && pages.has('/404.html') && pages.has('/resume'), 'Expected main pages');
+let checks = 0;
+function check(url, from) {
+  if (!url || url.startsWith('data:')) return;
+  const u = new URL(url, origin + from + (from === '/' ? '' : '/'));
+  if (u.origin !== origin) return;
+  checks++;
+  const path = decodeURIComponent(u.pathname);
+  const route = path.replace(/\/$/, '') || '/';
+  if (pages.has(route)) {
+    if (u.hash)
+      assert(
+        pages
+          .get(route)('[id]')
+          .toArray()
+          .some((el) => el.attribs.id === decodeURIComponent(u.hash.slice(1))),
+        from + ' missing anchor ' + url,
+      );
+  } else {
+    assert(files.has(path.slice(1)), from + ' missing file ' + url);
+    assert(statSync('dist' + path).size > 0, from + ' empty file ' + path);
+  }
+}
+for (const [route, $] of pages) {
+  $('a[href],link[href],img,script[src],video,object,meta[property="og:image"],source').each((_, el) => {
+    for (const name of ['href', 'src', 'data', 'poster', 'content']) check(el.attribs[name], route);
+    for (const candidate of el.attribs.srcset?.split(',') ?? [])
+      check(candidate.trim().split(' ')[0], route);
+  });
+}
+const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xml: true });
+const indexed = sitemap('loc')
+  .map((_, el) => sitemap(el).text())
+  .get();
+assert.deepEqual(
+  indexed.sort(),
+  [...pages]
+    .filter(([route]) => route !== '/404.html')
+    .map(([, p]) => p('link[rel=canonical]').attr('href'))
+    .sort(),
+);
+for (const [old, key] of Object.entries(aliases)) {
+  assert(files.has(old.slice(1)), old);
+  assert.equal(
+    fingerprint('dist' + old),
+    fingerprint('media/originals/' + key),
+    old + ' original changed',
+  );
+}
+for (const items of [projects, papers, data('src/data/career.json'), data('src/data/achievements.json')])
+  unique(
+    items.map((x) => x.slug),
+    'slug',
+  );
+unique(
+  service.map((s) => s.id),
+  'volunteering id',
+);
+assert.equal(home('.project-gallery .work').length, projects.length);
+for (const project of projects) {
+  const page = pages.get(project.link);
+  assert.equal(project.link, '/projects/' + project.slug);
+  assert(page, project.link);
+  const tile = home('.project-face > a[href="' + project.link + '"]');
+  assert.equal(tile.length, 1);
+  assert(project.topic && home('[data-filter="' + project.topic + '"]').length === 1);
+  assert.equal(tile.closest('.work').attr('data-topic'), project.topic);
+  assert.equal(page('#cad').length, Number(project.cadGallery), project.slug + ' CAD consistency');
+  assert.equal(page('.fusion-viewer').length, Number(Boolean(project.modelUrl)));
+  assert.equal(tile.parent().find('iframe[src]').length, 0, '3D embed loaded before consent');
+  for (const [label, href] of project.links) {
+    assert(label && href);
+    check(href, project.link);
+  }
+}
+for (const activity of service) {
+  const dest = activity.href ?? '/volunteering/' + activity.id;
+  assert.equal(home('#volunteer-' + activity.id).attr('href'), dest);
+  assert(home('#main-nav a[href="' + dest + '"]').length > 0, activity.id);
+}
+for (const paper of papers) {
+  const page = pages.get('/publications/' + paper.slug);
+  assert(page && page('body').text().includes(paper.status), paper.slug);
+  if (paper.preprint) check(paper.preprint.pdf, paper.slug);
+  if (paper.project) check(paper.project.url, paper.slug);
+}
+console.log(
+  pages.size +
+    ' pages, ' +
+    checks +
+    ' local references, ' +
+    Object.keys(aliases).length +
+    ' original media URLs verified',
+);

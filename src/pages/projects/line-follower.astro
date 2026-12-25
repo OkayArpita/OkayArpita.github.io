@@ -1,46 +1,10 @@
 ---
-import MediaCard from '../../components/media-card.astro';
-import ProjectHeader from '../../components/project-header.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import { resolveAssetImage } from '../../utils/images';
-
-const title = "Fastest Line Follower Robot";
-const profileImage = await resolveAssetImage("line-follower@dp.jpg");
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#projects" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
-  
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
-        {profileImage ? (
-          <Image src={profileImage} alt={title} class="w-full h-full object-cover" loading="eager" />
-        ) : (
-          <img src="/placeholder.jpeg" alt={title} class="w-full h-full object-cover" />
-        )}
-      </div>
-      <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
-    </div>
-    
-    <ProjectHeader
-      title={title}
-      role="Robot developer · Competitor"
-      dates="Aug 2025 – Sep 2025"
-      links={[["TechnoXian World Robotics Championship", "/achievements/technoxian"]]}
-      cad
-    />
-  </section>
+<ProjectLayout slug="line-follower">
 
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
@@ -51,10 +15,10 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
         <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           I built a <strong>differential-drive robot</strong> for the Fastest Line Follower event at the TechnoXian World Robotics Championship. An STM32F103C8T6 reads a 16-channel infrared array and adjusts the wheel speeds to follow the line.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           I mounted the electronics on a lightweight, double-sided prototyping board. The board also provided structural support, reducing the need for separate printed parts.
         </p>
       </div>
@@ -66,10 +30,10 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
         <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           At higher speeds, the robot travels further between sensing a turn and correcting its course. Even a small delay can carry the sensor array past the line on a tight bend.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           I focused on the interaction between sensor placement, control timing and steering. Differences between the practice and competition tracks later exposed how sensitive the controller was to the geometry of the course.
         </p>
       </div>
@@ -84,42 +48,42 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
         
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Real-Time Motion Control</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Designed a deterministic embedded control architecture on the STM32 platform. Implemented a PID-based trajectory tracking controller that estimates lateral position error and generates real-time steering corrections.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">High-Density Reflectance Sensing</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Integrated a Pololu QTRX-16MD infrared reflectance sensor array to detect line position. Developed sensor calibration routines for reliable measurement under varying lighting conditions.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Embedded Hardware Architecture</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Assembled the electronic system on a prototyping PCB to minimize mass. Implemented power distribution using an MP1584 buck converter and TB6612FNG motor drivers for stable current delivery.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Precision Locomotion System</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Developed a differential-drive platform using encoder-equipped micro metal gear motors. Encoder feedback enabled accurate wheel-speed synchronization and trajectory stability.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Embedded Firmware Development</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Wrote modular firmware in C using STM32CubeIDE, implementing peripheral drivers, PWM-based motor control, sensor acquisition routines, and closed-loop control algorithms.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">System Integration</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Iteratively tuned PID parameters, sensor calibration, and power distribution to minimize processing latency and improve dynamic response.
           </p>
         </div>
@@ -133,19 +97,19 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
         <span class="text-accent">/</span> Engineering challenges
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The robot was unable to perform as expected during the championship finals due to differences between the practice environment and the official competition arena. The official arena exhibited slight differences in track width, corner geometry, and surface characteristics. Since the sensor calibration and PID controller gains had been optimized specifically for the practice track, these dimensional variations led to unstable steering corrections at competition speeds.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-4 font-bold text-maintext">
+        <p class="font-body text-base md:text-lg leading-relaxed mt-4 font-bold text-maintext">
           Key Engineering Principles Highlighted:
         </p>
-        <ul class="list-disc list-outside ml-5 text-gray font-body text-base md:text-lg leading-relaxed space-y-2">
+        <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
           <li>Validate autonomous systems on environments that closely replicate deployment conditions.</li>
           <li>Implement adaptive sensor calibration and robust line-position estimation to accommodate geometric variations.</li>
           <li>Design control algorithms that generalize across manufacturing tolerances rather than relying solely on environment-specific parameter tuning.</li>
           <li>Incorporate systematic validation procedures before deployment in real-world environments.</li>
         </ul>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed mt-4">
+        <p class="font-body text-base md:text-lg leading-relaxed mt-4">
           This experience reinforced that the performance of autonomous robotic systems depends heavily on the robustness of calibration, environmental adaptability, and system validation.
         </p>
       </div>
@@ -162,28 +126,28 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
             <Icon name="mdi:code-braces" class="w-8 h-8 flex-shrink-0" />
             <div>
               <p class="font-bold text-maintext">Embedded C</p>
-              <p class="text-sm text-gray">Embedded firmware development</p>
+              <p class="text-sm">Embedded firmware development</p>
             </div>
           </div>
           <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
             <Icon name="mdi:developer-board" class="w-8 h-8 flex-shrink-0" />
             <div>
               <p class="font-bold text-maintext">STM32CubeIDE</p>
-              <p class="text-sm text-gray">Firmware development and debugging</p>
+              <p class="text-sm">Firmware development and debugging</p>
             </div>
           </div>
           <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
             <Icon name="mdi:cube-outline" class="w-8 h-8 flex-shrink-0" />
             <div>
               <p class="font-bold text-maintext">Autodesk Fusion</p>
-              <p class="text-sm text-gray">Mechanical design and CAD</p>
+              <p class="text-sm">Mechanical design and CAD</p>
             </div>
           </div>
           <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
             <Icon name="mdi:chart-line-variant" class="w-8 h-8 flex-shrink-0" />
             <div>
               <p class="font-bold text-maintext">PID Control</p>
-              <p class="text-sm text-gray">Closed-loop trajectory tracking</p>
+              <p class="text-sm">Closed-loop trajectory tracking</p>
             </div>
           </div>
         </div>
@@ -201,7 +165,7 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
                 <th class="py-3 px-4 text-accent font-bold">Purpose</th>
               </tr>
             </thead>
-            <tbody class="text-gray divide-y divide-accent/10">
+            <tbody class="divide-y divide-accent/10">
               <tr>
                 <td class="py-3 px-4 font-semibold text-maintext">STM32F103C8T6 (Blue Pill)</td>
                 <td class="py-3 px-4 leading-relaxed">Main real-time embedded controller</td>
@@ -243,12 +207,12 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
 
     <MediaGallery id="cad" title="CAD design · Chassis &amp; assembly" description="The front sensor bar sits well ahead of the drive wheels. The top and angled views show how the narrow chassis connects the two while keeping the battery close to the axle.">
       <MediaCard
-        src="/Projects/FastestLineFollowerRobot/cad-render-1.jpg"
+        src="projects/line-follower/cad-render-1.jpg"
         title="Chassis design"
         caption="The CAD model shows where the drive motors sit relative to the front sensor array."
       />
       <MediaCard
-        src="/Projects/FastestLineFollowerRobot/cad-renders.jpg"
+        src="projects/line-follower/cad-renders.jpg"
         title="Mechanical assembly"
         caption="These views show how the battery, control board and wheels fit within the chassis."
       />
@@ -256,17 +220,17 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
 
     <MediaGallery id="media" title="Practice, competition &amp; track run">
       <MediaCard
-        src="/Projects/FastestLineFollowerRobot/home-made-practice-arena.jpg"
+        src="achievements/technoxian/home-made-practice-arena.jpg"
         title="Practice course"
         caption="I used this track to tune the PID gains and calibrate the reflectance sensors."
       />
       <MediaCard
-        src="/Achievements/technoxian/at-technoxian.jpg"
+        src="achievements/technoxian/at-technoxian.jpg"
         title="Competition track"
         caption="The TechnoXian arena differed from the practice track in line width and corner geometry."
       />
       <MediaCard
-        src="/Projects/FastestLineFollowerRobot/the-run.mp4"
+        src="projects/line-follower/the-run.mp4"
         title="Track run"
         caption="The robot steers by adjusting the relative wheel speeds in response to the infrared array."
         loop
@@ -275,37 +239,11 @@ const profileImage = await resolveAssetImage("line-follower@dp.jpg");
 
     <MediaGallery id="recognition" title="Certificates &amp; recognition">
       <MediaCard
-        src="/Projects/FastestLineFollowerRobot/Participation%20Certificate.jpg"
+        src="achievements/technoxian/participation-certificate.jpg"
         title="Participation certificate"
         caption="Fastest Line Follower Challenge at the 2025 TechnoXian World Robotics Championship."
       />
     </MediaGallery>
 
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
-
-
+</ProjectLayout>

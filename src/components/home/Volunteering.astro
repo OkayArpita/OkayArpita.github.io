@@ -1,0 +1,21 @@
+---
+import { serviceUrl } from '../../lib/routes';
+import Section from './PortfolioSection.astro';
+import { Icon } from 'astro-icon/components';
+import service from '../../data/volunteering.json';
+---
+
+<Section id="volunteering" title="Volunteering">
+  {
+    service.map((item) => (
+      <a class="service" id={'volunteer-' + item.id} href={serviceUrl(item)}>
+        <div>
+          <span class="meta">{item.location}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
+        <Icon name="mdi:arrow-top-right" class="out" />
+      </a>
+    ))
+  }
+</Section>

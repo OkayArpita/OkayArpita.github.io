@@ -1,0 +1,11 @@
+* text=auto
+*.astro text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.frag text eol=lf
+*.mp4 binary
+*.mov binary
+*.pdf binary
+*.woff2 binary

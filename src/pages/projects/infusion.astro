@@ -1,47 +1,11 @@
 ---
-import MediaCard from '../../components/media-card.astro';
-import ProjectHeader from '../../components/project-header.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import RecordViewer from '../../components/record-viewer.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import { resolveAssetImage } from '../../utils/images';
-
-const title = "Multichannel Infusion System";
-const profileImage = await resolveAssetImage("infusion@dp.jpg");
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#projects" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
-
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
-        {profileImage ? (
-          <Image src={profileImage} alt={title} class="w-full h-full object-cover" loading="eager" />
-        ) : (
-          <img src="/placeholder.jpeg" alt={title} class="w-full h-full object-cover" />
-        )}
-      </div>
-      <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
-    </div>
-    
-    <ProjectHeader
-      title={title}
-      role="Research intern"
-      dates="Sep 2025 – Nov 2025 · On site"
-      guides="Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M."
-      links={[["ACT Lab & HTIC · IIT Madras", "/career/htic"]]}
-      cad
-    />
-  </section>
+<ProjectLayout slug="infusion">
 
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
@@ -52,7 +16,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
         <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           At ACT Lab and HTIC, IIT Madras, I built a <strong>two-channel infusion prototype</strong> for Beat Back, a platform for preserving hearts outside the body. My work covered the mechanical drive, control electronics and integration of two independently operated syringe modules.
         </p>
       </div>
@@ -64,7 +28,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
         <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The commercial pumps we considered exceeded the space available inside Beat Back. The design had to fit alongside the existing instrumentation while keeping each drive accessible for assembly and testing.
         </p>
       </div>
@@ -79,28 +43,28 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Modular System Architecture</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             The prototype uses an ESP32 with Bluetooth control. I designed the architecture to accommodate up to five modules and built two for bench testing. Integration with the platform’s NI LabVIEW controller was planned as a subsequent step.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Compact Electromechanical Design</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Designed the syringe-actuation mechanisms using Autodesk Fusion and fabricated them via resin 3D printing. Each module measures 16.3 cm x 3.5 cm and uses a 12V N20 geared DC motor with an integrated encoder and a 100mm M4 lead screw to translate rotary motion into linear syringe displacement. Limit switches provide mechanical end-position detection.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Custom Control Electronics</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Assembled a compact dual-layer motherboard containing the ESP32 microcontroller, a TB6612FNG dual-channel motor driver, and an MP1584 DC-DC buck converter. This unified board independently drives multiple modules while utilizing a shared power subsystem.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">System Integration & Testing</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             Integrated mechanical and electronic subsystems into a two-channel functional prototype. <strong>Validated independent channel actuation</strong>, linear translation accuracy, limit-switch feedback, and wireless ESP32 coordination.
           </p>
         </div>
@@ -154,7 +118,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
               <th class="py-3 px-4 text-accent font-bold">Purpose</th>
             </tr>
           </thead>
-          <tbody class="text-gray divide-y divide-accent/10">
+          <tbody class="divide-y divide-accent/10">
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext">ESP32</td>
               <td class="py-3 px-4 leading-relaxed">Central microcontroller for system control, independent channel actuation, and Bluetooth communication</td>
@@ -198,7 +162,7 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
 
     <MediaGallery id="cad" title="CAD design · Syringe drive" description="Each channel uses the same mechanical module. The guide rails keep the carriage aligned as it travels along the syringe axis.">
       <MediaCard
-        src="/Projects/MultichannelInfusionSystem/CadRender - 1.jpg"
+        src="projects/infusion/cad-render-1.jpg"
         title="Syringe drive"
         caption="The cutaway shows the syringe cradle, plunger carriage and drive screw in a single module."
       />
@@ -206,12 +170,12 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
 
     <MediaGallery id="media" title="Controller electronics">
       <MediaCard
-        src="/Projects/MultichannelInfusionSystem/Wiring Diagram.jpg"
+        src="projects/infusion/wiring-diagram.jpg"
         title="Control circuit"
         caption="The wiring diagram connects the ESP32, motor driver and power supply to the two channels."
       />
       <MediaCard
-        src="/Projects/MultichannelInfusionSystem/pcb.jpg"
+        src="projects/infusion/pcb.jpg"
         title="Assembled board"
         caption="The controller, driver and regulator share a compact board inside the enclosure."
       />
@@ -219,12 +183,12 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
 
     <MediaGallery title="Assembly &amp; bench test">
       <MediaCard
-        src="/Projects/MultichannelInfusionSystem/Two Modules.jpg"
+        src="projects/infusion/two-modules.jpg"
         title="Two-channel prototype"
         caption="The two syringe drives sit side by side. Each has an independent motor and travel limit."
       />
       <MediaCard
-        src="/Projects/MultichannelInfusionSystem/Project Demonstration.mp4"
+        src="projects/infusion/project-demonstration.mp4"
         title="Bench demonstration"
         caption="The assembled prototype shows the syringe drives in operation during integration testing."
         loop
@@ -234,29 +198,4 @@ const profileImage = await resolveAssetImage("infusion@dp.jpg");
     <RecordViewer id="recognition" record="iit-madras" />
 
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
-
+</ProjectLayout>

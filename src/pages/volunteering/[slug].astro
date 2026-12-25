@@ -1,10 +1,11 @@
 ---
-import Faculty from "../../components/faculty.astro";
+import { serviceUrl } from '../../lib/routes';
+import Faculty from "../../components/research/Faculty.astro";
 import type { InferGetStaticPropsType } from 'astro';
 import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
-import EysipGallery from '../../components/eysip-gallery.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import EysipGallery from '../../components/media/EysipGallery.astro';
 import activities from '../../data/volunteering.json';
 
 export function getStaticPaths() {
@@ -61,7 +62,7 @@ const others = activities.filter(item => item.id !== activity.id);
     </section>
     <footer class="flex flex-wrap justify-between gap-5 border-t border-accent/20 pt-6">
       {others.map(item => (
-        <a href={item.href ?? `/volunteering/${item.id}`} class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+        <a href={serviceUrl(item)} class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
           <Icon name={item.icon} class="size-5 shrink-0" /> {item.title}
         </a>
       ))}

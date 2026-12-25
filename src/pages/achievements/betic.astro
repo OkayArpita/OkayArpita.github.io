@@ -1,24 +1,16 @@
 ---
-import ActionLink from "../../components/action-link.astro";
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import ActionLink from "../../components/navigation/ActionLink.astro";
+import DetailLayout from '../../layouts/DetailLayout.astro';
 
 const title = "BETIC, IIT Bombay";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#achievements" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/#achievements" label="Back to achievements">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
         <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <a href="https://www.betic.org/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
         <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/BETIC.svg" alt={title} class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
+          <img src="/BETIC.svg" alt={title} class="w-full h-full object-cover" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
       </a>
@@ -49,7 +41,7 @@ const title = "BETIC, IIT Bombay";
             <h3 class="text-xl font-heading font-bold text-accent">Finalist</h3>
             <span class="font-mono text-xs tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full w-fit">October 2024</span>
           </div>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed pt-2">
+          <p class="font-body text-base md:text-lg leading-relaxed pt-2">
             Showcased an automatic blood smear device for sickle cell anemia detection, recognized as a finalist for its impactful application in biomedical hardware.
           </p>
         </a>
@@ -65,7 +57,7 @@ const title = "BETIC, IIT Bombay";
             <h3 class="text-xl font-heading font-bold text-accent">Best Innovation Award Winner</h3>
             <span class="font-mono text-xs tracking-widest uppercase text-accent/75 bg-accent/10 px-3 py-1 rounded-full w-fit">September 2024</span>
           </div>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed pt-2">
+          <p class="font-body text-base md:text-lg leading-relaxed pt-2">
             Led the R&D for a portable posture correction belt prototype, focusing on the hardware-software integration. 
           </p>
         </a>
@@ -74,137 +66,4 @@ const title = "BETIC, IIT Bombay";
     </div>
 
   </section>
-
-  <!-- Project Cursor Badge -->
-  <div id="project-cursor-badge" style="display:none;" class="project-cursor-badge">
-    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <span>Open</span>
-  </div>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-
-  /* Project Cursor Badge */
-  .project-cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-  }
-</style>
-
-<script>
-  const initCursorBadge = () => { return;
-    const badge = document.getElementById('project-cursor-badge');
-    const cards = document.querySelectorAll('.achievement-tile');
-    if (!badge || cards.length === 0) return;
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let badgeX = 0;
-    let badgeY = 0;
-    let currentScale = 0.5;
-    let targetScale = 0.5;
-    let currentOpacity = 0;
-    let targetOpacity = 0;
-    let isHovering = false;
-
-    // Track mouse coordinates globally
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-
-    // Mouse entering and leaving cards
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        isHovering = true;
-        targetScale = 1;
-        targetOpacity = 1;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        isHovering = false;
-        targetScale = 0.5;
-        targetOpacity = 0;
-      });
-    });
-
-    let animationFrameId: number;
-
-    const animate = () => {
-      // Smoothen coordinates with a LERP factor (0.15)
-      badgeX = mouseX;
-      badgeY = mouseY;
-
-      // Smoothen scale and opacity
-      currentScale += (targetScale - currentScale) * 0.15;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-      badge.style.opacity = currentOpacity.toFixed(3);
-      badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    // Return cleanup function to run on navigation/unmount
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  };
-
-  let cleanupCursor: (() => void) | null = null;
-
-  const setupAll = () => {
-    if (cleanupCursor) {
-      cleanupCursor();
-    }
-    cleanupCursor = initCursorBadge();
-  };
-
-  window.addEventListener('load', setupAll);
-  document.addEventListener('astro:after-swap', setupAll);
-  setupAll();
-</script>
+</DetailLayout>

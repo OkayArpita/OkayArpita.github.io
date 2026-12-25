@@ -18,8 +18,14 @@
         "result": "Under the spotlight, at more than 10,000 lux, the robot lost the path when using optical guidance. With magnetic guidance it followed the track through the same bright patch.",
         "logo": "INSPECT26.svg",
         "authors": [
-          { "text": "A. Kumari", "bold": true },
-          { "text": ", A. Chatterjee, & R. Srivastava", "bold": false }
+          {
+            "text": "A. Kumari",
+            "bold": true
+          },
+          {
+            "text": ", A. Chatterjee, & R. Srivastava",
+            "bold": false
+          }
         ],
         "year": "2026",
         "title": "MagNav: A Dual-Core Magnetic Track Guidance Framework for Lighting-Invariant Navigation in Two-Wheeled Robots.",
@@ -43,11 +49,20 @@
         "approach": "A two-wheeled robot makes small corrections to stay upright. Those movements accumulate as errors in its estimate of where it is. A side-mounted arm adds a second problem by shifting the load off centre as it lifts an object.",
         "experiment": "We split the work by how quickly each decision needs to happen. An overhead camera tracks ArUco markers to guide the robot between waypoints. On the robot, a linear quadratic regulator (LQR) uses inertial sensors and wheel encoders to correct disturbances between camera updates.",
         "result": "Across five navigation trials, the robot’s mean position error was 3.1 cm. Carrying 20 g, it recovered its balance in an average of 1.38 seconds after crossing a 5 mm bump. The heavier load exposed a limit. With 35 g on the side arm, the robot tipped over in three of ten trials.",
-        "project": { "name": "Balancing Builder Bot", "url": "/projects/balancing-bot" },
+        "project": {
+          "name": "Balancing Builder Bot",
+          "url": "/projects/balancing-bot"
+        },
         "logo": "CINS26.svg",
         "authors": [
-          { "text": "A. Chatterjee & ", "bold": false },
-          { "text": "A. Kumari", "bold": true }
+          {
+            "text": "A. Chatterjee & ",
+            "bold": false
+          },
+          {
+            "text": "A. Kumari",
+            "bold": true
+          }
         ],
         "year": "2026",
         "title": "LQR-ArUco Fusion: Robust Hierarchical Control for Navigation and Asymmetric Manipulation in Two-Wheeled Robots.",
@@ -58,7 +73,9 @@
           "url": "https://doi.org/10.48550/arXiv.2609.35700"
         }
       }
-    ]
+    ],
+    "id": "published",
+    "legacyId": "publications-0"
   },
   {
     "category": "Manuscripts Under Review",
@@ -76,19 +93,34 @@
         "question": "Can a spoken command guide a prosthetic hand around objects of different shapes?",
         "approach": "Our team at EPFL’s CREATE Lab adapted the Open Parametric Hand for motorised grasping. Tendons pull the fingers closed, and compliant joints let them bend around the object. An offline voice interface lets the user select a grasp without a network connection.",
         "experiment": "I co-designed the finger joints and tendon paths, built the motor and driver assembly, and integrated voice recognition. I then designed and ran benchtop trials with everyday objects to study grasp patterns, force transmission through the tendons and the hand’s response to spoken commands.",
-        "contribution": "Anupam Chatterjee and I share first authorship. I contributed the hardware design, experimental protocols and manuscript writing. We worked entirely online, from the first design review through the final experiments and submission. We are awaiting the IEEE RoboSoft 2027 decision, expected on 30 January 2027.",
-        "project": { "name": "Open Parametric Hand", "url": "/projects/oph" },
+        "contribution": "Anupam Chatterjee and I share first authorship. I contributed the hardware design, experimental protocols and manuscript writing. We worked entirely online, from the first design review through the final experiments and submission.",
+        "project": {
+          "name": "Open Parametric Hand",
+          "url": "/projects/oph"
+        },
         "logo": "RoboSoft27.svg",
         "authors": [
-          { "text": "A. Chatterjee*, ", "bold": false },
-          { "text": "A. Kumari*", "bold": true },
-          { "text": ", K. Gilday, & J. Hughes", "bold": false }
+          {
+            "text": "A. Chatterjee*, ",
+            "bold": false
+          },
+          {
+            "text": "A. Kumari*",
+            "bold": true
+          },
+          {
+            "text": ", K. Gilday, & J. Hughes",
+            "bold": false
+          }
         ],
         "year": "2027",
         "title": "Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control.",
         "venue": "Submitted to: 2027 IEEE International Conference on Soft Robotics (RoboSoft).",
-        "note": "*Anupam Chatterjee and Arpita Kumari contributed equally as co-first authors."
+        "note": "*Anupam Chatterjee and Arpita Kumari contributed equally as co-first authors.",
+        "decisionDate": "2027-01-30"
       }
-    ]
+    ],
+    "id": "under-review",
+    "legacyId": "publications-1"
   }
 ]

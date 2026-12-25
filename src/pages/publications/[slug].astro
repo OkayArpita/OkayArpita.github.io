@@ -1,11 +1,13 @@
 ---
-import ActionLink from "../../components/action-link.astro";
+import {decision,handPaper,pending} from '../../lib/research';
+import ActionLink from "../../components/navigation/ActionLink.astro";
 import type { InferGetStaticPropsType } from 'astro';
 import { Icon } from 'astro-icon/components';
-import Nav from '../../components/nav.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
 import Layout from '../../layouts/Layout.astro';
-import publications from '../../data/publications.json';
-import PreprintLinks from '../../components/preprint-links.astro';
+import {publications} from '../../lib/research';
+import {logoUrl} from '../../lib/media';
+import PreprintLinks from '../../components/research/PreprintLinks.astro';
 
 export function getStaticPaths() {
   return publications.flatMap(group => group.items.map(paper => ({
@@ -43,7 +45,7 @@ const project = 'project' in paper ? paper.project : undefined;
 
     <section class="rounded-2xl border border-accent/20 bg-accent/5 p-5 md:p-8">
       <div class="flex items-center gap-4">
-        <img src={`/${paper.logo}`} alt="" class="no-fullscreen size-16 shrink-0 rounded-xl bg-white object-contain p-1 md:size-20" />
+        <img src={logoUrl(paper.logo)} alt="" class="no-fullscreen size-16 shrink-0 rounded-xl bg-white object-contain p-1 md:size-20" />
         <div>
           <h2 class="font-heading text-2xl font-bold">{paper.conference}</h2>
           <p class="mt-1 text-sm text-subtext">{paper.location}</p>
@@ -63,7 +65,7 @@ const project = 'project' in paper ? paper.project : undefined;
       <p>{paper.experiment}</p>
       <div class="border-l-4 border-accent pl-5">
         <h3 class="mb-2 font-heading text-xl font-bold text-maintext">{preprint ? 'What we observed' : 'Authorship and submission'}</h3>
-        <p>{'result' in paper ? paper.result : paper.contribution}</p>
+        <p>{'result' in paper ? paper.result : paper.contribution}{paper.slug===handPaper.slug && pending && " We are awaiting the IEEE " + paper.conference + " decision, expected on " + decision + "."}</p>
       </div>
     </section>
 

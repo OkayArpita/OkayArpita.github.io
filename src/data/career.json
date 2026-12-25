@@ -4,10 +4,12 @@
     "role": "Research Collaborator",
     "period": "Mar 2026 – Present",
     "type": "Research internship and ongoing collaboration",
-    "description": "My EPFL internship grew into a research collaboration with CREATE Lab. I built a voice-controlled prosthetic hand, tested it under a 9 kg load and share first authorship of our IEEE RoboSoft 2027 submission.",
+    "description": "My EPFL internship grew into a research collaboration with CREATE Lab. I built a voice-controlled prosthetic hand, tested it under a 9 kg load and share first authorship of our IEEE {submission}.",
     "skills": ["Soft robotics", "Tendon actuation", "Grasp testing", "Voice control"],
     "logo": "EPFL.svg",
-    "link": "/career/epfl"
+    "link": "/career/epfl",
+    "slug": "epfl",
+    "legacyId": "career-0"
   },
   {
     "company": "ACT Lab & HTIC, IIT Madras",
@@ -17,7 +19,9 @@
     "description": "At IIT Madras, I built two independently controlled syringe drives for Beat Back, a platform for preserving hearts outside the body. I took the system from CAD and PCB layout to bench testing across ACT Lab and HTIC.",
     "skills": ["Embedded C", "PCB Design (KiCAD)", "Electromechanical Integration", "IoT Telemetry"],
     "logo": "IIT_Madras.svg",
-    "link": "/career/htic"
+    "link": "/career/htic",
+    "slug": "htic",
+    "legacyId": "career-1"
   },
   {
     "company": "BETIC, IIT Bombay",
@@ -27,7 +31,9 @@
     "description": "At IIT Bombay’s BETIC, I completed a working automated blood smear prototype four months ahead of schedule. I also investigated optical tracking errors in the Helios 500 dental scanner.",
     "skills": ["Embedded Hardware", "Motor Control", "C/C++", "Bench-level Testing"],
     "logo": "IIT_Bombay.svg",
-    "link": "/career/betic"
+    "link": "/career/betic",
+    "slug": "betic",
+    "legacyId": "career-2"
   },
   {
     "company": "Dr. A. P. J. Abdul Kalam Technical University",
@@ -37,6 +43,9 @@
     "description": "Pursuing a Bachelor of Technology with a CGPA of 7.83/10. Coursework focuses on Embedded System Design, FPGA Architecture, Control Systems, Real-Time Systems, and Analog/Digital Electronics.",
     "skills": ["Control Systems", "Digital Electronics", "Microprocessors", "Signals & Systems"],
     "logo": "AKTU.svg",
-    "link": "/career/aktu"
+    "link": "/career/aktu",
+    "slug": "aktu",
+    "legacyId": "career-3",
+    "shortName": "AKTU · KIET"
   }
 ]

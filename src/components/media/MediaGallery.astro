@@ -1,0 +1,28 @@
+---
+interface Props {
+  id?: string;
+  title: string;
+  description?: string;
+}
+const { id, title, description } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28 space-y-4">
+  <h2 class="flex items-center gap-3 font-heading text-2xl font-bold text-maintext md:text-3xl">
+    <span class="text-accent">/</span>
+    {title}
+  </h2>
+  {description && <p class="max-w-prose leading-relaxed text-subtext">{description}</p>}
+  <div class="media-grid grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .media-grid > :global(figure:last-child:nth-child(odd)) {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 36rem;
+    justify-self: center;
+  }
+</style>

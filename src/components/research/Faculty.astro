@@ -1,0 +1,27 @@
+---
+interface Props {
+  text: string;
+}
+
+import faculty from '../../data/faculty.json';
+const profiles: Record<string, string> = faculty;
+const names = Object.keys(profiles).map((name) => name.replaceAll('.', '\\.'));
+const parts = Astro.props.text.split(new RegExp('(' + names.join('|') + ')', 'g'));
+---
+
+{
+  parts.map((part, index) =>
+    index % 2 ? (
+      <a
+        href={profiles[part]}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="relative z-10 underline decoration-accent/50 underline-offset-4 hover:text-accent"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}

@@ -1,0 +1,443 @@
+---
+import { researchText } from '../../lib/research';
+import { Icon } from 'astro-icon/components';
+import localData from '../../data/profile.json';
+import Portrait from './Portrait.astro';
+import ActionLink from '../navigation/ActionLink.astro';
+
+const { name, photoUrl, intro, resumeUrl, socials } = localData;
+const [first, ...last] = name.trim().split(' ');
+---
+
+<section id="home" aria-labelledby="intro-name">
+  <div class="film">
+    <video
+      id="prototype"
+      autoplay
+      muted
+      playsinline
+      loop
+      preload="auto"
+      poster="/hand-poster.jpg"
+      aria-label="The Open Parametric Hand moving its fingers through a series of grasps"
+      src="/hand-loop.mp4"></video>
+    <div class="aurora" aria-hidden="true"></div>
+  </div>
+  <div class="profile">
+    <Portrait {name} {photoUrl} />
+    <h1 id="intro-name">{first} <span>{last.join(' ')}</span></h1>
+    <p class="role">
+      Soft &amp; assistive robotics <span>·</span>
+      <a href="/career/epfl"
+        >CREATE Lab, <img src="/epfl-wordmark.svg" width="372" height="110" alt="EPFL" /></a
+      >
+    </p>
+    <p class="pitch">{researchText(intro)}</p>
+    <div class="actions">
+      <ActionLink
+        href={resumeUrl}
+        download="Arpita-Kumari-CV.pdf"
+        class="cv"
+        label="Download CV"
+        primary
+      />
+      <div class="socials">
+        {
+          socials
+            .filter((s) => s.url && s.url !== '#')
+            .map((s) => (
+              <a
+                href={s.url}
+                title={s.name}
+                aria-label={s.name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name={s.icon} />
+              </a>
+            ))
+        }
+      </div>
+    </div>
+  </div>
+  <a class="scroll" href="#projects"><Icon name="mdi:arrow-down" /> Explore</a>
+  <div class="caption">
+    <a href="/projects/oph">Open Parametric Hand <Icon name="mdi:arrow-top-right" /></a>
+    <button aria-controls="prototype" type="button" aria-label="Pause video">
+      <svg class="progress" viewBox="0 0 44 44" aria-hidden="true"
+        ><circle cx="22" cy="22" r="21" pathLength="1"></circle></svg
+      >
+      <Icon name="mdi:pause" class="pause" /><Icon name="mdi:play" class="play" />
+    </button>
+  </div>
+</section>
+<style>
+  #home {
+    position: relative;
+    isolation: isolate;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-top: var(--header-height);
+    min-height: max(38rem, min(calc(100svh - var(--header-height)), 60vw));
+    display: flex;
+    align-items: center;
+    background: var(--hero-tone);
+    padding: 3.5rem max(7.6vw, (100vw - 85rem) / 2) 6rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .film,
+  .aurora {
+    position: absolute;
+    inset: 0;
+  }
+  .film {
+    z-index: -1;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 74% top;
+  }
+  :global([data-theme$='-dark']) .film video {
+    filter: brightness(0.79) saturate(0.88);
+  }
+  :global([data-theme$='-dark']) .film::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #080d18a6, transparent 30%);
+  }
+  .aurora {
+    pointer-events: none;
+    background: linear-gradient(
+      98deg,
+      var(--hero-tone) 25%,
+      color-mix(in srgb, var(--hero-tone) 97%, transparent) 36%,
+      color-mix(in srgb, var(--hero-tone) 85%, transparent) 44%,
+      color-mix(in srgb, var(--hero-tone) 38%, transparent) 54%,
+      transparent 65%
+    );
+  }
+  .aurora::before {
+    content: '';
+    position: absolute;
+    inset: -12% 31% -12% 34%;
+    background:
+      radial-gradient(ellipse 41% 34% at 62% 15%, #ec88c84a, transparent),
+      radial-gradient(ellipse 34% 48% at 53% 40%, #9570ff59, transparent),
+      radial-gradient(ellipse 41% 48% at 44% 68%, #518bff50, transparent),
+      radial-gradient(ellipse 40% 35% at 36% 95%, #45e4c34d, transparent);
+    filter: blur(clamp(15px, 2.3vw, 44px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aurora::before {
+      animation: drift 15s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(3%, -6%) scaleY(1.14);
+    }
+  }
+  .profile {
+    max-width: 51vw;
+  }
+  h1 {
+    font: 600 clamp(3.45rem, 6.15vw, 7.15rem)/0.97 var(--font-heading);
+    letter-spacing: -0.02em;
+    margin-left: -0.045em;
+  }
+  .role img {
+    display: inline-block;
+    width: 3.35em;
+    height: auto;
+    vertical-align: -0.12em;
+    margin-left: 0.1em;
+  }
+  .role {
+    margin-top: 1.1rem;
+    font-size: clamp(1rem, 1.42vw, 1.55rem);
+    font-weight: 550;
+    letter-spacing: -0.015em;
+  }
+  .role span {
+    margin-inline: 0.2em;
+  }
+  .role a {
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+  .pitch {
+    margin: 1.05rem 0 0;
+    max-width: min(42vw, 46ch);
+    font-weight: 450;
+    font-size: clamp(1rem, 1.32vw, 1.32rem);
+    line-height: 1.48;
+    color: var(--color-subtext);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .actions,
+  .socials,
+  .socials a,
+  .scroll,
+  .caption,
+  .caption a {
+    display: flex;
+    align-items: center;
+  }
+  .actions {
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: clamp(1.7rem, 4vh, 2.75rem);
+  }
+  .actions :global(.cv) {
+    min-height: 3rem;
+    padding-inline: 1.2rem;
+  }
+  .socials {
+    gap: clamp(0.3rem, 0.8vw, 1rem);
+  }
+  .socials a {
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.75rem;
+  }
+  .socials svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    transition: transform 0.4s var(--ease-action);
+  }
+  .socials a:is(:hover, :focus-visible) svg {
+    transform: translateY(-3px);
+  }
+  .scroll:hover {
+    color: var(--color-accent);
+  }
+  .role a:hover,
+  .caption a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .scroll,
+  .caption {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.75rem;
+    font-weight: 550;
+    height: 2.75rem;
+  }
+  .scroll {
+    gap: 0.75rem;
+    font: 500 0.75rem/1.2 var(--font-mono);
+    text-transform: uppercase;
+  }
+  .scroll svg {
+    font-size: 1.2rem;
+  }
+  .caption {
+    right: var(--page-edge);
+    gap: 1rem;
+  }
+  .caption a {
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .caption button {
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-shadow: inset 0 0 0 1px currentColor;
+    cursor: pointer;
+    font-size: 1.2rem;
+    background: color-mix(in srgb, var(--hero-tone) 72%, transparent);
+  }
+  .caption button:hover {
+    background: var(--paper);
+  }
+  .progress {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    transform: rotate(-90deg);
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  button:not(.paused) .play,
+  button.paused .pause {
+    display: none;
+  }
+  @media (min-width: 761px) {
+    .caption a {
+      background: color-mix(in srgb, var(--hero-tone) 93%, transparent);
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.35rem;
+    }
+    .caption {
+      gap: 0.6rem;
+    }
+  }
+  @media (min-aspect-ratio: 2/1) and (min-width: 761px) {
+    .film {
+      left: auto;
+      width: min(100%, max(70rem, 187svh));
+    }
+  }
+  @media (max-width: 970px) {
+    .role span {
+      display: none;
+    }
+    .role a {
+      display: block;
+    }
+    #home {
+      padding-inline: var(--page-edge);
+    }
+  }
+  @media (max-width: 760px) {
+    #home {
+      --scene: clamp(17rem, 78vw, 24rem);
+      flex-direction: column;
+      align-items: stretch;
+      padding: clamp(2.25rem, 11vw, 4rem) 6vw 2.5rem;
+      min-height: 0;
+    }
+    .film {
+      height: var(--scene);
+      mask-image: linear-gradient(black 75%, transparent);
+    }
+    .film video {
+      object-position: 77% top;
+    }
+    .aurora {
+      left: -21%;
+      right: 0;
+    }
+    .film::after,
+    :global([data-theme$='-dark']) .film::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(0deg, var(--hero-tone), transparent 28%);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 12.5vw, 4.5rem);
+    }
+    h1 span {
+      display: block;
+    }
+    .profile,
+    .pitch {
+      max-width: 100%;
+    }
+    .role {
+      margin-top: 1.1rem;
+    }
+    .role a {
+      display: inline;
+    }
+    .role span {
+      display: inline;
+    }
+    .pitch {
+      margin-top: 0.8rem;
+      font-size: 1rem;
+    }
+    .scroll {
+      display: none;
+    }
+    .actions {
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+    .actions :global(.cv) {
+      padding: 0.75rem 0.85rem;
+      gap: 0.7rem;
+      min-height: 2.75rem;
+    }
+    .socials {
+      gap: 0.18rem;
+    }
+    .socials a {
+      width: 2.1rem;
+    }
+    .caption {
+      position: static;
+      margin-top: 1.6rem;
+      height: auto;
+    }
+    .caption button {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      width: 2.35rem;
+      height: 2.35rem;
+    }
+    .caption a {
+      color: var(--color-accent);
+    }
+  }
+  @media (max-width: 430px) {
+    .role span {
+      display: none;
+    }
+    .role a {
+      display: block;
+      width: fit-content;
+    }
+    .role {
+      line-height: 1.6;
+    }
+  }
+  @media (max-width: 389px) {
+    .actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+    .socials {
+      margin-left: -0.5rem;
+      gap: 0.5rem;
+    }
+    .caption {
+      margin-top: 1rem;
+    }
+  }
+</style>
+<script>
+  const film = document.querySelector<HTMLVideoElement>('#prototype')!;
+  const button = document.querySelector<HTMLButtonElement>('#home .caption button')!;
+  const progress = button.querySelector<SVGCircleElement>('circle')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    button.classList.toggle('paused', film.paused);
+    button.setAttribute('aria-label', film.paused ? 'Play video' : 'Pause video');
+  };
+  film.muted = true;
+  film.addEventListener('play', sync);
+  film.addEventListener('pause', sync);
+  film.addEventListener('timeupdate', () => {
+    if (film.duration) progress.style.strokeDashoffset = String(1 - film.currentTime / film.duration);
+  });
+  button.addEventListener('click', () => (film.paused ? film.play().catch(sync) : film.pause()));
+  const saveData = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
+    ?.saveData;
+  if (reduced.matches || saveData) {
+    film.autoplay = false;
+    film.preload = 'none';
+    film.pause();
+  }
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) film.pause();
+  });
+  sync();
+</script>

@@ -1,0 +1,18 @@
+---
+import Layout from './Layout.astro';
+import Nav from '../components/navigation/SiteHeader.astro';
+import BackLink from '../components/navigation/BackLink.astro';
+import '../styles/detail.css';
+interface Props {
+  title: string;
+  back: string;
+  label: string;
+}
+const { title, back, label } = Astro.props;
+---
+
+<Layout title={title}>
+  <BackLink href={back} label={label} />
+  <Nav />
+  <slot />
+</Layout>

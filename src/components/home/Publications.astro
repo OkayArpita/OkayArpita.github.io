@@ -1,0 +1,83 @@
+---
+import patent from '../../data/patent.json';
+import { logoUrl } from '../../lib/media';
+import { Icon } from 'astro-icon/components';
+import Section from './PortfolioSection.astro';
+import Faculty from '../research/Faculty.astro';
+import PreprintLinks from '../research/PreprintLinks.astro';
+import { publications } from '../../lib/research';
+const groups = [...publications].reverse();
+---
+
+<Section id="publications" title="Papers & patent">
+  {
+    groups.map(({ items, id, legacyId }) => (
+      <div id={legacyId}>
+        {items.map((paper, index) => (
+          <article id={index === 0 ? 'papers-' + id : 'paper-' + paper.slug} class="record publication">
+            <div class="affiliation">
+              <img
+                class="seal no-fullscreen"
+                src={logoUrl(paper.logo)}
+                alt=""
+                width="60"
+                height="60"
+                loading="lazy"
+              />
+              <div>
+                <h3>{paper.conference}</h3>
+                <p class="meta">{paper.status}</p>
+              </div>
+            </div>
+            <div>
+              <h4>
+                <a class="record-link" href={'/publications/' + paper.slug}>
+                  {paper.title.replace(/\.$/, '')}
+                </a>
+              </h4>
+              <p class="byline">
+                {paper.authors.map((author) =>
+                  author.bold ? <strong>{author.text}</strong> : author.text,
+                )}
+              </p>
+              {paper.note && <p class="detail">{paper.note}</p>}
+              <div class="references">
+                <span>{paper.role}</span>
+                {!paper.preprint && paper.project && (
+                  <a href={paper.project.url}>
+                    {paper.project.url === '/projects/oph' ? 'Hand project' : paper.project.name} →
+                  </a>
+                )}
+                {paper.preprint && <PreprintLinks preprint={paper.preprint} title={paper.title} />}
+              </div>
+            </div>
+            <Icon name="mdi:arrow-top-right" class="out" />
+          </article>
+        ))}
+      </div>
+    ))
+  }
+  <article class="record publication" id="patent">
+    <div class="affiliation">
+      <img class="seal no-fullscreen" src="/Patent.svg" alt="" loading="lazy" width="60" height="60" />
+      <div><h3>Indian patent application</h3><p class="meta">Published {patent.published}</p></div>
+    </div>
+    <div>
+      <h4><a class="record-link" href={patent.project + '#recognition'}>{patent.title}</a></h4>
+      <p class="byline">
+        <strong>Arpita Kumari</strong>, Varnika Tyagi, Pooja Singh, Satyam Bansal, Abhay, <Faculty
+          text="Prof. Vibhav Sachan"
+        />, <Faculty text="Prof. Ruchita Gautam" /> and <Faculty text="Prof. Sachin Kumar Tyagi" />
+      </p>
+      <p class="detail">
+        KIET Group of Institutions filed application {patent.number}
+        {patent.kind} on {patent.filed}. Patent Office Journal, issue 20/2025, p. 45730.
+      </p>
+      <div class="references">
+        <a href={patent.journal} target="_blank" rel="noopener noreferrer">Journal entry ↗</a>
+        <a href={patent.project}>Posture Pro Belt →</a>
+      </div>
+    </div>
+    <Icon name="mdi:arrow-top-right" class="out" />
+  </article>
+</Section>

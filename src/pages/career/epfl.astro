@@ -1,28 +1,21 @@
 ---
-import ActionLink from "../../components/action-link.astro";
-import Recommendation from '../../components/recommendation.astro';
-import Faculty from "../../components/faculty.astro";
-import MediaCard from '../../components/media-card.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import {decision,handPaper,submission,pending} from '../../lib/research';
+import ActionLink from "../../components/navigation/ActionLink.astro";
+import Recommendation from '../../components/research/Recommendation.astro';
+import Faculty from "../../components/research/Faculty.astro";
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import DetailLayout from '../../layouts/DetailLayout.astro';
 
 const title = "CREATE Lab, EPFL";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#career" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/#career" label="Back to research and education">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
       <a href="https://www.epfl.ch/en/" target="_blank" rel="noopener noreferrer" class="achievement-tile block cursor-pointer">
         <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/EPFL.svg" alt={title} class="w-full h-full object-cover" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
+          <img src="/EPFL.svg" alt={title} class="w-full h-full object-cover" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
       </a>
@@ -33,10 +26,10 @@ const title = "CREATE Lab, EPFL";
         {title}
       </h1>
       <p class="text-accent font-semibold mt-2 text-lg">Research Collaborator</p>
-      <p class="text-gray text-sm mt-1">March 2026 – Present · Remote, Switzerland</p>
+      <p class="text-sm mt-1">March 2026 – Present · Remote, Switzerland</p>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold"><Faculty text="Prof. Josie Hughes" /> &amp; <Faculty text="Dr. Kieran Gilday" /></span>
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">Equal co-first author · RoboSoft 2027 submission</span>
+        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">Equal co-first author · {submission}</span>
       </div>
       <div class="mt-4">
         <ActionLink href="/projects/oph" label="View Open Parametric Hand Project" />
@@ -58,7 +51,7 @@ const title = "CREATE Lab, EPFL";
         </a>
         <div class="space-y-3 leading-relaxed text-subtext">
           <p>At École polytechnique fédérale de Lausanne in Switzerland, <Faculty text="Prof. Josie Hughes" />’s CREATE Lab studies how much of a robot’s behaviour can come from its physical design. A finger that bends around a handle, for example, can adapt to its shape without a motor at every joint.</p>
-          <p>Our starting point was the lab’s <a href="https://sites.google.com/view/open-parametric-hand/about" class="text-accent hover:underline">open-source Open Parametric Hand</a>. I built a voice-controlled version and tested it with a 9 kg load. What began as a remote internship became a research collaboration and a paper I co-led as an equal first author for IEEE RoboSoft 2027.</p>
+          <p>Our starting point was the lab’s <a href="https://sites.google.com/view/open-parametric-hand/about" class="text-accent hover:underline">open-source Open Parametric Hand</a>. I built a voice-controlled version and tested it with a 9 kg load. What began as a remote internship became a research collaboration and a paper I co-led as an equal first author for IEEE {handPaper.conference}.</p>
         </div>
       </div>
     </section>
@@ -97,8 +90,8 @@ const title = "CREATE Lab, EPFL";
       </h2>
       <p class="text-base md:text-lg leading-relaxed">
         Anupam Chatterjee and I are equal co-first authors of
-        <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">Accessible Prosthetics: An Underactuated, Compliant Hand with Voice Control</a>.
-        We submitted the paper to IEEE RoboSoft 2027. A decision is expected on 30 January 2027.
+        <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">{handPaper.title.replace(/\.$/, '')}</a>.
+        We submitted the paper to IEEE {handPaper.conference}. {pending ? "A decision is expected on " + decision + "." : handPaper.status + "."}
       </p>
     </div>
 
@@ -108,19 +101,19 @@ const title = "CREATE Lab, EPFL";
 
     <MediaGallery title="Components, assembly &amp; testing">
       <MediaCard
-        src="/Career/EPFL/Inventory.jpg"
+        src="career/epfl/inventory.jpg"
         alt="Inventory"
         title="Component Inventory"
         caption="Systematic organization of hardware and electronic components."
       />
       <MediaCard
-        src="/Career/EPFL/The making process.jpg"
+        src="career/epfl/the-making-process.jpg"
         alt="The Making Process"
         title="The Making Process"
         caption="Behind the scenes of rapid prototyping and assembly."
       />
       <MediaCard
-        src="/Career/EPFL/Testing with 9KG.jpg"
+        src="career/epfl/testing-with-9kg.jpg"
         alt="Testing with 9KG"
         title="Load Testing"
         caption="Testing the prototype with a 9 kg load."
@@ -129,7 +122,7 @@ const title = "CREATE Lab, EPFL";
 
     <MediaGallery id="certificate" title="Internship certificate">
       <MediaCard
-        src="/Career/EPFL/EPFL Internship Certificate - Arpita Kumari_page-0001.jpg"
+        src="career/epfl/epfl-internship-certificate-arpita-kumari-page-0001.jpg"
         title="CREATE Lab internship"
         caption="EPFL documents the hardware development phase of the project, from 23 March to 23 July 2026."
       />
@@ -137,21 +130,21 @@ const title = "CREATE Lab, EPFL";
 
     <MediaGallery title="EPFL &amp; CREATE Lab">
       <MediaCard
-        src="/Career/EPFL/aboutepfl.jpg"
+        src="career/epfl/aboutepfl.jpg"
         alt="EPFL"
         title="About EPFL"
         caption="Research and teaching at EPFL in Lausanne, Switzerland."
         href="https://www.epfl.ch/about/"
       />
       <MediaCard
-        src="/Career/EPFL/create lab.png"
+        src="career/epfl/create-lab.png"
         alt="CREATE Lab"
         title="CREATE Lab"
         caption="The Computational Robot Design &amp; Fabrication Lab."
         href="https://www.epfl.ch/labs/create/"
       />
       <MediaCard
-        src="/Career/EPFL/prof josie.png"
+        src="career/epfl/prof-josie.png"
         alt="Prof Josie Hughes"
         title="Prof. Josie Hughes"
         caption="CREATE Lab director and research supervisor."
@@ -161,14 +154,14 @@ const title = "CREATE Lab, EPFL";
 
     <MediaGallery title="Project &amp; departmental features">
       <MediaCard
-        src="/Career/EPFL/oph website.png"
+        src="career/epfl/oph-website.png"
         alt="OPH Website"
         title="OPH Project"
         caption="Proud to be featured on the official OPH project page by EPFL."
         href="https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control"
       />
       <MediaCard
-        src="/Career/EPFL/kiet departmental post.png"
+        src="career/epfl/kiet-departmental-post.png"
         alt="KIET Departmental Post"
         title="Departmental Feature"
         caption="Honored by the official recognition from KIET's ECE Department."
@@ -176,108 +169,4 @@ const title = "CREATE Lab, EPFL";
       />
     </MediaGallery>
   </section>
-
-  <!-- Project Cursor Badge -->
-  <div id="project-cursor-badge" style="display:none;" class="project-cursor-badge">
-    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <span>Open</span>
-  </div>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-
-  /* Project Cursor Badge */
-  .project-cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-  }
-</style>
-
-<script>
-  const initCursorBadge = () => { return;
-    const badge = document.getElementById('project-cursor-badge');
-    const cards = document.querySelectorAll('.achievement-tile');
-    if (!badge || cards.length === 0) return;
-
-    let mouseX = 0, mouseY = 0;
-    let badgeX = 0, badgeY = 0;
-    let currentScale = 0.5, targetScale = 0.5;
-    let currentOpacity = 0, targetOpacity = 0;
-
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-    window.addEventListener('mousemove', onMouseMove);
-
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => { targetScale = 1; targetOpacity = 1; });
-      card.addEventListener('mouseleave', () => { targetScale = 0.5; targetOpacity = 0; });
-    });
-
-    let animationFrameId: number;
-    const animate = () => {
-      badgeX = mouseX;
-      badgeY = mouseY;
-      currentScale += (targetScale - currentScale) * 0.15;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-      badge.style.opacity = currentOpacity.toFixed(3);
-      badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-    animate();
-
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  };
-
-  let cleanupCursor: (() => void) | null = null;
-  const setupAll = () => {
-    if (cleanupCursor) cleanupCursor();
-    cleanupCursor = initCursorBadge();
-  };
-
-  window.addEventListener('load', setupAll);
-  document.addEventListener('astro:after-swap', setupAll);
-  setupAll();
-</script>
+</DetailLayout>

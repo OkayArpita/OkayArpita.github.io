@@ -1,0 +1,21 @@
+---
+import { researchText } from '../../lib/research';
+import { logoUrl } from '../../lib/media';
+import { Icon } from 'astro-icon/components';
+import type career from '../../data/career.json';
+interface Props {
+  item: (typeof career)[number];
+}
+const { item } = Astro.props;
+---
+
+<a id={'career-' + item.slug} class="appointment" href={item.link}>
+  <img class="seal" src={logoUrl(item.logo)} alt="" loading="lazy" width="90" height="90" />
+  <div>
+    <span id={item.legacyId} class="meta">{item.period.replace(' - ', ' – ')}</span>
+    <h3>{item.company}</h3>
+    <h4>{item.role}</h4>
+    <p>{researchText(item.description)}</p>
+  </div>
+  <Icon name="mdi:arrow-top-right" class="out" />
+</a>

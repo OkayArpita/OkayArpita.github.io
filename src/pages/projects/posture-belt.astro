@@ -1,45 +1,12 @@
 ---
-import MediaCard from '../../components/media-card.astro';
-import ProjectHeader from '../../components/project-header.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import RecordViewer from '../../components/record-viewer.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import patent from '../../data/patent.json';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import { resolveAssetImage } from '../../utils/images';
-
-const title = "Posture Pro Belt";
-const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#projects" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center">
-        {profileImage ? (
-          <Image src={profileImage} alt={title} class="w-full h-full object-cover" loading="eager" />
-        ) : (
-          <img src="/placeholder.jpeg" alt={title} class="w-full h-full object-cover" />
-        )}
-      </div>
-      <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30"></div>
-    </div>
-    
-    <ProjectHeader
-      title={title}
-      role="Team lead · Research and development"
-      dates="Sep 2024 – Oct 2024"
-      links={[["MEDHA 2024 · IIT Bombay", "/achievements/betic/medha"], ["MEDIC 2024 · IIT Bombay", "/achievements/betic/medic"]]}
-    />
-  </section>
+<ProjectLayout slug="posture-belt">
 
   <!-- Content Sections -->
   <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
@@ -50,10 +17,10 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         <span class="text-accent">/</span> Project overview
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           I led the hardware and firmware integration for the <strong>Posture Pro Belt</strong> at BETIC, IIT Bombay. The belt measures how far the wearer leans forward and provides an audible cue. Two groups of vibration motors can operate independently across the upper and lower back.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           We built two versions in 2024. The first demonstrated the sensing and feedback loop at MEDHA. For MEDIC, we redesigned the harness and integrated the electronics and battery into a wearable assembly.
         </p>
       </div>
@@ -65,10 +32,10 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         <span class="text-accent">/</span> Motivation
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           A sensor attached to a belt measures the orientation of the belt. If the fabric shifts, the reading can change even when the wearer stays still. This made the mechanical fit as important as the angle calculation.
         </p>
-        <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+        <p class="font-body text-base md:text-lg leading-relaxed">
           The design had to keep the sensor aligned with the torso while allowing the wearer to bend and turn. We also wanted to control vibration in each region separately, so the wearer could select where to receive feedback.
         </p>
       </div>
@@ -84,7 +51,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         <!-- MEDHA Phase -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">MEDHA 2024 · First prototype</h3>
-          <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
+          <div class="space-y-2 font-body text-base md:text-lg leading-relaxed">
             <p>During the 36-hour Medical Device Hackathon, we set out to demonstrate the full sequence from a change in trunk angle to feedback the wearer could perceive.</p>
             <p>We mounted an MPU6050 on a preliminary harness and connected it to a development board, a buzzer and vibration motors. This let us demonstrate the alert and motor responses while wearing the prototype.</p>
             <p>The prototype received the <strong>Best Innovation Award</strong> at MEDHA 2024.</p>
@@ -94,10 +61,10 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         <!-- Medic Phase -->
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">MEDIC 2024 · Wearable prototype</h3>
-          <div class="space-y-2 text-gray font-body text-base md:text-lg leading-relaxed">
+          <div class="space-y-2 font-body text-base md:text-lg leading-relaxed">
             <p>For the Medical Device Innovation Camp, we focused on what would change when the electronics moved from the bench onto the belt.</p>
             <p>We reduced the space occupied by the controller, integrated a rechargeable battery and combined flexible TPU with rigid enclosures. The revised assembly could operate without an external power cable.</p>
-            <p>We presented the revised belt at the <strong>MEDIC final at IIT Bombay</strong>. KIET subsequently filed <a href="/#patent" class="text-accent hover:underline">Indian patent application 202511041609</a>, published on 16 May 2025.</p>
+            <p>We presented the revised belt at the <strong>MEDIC final at IIT Bombay</strong>. KIET subsequently filed <a href="/#patent" class="text-accent hover:underline">Indian patent application {patent.number}</a>, published on {patent.published}.</p>
           </div>
         </div>
 
@@ -113,45 +80,45 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
         
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Estimating trunk inclination</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             The MPU6050 measures acceleration and angular velocity along three axes. The Arduino Nano uses these signals to estimate the forward inclination of the torso relative to vertical.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Choosing the alert threshold</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             We set the prototype to sound a buzzer when forward inclination exceeded 25°. This was a design setting for the demonstration. A single angle cannot distinguish a deliberate reach from a sustained change in sitting posture.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Independent vibration zones</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             We arranged coin vibration motors in two groups along the back panel. Separate control of the thoracic and lumbar groups allowed us to activate either region without moving the belt.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Power and charging</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             A 5,000 mAh lithium-polymer battery powers the belt. A buck converter regulates the supply to the electronics, and a TP4056 module provides USB charging.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Mechanical layout</h3>
-          <p class="text-gray font-body text-base md:text-lg leading-relaxed">
+          <p class="font-body text-base md:text-lg leading-relaxed">
             I used Autodesk Fusion and SolidWorks to lay out the sensor, controller and motor groups. The shoulder straps and waist belt secure the back panel, while rigid housings protect the electronics at the points where the fabric flexes.
           </p>
         </div>
 
         <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
           <h3 class="text-xl font-heading font-bold text-accent">Proposed evaluation and future work</h3>
-          <p class="text-gray text-base leading-relaxed md:text-lg">
+          <p class="text-base leading-relaxed md:text-lg">
             The next step would be to calibrate the reference angle for each wearer and compare the fixed threshold with a classifier trained on labelled movements. A useful test would measure how often each method triggers an alert during an intentional forward reach.
           </p>
-          <p class="text-gray text-base leading-relaxed md:text-lg">
+          <p class="text-base leading-relaxed md:text-lg">
             We also proposed a Bluetooth Low Energy link to a mobile application for viewing posture trends, preparing daily summaries and sharing records with a clinician. These features were outside the scope of the demonstrated prototype.
           </p>
         </div>
@@ -196,7 +163,7 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
               <th class="py-3 px-4 text-accent font-bold">Purpose</th>
             </tr>
           </thead>
-          <tbody class="text-gray divide-y divide-accent/10">
+          <tbody class="divide-y divide-accent/10">
             <tr>
               <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">MPU6050 IMU</td>
               <td class="py-3 px-4 leading-relaxed">Measures 3-axis acceleration and angular velocity to estimate trunk inclination and detect posture deviations.</td>
@@ -236,22 +203,22 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
 
     <MediaGallery id="media" title="Prototype &amp; feedback system">
       <MediaCard
-        src="/Projects/PostureProBelt/medha prototype and concept.png"
+        src="projects/posture-belt/medha-prototype-and-concept.png"
         title="First prototype"
         caption="The MEDHA concept shows the proposed placement of the tilt sensor and vibration motors."
       />
       <MediaCard
-        src="/Projects/PostureProBelt/medhaDemo.mp4"
+        src="projects/posture-belt/medha-demo.mp4"
         title="Feedback demonstration"
         caption="The initial prototype links the measured trunk angle to an alert and actuator response."
       />
       <MediaCard
-        src="/Projects/PostureProBelt/controller circuit.jpg"
+        src="projects/posture-belt/controller-circuit.jpg"
         title="Controller circuit"
         caption="The control board connects the inertial sensor, buzzer, motor outputs and battery supply."
       />
       <MediaCard
-        src="/Projects/PostureProBelt/Massagers.jpg"
+        src="projects/posture-belt/massagers.jpg"
         title="Vibration motors"
         caption="The upper and lower motor groups provide feedback at different points on the back."
       />
@@ -259,12 +226,12 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
 
     <MediaGallery title="Revised wearable">
       <MediaCard
-        src="/Projects/PostureProBelt/Final Belt as product.jpg"
+        src="projects/posture-belt/final-belt-as-product.jpg"
         title="Revised wearable"
         caption="For MEDIC we integrated the battery and electronics into a more compact belt."
       />
       <MediaCard
-        src="/Projects/PostureProBelt/PosturePro Belt Demonstration medic.mp4"
+        src="projects/posture-belt/posture-pro-belt-demonstration-medic.mp4"
         title="Wearable demonstration"
         caption="The video shows how the revised prototype delivers feedback while worn."
       />
@@ -273,30 +240,4 @@ const profileImage = await resolveAssetImage("posture-belt@dp.jpg");
     <RecordViewer id="recognition" record="posture-belt" />
 
   </section>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-</style>
-
-
+</ProjectLayout>

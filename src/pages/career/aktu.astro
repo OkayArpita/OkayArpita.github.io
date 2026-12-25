@@ -1,27 +1,19 @@
 ---
-import MediaCard from '../../components/media-card.astro';
-import MediaGallery from '../../components/media-gallery.astro';
-import RecordViewer from '../../components/record-viewer.astro';
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/nav.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import MediaGallery from '../../components/media/MediaGallery.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import DetailLayout from '../../layouts/DetailLayout.astro';
 
 const title = "Dr. A. P. J. Abdul Kalam Technical University";
 ---
-<Layout title={title}>
-  <!-- Back Button -->
-  <div class="fixed top-4 left-4 z-50 reveal-content" style="animation-delay: 700ms;">
-    <a href="/#career" class="group flex items-center justify-center w-12 h-12 bg-background/50 backdrop-blur-md rounded-full border border-accent/10 hover:border-accent/50 hover:bg-accent/10 transition-all duration-300 shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:text-maintext transition-colors"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-    </a>
-  </div>
-  <Nav />
+<DetailLayout title={title} back="/#career" label="Back to research and education">
   
   <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
     <div class="flex flex-row gap-6 md:gap-12 mb-2 reveal-content" style="animation-delay: 100ms;">
       <!-- AKTU Bubble -->
       <a href="https://aktu.ac.in/" target="_blank" rel="noopener noreferrer" class="achievement-tile block relative group cursor-pointer">
         <div class="balloon-float w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/AKTU.svg" alt="AKTU" class="w-full h-full object-cover bg-white" onerror="this.src='/placeholder.jpeg'; this.onerror=null;" />
+          <img src="/AKTU.svg" alt="AKTU" class="w-full h-full object-cover bg-white" />
         </div>
         <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[60px] opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
       </a>
@@ -34,7 +26,7 @@ const title = "Dr. A. P. J. Abdul Kalam Technical University";
         {title}
       </h1>
       <p class="text-accent font-semibold mt-2 text-lg">Bachelor of Technology (B.Tech.)</p>
-      <p class="text-gray text-sm mt-1">Oct 2023 – Aug 2027 | Electronics & Communication Engineering</p>
+      <p class="text-sm mt-1">Oct 2023 – Aug 2027 | Electronics & Communication Engineering</p>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">KIET Group of Institutions</span>
         <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">CGPA: 7.83 / 10</span>
@@ -51,7 +43,7 @@ const title = "Dr. A. P. J. Abdul Kalam Technical University";
         <span class="text-accent">/</span> Relevant Coursework
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray font-body text-base md:text-lg">
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-base md:text-lg">
           <li class="flex items-center gap-3">Embedded System Design</li>
           <li class="flex items-center gap-3">FPGA & Digital System Architecture</li>
           <li class="flex items-center gap-3">Control Systems</li>
@@ -71,7 +63,7 @@ const title = "Dr. A. P. J. Abdul Kalam Technical University";
         <span class="text-accent">/</span> Academic Highlights
       </h2>
       <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <ul class="space-y-4 text-gray font-body text-base md:text-lg list-none">
+        <ul class="space-y-4 font-body text-base md:text-lg list-none">
           <li class="flex items-start gap-4">
             <span class="text-accent text-2xl mt-0.5">✨</span>
             <span>Research internships at prestigious institutions including IIT Bombay, IIT Madras, and EPFL.</span>
@@ -112,14 +104,14 @@ const title = "Dr. A. P. J. Abdul Kalam Technical University";
 
     <MediaGallery title="Institutions">
       <MediaCard
-        src="/Career/AKTU/aboutaktu.jpg"
+        src="career/aktu/aboutaktu.jpg"
         alt="About AKTU"
         title="AKTU"
         caption="Dr. A.P.J. Abdul Kalam Technical University"
         href="https://aktu.ac.in/"
       />
       <MediaCard
-        src="/Career/AKTU/aboutkiet.jpg"
+        src="career/aktu/aboutkiet.jpg"
         alt="About KIET"
         title="KIET"
         caption="KIET Group of Institutions"
@@ -127,108 +119,4 @@ const title = "Dr. A. P. J. Abdul Kalam Technical University";
       />
     </MediaGallery>
   </section>
-
-  <!-- Project Cursor Badge -->
-  <div id="project-cursor-badge" style="display:none;" class="project-cursor-badge">
-    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <span>Open</span>
-  </div>
-</Layout>
-
-<style>
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  @keyframes revealIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .balloon-float {
-    will-change: transform;
-    animation: floating-balloon 8s ease-in-out infinite;
-  }
-  @keyframes floating-balloon {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(3px, -8px) rotate(1deg); }
-    66% { transform: translate(-3px, -4px) rotate(-1deg); }
-    100% { transform: translate(0, 0) rotate(0deg); }
-  }
-
-  /* Project Cursor Badge */
-  .project-cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-  }
-</style>
-
-<script>
-  const initCursorBadge = () => { return;
-    const badge = document.getElementById('project-cursor-badge');
-    const cards = document.querySelectorAll('.achievement-tile');
-    if (!badge || cards.length === 0) return;
-
-    let mouseX = 0, mouseY = 0;
-    let badgeX = 0, badgeY = 0;
-    let currentScale = 0.5, targetScale = 0.5;
-    let currentOpacity = 0, targetOpacity = 0;
-
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-    window.addEventListener('mousemove', onMouseMove);
-
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => { targetScale = 1; targetOpacity = 1; });
-      card.addEventListener('mouseleave', () => { targetScale = 0.5; targetOpacity = 0; });
-    });
-
-    let animationFrameId: number;
-    const animate = () => {
-      badgeX = mouseX;
-      badgeY = mouseY;
-      currentScale += (targetScale - currentScale) * 0.15;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.15;
-
-      badge.style.opacity = currentOpacity.toFixed(3);
-      badge.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-    animate();
-
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  };
-
-  let cleanupCursor: (() => void) | null = null;
-  const setupAll = () => {
-    if (cleanupCursor) cleanupCursor();
-    cleanupCursor = initCursorBadge();
-  };
-
-  window.addEventListener('load', setupAll);
-  document.addEventListener('astro:after-swap', setupAll);
-  setupAll();
-</script>
+</DetailLayout>
