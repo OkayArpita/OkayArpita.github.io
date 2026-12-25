@@ -1,6 +1,31 @@
 {
   "categories": [
     {
+      "title": "Design & Prototyping",
+      "skills": [
+        {
+          "name": "Autodesk Fusion",
+          "level": 3,
+          "icon": "fusion"
+        },
+        {
+          "name": "OpenSCAD",
+          "level": 3,
+          "icon": "openscad"
+        },
+        {
+          "name": "3D Printing",
+          "level": 3,
+          "icon": "mdi:printer-3d"
+        },
+        {
+          "name": "SolidWorks",
+          "level": 2,
+          "icon": "solidworks"
+        }
+      ]
+    },
+    {
       "title": "Embedded Systems & Hardware",
       "skills": [
         {
@@ -31,6 +56,26 @@
       ]
     },
     {
+      "title": "Robotics & Control",
+      "skills": [
+        {
+          "name": "PID & LQR Control",
+          "level": 3,
+          "icon": "mdi:robot"
+        },
+        {
+          "name": "Sensor Fusion (IMU)",
+          "level": 2,
+          "icon": "mdi:axis-arrow"
+        },
+        {
+          "name": "Firmware Development",
+          "level": 3,
+          "icon": "mdi:code-tags-check"
+        }
+      ]
+    },
+    {
       "title": "Programming",
       "skills": [
         {
@@ -52,51 +97,6 @@
           "name": "MATLAB",
           "level": 2,
           "icon": "matlab"
-        }
-      ]
-    },
-    {
-      "title": "Robotics & Control",
-      "skills": [
-        {
-          "name": "PID & LQR Control",
-          "level": 3,
-          "icon": "mdi:robot"
-        },
-        {
-          "name": "Sensor Fusion (IMU)",
-          "level": 2,
-          "icon": "mdi:axis-arrow"
-        },
-        {
-          "name": "Firmware Development",
-          "level": 3,
-          "icon": "mdi:code-tags-check"
-        }
-      ]
-    },
-    {
-      "title": "Design & Prototyping",
-      "skills": [
-        {
-          "name": "Autodesk Fusion",
-          "level": 3,
-          "icon": "fusion"
-        },
-        {
-          "name": "OpenSCAD",
-          "level": 3,
-          "icon": "openscad"
-        },
-        {
-          "name": "3D Printing",
-          "level": 3,
-          "icon": "mdi:printer-3d"
-        },
-        {
-          "name": "SolidWorks",
-          "level": 2,
-          "icon": "solidworks"
         }
       ]
     },

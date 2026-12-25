@@ -1,13 +1,13 @@
 ---
-interface Props {id: string; title: string; index: string}
-const {id, title, index} = Astro.props;
+interface Props {id: string; title: string}
+const {id, title} = Astro.props;
 ---
 <section id={id} aria-labelledby={id+'-heading'}>
   <div class="section-inner">
     <header class="section-line">
-      <span aria-hidden="true">{index}</span>
       <h2 id={id+'-heading'}>{title}</h2>
+      <slot name="controls" />
     </header>
-    <slot />
+    <div class="section-content"><slot /></div>
   </div>
 </section>

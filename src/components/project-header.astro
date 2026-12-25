@@ -1,4 +1,5 @@
 ---
+import FusionViewer from './fusion-viewer.astro';
 import ProjectMediaLinks from './project-media-links.astro';
 import Faculty from './faculty.astro';
 interface Props {
@@ -23,5 +24,6 @@ const { title, role, dates, links, guides, cad } = Astro.props;
       </a>
     ))}
   </div>
+  <FusionViewer projectPath={Astro.url.pathname} {title} />
   <ProjectMediaLinks cad={cad} />
 </header>

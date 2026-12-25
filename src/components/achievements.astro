@@ -2,23 +2,26 @@
 import { Icon } from 'astro-icon/components';
 import Section from './portfolio-section.astro';
 import achievements from '../data/achievements.json';
+
+const photos: Record<string,string> = {
+  '/achievements/e-yantra':'eyrc24-25/bb finalists.JPG',
+  '/achievements/hmel':'hmel/felicitation.jpg',
+  '/achievements/technoxian':'technoxian/me-at-technoxian.jpg',
+  '/achievements/betic':'Medic/Pitch at IITB (2).jpg'
+};
 ---
-<Section id="achievements" title="Achievements" index="04">
+<Section id="achievements" title="Achievements">
   {achievements.map((award, i) => (
-    <a class="record" id={'achievement-'+i} href={award.link}>
-      <div class="affiliation">
-        <img class="seal" src={'/'+award.logo} alt="" width="60" height="60" loading="lazy" />
-        <h3>{award.event}</h3>
+    <a class="award" id={'achievement-'+i} href={award.link}>
+      <div class="award-photo">
+        <img src={'/Achievements/'+photos[award.link]} alt="" loading="lazy" decoding="async" />
       </div>
-      <div>
-        {award.editions.map(edition => (
-          <div class="result">
-            <h4>{edition.award}</h4>
-            <p class="detail">{'event' in edition && edition.event + ' · '}{edition.year.replace(' - ',' – ')}</p>
-          </div>
-        ))}
-      </div>
-      <Icon name="mdi:arrow-top-right" class="out" />
+      <h3>{award.event.replace(' - World Robotics Championship','')} <Icon name="mdi:arrow-top-right" class="out" /></h3>
+      {award.editions.map(edition => (
+        <p><strong>{edition.award.replace('Best Innovation Award Winner','Best Innovation')}</strong>
+          <span>{'event' in edition && edition.event.replace(/.*\((.*)\)/,'$1') + ' · '}{edition.year.replace(' - ',' – ')}</span>
+        </p>
+      ))}
     </a>
   ))}
 </Section>

@@ -4,15 +4,11 @@ import type career from '../data/career.json';
 interface Props { item: typeof career[number]; index: number }
 const {item, index} = Astro.props;
 ---
-<a id={'career-'+index} class="record appointment" href={item.link}>
-  <div class="affiliation">
-    <img class="seal" src={'/'+item.logo} alt="" loading="lazy" width="60" height="60" />
-    <div>
-      <h3>{item.company}</h3>
-      <p class="meta">{item.period.replace(' - ', ' – ')}</p>
-    </div>
-  </div>
+<a id={'career-'+index} class="appointment" href={item.link}>
+  <img class="seal" src={'/'+item.logo} alt="" loading="lazy" width="90" height="90" />
   <div>
+    <span class="meta">{item.period.replace(' - ', ' – ')}</span>
+    <h3>{item.company}</h3>
     <h4>{item.role}</h4>
     <p>{item.description}</p>
   </div>

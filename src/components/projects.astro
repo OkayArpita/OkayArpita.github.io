@@ -2,15 +2,46 @@
 import Section from './portfolio-section.astro';
 import ProjectCard from './project-card.astro';
 import projects from '../data/projects.json';
+
+const topics: Record<string,string> = {
+  'Assistive Robotics / Prosthetics':'Assistive tech',
+  'Wearable Tech':'Assistive tech',
+  'Biomedical Hardware':'Medical devices',
+  'Biomedical Robotics':'Medical devices',
+  'Hardware Design':'Medical devices',
+  'Robotics / Control':'Robotics',
+  'Robotics':'Robotics'
+};
+const filters = ['All',...new Set(projects.map(p=>topics[p.category]))];
 ---
-<Section id="projects" title="Projects" index="03">
+<Section id="projects" title="Projects">
+  <div slot="controls" class="project-filters" role="group" aria-label="Filter projects" hidden>
+    {filters.map((label,i) => <button type="button" aria-pressed={i===0} data-filter={label}>{label}</button>)}
+    <span class="sr-only" role="status"></span>
+  </div>
   <div class="project-gallery">
-    {projects.map((project,index) => <ProjectCard project={project} featured={index < 2} />)}
+    {projects.map((project,index) => <ProjectCard {project} topic={topics[project.category]} featured={index < 2} />)}
   </div>
 </Section>
 
 <script>
   import { mountFoil } from './project-foil';
-  const gallery = document.querySelector<HTMLElement>('.project-gallery');
-  if (gallery) mountFoil(gallery);
+  const gallery = document.querySelector<HTMLElement>('.project-gallery')!;
+  const filters = document.querySelector<HTMLElement>('.project-filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const cards = gallery.querySelectorAll<HTMLElement>('.work');
+  filters.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed',String(other===button));
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = button.dataset.filter !== 'All' && card.dataset.topic !== button.dataset.filter;
+        if (!card.hidden) count++;
+      }
+      gallery.dataset.count = String(count);
+      filters.querySelector('[role=status]')!.textContent = count + ' projects shown';
+    });
+  }
+  mountFoil(gallery);
 </script>

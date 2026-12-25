@@ -3,6 +3,6 @@ import Section from './portfolio-section.astro';
 import CareerCard from './career-card.astro';
 import career from '../data/career.json';
 ---
-<Section id="career" title="Research & education" index="01">
+<Section id="career" title="Research & education">
   {career.map((item, index) => <CareerCard item={item} index={index} />)}
 </Section>

@@ -104,6 +104,7 @@ export function mountFoil(gallery: HTMLElement) {
     let nearest: HTMLElement | null = null;
     let best = 0;
     for (const card of cards) {
+      if (card.hidden) continue;
       const box = card.getBoundingClientRect();
       const dx = event.clientX - box.left - box.width/2;
       const dy = event.clientY - box.top - box.height/2;

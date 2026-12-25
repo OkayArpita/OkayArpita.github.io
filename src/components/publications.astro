@@ -6,7 +6,7 @@ import PreprintLinks from './preprint-links.astro';
 import publications from '../data/publications.json';
 const groups = publications.map(({items},index) => ({items,index})).reverse();
 ---
-<Section id="publications" title="Papers & patent" index="02">
+<Section id="publications" title="Papers & patent">
   {groups.map(({items,index}) => (
     <div id={'publications-'+index}>
       {items.map(paper => (
@@ -26,6 +26,7 @@ const groups = publications.map(({items},index) => ({items,index})).reverse();
             {paper.note && <p class="detail">{paper.note}</p>}
             <div class="references">
               <span>{paper.role}</span>
+              {!paper.preprint && paper.project && <a href={paper.project.url}>Hand project →</a>}
               {paper.preprint && <PreprintLinks preprint={paper.preprint} title={paper.title} />}
             </div>
           </div>

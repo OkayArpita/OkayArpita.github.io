@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+import models from '../data/fusion-models.json';
+interface Props { projectPath: string; title: string }
+const {projectPath, title} = Astro.props;
+const slug = projectPath.split('/').filter(Boolean).pop()!;
+const src = (models as Record<string,string>)[slug]?.trim();
+if (src && !src.startsWith('https://')) {
+  throw new Error('Use the HTTPS iframe src from Fusion Share → Embed for ' + slug);
+}
+---
+{src && (
+  <div class="fusion-viewer">
+    <button type="button" aria-haspopup="dialog" aria-label={'View '+title+' in 3D'}>
+      <Icon name="mdi:cube-outline" /> View 3D
+    </button>
+    <dialog aria-label={title+' · 3D model'}>
+      <form method="dialog">
+        <strong>{title}</strong>
+        <a href={src} target="_blank" rel="noopener noreferrer">Open in Fusion ↗</a>
+        <button aria-label="Close 3D viewer" autofocus><Icon name="mdi:close" /></button>
+      </form>
+      <iframe title={title+' · Autodesk Fusion'} data-url={src} allowfullscreen></iframe>
+    </dialog>
+  </div>
+)}
+<script>
+  for (const viewer of document.querySelectorAll('.fusion-viewer')) {
+    const panel = viewer.querySelector('dialog')!;
+    const frame = panel.querySelector('iframe')!;
+    viewer.querySelector('button')!.addEventListener('click', () => {
+      panel.showModal();
+      frame.src = frame.dataset.url!;
+    });
+    panel.addEventListener('close', () => frame.removeAttribute('src'));
+  }
+</script>
+<style>
+  .fusion-viewer {margin-top:1.2rem;}
+  .fusion-viewer button {display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.9rem;font-weight:550;background:var(--color-maintext);color:var(--color-background);padding:.65rem 1rem;border-radius:.5rem;}
+  .fusion-viewer svg {font-size:1.15rem;}
+  .fusion-viewer dialog {margin:auto;width:min(96vw,85rem);height:88dvh;border-radius:1rem;background:var(--paper);color:var(--color-maintext);overflow:hidden;}
+  .fusion-viewer dialog[open] {display:flex;flex-direction:column;}
+  .fusion-viewer dialog::backdrop {background:#040713bd;}
+  .fusion-viewer form {padding:.85rem 1rem;display:flex;align-items:center;gap:1rem;text-align:left;}
+  .fusion-viewer a {margin-left:auto;color:var(--color-accent);font-size:.9rem;}
+  .fusion-viewer form button {padding:.55rem;}
+  .fusion-viewer iframe {flex:1;width:100%;border:none;}
+  :global(.project-face) .fusion-viewer {position:absolute;top:.75rem;right:.75rem;margin:0;z-index:2;}
+</style>

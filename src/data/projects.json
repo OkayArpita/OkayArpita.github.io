@@ -36,7 +36,7 @@
     "category": "Biomedical Hardware",
     "description": "I built a two-channel infusion prototype for ex vivo heart perfusion with the ACT Lab and HTIC at IIT Madras.",
     "images": [
-      "infusion.png"
+      "infusion_Thumbnail.png"
     ],
     "platforms": [],
     "tech": [
@@ -44,13 +44,12 @@
       "Embedded Systems",
       "PCB Design"
     ],
-    "cover": "infusion@dp.jpg",
     "link": "/projects/infusion"
   },
   {
     "title": "Automatic Blood Smear Device",
     "category": "Biomedical Robotics",
-    "description": "Built an automatic blood smear device for sickle cell anaemia screening during my internship at BETIC, IIT Bombay.",
+    "description": "I built an automatic blood smear device for sickle cell anaemia screening during my internship at BETIC, IIT Bombay.",
     "images": [
       "blood-smear.png"
     ],
@@ -63,18 +62,17 @@
     "link": "/projects/blood-smear"
   },
   {
-    "title": "Dental Intra Oral Scanner",
+    "title": "Dental Intraoral Scanner",
     "category": "Hardware Design",
-    "description": "Conducted an engineering analysis of the Helios 500 intraoral scanner at BETIC, IIT Bombay, evaluating its optical projection, circuitry, and data acquisition flow to propose hardware improvements.",
+    "description": "At BETIC, IIT Bombay, I traced optical tracking errors in the Helios 500 scanner through its projection system, electronics and data acquisition path.",
     "images": [
-      "scanner.png"
+      "scanner_Thumbnail.png"
     ],
     "platforms": [],
     "tech": [
       "Hardware Design",
       "Firmware"
     ],
-    "cover": "scanner@dp.jpg",
     "link": "/projects/scanner"
   },
   {
@@ -82,7 +80,7 @@
     "category": "Wearable Tech",
     "description": "Our wearable won Best Innovation at MEDHA 2024 and reached the MEDIC final at IIT Bombay. I led the hardware and software integration for both prototypes.",
     "images": [
-      "posture-belt.jpg"
+      "posture-belt_Thumbnail.jpg"
     ],
     "platforms": [],
     "tech": [
@@ -90,7 +88,6 @@
       "Sensors",
       "Hardware-Software Integration"
     ],
-    "cover": "posture-belt@dp.jpg",
     "link": "/projects/posture-belt"
   },
   {
@@ -114,7 +111,7 @@
     "category": "Robotics",
     "description": "I used a 16-channel infrared sensor array and an STM32 controller to steer a high-speed line follower with PID feedback.",
     "images": [
-      "line-follower.jpg"
+      "line-follower_Thumbnail.jpg"
     ],
     "platforms": [],
     "tech": [
@@ -122,7 +119,6 @@
       "Sensors",
       "Microcontrollers"
     ],
-    "cover": "line-follower@dp.jpg",
     "link": "/projects/line-follower"
   }
 ]
