@@ -65,6 +65,7 @@ test('filters, themes and breakpoint changes', async ({ page }) => {
 for (const [slug, width, height, seconds] of [
   ['balancing-bot', 952, 534, 23],
   ['oph', 1224, 696, 10],
+  ['infusion', 1440, 810, 8],
 ]) {
   test(slug + ' plays the cropped hero loop and respects pause', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });

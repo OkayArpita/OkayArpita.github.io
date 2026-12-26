@@ -1,201 +1,207 @@
 ---
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import RecordViewer from '../../components/media/RecordViewer.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import FusionViewer from '../../components/media/FusionViewer.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import Faculty from '../../components/research/Faculty.astro';
+import projects from '../../data/projects.json';
+import render from '../../assets/projects/infusion/navigation.png';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+
+const project = projects.find((item) => item.slug === 'infusion')!;
+const [lab, labLink] = project.links[0];
+const hardware = [
+  ['Resin-printed housing', 'Holds the syringe and aligns the drive with the plunger.'],
+  ['N20 gearmotor · 12 V, 100 rpm', 'Moves the carriage and provides encoder feedback.'],
+  ['M4 lead screw · 100 mm', 'Converts motor rotation into linear travel.'],
+  ['Limit switch', 'Detects the mechanical end of travel on each module.'],
+  ['ESP32', 'Coordinates the two drives and receives Bluetooth commands.'],
+  ['TB6612FNG motor driver', 'Controls the direction of each motor independently.'],
+  ['MP1584 buck converter', 'Regulates the supply voltage for the control electronics.'],
+  ['Double-sided prototyping board', 'Connects the controller, motor driver and regulator.'],
+  ['Power adapter · 12 V, 2 A', 'Supplies the two-channel prototype.'],
+];
+const tools = [
+  ['fusion', 'Autodesk Fusion'],
+  ['mdi:printer-3d-nozzle-outline', 'Resin 3D printing'],
+  ['mdi:memory', 'PCB prototyping'],
+  ['c', 'Embedded C'],
+  ['espressif', 'ESP32'],
+  ['mdi:bluetooth', 'Bluetooth'],
+];
 ---
-<ProjectLayout slug="infusion">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video="/infusion-loop.mp4"
+    poster="/infusion-poster.jpg"
+    videoLabel="Close-up of the two syringe drives during a bench demonstration at IIT Madras"
+    caption={lab}
+    href={labLink}
+    result={`${project.role} · IIT Madras`}
+    resultIcon="mdi:school-outline"
+    demoLabel="Bench demo"
+  >
+    I designed and built two independently controlled syringe drives for Beat Back, a platform for
+    preserving hearts outside the body.
+  </ProjectFilmHero>
 
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          At ACT Lab and HTIC, IIT Madras, I built a <strong>two-channel infusion prototype</strong> for Beat Back, a platform for preserving hearts outside the body. My work covered the mechanical drive, control electronics and integration of two independently operated syringe modules.
+  <article class="portfolio project-story infusion">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#cad">CAD design</a>
+      <a href="#media">Electronics</a>
+      <a href="#hardware-run">Bench testing</a>
+      <a href="#specs">Components</a>
+      <a href="#recognition">Certificates</a>
+    </nav>
+    <section id="cad" aria-labelledby="cad-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">{lab} · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="cad-title">Two drives in a tight space</h2>
+            </header>
+            <p>
+              The commercial pumps we considered were too large for Beat Back. At <a
+                class="lab"
+                href={labLink}>IIT Madras</a
+              >, I designed a compact syringe module that left room for the existing instruments and kept
+              each drive accessible for testing.
+            </p>
+            <p>
+              I modelled the housing and carriage in Autodesk Fusion and printed them in resin. Each
+              module measures 16.3&nbsp;cm × 3.5&nbsp;cm. I designed the system to accommodate up to five
+              modules and built two for bench testing.
+            </p>
+            <FusionViewer projectPath={project.link} title={project.title} />
+          </div>
+          <Image
+            src={render}
+            width={1060}
+            format="webp"
+            alt="CAD model of a syringe seated in the printed housing with the plunger carriage and lead screw visible"
+          />
+        </div>
+        <div class="gallery mechanics">
+          <MediaCard
+            src="projects/infusion/cad-render-1.jpg"
+            title="Syringe drive"
+            caption="The guide rails keep the carriage aligned with the syringe as the lead screw turns."
+          />
+          <MediaCard
+            src="projects/infusion/two-modules.jpg"
+            title="Printed modules"
+            caption="The two modules share the same design. Each has its own motor, encoder and travel limit."
+          />
+        </div>
+      </div>
+    </section>
+
+    <Section id="media" title="Control electronics">
+      <div class="pair">
+        <div>
+          <h3>Independent channels</h3>
+          <p>
+            I programmed the ESP32 to receive Bluetooth commands and control each motor separately. That
+            let me move one carriage while the other stayed still.
+          </p>
+        </div>
+        <div>
+          <h3>Shared power and control</h3>
+          <p>
+            I assembled the controller, dual motor driver and voltage regulator on a single double-sided
+            board. Both channels drew power from the same supply.
+          </p>
+        </div>
+      </div>
+      <div class="gallery electronics">
+        <MediaCard
+          src="projects/infusion/wiring-diagram.jpg"
+          title="Control circuit"
+          caption="The diagram shows how the two modules connect to the ESP32, motor driver and shared power supply."
+        />
+        <MediaCard
+          src="projects/infusion/pcb.jpg"
+          title="Assembled board"
+          caption="The compact board brings the control electronics and connectors for both drives together."
+        />
+      </div>
+    </Section>
+
+    <Section id="hardware-run" title="Bench testing">
+      <div class="gallery run">
+        <MediaCard
+          src="projects/infusion/project-demonstration.mp4"
+          title="Two-channel demonstration"
+          caption="I checked independent motion, carriage travel accuracy and limit-switch feedback while controlling the prototype over Bluetooth."
+          loop
+        />
+        <MediaCard
+          src="career/iit-madras/me-with-infusion-system.jpg"
+          title="At the HTIC bench"
+          caption="I integrated the printed drives with the control board at IIT Madras. Connecting the prototype to Beat Back’s NI LabVIEW controller was planned as a later step."
+        />
+      </div>
+    </Section>
+
+    <ProjectSpecs {hardware} {tools} />
+
+    <section id="recognition">
+      <div class="section-inner">
+        <RecordViewer record="iit-madras" />
+        <p class="supervision">
+          <Faculty text={project.guides!} /> supervised my work across <a class="lab" href={labLink}
+            >ACT Lab and HTIC</a
+          >, from the first mechanical design through bench testing.
         </p>
-      </div>
-    </div>
-
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Motivation
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The commercial pumps we considered exceeded the space available inside Beat Back. The design had to fit alongside the existing instrumentation while keeping each drive accessible for assembly and testing.
-        </p>
-      </div>
-    </div>
-
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Design & implementation
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Modular System Architecture</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            The prototype uses an ESP32 with Bluetooth control. I designed the architecture to accommodate up to five modules and built two for bench testing. Integration with the platform’s NI LabVIEW controller was planned as a subsequent step.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Compact Electromechanical Design</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Designed the syringe-actuation mechanisms using Autodesk Fusion and fabricated them via resin 3D printing. Each module measures 16.3 cm x 3.5 cm and uses a 12V N20 geared DC motor with an integrated encoder and a 100mm M4 lead screw to translate rotary motion into linear syringe displacement. Limit switches provide mechanical end-position detection.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Custom Control Electronics</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Assembled a compact dual-layer motherboard containing the ESP32 microcontroller, a TB6612FNG dual-channel motor driver, and an MP1584 DC-DC buck converter. This unified board independently drives multiple modules while utilizing a shared power subsystem.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">System Integration & Testing</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Integrated mechanical and electronic subsystems into a two-channel functional prototype. <strong>Validated independent channel actuation</strong>, linear translation accuracy, limit-switch feedback, and wireless ESP32 coordination.
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Tech Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools & technologies
-      </h2>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:language-c" class="w-5 h-5" />
-          Embedded C
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:rotate-3d-variant" class="w-5 h-5" />
-          Autodesk Fusion
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:chart-line-variant" class="w-5 h-5" />
-          NI LabVIEW
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:printer-3d" class="w-5 h-5" />
-          Resin 3D Printing
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:memory" class="w-5 h-5" />
-          PCB Prototyping
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:bluetooth" class="w-5 h-5" />
-          Bluetooth
+        <div class="end-links">
+          <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+          <a href={labLink}>{lab} <Icon name="mdi:arrow-up-right" /></a>
         </div>
       </div>
-    </div>
+    </section>
+  </article>
+</Layout>
 
-    <!-- Hardware Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
-        <table class="w-full text-left text-sm md:text-base font-body border-collapse">
-          <thead>
-            <tr class="border-b border-accent/20">
-              <th class="py-3 px-4 text-accent font-bold">Component Name</th>
-              <th class="py-3 px-4 text-accent font-bold">Purpose</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-accent/10">
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">ESP32</td>
-              <td class="py-3 px-4 leading-relaxed">Central microcontroller for system control, independent channel actuation, and Bluetooth communication</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">TB6612FNG Dual Motor Driver</td>
-              <td class="py-3 px-4 leading-relaxed">Provides independent bidirectional control of the two N20 geared DC motors</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">MP1584 Buck Converter</td>
-              <td class="py-3 px-4 leading-relaxed">Performs DC-DC voltage regulation for the control electronics</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">12 V, 100 RPM N20 Geared DC Motor with Encoder</td>
-              <td class="py-3 px-4 leading-relaxed">Drives the syringe actuation mechanism and provides encoder feedback for motor motion tracking</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">M4 Threaded Lead Screw (100 mm)</td>
-              <td class="py-3 px-4 leading-relaxed">Converts the motor's rotary motion into linear displacement of the syringe plunger</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Limit Switch</td>
-              <td class="py-3 px-4 leading-relaxed">Detects the mechanical end position of each syringe actuation module</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Double-Sided Prototyping Board</td>
-              <td class="py-3 px-4 leading-relaxed">Provides a compact platform for assembling and interconnecting the motherboard electronics</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">12 V, 2 A Power Adapter</td>
-              <td class="py-3 px-4 leading-relaxed">Supplies external power to the infusion system</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Resin 3D-Printed Mechanical Assembly</td>
-              <td class="py-3 px-4 leading-relaxed">Houses and aligns the syringe, motor, lead screw, and actuation mechanism within the compact module</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <MediaGallery id="cad" title="CAD design · Syringe drive" description="Each channel uses the same mechanical module. The guide rails keep the carriage aligned as it travels along the syringe axis.">
-      <MediaCard
-        src="projects/infusion/cad-render-1.jpg"
-        title="Syringe drive"
-        caption="The cutaway shows the syringe cradle, plunger carriage and drive screw in a single module."
-      />
-    </MediaGallery>
-
-    <MediaGallery id="media" title="Controller electronics">
-      <MediaCard
-        src="projects/infusion/wiring-diagram.jpg"
-        title="Control circuit"
-        caption="The wiring diagram connects the ESP32, motor driver and power supply to the two channels."
-      />
-      <MediaCard
-        src="projects/infusion/pcb.jpg"
-        title="Assembled board"
-        caption="The controller, driver and regulator share a compact board inside the enclosure."
-      />
-    </MediaGallery>
-
-    <MediaGallery title="Assembly &amp; bench test">
-      <MediaCard
-        src="projects/infusion/two-modules.jpg"
-        title="Two-channel prototype"
-        caption="The two syringe drives sit side by side. Each has an independent motor and travel limit."
-      />
-      <MediaCard
-        src="projects/infusion/project-demonstration.mp4"
-        title="Bench demonstration"
-        caption="The assembled prototype shows the syringe drives in operation during integration testing."
-        loop
-      />
-    </MediaGallery>
-
-    <RecordViewer id="recognition" record="iit-madras" />
-
-  </section>
-</ProjectLayout>
+<style>
+  .lab {
+    color: var(--color-accent);
+    font-weight: 550;
+  }
+  .lab:hover {
+    text-decoration: underline;
+  }
+  .infusion .mechanics :global(figure > div) {
+    aspect-ratio: 3 / 2;
+  }
+  .infusion .electronics :global(figure > div) {
+    aspect-ratio: 4 / 3;
+  }
+  .infusion :is(.mechanics, .electronics) :global(figure:first-child > div) {
+    background: white;
+  }
+  .infusion .gallery :global(figure:last-child img) {
+    object-fit: cover;
+  }
+  .infusion .supervision {
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 761px) {
+    .infusion .run {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    }
+    .run :global(figure:last-child > div) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

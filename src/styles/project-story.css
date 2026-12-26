@@ -86,6 +86,13 @@
   .pair {
     margin-bottom: var(--gap);
   }
+  #recognition .section-inner > section h2 {
+    font: 550 clamp(1.9rem, 3.8vw, 4rem)/1.04 var(--font-heading);
+    letter-spacing: -0.042em;
+  }
+  #recognition .section-inner > section h2 span {
+    display: none;
+  }
   .end-links {
     justify-content: space-between;
     flex-wrap: wrap;
