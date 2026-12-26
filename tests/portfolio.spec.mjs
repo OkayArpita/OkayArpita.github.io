@@ -26,11 +26,11 @@ test('video controls and enlarged photos keep their own keyboard events', async 
   await video.press('ArrowLeft');
   await expect(page).toHaveURL(/\/projects\/oph\/$/);
   const photo = page.locator('a[data-gallery-zoom]').first();
-  const original = await photo.getAttribute('href');
+  const original = await photo.evaluate((link) => link.href);
   await photo.press('Enter');
   const viewer = page.getByRole('dialog', { name: 'Fullscreen image' });
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator('img')).toHaveAttribute('src', original);
+  await expect(viewer.locator('img')).toHaveJSProperty('src', original);
   await expect.poll(() => viewer.locator('img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press('ArrowLeft');
   await expect(viewer).toBeVisible();
@@ -72,39 +72,52 @@ test('all original media addresses resolve over HTTP', async ({ request }) => {
   }
 });
 
-for (const colorScheme of ['light','dark']) {
+for (const colorScheme of ['light', 'dark']) {
   test('detail layouts remain readable in ' + colorScheme, async ({ page }) => {
-    await page.emulateMedia({colorScheme, reducedMotion:'reduce'});
-    for(const route of ['/projects/oph/','/projects/infusion/','/career/epfl/','/achievements/e-yantra/','/publications/magnav/']) {
-      await page.goto(route, {waitUntil: 'domcontentloaded'});
-      await expect(page.locator('html')).toHaveAttribute('data-theme',new RegExp('-'+colorScheme+'$'));
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const route of [
+      '/projects/oph/',
+      '/projects/infusion/',
+      '/career/epfl/',
+      '/achievements/e-yantra/',
+      '/publications/magnav/',
+    ]) {
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-theme',
+        new RegExp('-' + colorScheme + '$'),
+      );
       await page.evaluate(() => document.fonts.ready);
-      for(const width of [320,390,920,921,1440]) {
-        await page.setViewportSize({width,height:844});
+      for (const width of [320, 390, 920, 921, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
         await expect(page.locator('h1')).toBeVisible();
-        const overflow = await page.evaluate(() => document.body.scrollWidth-innerWidth);
+        const overflow = await page.evaluate(() => document.body.scrollWidth - innerWidth);
         expect(overflow, route + ' at ' + width).toBeLessThanOrEqual(0);
       }
     }
   });
 }
 
-test('offscreen videos defer loading and respect manual pause', async ({page}) => {
-  await page.emulateMedia({reducedMotion:'no-preference'});
+test('offscreen videos defer loading and respect manual pause', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   const videos = [];
-  page.on('request', request => { if (request.resourceType() === 'media') videos.push(request.url()); });
-  for(const path of ['/career/betic/', '/achievements/betic/medha/']) {
+  page.on('request', (request) => {
+    if (request.resourceType() === 'media') videos.push(request.url());
+  });
+  for (const path of ['/career/betic/', '/achievements/betic/medha/']) {
     await page.goto(path);
     expect(videos, path).toEqual([]);
   }
   const video = page.locator('video[data-gallery-video]').first();
   await video.scrollIntoViewIfNeeded();
-  await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0);
-  await video.evaluate(v => v.pause());
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+  await video.evaluate((v) => v.pause());
   await page.locator('h1').scrollIntoViewIfNeeded();
   await expect(video).not.toBeInViewport();
   await video.scrollIntoViewIfNeeded();
   await expect(video).toBeInViewport();
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  expect(await video.evaluate(v => v.paused)).toBe(true);
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
+  expect(await video.evaluate((v) => v.paused)).toBe(true);
 });
