@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
 
@@ -127,6 +127,15 @@ for (const project of projects) {
   const page = pages.get(project.link);
   assert.equal(project.link, '/projects/' + project.slug);
   assert(page, project.link);
+  if (project.navigationTile) {
+    const preview = home('#main-nav .tile[href="' + project.link + '"] img');
+    assert.equal(preview.length, 1, project.slug + ' menu image');
+    assert.equal(
+      preview.hasClass('cad-render'),
+      existsSync('src/assets/projects/' + project.slug + '/navigation.png'),
+      project.slug + ' menu render selection',
+    );
+  }
   const tile = home('.project-face > a[href="' + project.link + '"]');
   assert.equal(tile.length, 1);
   assert(project.topic && home('[data-filter="' + project.topic + '"]').length === 1);

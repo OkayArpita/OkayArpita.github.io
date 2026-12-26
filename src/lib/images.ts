@@ -9,3 +9,9 @@ export async function resolveAssetImage(filename: string): Promise<ImageMetadata
   if (!load) throw new Error('Missing local image: ' + filename);
   return (await load()).default;
 }
+
+export async function projectMenuImage(project: { slug: string; portrait: string }) {
+  const render = images[`/src/assets/projects/${project.slug}/navigation.png`];
+  if (render) return { src: (await render()).default, isRender: true };
+  return { src: await resolveAssetImage(project.portrait), isRender: false };
+}

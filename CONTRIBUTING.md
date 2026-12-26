@@ -8,6 +8,10 @@
 4. Retain the `media` and `recognition` section IDs. Set `cadGallery` only for a page with a real `cad` section. Add original screenshots or drawings with MediaGallery and MediaCard.
 5. Run verification, check keyboard navigation and inspect the card in both themes.
 
+## Project menu renders
+
+For projects with `navigationTile` enabled, save a transparent Fusion PNG as `src/assets/projects/<slug>/navigation.png`. A 1600 × 1000 canvas works well. Keep the same lighting across projects and frame the model towards the bottom right. Restart the dev server or rebuild after adding files. The Projects menu uses an optimized WebP and falls back to the portrait if the PNG is absent. Project cards and detail pages use their own images.
+
 ## Interactive Fusion models
 
 Use a design cleared for sharing. In the Fusion web client use Share > Embed. Copy the HTTPS URL inside the iframe's src attribute into the project's `modelUrl` field, decoding any HTML entities. Leave it empty until the model is ready. The application accepts Autodesk viewer hosts, opens a dialog only on demand and unloads the iframe on close. Test model access in a signed-out browser before publishing. Never add private tokens.
