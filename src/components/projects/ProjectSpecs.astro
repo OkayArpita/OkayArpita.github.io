@@ -1,0 +1,102 @@
+---
+import { Icon } from 'astro-icon/components';
+import Section from '../home/PortfolioSection.astro';
+
+interface Props {
+  hardware: string[][];
+  tools: string[][];
+}
+const { hardware, tools } = Astro.props;
+---
+
+<Section id="specs" title="Hardware & software">
+  <div class="specs">
+    <dl>
+      {
+        hardware.map(([part, purpose]) => (
+          <div>
+            <dt>{part}</dt>
+            <dd>{purpose}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <ul aria-label="Design and development tools">
+      {
+        tools.map(([icon, name]) => (
+          <li>
+            <span class="tool-mark" data-icon={icon} aria-hidden="true">
+              {icon === 'openscad' ? (
+                <img
+                  src="/openscad.png"
+                  width="30"
+                  height="30"
+                  loading="lazy"
+                  class="no-fullscreen"
+                  alt=""
+                />
+              ) : (
+                <Icon name={icon} />
+              )}
+            </span>
+            {name}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) 1fr;
+    gap: 7%;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  dt,
+  li {
+    font-weight: 550;
+  }
+  dd {
+    color: var(--color-subtext);
+  }
+  li {
+    padding-block: 0.6rem;
+  }
+  @media (max-width: 900px) {
+    .specs {
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+    }
+    li {
+      font-size: 0.9rem;
+    }
+  }
+</style>

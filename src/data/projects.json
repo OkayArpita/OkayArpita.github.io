@@ -13,7 +13,7 @@
     "thumbnail": "projects/oph/thumbnail.jpg",
     "usePortraitForCard": false,
     "modelUrl": "",
-    "cadGallery": false,
+    "cadGallery": true,
     "role": "Research intern · Research collaborator",
     "dates": "March 2026 – Present · Remote",
     "links": [

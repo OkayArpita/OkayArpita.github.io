@@ -1,120 +1,285 @@
 ---
-import {decision,handPaper,submission,pending} from '../../lib/research';
-import Faculty from "../../components/research/Faculty.astro";
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import ActionLink from '../../components/navigation/ActionLink.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import FusionViewer from '../../components/media/FusionViewer.astro';
+import Faculty from '../../components/research/Faculty.astro';
+import { decision, handPaper, pending, submission } from '../../lib/research';
+import projects from '../../data/projects.json';
+import render from '../../assets/projects/oph/navigation.png';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+
+const project = projects.find((item) => item.slug === 'oph')!;
+const [[lab, labLink], [, paperLink]] = project.links;
+const hardware = [
+  ['Compliant fingers', 'Printed joints bend around the object as the tendons tighten.'],
+  ['Tendon routing', 'Guides the pull of each motor through the finger joints.'],
+  ['Five micro-gearmotors', 'Pull the tendons to close the fingers.'],
+  ['Motor drivers', 'Deliver power to the motors in response to control signals.'],
+  ['Microcontroller', 'Selects the grasp and uses feedback to control the motors.'],
+  ['Offline voice module', 'Recognises spoken commands without a network connection.'],
+];
+const tools = [
+  ['openscad', 'OpenSCAD'],
+  ['fusion', 'Autodesk Fusion'],
+  ['mdi:printer-3d-nozzle-outline', 'Multi-material 3D printing'],
+  ['adobe-photoshop', 'Photoshop'],
+  ['adobe-premiere', 'Premiere Pro'],
+];
 ---
-<ProjectLayout slug="oph">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video="/oph-loop.mp4"
+    poster="/oph-poster.jpg"
+    videoLabel="The Open Parametric Hand closes around a green cylinder and holds it without support"
+    caption={lab}
+    href={labLink}
+    result={`Co-first author · ${submission.replace(' ', '\u00a0')}`}
+    resultIcon="mdi:file-document-outline"
+    demoLabel="Voice demo"
+    focusTop
+  >
+    I adapted a manually operated prosthetic hand for voice control and tested its grasp under a
+    9&nbsp;kg load.
+  </ProjectFilmHero>
 
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="leading-relaxed text-subtext">
-          I adapted the manually operated Open Parametric Hand for voice control. I <strong>co-designed and built the hardware</strong> during my internship from 23 March to 23 July 2026. I then completed the experiments and co-wrote the manuscript as a research collaborator.
-        </p>
-        <p class="leading-relaxed text-subtext">
-          <Faculty text="Prof. Josie Hughes" /> and <Faculty text="Dr. Kieran Gilday" /> guided and supported us throughout the remote collaboration, from the first hardware designs through experimental testing and the IEEE {submission}.
-        </p>
-      </div>
-    </div>
+  <article class="portfolio project-story">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#cad">CAD design</a>
+      <a href="#media">Voice control</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#specs">Components</a>
+      <a href="#recognition">Research &amp; certificate</a>
+    </nav>
 
-    <section class="scroll-mt-28 space-y-5">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> Hand mechanics and control
-      </h2>
-      <p class="leading-relaxed text-subtext md:text-lg">
-        A cup and a bag handle call for different finger positions. The design challenge was to let the fingers conform to each object without putting a separate motor at every joint.
-      </p>
-      <div class="grid gap-5 md:grid-cols-2">
-          <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
-            <h3 class="font-heading text-xl font-bold">Compliant fingers and tendons</h3>
-            <p class="leading-relaxed text-subtext">I used OpenSCAD and Autodesk Fusion to adjust the joints, route the tendons and fit the motors inside the hand. I printed and assembled successive prototypes using nylon and multi-material printing. As a tendon pulls, the compliant joints let the finger bend around the object.</p>
+    <section id="cad" aria-labelledby="cad-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">{lab} · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="cad-title">Fingers that adapt to the object</h2>
+            </header>
+            <p>
+              A cup and a bag handle call for different grasps. At <a class="reference" href={labLink}
+                >EPFL’s CREATE Lab</a
+              >, I co-designed a motorised version of the Open Parametric Hand that lets the fingers
+              conform to both shapes without a motor at every joint.
+            </p>
+            <p>
+              I adjusted the joint geometry and tendon paths in OpenSCAD and Autodesk Fusion, then fitted
+              five micro-gearmotors into the assembly. I printed and tested successive versions using
+              nylon and multi-material 3D printing.
+            </p>
+            <FusionViewer projectPath={project.link} title={project.title} />
           </div>
-          <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 space-y-3">
-            <h3 class="font-heading text-xl font-bold">Voice recognition and actuation</h3>
-            <p class="leading-relaxed text-subtext">I connected an offline voice-recognition module to the microcontroller and integrated the driver electronics for five micro-gearmotors. The controller translates a recognised command into a grasp and uses feedback to control the motors as they pull the tendons.</p>
-          </div>
+          <Image
+            src={render}
+            width={1060}
+            format="webp"
+            alt="CAD assembly of the open hand with articulated fingers and the tendon mechanism exposed at the wrist"
+          />
+        </div>
+        <div class="gallery assembly">
+          <MediaCard
+            src="career/epfl/inventory.jpg"
+            title="Printed parts"
+            caption="I laid out the finger segments, tendons and electronics before assembly."
+          />
+          <MediaCard
+            src="career/epfl/the-making-process.jpg"
+            title="Prototype assembly"
+            caption="I assembled the printed joints and routed tendons through the fingers."
+          />
+          <MediaCard
+            src="projects/oph/the-hand.jpg"
+            title="Assembled hand"
+            caption="The motors pull the tendons, bending the compliant joints around the object."
+          />
+        </div>
       </div>
     </section>
 
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> Experiments and submission
-      </h2>
-      <p class="leading-relaxed text-subtext md:text-lg">
-        I studied how the fingers conformed to everyday objects and <strong>tested the hand under a 9 kg load</strong>. I measured tendon force transmission and recorded the time between a spoken command and the hand’s response.
-        I used Adobe Photoshop and Premiere Pro to prepare the demonstration video for our submission.
-      </p>
-      <p class="border-l-4 border-accent pl-5 leading-relaxed">
-        Anupam Chatterjee and I share first authorship of the
-        <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">IEEE {handPaper.conference} manuscript</a>. {pending ? "We submitted the paper and are awaiting the decision, expected on " + decision + ". If accepted, our supervisor will fund our conference participation." : handPaper.status + "."}
-      </p>
-    </div>
-
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> Building a hand together, entirely online
-      </h2>
-      <div class="rounded-2xl border border-accent/15 bg-accent/5 p-6 md:p-8 space-y-3 leading-relaxed text-subtext md:text-lg">
-        <p>We never shared a workbench. I printed the parts, routed the tendons and ran the tests locally. We worked together online through every stage, from the first CAD model to the last revision of the paper.</p>
-        <p>We shared a fascination with how small changes in joint geometry affect a grasp. We could review a drawing online, test the revised part locally and interpret the result together.</p>
+    <Section id="media" title="From voice to grasp">
+      <div class="pair">
+        <div>
+          <h3>Offline recognition</h3>
+          <p>
+            I connected an offline voice module to the microcontroller. When it recognises a spoken
+            command, the controller selects the corresponding grasp.
+          </p>
+        </div>
+        <div>
+          <h3>Closed-loop actuation</h3>
+          <p>
+            I integrated the drivers for all five motors. The controller uses feedback to adjust their
+            motion as the tendons pull the fingers closed.
+          </p>
+        </div>
       </div>
-    </div>
-
-    <!-- Technology used -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools & technologies
-      </h2>
-      <div class="flex flex-wrap gap-3 pt-2">
-        {["OpenSCAD", "Autodesk Fusion", "Multi-material 3D printing", "Tendon actuation", "Closed-loop control", "Offline voice recognition"].map((t) => (
-          <span class="rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-            {t}
-          </span>
-        ))}
+      <div class="gallery" id="hardware-run">
+        <MediaCard
+          src="projects/oph/demo-video.mp4"
+          title="Voice-controlled grasp"
+          caption="The hand responds to a spoken command through the offline voice module."
+        />
+        <MediaCard
+          src="career/epfl/oph-website.png"
+          title="Open Parametric Hand project"
+          caption="The project team documents our voice interface alongside other approaches to controlling the hand."
+          href="https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control"
+        />
       </div>
-    </div>
+    </Section>
 
-    <MediaGallery id="media" title="Assembly &amp; load testing">
-      <MediaCard
-        src="projects/oph/the-hand.jpg"
-        title="Assembled hand"
-        caption="I routed tendons through the printed fingers and fitted five gearmotors to drive them."
-      />
-      <MediaCard
-        src="projects/oph/bag-weight.png"
-        title="Load test"
-        caption="The hanging bag loads the fingers through its handle. This was one of the bench tests I completed before submission."
-      />
-    </MediaGallery>
+    <Section id="experiments" title="Grasp & load testing">
+      <div class="pair">
+        <div>
+          <h3>Grasp patterns and force</h3>
+          <p>
+            I compared how the fingers conformed to everyday objects and measured how much force the
+            tendons transmitted. For the load test, I suspended a weighted backpack from the fingers by
+            its handle.
+          </p>
+        </div>
+        <div>
+          <h3>Response time</h3>
+          <p>
+            I measured the time between a spoken command and the hand’s response. I used Photoshop and
+            Premiere Pro to prepare the demonstration video for the IEEE {submission}.
+          </p>
+        </div>
+      </div>
+      <div class="gallery tests">
+        <MediaCard
+          src="projects/oph/bag-weight.png"
+          title="Checking the load"
+          caption="I weighed the packed bag before testing the grasp."
+        />
+        <MediaCard
+          src="career/epfl/testing-with-9kg.jpg"
+          title="9 kg load test"
+          caption="The bag’s weight acts through the handle where it contacts the fingers."
+        />
+      </div>
+    </Section>
 
-    <MediaGallery title="Voice control &amp; project documentation">
-      <MediaCard
-        src="projects/oph/demo-video.mp4"
-        title="Voice-controlled grasp"
-        caption="The demonstration shows the physical hand responding to a spoken command through the offline recognition module."
-      />
-      <MediaCard
-        src="career/epfl/oph-website.png"
-        title="Open Parametric Hand project"
-        caption="The project team documents our voice-control work alongside other extensions of the hand."
-        href="https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control"
-      />
-    </MediaGallery>
+    <ProjectSpecs {hardware} {tools} />
 
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="career/epfl/epfl-internship-certificate-arpita-kumari-page-0001.jpg"
-        title="Internship certificate"
-        caption="EPFL’s CREATE Lab documents my hardware work from 23 March to 23 July 2026. The subsequent experiments and writing continued remotely."
-      />
-    </MediaGallery>
+    <Section id="recognition" title="Research at EPFL">
+      <div class="collaboration">
+        <div>
+          <span class="meta">23 March – 23 July 2026 · Research intern</span>
+          <h3>Building the hand remotely</h3>
+          <p>
+            We worked entirely online. <Faculty text="Prof. Josie Hughes" /> and <Faculty
+              text="Dr. Kieran Gilday"
+            /> guided us from the first CAD review through submission. We reviewed changes to the joints together,
+            then I printed the parts locally and tested how each revision changed the grasp.
+          </p>
+          <span class="meta">July 2026 – Present · Research collaborator</span>
+          <h3>IEEE {handPaper.conference} · {handPaper.status}</h3>
+          <p>
+            After my internship, I completed the experiments and co-wrote the manuscript. Anupam
+            Chatterjee and I share first authorship of <a class="reference" href={paperLink}
+              >{handPaper.title}</a
+            >
+          </p>
+          {
+            pending && (
+              <p>
+                We expect a decision on {decision}. If accepted, our supervisor will fund our conference
+                participation.
+              </p>
+            )
+          }
+          <ActionLink primary label="View research" href={paperLink} />
+        </div>
+        <div class="gallery certificate">
+          <MediaCard
+            src="career/epfl/epfl-internship-certificate-arpita-kumari-page-0001.jpg"
+            title="Internship certificate"
+            caption="CREATE Lab’s certificate covers the hardware development phase of the project."
+          />
+        </div>
+      </div>
+      <div class="end-links">
+        <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+        <a href={labLink}>{lab} <Icon name="mdi:arrow-up-right" /></a>
+      </div>
+    </Section>
+  </article>
+</Layout>
 
-  </section>
-</ProjectLayout>
+<style>
+  .assembly :global(figure > div) {
+    aspect-ratio: 1;
+  }
+  .assembly :global(img) {
+    object-fit: cover;
+    object-position: center top;
+  }
+  .assembly :global(figure:first-child img) {
+    object-position: left center;
+  }
+  #hardware-run {
+    scroll-margin-top: 1.5rem;
+  }
+  .tests :global(figure > div) {
+    aspect-ratio: 4 / 3;
+  }
+  .tests :global(figure:last-child img) {
+    object-fit: cover;
+  }
+  .collaboration {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .collaboration .meta {
+    margin-bottom: 0.65rem;
+  }
+  .collaboration p + .meta {
+    margin-top: 2rem;
+  }
+  .reference {
+    color: var(--color-accent);
+    font-weight: 550;
+  }
+  .reference:hover {
+    text-decoration: underline;
+  }
+  .collaboration :global(.action-link) {
+    margin-top: 1.5rem;
+  }
+  .collaboration .certificate {
+    grid-template-columns: 1fr;
+  }
+  .certificate :global(figure > div) {
+    aspect-ratio: 1 / 1.25;
+    background: white;
+  }
+  @media (max-width: 760px) {
+    .collaboration {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .certificate {
+      width: min(100%, 25rem);
+      margin: auto;
+    }
+    .assembly :global(figure > div) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

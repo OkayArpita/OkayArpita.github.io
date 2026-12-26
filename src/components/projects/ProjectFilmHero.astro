@@ -11,25 +11,47 @@ interface Props {
   caption: string;
   href: string;
   result: string;
+  resultIcon?: string;
+  demoLabel?: string;
+  focusTop?: boolean;
 }
-const { title, video, poster, videoLabel, caption, href, result } = Astro.props;
+const {
+  title,
+  video,
+  poster,
+  videoLabel,
+  caption,
+  href,
+  result,
+  resultIcon = 'mdi:trophy-outline',
+  demoLabel = 'Hardware run',
+  focusTop,
+} = Astro.props;
 ---
 
 <header class="project-hero">
   <div class="scene">
-    <video id="project-film" src={video} {poster} aria-label={videoLabel} autoplay muted playsinline loop
-    ></video>
+    <video
+      id="project-film"
+      class:list={[{ 'focus-top': focusTop }]}
+      src={video}
+      {poster}
+      aria-label={videoLabel}
+      autoplay
+      muted
+      playsinline
+      loop></video>
   </div>
   <div class="copy">
     <a class="back" href="/#projects" aria-label="All projects"
       ><Icon name="mdi:arrow-left" /> <span>All projects</span></a
     >
     <h1>{title}</h1>
-    <p class="result"><Icon name="mdi:trophy-outline" /> {result}</p>
+    <p class="result"><Icon name={resultIcon} /> {result}</p>
     <p class="pitch"><slot /></p>
     <div class="actions">
       <ActionLink href="#cad" primary label="Explore design" />
-      <a href="#hardware-run"><Icon name="mdi:play-circle-outline" /> Hardware run</a>
+      <a href="#hardware-run"><Icon name="mdi:play-circle-outline" /> {demoLabel}</a>
     </div>
   </div>
   <div class="caption">
@@ -66,6 +88,9 @@ const { title, video, poster, videoLabel, caption, href, result } = Astro.props;
   }
   :global([data-theme$='-dark']) video {
     filter: brightness(0.79) saturate(0.9);
+  }
+  video.focus-top {
+    object-position: center top;
   }
   .scene::after {
     content: '';
@@ -114,12 +139,15 @@ const { title, video, poster, videoLabel, caption, href, result } = Astro.props;
     text-wrap: balance;
   }
   .result {
+    max-width: min(100%, 38vw);
+    text-wrap: balance;
     font-size: clamp(1rem, 1.42vw, 1.45rem);
     color: var(--color-accent);
     font-weight: 550;
     margin-top: 1.5rem;
   }
   .result svg {
+    flex: none;
     font-size: 1.22em;
   }
   .pitch {
@@ -207,6 +235,7 @@ const { title, video, poster, videoLabel, caption, href, result } = Astro.props;
       margin-top: 0.8rem;
     }
     .result {
+      max-width: 100%;
       margin-top: 1rem;
       font-size: clamp(0.9rem, 4vw, 1.08rem);
     }
