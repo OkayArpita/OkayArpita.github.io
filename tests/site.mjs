@@ -123,11 +123,20 @@ unique(
   'volunteering id',
 );
 assert.equal(home('.project-gallery .work').length, projects.length);
+const menuProjects = projects.filter((p) => p.navigationOrder !== null);
+assert.deepEqual(menuProjects.map((p) => p.navigationOrder).sort(), [1, 2, 3, 4]);
+assert.deepEqual(
+  home('#main-nav .tile[href^="/projects/"]')
+    .map((_, el) => el.attribs.href)
+    .get(),
+  menuProjects.sort((a, b) => a.navigationOrder - b.navigationOrder).map((p) => p.link),
+);
 for (const project of projects) {
   const page = pages.get(project.link);
   assert.equal(project.link, '/projects/' + project.slug);
   assert(page, project.link);
-  if (project.navigationTile) {
+  assert.equal(home('#main-nav a[href="' + project.link + '"]').length, 1, project.slug + ' menu link');
+  if (project.navigationOrder !== null) {
     const preview = home('#main-nav .tile[href="' + project.link + '"] img');
     assert.equal(preview.length, 1, project.slug + ' menu image');
     assert.equal(

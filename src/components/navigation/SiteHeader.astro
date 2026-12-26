@@ -15,18 +15,11 @@ import service from '../../data/volunteering.json';
 
 import { projectMenuImage } from '../../lib/images';
 
-const links = projects.map((p) => ({
-  label: p.title,
-  href: p.link,
-  key: p.slug,
-  tile: p.navigationTile,
-}));
-const covers = new Map(
-  await Promise.all(
-    projects
-      .filter((p) => p.navigationTile)
-      .map(async (p) => [p.slug, await projectMenuImage(p)] as const),
-  ),
+const projectTiles = await Promise.all(
+  projects
+    .filter((p) => p.navigationOrder !== null)
+    .sort((a, b) => a.navigationOrder - b.navigationOrder)
+    .map(async (p) => ({ label: p.title, href: p.link, image: await projectMenuImage(p) })),
 );
 const papers = publications.flatMap((g) =>
   g.items.map((p) => ({
@@ -36,7 +29,7 @@ const papers = publications.flatMap((g) =>
   })),
 );
 type MenuLink = { label: string; href: string };
-type MenuTile = MenuLink & ({ key: string } | { logo: string });
+type MenuTile = (typeof projectTiles)[number] | (MenuLink & { logo: string });
 const menus: { label: string; href: string; overview: string; tiles: MenuTile[]; links: MenuLink[] }[] =
   [
     {
@@ -50,8 +43,10 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
       label: 'Projects',
       href: '/#projects',
       overview: 'All projects',
-      tiles: links.filter((p) => p.tile),
-      links: links.filter((p) => !p.tile),
+      tiles: projectTiles,
+      links: projects
+        .filter((p) => p.navigationOrder === null)
+        .map((p) => ({ label: p.title, href: p.link })),
     },
     {
       label: 'Experience',
@@ -93,7 +88,7 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
               <div class="menu-surface">
                 <div class="tiles">
                   {menu.tiles.map((tile) => {
-                    const image = 'key' in tile && covers.get(tile.key);
+                    const image = 'image' in tile && tile.image;
                     return (
                       <a class="tile" href={tile.href}>
                         <span>
@@ -103,7 +98,13 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
                         {image && image.isRender ? (
                           <Image class="cad-render" src={image.src} alt="" width={960} format="webp" />
                         ) : image ? (
-                          <Image src={image.src} alt="" width={490} height={326} fit="cover" />
+                          <Image
+                            class="project-thumbnail"
+                            src={image.src}
+                            alt=""
+                            width={800}
+                            format="webp"
+                          />
                         ) : (
                           'logo' in tile && (
                             <img
@@ -303,6 +304,10 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
     object-fit: contain;
     padding: clamp(0.22rem, 0.45vw, 0.6rem);
     background: transparent;
+  }
+  .tile .project-thumbnail {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .tile:is(:hover, :focus-visible) {
     background: var(--color-maintext);

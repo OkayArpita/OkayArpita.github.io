@@ -241,7 +241,7 @@
 /* Research appointments and education */
 .appointment {
   display: grid;
-  grid-template-columns: clamp(4.5rem, 6.3vw, 6.35rem) 1fr auto;
+  grid-template-columns: clamp(6.5rem, 9.5vw, 9.5rem) minmax(0, 1fr) auto;
   gap: var(--gap);
   align-items: start;
 }
@@ -526,7 +526,7 @@
     font-size: clamp(0.8125rem, 4vw, 0.875rem);
   }
   .appointment {
-    grid-template-columns: 4rem 1fr auto;
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
     gap: 0.95rem;
   }
   .appointment h3 {
@@ -554,12 +554,13 @@
     gap: 2rem;
   }
   .appointment {
+    --logo-size: clamp(4.5rem, 22vw, 6rem);
     position: relative;
-    display: block;
+    display: flow-root;
   }
   .appointment .seal {
     float: left;
-    width: 3.7rem;
+    width: var(--logo-size);
     margin-right: 1rem;
   }
   .appointment .out {
@@ -573,7 +574,7 @@
   .appointment h3,
   .appointment h4,
   .appointment .meta {
-    margin-left: 4.7rem;
+    margin-left: calc(var(--logo-size) + 1rem);
     padding-right: 1.3rem;
   }
   .appointment p {

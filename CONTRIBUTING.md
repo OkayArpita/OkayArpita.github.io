@@ -3,14 +3,14 @@
 ## Add a project
 
 1. Choose a permanent lowercase kebab-case slug. Add `src/pages/projects/<slug>.astro` with the shared ProjectLayout and the original case-study content. Use the OPH page as a minimal example.
-2. Add the matching record to `src/data/projects.json`. Set the title, summary, role, dates, topic, technology list, research links and optional supervisors. The topic determines its filter. Set `featured` for a wide card and `navigationTile` for a preview in the menu. The current grid is designed for two featured cards and four navigation previews.
+2. Add the matching record to `src/data/projects.json`. Set the title, summary, role, dates, topic, technology list, research links and optional supervisors. The topic determines its filter. Set `featured` for a wide card. Use `navigationOrder` values 1 through 4 for the four menu previews and `null` for text links. Menu order is independent of the homepage grid.
 3. Put portrait and thumbnail files under `src/assets/projects/<slug>/`. Paths in the record are relative to `src/assets/`. Set `usePortraitForCard` only when the project card should use the portrait.
 4. Retain the `media` and `recognition` section IDs. Set `cadGallery` only for a page with a real `cad` section. Add original screenshots or drawings with MediaGallery and MediaCard.
 5. Run verification, check keyboard navigation and inspect the card in both themes.
 
 ## Project menu renders
 
-For projects with `navigationTile` enabled, save a transparent Fusion PNG as `src/assets/projects/<slug>/navigation.png`. A 1600 × 1000 canvas works well. Keep the same lighting across projects and frame the model towards the bottom right. Restart the dev server or rebuild after adding files. The Projects menu uses an optimized WebP and falls back to the portrait if the PNG is absent. Project cards and detail pages use their own images.
+For a project with a menu preview, save a transparent Fusion PNG as `src/assets/projects/<slug>/navigation.png`. A 1600 × 1000 canvas works well. Keep the same lighting across projects and frame the model towards the bottom right. Restart the dev server or rebuild after adding files. The Projects menu uses an optimized WebP and falls back to the project thumbnail if the PNG is absent. Project cards and detail pages use their own images.
 
 ## Interactive Fusion models
 
