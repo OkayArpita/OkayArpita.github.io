@@ -1,254 +1,413 @@
 ---
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import RecordViewer from '../../components/media/RecordViewer.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import FusionViewer from '../../components/media/FusionViewer.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import projects from '../../data/projects.json';
+import render from '../../assets/projects/balancing-bot/navigation.png';
+import '../../styles/portfolio.css';
+
+const project = projects.find((item) => item.slug === 'balancing-bot')!;
+const [event, eventLink] = project.links[0];
+const hardware = [
+  ['Arduino Nano · ATmega328P', 'Runs the balance loop, actuates the arm and processes commands.'],
+  ['MPU-6050 IMU', 'Measures acceleration and angular velocity to estimate pitch.'],
+  ['2 × N20 gearmotors · 300 rpm', 'Drive the wheels independently and provide encoder feedback.'],
+  ['L298N dual H-bridge', 'Controls motor speed and direction on both wheels.'],
+  ['MG90S servo', 'Moves the manipulator to pick up and place blocks.'],
+  ['HC-05 Bluetooth module', 'Receives UART commands from the Android app.'],
+  ['Custom PCB', 'Connects the motor driver, power supply and control electronics.'],
+  ['7805 voltage regulator', 'Supplies 5 V to the controller and peripherals.'],
+];
+const tools = [
+  ['fusion', 'Autodesk Fusion'],
+  ['mdi:cube-outline', 'CoppeliaSim'],
+  ['arduino', 'Arduino'],
+  ['cplusplus', 'C / C++'],
+  ['python', 'Python'],
+  ['mdi:android', 'MIT App Inventor'],
+];
+const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle) {
+  return 0.98f * gyroAngle + 0.02f * accelAngle;
+}`;
 ---
-<ProjectLayout slug="balancing-bot">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video="/balancing-bot-loop.mp4"
+    poster="/balancing-bot-poster.jpg"
+    videoLabel="Balancing Builder carrying a block across the e-Yantra competition course"
+    caption={event}
+    href={eventLink}
+    result="4th of 1,008 teams worldwide"
+  >
+    I designed the balance controller that kept our two-wheeled robot upright as it lifted and carried
+    construction blocks.
+  </ProjectFilmHero>
 
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          For IIT Bombay’s e-Yantra Robotics Competition, we built a two-wheeled robot that could pick up and transport construction blocks. The operator controlled the arm and gripper while the onboard controller kept the chassis upright. Our team placed fourth among 1,008 teams worldwide.
-        </p>
-      </div>
-    </div>
+  <article class="portfolio builder">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#cad">CAD design</a>
+      <a href="#media">Balance control</a>
+      <a href="#hardware-run">Hardware run</a>
+      <a href="#specs">Components</a>
+      <a href="#recognition">Certificates</a>
+    </nav>
 
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Motivation
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Extending the arm shifts the centre of mass. Lifting a block shifts it again. The wheels must compensate for both movements while still responding to the operator’s steering commands. I used an inverted pendulum model to study these disturbances before testing the controller on the robot.
-        </p>
-      </div>
-    </div>
-
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Design & implementation
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-        
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Dynamic Stabilization</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            I <strong>designed and tuned PID and LQR controllers</strong> for the balancing platform. I compared how each controller responded to changes in pitch as the arm moved and the payload changed.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">State Estimation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            I combined accelerometer and gyroscope measurements from the MPU6050 to estimate the tilt angle used by the balance controller.
-          </p>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            The MPU6050 complementary filter leverages the strengths of both sensors:
-          </p>
-          <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-1">
-            <li>Accelerometers are stable but noisy.</li>
-            <li>Gyroscopes are precise but drift over time.</li>
-          </ul>
-          <p class="font-body text-base md:text-lg leading-relaxed pt-2">
-            Arduino Code for Complementary Filter:
-          </p>
-          <div class="rounded-xl overflow-hidden bg-[#1E1E1E] text-sm md:text-base border border-accent/20">
-            <pre class="p-4 overflow-x-auto"><code class="text-green-400">float <span class="text-blue-400">complementaryFilter</span>(float gyroAngle, float accelAngle) &#123;
-  <span class="text-purple-400">return</span> (gyroAngle * <span class="text-yellow-400">0.98</span>) + (accelAngle * <span class="text-yellow-400">0.02</span>);
-&#125;</code></pre>
+    <section id="cad" aria-labelledby="cad-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">{project.role} · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="cad-title">A moving centre of mass</h2>
+            </header>
+            <p>
+              For IIT Bombay’s e-Yantra Robotics Competition, we built a robot that could pick up,
+              transport and place blocks on two wheels. The operator steered and moved the arm while the
+              robot balanced itself.
+            </p>
+            <p>
+              Extending the arm shifted the centre of mass. Picking up a block shifted it again. I
+              designed a lightweight, 3D-printed arm with a servo-driven gripper to limit how much weight
+              moved away from the axle.
+            </p>
+            <FusionViewer projectPath={project.link} title={project.title} />
           </div>
-          <p class="font-body text-base md:text-lg leading-relaxed mt-2">
-            This method is computationally efficient and suitable for real-time angle measurement applications.
-          </p>
+          <Image
+            src={render}
+            width={1060}
+            format="webp"
+            alt="CAD assembly of Balancing Builder with the arm extended and a block in the gripper"
+          />
         </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Mobile Manipulation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Designed a lightweight 3D-printed robotic arm and servo-driven gripper capable of picking, transporting, and placing construction blocks while minimizing the impact on the robot's stability.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Wireless Teleoperation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Developed a custom Android application using MIT App Inventor to wirelessly control both the robot's locomotion and manipulator via Bluetooth UART communication. The interface enabled intuitive real-time operation while the balancing controller maintained platform stability.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Simulation & Hardware Validation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Developed and validated the robot in CoppeliaSim before deploying the control algorithms to the physical platform, allowing efficient controller tuning and system verification prior to hardware implementation.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Implementation</h3>
-          <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
-            <li>Physics-based simulation in CoppeliaSim</li>
-            <li>Hardware implementation on a custom-built two-wheeled balancing robot</li>
-            <li>Bluetooth UART-based teleoperation through a custom Android application</li>
-            <li>Real-time embedded control on Arduino</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Tech Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools & technologies
-      </h2>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:robot-outline" class="w-5 h-5" />
-          PID & LQR Control
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:language-cpp" class="w-5 h-5" />
-          C/C++
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:language-python" class="w-5 h-5" />
-          Python
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:cube-outline" class="w-5 h-5" />
-          CoppeliaSim
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:android" class="w-5 h-5" />
-          MIT App Inventor
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:rotate-3d-variant" class="w-5 h-5" />
-          Autodesk Fusion
+        <div class="gallery assembly">
+          <MediaCard
+            src="projects/balancing-bot/manipulator.png"
+            title="Geared gripper"
+            caption="Meshing gears turn the jaws in opposite directions so they close together around a block."
+          />
+          <MediaCard
+            src="projects/balancing-bot/bot-front.jpg"
+            title="Front assembly"
+            caption="The arm reaches beyond the wheels to pick up a block beside the chassis."
+          />
+          <MediaCard
+            src="projects/balancing-bot/bot-back.jpg"
+            title="Rear assembly"
+            caption="The rear view shows how the arm and servo connect to the top of the chassis."
+          />
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Hardware Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
-        <table class="w-full text-left text-sm md:text-base font-body border-collapse">
-          <thead>
-            <tr class="border-b border-accent/20">
-              <th class="py-3 px-4 text-accent font-bold">Component</th>
-              <th class="py-3 px-4 text-accent font-bold">Purpose</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-accent/10">
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Arduino Nano (ATmega328P)</td>
-              <td class="py-3 px-4 leading-relaxed">Primary embedded controller executing the balancing, manipulator, and communication algorithms.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">MPU-6050 IMU</td>
-              <td class="py-3 px-4 leading-relaxed">6-axis inertial measurement unit providing accelerometer and gyroscope data for real-time tilt estimation and closed-loop balancing.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">300 RPM N20 Geared Motors with Encoders (x2)</td>
-              <td class="py-3 px-4 leading-relaxed">Differential drive actuators providing propulsion and encoder feedback for precise motor control.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">L298N Dual H-Bridge Motor Driver</td>
-              <td class="py-3 px-4 leading-relaxed">Drives and controls the bidirectional motion of both DC motors.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">MG90S Servo Motor</td>
-              <td class="py-3 px-4 leading-relaxed">Actuates the robotic manipulator for pick-and-place operations.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">HC-05 Bluetooth Module</td>
-              <td class="py-3 px-4 leading-relaxed">Enables wireless UART communication with the custom Android controller application.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Custom PCB</td>
-              <td class="py-3 px-4 leading-relaxed">Integrates the power distribution, motor driver, voltage regulation, and interface circuitry into a compact embedded control board.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">7805 Voltage Regulator</td>
-              <td class="py-3 px-4 leading-relaxed">Provides a regulated 5 V supply for the controller and peripheral electronics.</td>
-            </tr>
-          </tbody>
-        </table>
+    <Section id="media" title="Balance control">
+      <div class="pair">
+        <div>
+          <h3>Estimating pitch</h3>
+          <p>
+            I combined the MPU-6050’s accelerometer and gyroscope readings with a complementary filter.
+            The gyroscope tracks fast changes in pitch but drifts over time. The noisier accelerometer
+            estimate provides a long-term reference.
+          </p>
+          <details>
+            <summary>Arduino complementary filter <Icon name="mdi:chevron-down" /></summary>
+            <pre><code>{filterCode}</code></pre>
+          </details>
+        </div>
+        <div>
+          <h3>Comparing PID and LQR</h3>
+          <p>
+            I modelled the chassis as an inverted pendulum and tuned two controllers in CoppeliaSim. I
+            compared how each corrected pitch as the arm moved and the payload changed, then tested the
+            control logic on the robot.
+          </p>
+        </div>
       </div>
-    </div>
+      <div class="gallery">
+        <MediaCard
+          src="projects/balancing-bot/inverted-pendulum.png"
+          title="Inverted pendulum model"
+          caption="The model relates wheel motion to the tilt of the chassis."
+        />
+        <MediaCard
+          src="projects/balancing-bot/simulation-demo.mp4"
+          title="CoppeliaSim test"
+          caption="I tested the response to disturbances in simulation before transferring the controller to the Arduino Nano."
+        />
+        <MediaCard
+          src="projects/balancing-bot/pidcontrol.png"
+          title="Cascaded PID"
+          caption="The pitch error determines the wheel correction. I used this controller as the baseline."
+        />
+        <MediaCard
+          src="projects/balancing-bot/lqrcontrol.png"
+          title="Linear quadratic regulator"
+          caption="The LQR uses feedback from the robot’s state to correct tilt while the wheels move."
+        />
+      </div>
+    </Section>
 
-    <MediaGallery id="cad" title="CAD design · Geared gripper" description="The gripper has to reach a block beside the chassis without tipping the robot. Its moving mass changes the balance controller’s job as the arm extends.">
-      <MediaCard
-        src="projects/balancing-bot/manipulator.png"
-        title="Arm and gripper"
-        caption="The two gears mesh so the jaws turn in opposite directions and close together around a block."
-      />
-    </MediaGallery>
+    <Section id="hardware-run" title="Hardware run">
+      <div class="gallery run">
+        <MediaCard
+          src="projects/balancing-bot/hardware-demo.mp4"
+          title="On the course"
+          caption="The robot steers between pickup and placement points while balancing the load."
+        />
+        <MediaCard
+          src="projects/balancing-bot/controller-app.png"
+          title="Android controller"
+          caption="I built the interface in MIT App Inventor. It sends steering, arm and gripper commands over Bluetooth UART while the Arduino handles balance."
+        />
+      </div>
+    </Section>
 
-    <MediaGallery id="media" title="Modelling &amp; control">
-      <MediaCard
-        src="projects/balancing-bot/inverted-pendulum.png"
-        title="Inverted pendulum model"
-        caption="The model relates wheel motion to body tilt. I used it to design the balance controller."
-      />
-      <MediaCard
-        src="projects/balancing-bot/simulation-demo.mp4"
-        title="Simulation"
-        caption="The CoppeliaSim model let me test the control logic before transferring it to the hardware."
-      />
-      <MediaCard
-        src="projects/balancing-bot/pidcontrol.png"
-        title="PID control"
-        caption="The pitch error drives the wheel correction. This was the baseline for comparing the two controllers."
-      />
-      <MediaCard
-        src="projects/balancing-bot/lqrcontrol.png"
-        title="LQR control"
-        caption="The regulator uses the robot’s state to balance the body while the wheels move."
-      />
-    </MediaGallery>
+    <Section id="specs" title="Hardware & software">
+      <div class="specs">
+        <dl>
+          {
+            hardware.map(([part, purpose]) => (
+              <div>
+                <>
+                  <dt>{part}</dt>
+                  <dd>{purpose}</dd>
+                </>
+              </div>
+            ))
+          }
+        </dl>
+        <ul aria-label="Design and development tools">
+          {
+            tools.map(([icon, name]) => (
+              <li>
+                <span class="tool-mark" data-icon={icon} aria-hidden="true">
+                  <Icon name={icon} />
+                </span>
+                {name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </Section>
 
-    <MediaGallery title="Mechanical assembly">
-      <MediaCard
-        src="projects/balancing-bot/bot-front.jpg"
-        title="Front assembly"
-        caption="The front view shows the placement of the manipulator relative to the wheels."
-      />
-      <MediaCard
-        src="projects/balancing-bot/bot-back.jpg"
-        title="Rear assembly"
-        caption="The rear view shows the control electronics and wiring on the upright chassis."
-      />
-    </MediaGallery>
+    <section id="recognition">
+      <div class="section-inner">
+        <RecordViewer record="eyrc-2024-25" />
+        <div class="end-links">
+          <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+          <a href={eventLink}>{event} <Icon name="mdi:arrow-up-right" /></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
 
-    <MediaGallery title="Control interface &amp; hardware run">
-      <MediaCard
-        src="projects/balancing-bot/controller-app.png"
-        title="Android controller"
-        caption="The interface sends drive and gripper commands over Bluetooth while balance control runs on the robot."
-      />
-      <MediaCard
-        src="projects/balancing-bot/hardware-demo.mp4"
-        title="Hardware run"
-        caption="The robot navigates the course and handles blocks while balancing on two wheels."
-      />
-    </MediaGallery>
-
-    <RecordViewer id="recognition" record="eyrc-2024-25" />
-
-  </section>
-</ProjectLayout>
+<style>
+  .chapters,
+  .end-links,
+  .end-links a,
+  summary,
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .chapters {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem clamp(1.25rem, 4vw, 5rem);
+    padding: 1.35rem 5%;
+    border-bottom: 1px solid var(--line);
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+  }
+  .chapters a,
+  .end-links a {
+    padding-block: 0.35rem;
+  }
+  .chapters a:hover,
+  .end-links a:hover,
+  summary {
+    color: var(--color-accent);
+  }
+  .builder :global(#media),
+  .builder :global(#specs) {
+    background: var(--tint);
+  }
+  .overview,
+  .gallery,
+  .pair,
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .overview {
+    align-items: center;
+    gap: 6%;
+    margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+  .overview .section-line {
+    margin: 1rem 0 1.4rem;
+  }
+  .overview p {
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+  }
+  .overview img {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: contain;
+  }
+  .assembly {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gallery :global(figure) {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .gallery :global(figure > div) {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+  }
+  .assembly :global(figure > div) {
+    aspect-ratio: 3 / 2;
+  }
+  .assembly :global(figure:first-child > div) {
+    background: #ffdddd;
+  }
+  .builder :global(#media figure > div:has(img)) {
+    background: white;
+  }
+  .gallery :global(figcaption) {
+    border: 0;
+    padding: 0.95rem 0 0;
+  }
+  .builder .gallery :global(figcaption p:first-child) {
+    font-size: clamp(1.15rem, 1.4vw, 1.45rem);
+    line-height: 1.2;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    color: var(--color-maintext);
+    margin: 0;
+  }
+  .gallery :global(figcaption p + p) {
+    margin-top: 0.4rem;
+  }
+  .pair {
+    margin-bottom: var(--gap);
+  }
+  summary {
+    cursor: pointer;
+    margin-top: 1rem;
+    font-weight: 550;
+    width: fit-content;
+  }
+  details[open] svg {
+    transform: rotate(180deg);
+  }
+  pre {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    font: 400 0.8rem/1.65 var(--font-mono);
+    white-space: pre-wrap;
+  }
+  .run {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .run :global(figure:last-child > div) {
+    aspect-ratio: 16 / 15.3;
+    background: #ededed;
+  }
+  .specs {
+    grid-template-columns: minmax(0, 3fr) 1fr;
+    gap: 7%;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  dt,
+  li {
+    font-weight: 550;
+  }
+  dd {
+    color: var(--color-subtext);
+  }
+  li {
+    padding-block: 0.6rem;
+  }
+  #recognition :global(h2) {
+    font: 550 clamp(1.9rem, 3.8vw, 4rem)/1.04 var(--font-heading);
+    letter-spacing: -0.042em;
+  }
+  #recognition :global(h2 span) {
+    display: none;
+  }
+  .end-links {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: var(--gap);
+    font-weight: 550;
+  }
+  @media (max-width: 900px) {
+    .specs {
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .chapters {
+      gap: 0.5rem 1.3rem;
+      padding-block: 1rem;
+    }
+    .overview,
+    .pair,
+    .gallery {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .overview img {
+      max-height: 17rem;
+    }
+    .run :global(figure:last-child > div) {
+      aspect-ratio: 5/4;
+    }
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+    }
+    li {
+      font-size: 0.9rem;
+    }
+    .end-links {
+      font-size: 0.875rem;
+    }
+  }
+</style>

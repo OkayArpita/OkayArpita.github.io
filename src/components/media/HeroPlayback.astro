@@ -1,0 +1,76 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props {
+  videoId: string;
+}
+const { videoId } = Astro.props;
+---
+
+<button data-hero-control aria-controls={videoId} type="button" aria-label="Pause video">
+  <svg class="progress" viewBox="0 0 44 44" aria-hidden="true"
+    ><circle cx="22" cy="22" r="21" pathLength="1"></circle></svg
+  >
+  <Icon name="mdi:pause" class="pause" /><Icon name="mdi:play" class="play" />
+</button>
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-shadow: inset 0 0 0 1px currentColor;
+    cursor: pointer;
+    font-size: 1.2rem;
+    background: color-mix(in srgb, var(--hero-tone) 72%, transparent);
+  }
+  button:hover {
+    background: var(--paper);
+  }
+  .progress {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    transform: rotate(-90deg);
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  button:not(.paused) .play,
+  button.paused .pause {
+    display: none;
+  }
+</style>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-hero-control]')) {
+    const film = document.getElementById(button.getAttribute('aria-controls')!);
+    if (!(film instanceof HTMLVideoElement)) continue;
+    const progress = button.querySelector<SVGCircleElement>('circle')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      button.classList.toggle('paused', film.paused);
+      button.setAttribute('aria-label', film.paused ? 'Play video' : 'Pause video');
+    };
+    film.muted = true;
+    film.addEventListener('play', sync);
+    film.addEventListener('pause', sync);
+    film.addEventListener('timeupdate', () => {
+      if (film.duration) progress.style.strokeDashoffset = String(1 - film.currentTime / film.duration);
+    });
+    button.addEventListener('click', () => (film.paused ? film.play().catch(sync) : film.pause()));
+    const saveData = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
+      ?.saveData;
+    if (reduced.matches || saveData) {
+      film.autoplay = false;
+      film.preload = 'none';
+      film.pause();
+    }
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) film.pause();
+    });
+    sync();
+  }
+</script>

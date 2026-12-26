@@ -62,6 +62,23 @@ test('filters, themes and breakpoint changes', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', /-dark$/);
 });
 
+test('Balancing Builder plays the cropped competition loop and respects pause', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/projects/balancing-bot/', { waitUntil: 'domcontentloaded' });
+  const film = page.locator('#project-film');
+  await expect.poll(() => film.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+  const clip = await film.evaluate((v) => [v.videoWidth, v.videoHeight, v.duration, v.muted, v.loop]);
+  expect(clip).toEqual([952, 534, 23, true, true]);
+  await page.getByRole('button', { name: 'Pause video' }).click();
+  await expect(film).toHaveJSProperty('paused', true);
+  await page.getByRole('button', { name: 'Play video' }).click();
+  await expect(film).toHaveJSProperty('paused', false);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(film).toHaveJSProperty('paused', true);
+  await page.getByRole('link', { name: 'Explore design' }).click();
+  await expect(page.locator('#cad-title')).toBeInViewport();
+});
+
 test('all original media addresses resolve over HTTP', async ({ request }) => {
   const aliases = JSON.parse(readFileSync('media/legacy-urls.json', 'utf8'));
   for (const path of Object.keys(aliases)) {
@@ -77,6 +94,7 @@ for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     for (const route of [
       '/projects/oph/',
+      '/projects/balancing-bot/',
       '/projects/infusion/',
       '/career/epfl/',
       '/achievements/e-yantra/',
