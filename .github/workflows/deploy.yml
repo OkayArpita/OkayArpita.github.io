@@ -22,8 +22,12 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run verify
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - name: Run browser tests with the runner's Chrome
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: |
+          google-chrome --version
+          npm run test:browser -- --reporter=list,github
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:

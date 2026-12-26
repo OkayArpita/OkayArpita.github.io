@@ -25,7 +25,7 @@ The initial start generates responsive images with Sharp and prepares original p
 | `npm run format:check` | Check shared source and test formatting |
 | `npm run test:browser` | Run the Chromium regression suite against the built site |
 
-After the first install run `npx playwright install chromium` before the browser suite. Its server uses port 4379. Keep FFmpeg available only when regenerating videos.
+For local browser tests, run `npx playwright install chromium` once or set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Google Chrome, as the GitHub Actions runner does. The test server uses port 4379. FFmpeg is only needed when regenerating videos.
 
 ## Repository guide
 
