@@ -1,191 +1,270 @@
 ---
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import RecordViewer from '../../components/media/RecordViewer.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import Faculty from '../../components/research/Faculty.astro';
+import projects from '../../data/projects.json';
+import scanner from '../../assets/projects/scanner/portrait.jpg';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+
+const project = projects.find((item) => item.slug === 'scanner')!;
+const [lab, labLink] = project.links[0];
+const hardware = [
+  ['Helios 500', 'Commercial intraoral scanner used as a reference for the BETIC prototype.'],
+  ['Dental casts', 'Single and paired casts for checking surface coverage and alignment.'],
+  ['Keyring', 'A non-dental object for testing how the scanner handled a different shape.'],
+  [
+    'Reconstruction software',
+    'Live mesh display, trimming, removal of stray points, AI-assisted gap filling and model export.',
+  ],
+];
+const tools = [
+  ['mdi:camera', 'Optical scanning'],
+  ['mdi:vector-combine', 'Image registration'],
+  ['mdi:rotate-3d-variant', '3D reconstruction'],
+  ['mdi:cube-outline', 'Mesh processing'],
+  ['mdi:scale-balance', 'Device benchmarking'],
+  ['mdi:alert-circle-outline', 'Failure analysis'],
+];
 ---
-<ProjectLayout slug="scanner">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-    
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          At BETIC, IIT Bombay, I <strong>evaluated the Helios 500 intraoral scanner</strong> as a reference for a scanner under development in the lab. I examined the optics, electronics and reconstruction software, with particular attention to what happened when the scanner lost tracking.
-        </p>
-      </div>
-    </div>
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video="/scanner-loop.mp4"
+    poster="/scanner-poster.jpg"
+    videoLabel="Light from the handheld scanner moves across a dental cast. The monitor shows the 3D surface taking shape."
+    caption={lab}
+    href={labLink}
+    result="Helios 500 · IIT Bombay"
+    resultIcon="mdi:school-outline"
+    designHref="#study"
+    designLabel="Explore study"
+    demoLabel="Scan demo"
+    overhead
+  >
+    I evaluated the Helios 500 for BETIC’s scanner prototype and documented how a break in tracking could
+    leave two copies of the same surface.
+  </ProjectFilmHero>
 
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Motivation
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          A scanner must combine overlapping views of a dental arch into a single surface. A registration error can place the same feature in two positions. I used these mismatches to identify where the prototype design would need closer evaluation.
-        </p>
-      </div>
-    </div>
+  <article class="portfolio project-story scanner">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#study">Study</a>
+      <a href="#media">Scan workflow</a>
+      <a href="#registration">Cast scans</a>
+      <a href="#keyring">Keyring test</a>
+      <a href="#specs">Test setup</a>
+      <a href="#recognition">Records</a>
+    </nav>
 
-    <!-- Engineering Context & Challenges -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering challenges
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The team had already developed a camera and structured-light projection setup for image stitching and 3D reconstruction. The Helios 500 gave us a commercial reference against which to assess the hardware and define requirements for the next prototype.
-        </p>
-      </div>
-    </div>
-
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Scanner evaluation
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-        
-        <!-- Module 1 -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">1. Device Familiarisation &amp; Workflow Analysis</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Evaluated the complete operational sequence of the Helios 500, including system initialization, optical calibration, real-time geometric mesh visualization, scanning workflow, and export options.
-          </p>
-        </div>
-
-        <hr class="border-accent/10" />
-
-        <!-- Module 2 -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">2. Comparative Dental Scanning &amp; 3D Reconstruction</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Tested the scanning system across different dental cast models to evaluate acquisition continuity, surface completeness, and geometric accuracy. Conducted a dual-cast simultaneous scan to evaluate the registration pipeline's capability to maintain separation and detail.
-          </p>
-        </div>
-
-        <hr class="border-accent/10" />
-
-        <!-- Module 3 -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">3. Non-Dental Object Evaluation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Tested the scanner on a keyring to evaluate tracking behavior on arbitrary geometries. The scanner struggled to produce a complete reconstruction, showing the dependence of commercial reconstruction algorithms on dental-specific anatomical markers.
-          </p>
-        </div>
-
-        <hr class="border-accent/10" />
-
-        <!-- Module 4 -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">4. Software &amp; Post-Processing Evaluation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Analyzed software post-processing tools, including automated mesh trimming, removal of unwanted data points, AI-assisted gap filling for missing regions, and final export formats.
-          </p>
-        </div>
-
-        <hr class="border-accent/10" />
-
-        <!-- Module 5 -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">5. Performance Observation &amp; Failure Analysis</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Identified operational limitations, such as temporary software freezes during acquisition. Documented failures of the tracking pipeline to resume scanning seamlessly from the point of interruption, which led to spatial overlaps and registration discrepancies.
-          </p>
-        </div>
-
-        <hr class="border-accent/10" />
-
-        <!-- Module 6 -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">6. Technical Documentation &amp; Presentation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Documented experimental workflows, software feature analysis, and operational findings. Presented the benchmarks and performance limitations to the development team to guide design improvements.
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Tech Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools & technologies
-      </h2>
-      <div class="flex flex-wrap gap-4 pt-2">
-        {[
-          { name: "Intraoral Optical Scanning", icon: "mdi:camera" },
-          { name: "3D Surface Reconstruction", icon: "mdi:rotate-3d-variant" },
-          { name: "Predicate Device Benchmarking", icon: "mdi:chart-bar" },
-          { name: "Comparative Performance Analysis", icon: "mdi:scale-balance" },
-          { name: "CAD Model Generation", icon: "mdi:cube-outline" },
-          { name: "Image Registration", icon: "mdi:vector-combine" },
-          { name: "AI-assisted Post-processing", icon: "mdi:robot" },
-          { name: "Functional & Failure-mode Testing", icon: "mdi:alert-circle-outline" },
-          { name: "Technical Reporting", icon: "mdi:file-document-outline" }
-        ].map((t) => (
-          <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-            <Icon name={t.icon} class="w-5 h-5" />
-            {t.name}
+    <section id="study" aria-labelledby="study-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">{project.role} · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="study-title">Can a scan pick up where it stopped?</h2>
+            </header>
+            <p>
+              At <a class="lab" href={labLink}>{lab}</a>, the team had built a camera and
+              structured-light projector to reconstruct dental surfaces. I studied a commercial scanner
+              to help the team decide what to test in the next prototype.
+            </p>
+            <p>
+              For each new view, the software has to match features it has already seen. This is called
+              registration. I followed the signal from optical projection through the electronics and
+              image acquisition to the 3D model, looking for what changed after an interruption.
+            </p>
           </div>
-        ))}
+          <Image
+            src={scanner}
+            alt="Handheld intraoral scanner illuminating the teeth of a dental cast at the workbench"
+            widths={[360, 640, 960]}
+            sizes="(max-width: 760px) 88vw, 40vw"
+          />
+        </div>
       </div>
-    </div>
+    </section>
 
-    <MediaGallery id="media" title="Scan acquisition &amp; reconstruction">
-      <MediaCard
-        src="projects/scanner/scanning.mp4"
-        title="Scan acquisition"
-        caption="The video follows the scanner as it collects overlapping views of a dental cast."
-        loop
-      />
-      <MediaCard
-        src="projects/scanner/scanned.mp4"
-        title="Reconstructed model"
-        caption="The screen recording shows the captured surfaces in the scanner’s processing software."
-        loop
-      />
-    </MediaGallery>
+    <Section id="media" title="From the cast to the 3D model">
+      <div id="hardware-run" class="gallery comparison">
+        <div class="notes">
+          <h3>Capturing the arch</h3>
+          <p>
+            I calibrated the scanner, moved the tip along the cast and watched the live mesh as each new
+            view extended the surface.
+          </p>
+          <h3>Checking the reconstruction</h3>
+          <p>
+            I compared the cast with its on-screen model to see which areas were missing or duplicated. I
+            also reviewed how the software trimmed stray surfaces and filled gaps before export.
+          </p>
+        </div>
+        <MediaCard
+          src="projects/scanner/scanning.mp4"
+          title="Scan acquisition"
+          caption="The full recording follows the scanner tip and the live display as I move around the cast."
+          loop
+        />
+        <MediaCard
+          src="projects/scanner/scanned.mp4"
+          title="Reconstructed arch"
+          caption="I held the lower cast beside the model to compare the shape and coverage of the arch."
+          loop
+        />
+      </div>
+    </Section>
 
-    <MediaGallery title="Dental casts &amp; registration">
-      <MediaCard
-        src="projects/scanner/lower-teeth-full-scan.jpg"
-        title="Lower dental arch"
-        caption="The reconstruction shows the surface coverage obtained from a single cast."
-      />
-      <MediaCard
-        src="projects/scanner/two-different-dentures-in-one-scan.jpg"
-        title="Two casts in one scan"
-        caption="I scanned separate casts together to examine how the software registered distinct surfaces."
-      />
-      <MediaCard
-        src="projects/scanner/overlapping-flaws.jpg"
-        title="Registration error"
-        caption="The overlapping surfaces appeared after interrupted tracking. I documented the mismatch for the design review."
-      />
-    </MediaGallery>
+    <Section id="registration" title="When the same surface appears twice">
+      <div class="pair">
+        <div>
+          <h3>What I observed</h3>
+          <p>
+            The software occasionally froze during acquisition. When scanning resumed, the next view
+            sometimes appeared offset from the existing mesh. The result was a second, overlapping
+            surface.
+          </p>
+        </div>
+        <div>
+          <h3>What I took to the design review</h3>
+          <p>
+            I presented the mismatches to the BETIC team. For the next prototype, I’d test whether the
+            scanner can locate a previously scanned tooth after a pause before adding new data to the
+            model.
+          </p>
+        </div>
+      </div>
+      <div class="gallery assembly">
+        <MediaCard
+          src="projects/scanner/lower-teeth-full-scan.jpg"
+          title="Single cast"
+          alt="Lower dental cast held beneath its digital reconstruction"
+          caption="The lower arch provided a reference for checking surface coverage."
+        />
+        <MediaCard
+          src="projects/scanner/two-different-dentures-in-one-scan.jpg"
+          title="Two casts in one scan"
+          alt="Two separate rows of teeth displayed in one scan"
+          caption="I scanned two casts together to check whether the software kept their surfaces separate."
+        />
+        <MediaCard
+          src="projects/scanner/overlapping-flaws.jpg"
+          title="Interrupted tracking"
+          alt="Misaligned fragments overlapping the reconstructed dental surface"
+          caption="Here the extra surface appeared after tracking resumed on the same cast."
+        />
+      </div>
+    </Section>
 
-    <MediaGallery title="Keyring tracking test">
-      <MediaCard
-        src="projects/scanner/keyring.jpg"
-        title="Keyring test object"
-        caption="I used a keyring to test tracking on a shape outside the scanner’s intended dental application."
-      />
-      <MediaCard
-        src="projects/scanner/keyringscan.jpg"
-        title="Keyring reconstruction"
-        caption="The incomplete surface shows where the scanner struggled to retain the geometry of the keyring."
-      />
-    </MediaGallery>
+    <Section id="keyring" title="Scanning a keyring">
+      <div class="gallery comparison">
+        <div class="notes">
+          <h3>Beyond dental geometry</h3>
+          <p>
+            I tried the same workflow on a keyring. The mesh captured the centre of the fob but left
+            parts of the outline and attached keys incomplete.
+          </p>
+          <p>
+            This test showed where tracking struggled. A single object could not tell me how much of the
+            error came from its shape, finish or the way I moved the scanner.
+          </p>
+        </div>
+        <MediaCard
+          src="projects/scanner/keyring.jpg"
+          title="Test object"
+          alt="Keys attached to a round, coloured key fob on the lab desk"
+          caption="The circular fob and narrow keys gave me distinct outlines to compare."
+        />
+        <MediaCard
+          src="projects/scanner/keyringscan.jpg"
+          title="Partial reconstruction"
+          alt="Fragmented 3D surface around the keyring and its keys"
+          caption="The coloured centre is visible, with disconnected fragments around the edges."
+        />
+      </div>
+    </Section>
 
-    <RecordViewer id="recognition" record="scanner" />
+    <ProjectSpecs {hardware} {tools} />
+    <section id="recognition">
+      <div class="section-inner">
+        <RecordViewer record="scanner" />
+        <p class="supervision">
+          <Faculty text={project.guides!} /> supervised my work at <a class="lab" href={labLink}>{lab}</a
+          >.
+        </p>
+        <div class="end-links">
+          <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+          <a href={labLink}>{lab} <Icon name="mdi:arrow-up-right" /></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
 
-  </section>
-</ProjectLayout>
+<style>
+  .scanner .overview {
+    margin-bottom: 0;
+  }
+  .scanner .overview img {
+    width: min(100%, 26rem);
+    justify-self: center;
+    border-radius: 0.55rem;
+    object-fit: cover;
+  }
+  .lab {
+    color: var(--color-accent);
+    font-weight: 550;
+  }
+  .lab:hover {
+    text-decoration: underline;
+  }
+  .scanner .supervision,
+  .notes p + h3 {
+    margin-top: 1.5rem;
+  }
+  .scanner #keyring {
+    background: var(--tint);
+  }
+  .scanner #specs {
+    background: transparent;
+  }
+  .scanner #recognition {
+    background: var(--tint);
+  }
+  #hardware-run {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+  .scanner .gallery :global(figure > div) {
+    aspect-ratio: 3 / 4;
+  }
+  .scanner #hardware-run :global(figure > div) {
+    aspect-ratio: 9 / 16;
+  }
+  @media (min-width: 961px) {
+    .scanner .comparison {
+      grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+    }
+    .notes {
+      align-self: center;
+      padding-right: 6%;
+    }
+  }
+  @media (max-width: 960px) {
+    .notes {
+      grid-column: 1 / -1;
+    }
+    .scanner .gallery :global(figure) {
+      max-width: 24rem;
+      justify-self: center;
+      width: 100%;
+    }
+  }
+</style>

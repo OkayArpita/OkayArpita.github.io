@@ -62,13 +62,14 @@ test('filters, themes and breakpoint changes', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', /-dark$/);
 });
 
-for (const [slug, width, height, seconds] of [
+for (const [slug, width, height, seconds, action = 'Explore design'] of [
   ['balancing-bot', 952, 534, 23],
   ['oph', 1224, 696, 10],
   ['infusion', 1440, 810, 8],
   ['posture-belt', 576, 532, 10],
   ['maze-solver', 624, 480, 14],
   ['line-follower', 560, 440, 5],
+  ['scanner', 504, 396, 6, 'Explore study'],
 ]) {
   test(slug + ' plays the cropped hero loop and respects pause', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -83,7 +84,7 @@ for (const [slug, width, height, seconds] of [
     await expect(film).toHaveJSProperty('paused', false);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(film).toHaveJSProperty('paused', true);
-    await page.getByRole('link', { name: 'Explore design' }).click();
+    await page.getByRole('link', { name: action }).click();
     await expect(page.locator('.project-story .overview h2')).toBeInViewport();
   });
 }
@@ -122,6 +123,23 @@ test('line follower illustrates differential steering and links to the race', as
   await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
 });
 
+test('scanner links to both full recordings and the BETIC records', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/scanner/', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('link', { name: 'Scan demo' }).click();
+  const videos = page.locator('#hardware-run video');
+  await expect(videos.first()).toBeInViewport();
+  for (const [index, clip] of ['scanning', 'scanned'].entries()) {
+    const video = videos.nth(index);
+    await expect(video).toHaveAttribute('src', '/media/projects/scanner/' + clip + '.mp4');
+    await expect(video).toHaveJSProperty('controls', true);
+    await video.scrollIntoViewIfNeeded();
+    await video.evaluate((el) => el.play());
+    await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+  }
+  await expect(page.locator('#recognition a[download]')).toHaveAttribute('href', '/records/scanner.pdf');
+});
+
 test('all original media addresses resolve over HTTP', async ({ request }) => {
   const aliases = JSON.parse(readFileSync('media/legacy-urls.json', 'utf8'));
   for (const path of Object.keys(aliases)) {
@@ -142,6 +160,7 @@ for (const colorScheme of ['light', 'dark']) {
       '/projects/posture-belt/',
       '/projects/maze-solver/',
       '/projects/line-follower/',
+      '/projects/scanner/',
       '/career/epfl/',
       '/achievements/e-yantra/',
       '/publications/magnav/',

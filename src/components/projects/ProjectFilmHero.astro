@@ -14,6 +14,7 @@ interface Props {
   resultIcon?: string;
   demoLabel?: string;
   designHref?: string;
+  designLabel?: string;
   closeUp?: boolean;
   focusTop?: boolean;
   overhead?: boolean;
@@ -29,6 +30,7 @@ const {
   resultIcon = 'mdi:trophy-outline',
   demoLabel = 'Hardware run',
   designHref = '#cad',
+  designLabel = 'Explore design',
   closeUp,
   focusTop,
   overhead,
@@ -56,7 +58,7 @@ const {
     <p class="result"><Icon name={resultIcon} /> {result}</p>
     <p class="pitch"><slot /></p>
     <div class="actions">
-      <ActionLink href={designHref} primary label="Explore design" />
+      <ActionLink href={designHref} primary label={designLabel} />
       <a href="#hardware-run"><Icon name="mdi:play-circle-outline" /> {demoLabel}</a>
     </div>
   </div>
