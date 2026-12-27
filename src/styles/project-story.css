@@ -86,6 +86,44 @@
   .pair {
     margin-bottom: var(--gap);
   }
+  .trial .single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trial h3 {
+    margin-top: 0.65rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--color-accent);
+    cursor: pointer;
+    margin-top: 1rem;
+    font-weight: 550;
+    width: fit-content;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .task-data {
+    width: 100%;
+    margin-top: 1rem;
+    font-size: clamp(0.85rem, 1.05vw, 1rem);
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+  .task-data caption {
+    text-align: left;
+    color: var(--color-subtext);
+    margin-bottom: 0.8rem;
+  }
+  .task-data :is(th, td) {
+    border-top: 1px solid var(--line);
+    padding: 0.7rem 0.5rem 0.7rem 0;
+  }
+  .task-data th {
+    font-weight: 550;
+  }
   #recognition .section-inner > section h2 {
     font: 550 clamp(1.9rem, 3.8vw, 4rem)/1.04 var(--font-heading);
     letter-spacing: -0.042em;

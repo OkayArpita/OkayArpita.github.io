@@ -17,17 +17,21 @@ import '../../styles/project-story.css';
 const project = projects.find((item) => item.slug === 'maze-solver')!;
 const [event, eventLink] = project.links[0];
 const hardware = [
-  ['Intel DE0-Nano FPGA', 'Runs the custom CPU and parallel control modules.'],
-  ['Custom PCB', 'Regulates power and routes signals between the FPGA, sensors and motor driver.'],
-  ['HC-SR04 ultrasonic sensors', 'Measure the distance to nearby walls.'],
-  ['N20 gearmotors · 600 rpm', 'Drive the wheels independently and report rotation through encoders.'],
-  ['TB6612FNG dual motor driver', 'Controls both motors using direction and PWM signals from the FPGA.'],
-  ['Digital infrared sensor', 'Detects marked sampling checkpoints.'],
+  [
+    'DE0-Nano · Cyclone IV E',
+    'Runs the navigation state machine and parallel sensor interfaces at 50 MHz.',
+  ],
+  ['MazeSolver interface PCB', 'Connects the FPGA to the sensors, servo and motor driver.'],
+  ['3 × HC-SR04 sensors', 'Measure clearance ahead and on both sides of the robot.'],
+  ['2 × N20 gearmotors', 'Drive the wheels independently and report rotation through encoders.'],
+  ['L298N motor driver', 'Drives the motors from the FPGA’s direction and PWM signals.'],
+  ['Infrared sensors', 'Detect the raised flag at a measuring point.'],
   ['MG90S servo', 'Positions the sampling arm over a bin.'],
   ['Capacitive soil moisture sensor', 'Measures moisture at each sampling point.'],
+  ['DHT11', 'Measures air temperature and relative humidity above the soil.'],
   [
     'HC-05 Bluetooth module',
-    'Relays position, moisture readings and blocked paths to the central controller.',
+    'Transmits checkpoint IDs, moisture classes and climate readings over a serial link.',
   ],
   ['3D-printed chassis', 'Supports the drivetrain, sensor mounts, electronics and arm.'],
 ];
@@ -53,8 +57,8 @@ const tools = [
     result="10th of 682 teams worldwide"
     demoLabel="Maze run"
   >
-    I built an FPGA-controlled robot that navigates a warehouse maze and takes soil moisture readings at
-    marked checkpoints.
+    I designed the chassis and sampling arm and worked on the FPGA logic that guides the robot through a
+    warehouse maze.
   </ProjectFilmHero>
 
   <article class="portfolio project-story maze">
@@ -62,6 +66,7 @@ const tools = [
       <a href="#cad">CAD design</a>
       <a href="#media">FPGA control</a>
       <a href="#hardware-run">Maze run</a>
+      <a href="#results">Results</a>
       <a href="#specs">Components</a>
       <a href="#recognition">Certificate</a>
     </nav>
@@ -70,18 +75,18 @@ const tools = [
       <div class="section-inner">
         <div class="overview">
           <div>
-            <span class="meta">{project.role} · {project.dates}</span>
+            <span class="meta">MB#1040 · {project.role} · {project.dates}</span>
             <header class="section-line">
               <h2 id="cad-title">A tight turn and a long reach</h2>
             </header>
             <p>
-              For IIT Bombay’s e-Yantra Robotics Competition, our robot had to turn inside narrow
-              corridors and reach over the edge of a bin to take a reading. I modelled the chassis,
-              sensor mounts and sampling arm together in Autodesk Fusion to check both clearances.
+              The maze had nine possible sampling points. At a marked dead end, the robot had to lower a
+              probe into a 10 × 5 × 5 cm soil container, retract it and turn back into the corridor.
             </p>
             <p>
-              I mounted the electronics above the drive wheels. At each marked checkpoint, an infrared
-              sensor triggers the servo to position the capacitive moisture probe inside the bin.
+              The competition limited the main body to 12 × 12 × 20 cm. I modelled the chassis and
+              linkage together in Autodesk Fusion so the probe could reach past the wheels and fold
+              upright for turns.
             </p>
             <FusionViewer projectPath={project.link} title={project.title} />
           </div>
@@ -104,43 +109,100 @@ const tools = [
             caption="I 3D-printed the chassis in PLA and assembled the drivetrain, sensor mounts and servo mechanism."
           />
         </div>
+        <div class="gallery assembly">
+          <MediaCard
+            src="projects/maze-solver/wiring.jpg"
+            title="Sensor placement"
+            alt="Open front of the robot with the ultrasonic transducers above the caster"
+            caption="Three ultrasonic sensors face forward, left and right. The front pair of transducers sits above the caster."
+          />
+          <MediaCard
+            src="projects/maze-solver/electronics-bay.jpg"
+            title="Electronics bay"
+            alt="Overhead view with the housing lifted off the FPGA and wiring"
+            caption="Lifting the shell exposes the board and wiring while the arm stays attached to the shell."
+          />
+          <MediaCard
+            src="projects/maze-solver/probe-deployed.jpg"
+            title="Probe at full reach"
+            alt="Assembled robot with its probe lowered into a container beside the maze wall"
+            caption="The linkage carries the probe over the rim while the wheels stay in the corridor."
+          />
+        </div>
       </div>
     </section>
 
     <Section id="media" title="Parallel control on the FPGA">
       <div class="pair">
         <div>
-          <h3>Following the walls</h3>
+          <h3>Keeping a heading</h3>
           <p>
-            The robot uses ultrasonic range measurements to follow walls and detect openings. I
-            implemented the navigation logic and motor interfaces in Verilog. Encoder feedback tracks
-            wheel rotation as the controller adjusts the PWM signal for each motor.
+            The controller compares wheel encoder counts to keep the robot straight. It also compares the
+            two side distances to centre the robot between walls. If either reading falls outside 1–25
+            cm, only the encoder correction applies.
           </p>
         </div>
         <div>
-          <h3>Reporting while driving</h3>
+          <h3>Remembering a junction</h3>
           <p>
-            A custom CPU coordinates the hardware modules on the DE0-Nano. Each module handles its own
-            timing, so the UART can send coordinates, blocked paths and moisture readings over Bluetooth
-            without interrupting motor control.
+            At a T-junction, our original controller saves the coordinates, heading and unexplored
+            branches on a five-entry stack. It takes the left branch first and returns for the right.
           </p>
+          <details>
+            <summary>From RISC-V to robot control <Icon name="mdi:chevron-down" /></summary>
+            <p>
+              In Task 1C we extended a single-cycle RISC-V processor in Verilog. For the robot, we used a
+              dedicated state machine to coordinate navigation, sampling and communication on the FPGA.
+            </p>
+          </details>
         </div>
       </div>
       <div class="gallery electronics">
         <MediaCard
           src="projects/maze-solver/quartus-simulation.jpg"
           title="Verilog timing checks"
-          caption="I checked the control signals in Intel Quartus Prime before programming the FPGA."
+          caption="I checked signal timing in simulation. On the FPGA, ranging, encoder counting and serial communication run in parallel."
         />
         <MediaCard
           src="projects/maze-solver/custom-pcb.jpg"
           title="FPGA interface board"
-          caption="I routed the board in KiCad to distribute regulated power, break out the FPGA pins and isolate the motor driver."
+          caption="The interface board breaks out the DE0-Nano pins. I connected the sensors, motor driver and servo through this board."
         />
       </div>
     </Section>
 
-    <Section id="hardware-run" title="From simulation to the maze">
+    <Section id="hardware-run" title="Navigation and sampling">
+      <div class="overview trial">
+        <div class="gallery single probe">
+          <MediaCard
+            src="projects/maze-solver/probe-test.mp4"
+            title="Task 5A · Probe test"
+            caption="In this isolated test we positioned the robot by hand to check the dip and retraction sequence."
+            loop
+          />
+        </div>
+        <div>
+          <span class="meta">From wall detection to a reading</span>
+          <h3>Which dead ends need a sample?</h3>
+          <p>
+            The robot turns back at an unmarked dead end. When both infrared sensors detect a raised flag
+            there, the robot reports a measuring point and lowers the probe.
+          </p>
+          <p>
+            The controller waits two seconds after the dip, classifies the soil as moist or dry and reads
+            air temperature and humidity. It sends the results with the point ID over Bluetooth before
+            returning to the maze.
+          </p>
+          <details>
+            <summary>Reading the sensor logs <Icon name="mdi:chevron-down" /></summary>
+            <p>
+              In Task 6, a DHT11 read error triggered fallback values of 25 °C and 50% relative humidity.
+              The scoreboard counts received reports, so it cannot establish sensor accuracy. A separate
+              validity flag would distinguish a failed read from a measurement.
+            </p>
+          </details>
+        </div>
+      </div>
       <div class="gallery run">
         <MediaCard
           src="projects/maze-solver/hardware-demo.mp4"
@@ -151,9 +213,59 @@ const tools = [
         <MediaCard
           src="projects/maze-solver/arena-making.jpg"
           title="Building the test arena"
-          caption="After qualifying in simulation, we built a physical maze to calibrate the sensors and check wall following and turns on the assembled robot."
+          caption="We built the 2.3 m square arena with 10 cm walls. Raised sections added another 5 cm at sampling points."
         />
       </div>
+    </Section>
+
+    <Section id="results" title="Two layouts, five stops each">
+      <div class="pair">
+        <div>
+          <h3>Original course</h3>
+          <p>
+            Our robot reported all five requested checkpoints and exited in 239 seconds. The command
+            centre logged a soil moisture report and a climate report for each stop.
+          </p>
+        </div>
+        <div>
+          <h3>Bonus course</h3>
+          <p>
+            We changed the junction logic to check ahead by 400 encoder counts at a left opening before
+            committing to a turn. The robot completed the second layout in 249 seconds.
+          </p>
+        </div>
+      </div>
+      <div class="gallery results">
+        <MediaCard
+          src="projects/maze-solver/task-6-original.jpg"
+          title="Task 6 · Original"
+          alt="Original maze at the end of the run with 239 seconds and 961 points on the display"
+          caption="961 points on the task scoreboard. The requested measuring points were 4, 5, 7, 8 and 9."
+        />
+        <MediaCard
+          src="projects/maze-solver/task-6-bonus.jpg"
+          title="Task 6 · Bonus"
+          alt="Bonus maze at the end of the run with 249 seconds and 1,101 points on the display"
+          caption="1,101 points on the task scoreboard. The requested measuring points were 3, 6, 7, 8 and 9."
+        />
+      </div>
+      <details class="fit">
+        <summary>Compare FPGA resource use <Icon name="mdi:chevron-down" /></summary>
+        <table class="task-data">
+          <caption>Quartus Prime fitter reports · Cyclone IV E · 22,320 logic elements available</caption
+          >
+          <thead><tr><th>Resource</th><th>Original</th><th>Bonus</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Logic elements</th><td>3,625 (16%)</td><td>4,001 (18%)</td></tr>
+            <tr><th scope="row">Registers</th><td>1,039</td><td>1,249</td></tr>
+            <tr><th scope="row">I/O pins</th><td>36</td><td>36</td></tr>
+          </tbody>
+        </table>
+        <p>
+          The bonus build used 376 more logic elements with the same pin count. These figures describe
+          the compiled designs. The times and scores above come from the recorded runs.
+        </p>
+      </details>
     </Section>
 
     <ProjectSpecs {hardware} {tools} />
@@ -200,8 +312,22 @@ const tools = [
   .maze .electronics :global(figure:last-child > div) {
     background: #e7fffb;
   }
+  .maze .assembly,
+  .fit {
+    margin-top: var(--gap);
+  }
+  .assembly :global(img),
   .mechanics :global(figure:last-child img) {
     object-fit: cover;
+  }
+  .maze .assembly :global(figure > div) {
+    aspect-ratio: 6 / 5;
+  }
+  .maze .probe :global(figure > div) {
+    aspect-ratio: 7 / 5;
+  }
+  .maze .results :global(figure > div) {
+    aspect-ratio: 8 / 7;
   }
   .maze .run :global(figure:last-child > div) {
     aspect-ratio: 4 / 3;

@@ -87,6 +87,24 @@ for (const [slug, width, height, seconds] of [
   });
 }
 
+for (const [slug, clip, summary] of [
+  ['balancing-bot', 'balance-test', 'Pick and drop sequence'],
+  ['maze-solver', 'probe-test', 'Compare FPGA resource use'],
+]) {
+  test(slug + ' shows the hardware test and expandable engineering data', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/projects/' + slug + '/', { waitUntil: 'domcontentloaded' });
+    const video = page.locator('video[src$="/' + clip + '.mp4"]');
+    await video.scrollIntoViewIfNeeded();
+    await video.evaluate((el) => el.play());
+    await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+    await expect(video).toHaveJSProperty('muted', true);
+    await page.locator('summary').filter({ hasText: summary }).press('Enter');
+    await expect(page.locator('.task-data')).toBeVisible();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
 test('all original media addresses resolve over HTTP', async ({ request }) => {
   const aliases = JSON.parse(readFileSync('media/legacy-urls.json', 'utf8'));
   for (const path of Object.keys(aliases)) {

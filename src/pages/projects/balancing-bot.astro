@@ -21,9 +21,10 @@ const hardware = [
   ['MPU-6050 IMU', 'Measures acceleration and angular velocity to estimate pitch.'],
   ['2 × N20 gearmotors · 300 rpm', 'Drive the wheels independently and provide encoder feedback.'],
   ['L298N dual H-bridge', 'Controls motor speed and direction on both wheels.'],
-  ['MG90S servo', 'Moves the manipulator to pick up and place blocks.'],
-  ['HC-05 Bluetooth module', 'Receives UART commands from the Android app.'],
-  ['Custom PCB', 'Connects the motor driver, power supply and control electronics.'],
+  ['2 × MG90S servos', 'One raises the arm. The other opens and closes the geared jaws.'],
+  ['HC-05 Bluetooth module', 'Receives commands from the Android app at 9,600 baud.'],
+  ['e-Yantra botController v1.1', 'Connects the Nano, motor driver, IMU and two servos.'],
+  ['7.4 V Li-ion battery', 'Powers the robot throughout the course.'],
   ['7805 voltage regulator', 'Supplies 5 V to the controller and peripherals.'],
 ];
 const tools = [
@@ -32,11 +33,11 @@ const tools = [
   ['arduino', 'Arduino'],
   ['cplusplus', 'C / C++'],
   ['python', 'Python'],
+  ['matlab', 'MATLAB / Simulink'],
   ['mdi:android', 'MIT App Inventor'],
 ];
-const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle) {
-  return 0.98f * gyroAngle + 0.02f * accelAngle;
-}`;
+const filterCode = `pitch = 0.996 × (pitch + gyroRate × Δt)
+      + 0.004 × accelerometerAngle`;
 ---
 
 <Layout title={project.title}>
@@ -50,8 +51,8 @@ const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle)
     href={eventLink}
     result="4th of 1,008 teams worldwide"
   >
-    I designed the balance controller that kept our two-wheeled robot upright as it lifted and carried
-    construction blocks.
+    I designed the balance controller and geared gripper for a two-wheeled robot that lifts and carries
+    blocks without a third point of support.
   </ProjectFilmHero>
 
   <article class="portfolio project-story builder">
@@ -67,19 +68,19 @@ const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle)
       <div class="section-inner">
         <div class="overview">
           <div>
-            <span class="meta">{project.role} · {project.dates}</span>
+            <span class="meta">BB#2976 · {project.role} · {project.dates}</span>
             <header class="section-line">
               <h2 id="cad-title">A moving centre of mass</h2>
             </header>
             <p>
-              For IIT Bombay’s e-Yantra Robotics Competition, we built a robot that could pick up,
-              transport and place blocks on two wheels. The operator steered and moved the arm while the
-              robot balanced itself.
+              Each pickup shifted the centre of mass twice. First the arm swung out, then the gripper
+              took the weight of a 5 cm foam cube. The wheels had to move under the load while the jaws
+              stayed aligned with the block.
             </p>
             <p>
-              Extending the arm shifted the centre of mass. Picking up a block shifted it again. I
-              designed a lightweight, 3D-printed arm with a servo-driven gripper to limit how much weight
-              moved away from the axle.
+              IIT Bombay’s e-Yantra rules limited the complete robot to 15 × 24 × 25 cm and 2 kg. I used
+              a lightweight printed arm and meshing gears so a single servo could move both jaws. A
+              second servo raised the arm.
             </p>
             <FusionViewer projectPath={project.link} title={project.title} />
           </div>
@@ -103,8 +104,26 @@ const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle)
           />
           <MediaCard
             src="projects/balancing-bot/bot-back.jpg"
-            title="Rear assembly"
-            caption="The rear view shows how the arm and servo connect to the top of the chassis."
+            title="Arm mount"
+            caption="The pivot sits at the edge of the housing, leaving the gripper free to swing past the wheels."
+          />
+          <MediaCard
+            src="projects/balancing-bot/underside.jpg"
+            title="Wheel encoders"
+            alt="Underside of the chassis with the two geared motors and encoder boards exposed"
+            caption="The encoder on each wheel lets the controller distinguish forward motion from a turn."
+          />
+          <MediaCard
+            src="projects/balancing-bot/controller-board.jpg"
+            title="Inside the chassis"
+            alt="Open chassis showing the Nano, HC-05 module and wiring to the arm"
+            caption="The Nano and Bluetooth module share the kit board. Two servo leads run out to the arm."
+          />
+          <MediaCard
+            src="projects/balancing-bot/block-grip.jpg"
+            title="Loaded gripper"
+            alt="Side view of the assembled robot holding a white foam cube above the axle"
+            caption="With the arm raised, the cube sits to one side of the chassis. The controller still has to hold the robot upright."
           />
         </div>
       </div>
@@ -115,21 +134,21 @@ const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle)
         <div>
           <h3>Estimating pitch</h3>
           <p>
-            I combined the MPU-6050’s accelerometer and gyroscope readings with a complementary filter.
-            The gyroscope tracks fast changes in pitch but drifts over time. The noisier accelerometer
-            estimate provides a long-term reference.
+            At startup, the Nano averages 1,024 gyroscope readings to estimate the offset. I used a
+            complementary filter to track fast changes in tilt and correct drift with the accelerometer.
           </p>
           <details>
-            <summary>Arduino complementary filter <Icon name="mdi:chevron-down" /></summary>
+            <summary>Task 6 · Pitch estimate <Icon name="mdi:chevron-down" /></summary>
             <pre><code>{filterCode}</code></pre>
+            <p>The firmware uses a nominal 1 ms time step. The weights apply to each update.</p>
           </details>
         </div>
         <div>
-          <h3>Comparing PID and LQR</h3>
+          <h3>From PID to state feedback</h3>
           <p>
-            I modelled the chassis as an inverted pendulum and tuned two controllers in CoppeliaSim. I
-            compared how each corrected pitch as the arm moved and the payload changed, then tested the
-            control logic on the robot.
+            I tested PID and linear quadratic regulator (LQR) control in CoppeliaSim. The early hardware
+            used cascaded PID. For the full course, I combined pitch, pitch rate, wheel displacement and
+            wheel speed in one feedback calculation.
           </p>
         </div>
       </div>
@@ -147,22 +166,53 @@ const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle)
         <MediaCard
           src="projects/balancing-bot/pidcontrol.png"
           title="Cascaded PID"
-          caption="The pitch error determines the wheel correction. I used this controller as the baseline."
+          caption="In the Task 3C firmware, the pitch loop set the reference for the wheel position loop."
         />
         <MediaCard
           src="projects/balancing-bot/lqrcontrol.png"
           title="Linear quadratic regulator"
-          caption="The LQR uses feedback from the robot’s state to correct tilt while the wheels move."
+          caption="The Task 6 firmware limits the four-state correction to ±255 before applying separate steering offsets to the wheels."
         />
       </div>
     </Section>
 
-    <Section id="hardware-run" title="Hardware run">
+    <Section id="hardware-run" title="Balancing through a pickup">
+      <div class="overview trial">
+        <div class="gallery single">
+          <MediaCard
+            src="projects/balancing-bot/balance-test.mp4"
+            title="Task 3C · Disturbance test"
+            caption="With the arm fixed, we nudged the chassis and watched the wheels move to recover balance."
+            loop
+          />
+        </div>
+        <div>
+          <span class="meta">Task 6 · Arduino Nano</span>
+          <h3>Two timing requirements</h3>
+          <p>
+            A pause for the gripper would also pause balance control. I scheduled the balance calculation
+            at a nominal 1 ms interval and advanced the servo sequence every 300 ms. The operator could
+            request a complete pickup with one command.
+          </p>
+          <details>
+            <summary>Pick and drop sequence <Icon name="mdi:chevron-down" /></summary>
+            <table class="task-data">
+              <caption>Servo commands from the first step of each sequence</caption>
+              <thead><tr><th>Time</th><th>Pick</th><th>Drop</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0 ms</th><td>Lower to 110°</td><td>Lower to 110°</td></tr>
+                <tr><th scope="row">300 ms</th><td>Close to 73°</td><td>Open to 130°</td></tr>
+                <tr><th scope="row">600 ms</th><td>Lift to 50°</td><td>Lift to 50°</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
       <div class="gallery run">
         <MediaCard
           src="projects/balancing-bot/hardware-demo.mp4"
           title="On the course"
-          caption="The robot steers between pickup and placement points while balancing the load."
+          caption="The operator steered between collection and deposition zones. The Nano kept the robot upright over turns and ramps."
         />
         <MediaCard
           src="projects/balancing-bot/controller-app.png"
@@ -187,18 +237,8 @@ const filterCode = `float complementaryFilter(float gyroAngle, float accelAngle)
 </Layout>
 
 <style>
-  summary {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--color-accent);
-    cursor: pointer;
-    margin-top: 1rem;
-    font-weight: 550;
-    width: fit-content;
-  }
-  details[open] svg {
-    transform: rotate(180deg);
+  .assembly :global(figure:nth-child(n + 4) img) {
+    object-fit: cover;
   }
   pre {
     background: var(--paper);
