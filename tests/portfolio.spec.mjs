@@ -66,6 +66,7 @@ for (const [slug, width, height, seconds] of [
   ['balancing-bot', 952, 534, 23],
   ['oph', 1224, 696, 10],
   ['infusion', 1440, 810, 8],
+  ['posture-belt', 576, 532, 10],
 ]) {
   test(slug + ' plays the cropped hero loop and respects pause', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -81,7 +82,7 @@ for (const [slug, width, height, seconds] of [
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(film).toHaveJSProperty('paused', true);
     await page.getByRole('link', { name: 'Explore design' }).click();
-    await expect(page.locator('#cad-title')).toBeInViewport();
+    await expect(page.locator('.project-story .overview h2')).toBeInViewport();
   });
 }
 
@@ -102,6 +103,7 @@ for (const colorScheme of ['light', 'dark']) {
       '/projects/oph/',
       '/projects/balancing-bot/',
       '/projects/infusion/',
+      '/projects/posture-belt/',
       '/career/epfl/',
       '/achievements/e-yantra/',
       '/publications/magnav/',

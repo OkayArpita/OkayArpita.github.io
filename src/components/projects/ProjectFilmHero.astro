@@ -13,6 +13,8 @@ interface Props {
   result: string;
   resultIcon?: string;
   demoLabel?: string;
+  designHref?: string;
+  closeUp?: boolean;
   focusTop?: boolean;
 }
 const {
@@ -25,11 +27,13 @@ const {
   result,
   resultIcon = 'mdi:trophy-outline',
   demoLabel = 'Hardware run',
+  designHref = '#cad',
+  closeUp,
   focusTop,
 } = Astro.props;
 ---
 
-<header class="project-hero">
+<header class:list={['project-hero', { 'close-up': closeUp }]}>
   <div class="scene">
     <video
       id="project-film"
@@ -50,7 +54,7 @@ const {
     <p class="result"><Icon name={resultIcon} /> {result}</p>
     <p class="pitch"><slot /></p>
     <div class="actions">
-      <ActionLink href="#cad" primary label="Explore design" />
+      <ActionLink href={designHref} primary label="Explore design" />
       <a href="#hardware-run"><Icon name="mdi:play-circle-outline" /> {demoLabel}</a>
     </div>
   </div>
@@ -92,6 +96,13 @@ const {
   video.focus-top {
     object-position: center top;
   }
+  /* Keep the full height of the nearly square wearable demonstration. */
+  .close-up .scene {
+    left: auto;
+    height: 100%;
+    aspect-ratio: 576 / 532;
+    max-width: 56%;
+  }
   .scene::after {
     content: '';
     position: absolute;
@@ -101,6 +112,14 @@ const {
       radial-gradient(ellipse 41% 45% at 46% 52%, #7994ff59, transparent),
       radial-gradient(ellipse 35% 40% at 39% 85%, #3de6c04d, transparent);
     filter: blur(2.3vw);
+  }
+  @media (min-width: 921px) {
+    .close-up video {
+      mask-image: linear-gradient(96deg, transparent 5%, black 30%);
+    }
+    .close-up .scene::after {
+      right: 68%;
+    }
   }
   .copy {
     width: min(85%, 85rem);
@@ -202,6 +221,14 @@ const {
       inset: auto;
       height: var(--scene-height);
       margin-inline: -6vw;
+    }
+    .close-up .scene {
+      height: auto;
+      max-width: none;
+      width: 100vw;
+    }
+    .close-up video {
+      mask-image: linear-gradient(black 80%, transparent);
     }
     video {
       mask-image: linear-gradient(black 65%, transparent);

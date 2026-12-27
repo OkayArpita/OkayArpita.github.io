@@ -5,6 +5,7 @@ import { Icon } from 'astro-icon/components';
 
 interface Props {
   src: string;
+  poster?: string;
   alt?: string;
   title: string;
   caption: string;
@@ -29,7 +30,7 @@ const linked = Boolean(href);
           controls
           data-gallery-video
           preload="none"
-          poster={asset.poster}
+          poster={Astro.props.poster ?? asset.poster}
           muted
           playsinline
           loop={loop}

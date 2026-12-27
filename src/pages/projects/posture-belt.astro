@@ -1,243 +1,217 @@
 ---
-import patent from '../../data/patent.json';
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import RecordViewer from '../../components/media/RecordViewer.astro';
 import { Icon } from 'astro-icon/components';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import projects from '../../data/projects.json';
+import patent from '../../data/patent.json';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+
+const project = projects.find((item) => item.slug === 'posture-belt')!;
+const [[medha, medhaLink], [medic, medicLink]] = project.links;
+const hardware = [
+  ['MPU6050 IMU', 'Measures acceleration and angular velocity along three axes.'],
+  ['Arduino Nano', 'Estimates forward lean and controls the buzzer and motor groups.'],
+  ['Piezoelectric buzzer', 'Sounds when the estimated angle exceeds 25°.'],
+  ['Coin vibration motors', 'Provide independent feedback to the upper and lower back.'],
+  ['LiPo battery · 5,000 mAh', 'Powers the belt without an external cable.'],
+  ['TP4056 charging module', 'Recharges the battery over USB-C.'],
+  ['Buck converter', 'Regulates the supply voltage for the electronics and motors.'],
+  ['Adjustable harness', 'Holds the sensor against the torso and carries the electronics.'],
+];
+const tools = [
+  ['fusion', 'Autodesk Fusion'],
+  ['mdi:cube-outline', 'SolidWorks'],
+  ['mdi:printer-3d-nozzle-outline', 'FDM 3D printing'],
+  ['mdi:memory', 'PCB prototyping'],
+  ['arduino', 'Arduino IDE'],
+  ['c', 'Embedded C'],
+];
+const demo = '/posture-belt-loop.mp4';
+const poster = '/posture-belt-poster.jpg';
 ---
-<ProjectLayout slug="posture-belt">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video={demo}
+    {poster}
+    videoLabel="The wearer turns to show the belt’s back panel, reaches for the controls and leans forward."
+    caption={medic}
+    href={medicLink}
+    result="Best Innovation Award · MEDHA 2024"
+    designHref="#design"
+    demoLabel="Belt demo"
+    closeUp
+  >
+    I led hardware and firmware integration for a wearable that measures forward lean and provides
+    vibration feedback to the upper and lower back.
+  </ProjectFilmHero>
 
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          I led the hardware and firmware integration for the <strong>Posture Pro Belt</strong> at BETIC, IIT Bombay. The belt measures how far the wearer leans forward and provides an audible cue. Two groups of vibration motors can operate independently across the upper and lower back.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          We built two versions in 2024. The first demonstrated the sensing and feedback loop at MEDHA. For MEDIC, we redesigned the harness and integrated the electronics and battery into a wearable assembly.
-        </p>
-      </div>
-    </div>
+  <article class="portfolio project-story belt">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#design">Belt design</a>
+      <a href="#media">Sensing & feedback</a>
+      <a href="#hardware-run">Prototypes</a>
+      <a href="#specs">Components</a>
+      <a href="#recognition">Patent & certificates</a>
+    </nav>
 
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Motivation
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          A sensor attached to a belt measures the orientation of the belt. If the fabric shifts, the reading can change even when the wearer stays still. This made the mechanical fit as important as the angle calculation.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The design had to keep the sensor aligned with the torso while allowing the wearer to bend and turn. We also wanted to control vibration in each region separately, so the wearer could select where to receive feedback.
-        </p>
-      </div>
-    </div>
-
-    <!-- Engineering Context & Challenges -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Prototype development
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-        
-        <!-- MEDHA Phase -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">MEDHA 2024 · First prototype</h3>
-          <div class="space-y-2 font-body text-base md:text-lg leading-relaxed">
-            <p>During the 36-hour Medical Device Hackathon, we set out to demonstrate the full sequence from a change in trunk angle to feedback the wearer could perceive.</p>
-            <p>We mounted an MPU6050 on a preliminary harness and connected it to a development board, a buzzer and vibration motors. This let us demonstrate the alert and motor responses while wearing the prototype.</p>
-            <p>The prototype received the <strong>Best Innovation Award</strong> at MEDHA 2024.</p>
+    <section id="design" aria-labelledby="design-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">BETIC, IIT Bombay · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="design-title">Keeping the sensor aligned</h2>
+            </header>
+            <p>
+              The sensor measures the angle of the belt. If the fabric slips, the reading changes even
+              when the wearer stays still. We used shoulder straps and a waist belt to hold the back
+              panel against the torso while allowing the wearer to bend and turn.
+            </p>
+            <p>
+              I laid out the sensor, controller and motor groups in Autodesk Fusion and SolidWorks. We
+              combined flexible TPU with rigid housings to protect the electronics where the fabric
+              bends.
+            </p>
+          </div>
+          <div class="gallery product">
+            <MediaCard
+              src="projects/posture-belt/final-belt-as-product.jpg"
+              title="The MEDIC harness"
+              caption="The waist belt and shoulder straps anchor the two vibration zones along the spine."
+            />
           </div>
         </div>
-
-        <!-- Medic Phase -->
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">MEDIC 2024 · Wearable prototype</h3>
-          <div class="space-y-2 font-body text-base md:text-lg leading-relaxed">
-            <p>For the Medical Device Innovation Camp, we focused on what would change when the electronics moved from the bench onto the belt.</p>
-            <p>We reduced the space occupied by the controller, integrated a rechargeable battery and combined flexible TPU with rigid enclosures. The revised assembly could operate without an external power cable.</p>
-            <p>We presented the revised belt at the <strong>MEDIC final at IIT Bombay</strong>. KIET subsequently filed <a href="/#patent" class="text-accent hover:underline">Indian patent application {patent.number}</a>, published on {patent.published}.</p>
-          </div>
-        </div>
-
       </div>
-    </div>
+    </section>
 
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Design & implementation
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-        
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Estimating trunk inclination</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            The MPU6050 measures acceleration and angular velocity along three axes. The Arduino Nano uses these signals to estimate the forward inclination of the torso relative to vertical.
+    <Section id="media" title="Sensing and feedback">
+      <div class="pair">
+        <div>
+          <h3>Measuring forward lean</h3>
+          <p>
+            I programmed the Arduino Nano to estimate trunk inclination relative to vertical from the
+            MPU6050’s accelerometer and gyroscope readings. For the demonstration, we set the buzzer to
+            sound above 25°.
           </p>
         </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Choosing the alert threshold</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            We set the prototype to sound a buzzer when forward inclination exceeded 25°. This was a design setting for the demonstration. A single angle cannot distinguish a deliberate reach from a sustained change in sitting posture.
+        <div>
+          <h3>Two vibration zones</h3>
+          <p>
+            We wired the coin motors in two groups. The wearer could switch on the upper (thoracic) or
+            lower (lumbar) group independently, without repositioning the belt.
           </p>
         </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Independent vibration zones</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            We arranged coin vibration motors in two groups along the back panel. Separate control of the thoracic and lumbar groups allowed us to activate either region without moving the belt.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Power and charging</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            A 5,000 mAh lithium-polymer battery powers the belt. A buck converter regulates the supply to the electronics, and a TP4056 module provides USB charging.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Mechanical layout</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            I used Autodesk Fusion and SolidWorks to lay out the sensor, controller and motor groups. The shoulder straps and waist belt secure the back panel, while rigid housings protect the electronics at the points where the fabric flexes.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Proposed evaluation and future work</h3>
-          <p class="text-base leading-relaxed md:text-lg">
-            The next step would be to calibrate the reference angle for each wearer and compare the fixed threshold with a classifier trained on labelled movements. A useful test would measure how often each method triggers an alert during an intentional forward reach.
-          </p>
-          <p class="text-base leading-relaxed md:text-lg">
-            We also proposed a Bluetooth Low Energy link to a mobile application for viewing posture trends, preparing daily summaries and sharing records with a clinician. These features were outside the scope of the demonstrated prototype.
-          </p>
-        </div>
-
       </div>
-    </div>
-
-    <!-- Tech Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools & technologies
-      </h2>
-      <div class="flex flex-wrap gap-4 pt-2">
-        {[
-          { name: "Embedded C", icon: "mdi:language-c" },
-          { name: "Arduino IDE", icon: "mdi:code-tags" },
-          { name: "Autodesk Fusion 360", icon: "mdi:rotate-3d-variant" },
-          { name: "SolidWorks", icon: "mdi:cube-outline" },
-          { name: "Circuit Design & PCB Prototyping", icon: "mdi:memory" },
-          { name: "IMU-Based Motion Sensing", icon: "mdi:sine-wave" },
-          { name: "FDM 3D Printing", icon: "mdi:printer-3d" },
-          { name: "Wearable Electronics Integration", icon: "mdi:watch-variant" }
-        ].map((t) => (
-          <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-            <Icon name={t.icon} class="w-5 h-5" />
-            {t.name}
-          </div>
-        ))}
+      <div class="gallery electronics">
+        <MediaCard
+          src="projects/posture-belt/controller-circuit.jpg"
+          title="Controller and power supply"
+          caption="The control board, charging circuit and rechargeable battery share a compact enclosure."
+        />
+        <MediaCard
+          src="projects/posture-belt/massager-wiring.jpg"
+          title="Motor wiring"
+          caption="The two sets of leads meet at the controller in the middle of the back panel."
+        />
       </div>
-    </div>
+    </Section>
 
-    <!-- Hardware Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
-        <table class="w-full text-left text-sm md:text-base font-body border-collapse">
-          <thead>
-            <tr class="border-b border-accent/20">
-              <th class="py-3 px-4 text-accent font-bold">Component Name</th>
-              <th class="py-3 px-4 text-accent font-bold">Purpose</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-accent/10">
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">MPU6050 IMU</td>
-              <td class="py-3 px-4 leading-relaxed">Measures 3-axis acceleration and angular velocity to estimate trunk inclination and detect posture deviations.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Arduino Nano</td>
-              <td class="py-3 px-4 leading-relaxed">Executes embedded firmware, posture monitoring logic, actuator control, and overall system management.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Piezoelectric Buzzer</td>
-              <td class="py-3 px-4 leading-relaxed">Sounds when the measured inclination exceeds the programmed threshold.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Coin Vibration Motors</td>
-              <td class="py-3 px-4 leading-relaxed">Provides independent vibration at the upper and lower back.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">5000 mAh Li-Po Battery</td>
-              <td class="py-3 px-4 leading-relaxed">Enables portable and completely wireless system operation.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">TP4056 USB Type-C Charging Module</td>
-              <td class="py-3 px-4 leading-relaxed">Charges the battery through the USB-C connector.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Buck Converter</td>
-              <td class="py-3 px-4 leading-relaxed">Regulates supply voltage for the embedded electronics and actuator subsystem.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext whitespace-nowrap">Wearable Belt Assembly</td>
-              <td class="py-3 px-4 leading-relaxed">Houses the embedded electronics while ensuring ergonomic fit, modularity, and user comfort.</td>
-            </tr>
-          </tbody>
-        </table>
+    <Section id="hardware-run" title="From hackathon to wearable">
+      <div class="gallery demonstrations">
+        <MediaCard
+          src="/posture-belt-medha.mp4"
+          poster="/posture-belt-medha.jpg"
+          title="MEDHA · First prototype"
+          caption="In 36 hours at the Medical Device Hackathon, we mounted the sensor and controller on a temporary harness and demonstrated the alerts and motor response."
+          loop
+        />
+        <MediaCard
+          src={demo}
+          {poster}
+          title="MEDIC · Wearable prototype"
+          caption="For the Medical Device Innovation Camp final at IIT Bombay, we reduced the controller footprint and built the electronics and battery into the harness."
+          loop
+        />
       </div>
-    </div>
+      <div class="pair evaluation">
+        <div>
+          <h3>What the angle misses</h3>
+          <p>
+            A deliberate reach can cross the same 25° threshold as a sustained lean. I would calibrate
+            the upright position for each wearer and compare false alerts during reaches against a
+            classifier trained on labelled movements.
+          </p>
+        </div>
+        <div>
+          <h3>Proposed follow-up</h3>
+          <p>
+            We proposed sending readings over Bluetooth Low Energy to a mobile app for daily summaries,
+            longer-term trends and sharing records with a clinician. The demonstrated belt operated
+            independently of a phone.
+          </p>
+        </div>
+      </div>
+    </Section>
 
-    <MediaGallery id="media" title="Prototype &amp; feedback system">
-      <MediaCard
-        src="projects/posture-belt/medha-prototype-and-concept.png"
-        title="First prototype"
-        caption="The MEDHA concept shows the proposed placement of the tilt sensor and vibration motors."
-      />
-      <MediaCard
-        src="projects/posture-belt/medha-demo.mp4"
-        title="Feedback demonstration"
-        caption="The initial prototype links the measured trunk angle to an alert and actuator response."
-      />
-      <MediaCard
-        src="projects/posture-belt/controller-circuit.jpg"
-        title="Controller circuit"
-        caption="The control board connects the inertial sensor, buzzer, motor outputs and battery supply."
-      />
-      <MediaCard
-        src="projects/posture-belt/massagers.jpg"
-        title="Vibration motors"
-        caption="The upper and lower motor groups provide feedback at different points on the back."
-      />
-    </MediaGallery>
+    <ProjectSpecs {hardware} {tools} />
 
-    <MediaGallery title="Revised wearable">
-      <MediaCard
-        src="projects/posture-belt/final-belt-as-product.jpg"
-        title="Revised wearable"
-        caption="For MEDIC we integrated the battery and electronics into a more compact belt."
-      />
-      <MediaCard
-        src="projects/posture-belt/posture-pro-belt-demonstration-medic.mp4"
-        title="Wearable demonstration"
-        caption="The video shows how the revised prototype delivers feedback while worn."
-      />
-    </MediaGallery>
+    <section id="recognition">
+      <div class="section-inner">
+        <RecordViewer record="posture-belt" />
+        <p class="publication-note">
+          KIET filed <a class="text-link" href="/#patent">Indian patent application {patent.number}</a>
+          on {patent.filed}. The application was published on {patent.published}.
+        </p>
+        <div class="end-links">
+          <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+          <a href={medhaLink}>{medha} <Icon name="mdi:arrow-up-right" /></a>
+          <a href={medicLink}>{medic} <Icon name="mdi:arrow-up-right" /></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
 
-    <RecordViewer id="recognition" record="posture-belt" />
-
-  </section>
-</ProjectLayout>
+<style>
+  .belt .overview {
+    margin-bottom: 0;
+  }
+  .belt .product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product :global(figure > div) {
+    aspect-ratio: 4 / 3;
+  }
+  .electronics :global(figure > div) {
+    aspect-ratio: 3 / 2;
+  }
+  .electronics :global(img) {
+    object-fit: cover;
+  }
+  .demonstrations :global(figure:first-child > div) {
+    aspect-ratio: 4 / 5;
+  }
+  .demonstrations :global(figure:last-child > div) {
+    aspect-ratio: 576 / 532;
+  }
+  @media (min-width: 761px) {
+    .belt .demonstrations {
+      grid-template-columns: minmax(0, 133fr) minmax(0, 180fr);
+    }
+  }
+  .belt .evaluation {
+    margin: var(--gap) 0 0;
+  }
+  .belt .publication-note {
+    margin-top: 1.5rem;
+  }
+</style>
