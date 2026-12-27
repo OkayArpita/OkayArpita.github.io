@@ -239,29 +239,11 @@ const tools = [
   .scanner #recognition {
     background: var(--tint);
   }
-  #hardware-run {
-    scroll-margin-top: calc(var(--header-height) + 1rem);
-  }
   .scanner .gallery :global(figure > div) {
     aspect-ratio: 3 / 4;
   }
-  .scanner #hardware-run :global(figure > div) {
-    aspect-ratio: 9 / 16;
-  }
-  @media (min-width: 961px) {
-    .scanner .comparison {
-      grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
-    }
-    .notes {
-      align-self: center;
-      padding-right: 6%;
-    }
-  }
   @media (max-width: 960px) {
-    .notes {
-      grid-column: 1 / -1;
-    }
-    .scanner .gallery :global(figure) {
+    .scanner .assembly :global(figure) {
       max-width: 24rem;
       justify-self: center;
       width: 100%;
