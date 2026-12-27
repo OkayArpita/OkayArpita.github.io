@@ -1,263 +1,214 @@
 ---
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import RecordViewer from '../../components/media/RecordViewer.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import FusionViewer from '../../components/media/FusionViewer.astro';
+import RecordViewer from '../../components/media/RecordViewer.astro';
+import projects from '../../data/projects.json';
+import render from '../../assets/projects/maze-solver/navigation.png';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+
+const project = projects.find((item) => item.slug === 'maze-solver')!;
+const [event, eventLink] = project.links[0];
+const hardware = [
+  ['Intel DE0-Nano FPGA', 'Runs the custom CPU and parallel control modules.'],
+  ['Custom PCB', 'Regulates power and routes signals between the FPGA, sensors and motor driver.'],
+  ['HC-SR04 ultrasonic sensors', 'Measure the distance to nearby walls.'],
+  ['N20 gearmotors · 600 rpm', 'Drive the wheels independently and report rotation through encoders.'],
+  ['TB6612FNG dual motor driver', 'Controls both motors using direction and PWM signals from the FPGA.'],
+  ['Digital infrared sensor', 'Detects marked sampling checkpoints.'],
+  ['MG90S servo', 'Positions the sampling arm over a bin.'],
+  ['Capacitive soil moisture sensor', 'Measures moisture at each sampling point.'],
+  [
+    'HC-05 Bluetooth module',
+    'Relays position, moisture readings and blocked paths to the central controller.',
+  ],
+  ['3D-printed chassis', 'Supports the drivetrain, sensor mounts, electronics and arm.'],
+];
+const tools = [
+  ['fusion', 'Autodesk Fusion'],
+  ['mdi:printer-3d-nozzle-outline', '3D printing'],
+  ['kicad', 'KiCad'],
+  ['verilog', 'Verilog HDL'],
+  ['mdi:memory', 'Intel Quartus Prime'],
+  ['c', 'C'],
+];
 ---
-<ProjectLayout slug="maze-solver">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video="/maze-solver-loop.mp4"
+    poster="/maze-solver-poster.jpg"
+    videoLabel="Maze Solver Bot follows a wall, turns at a dead end and retraces its path through the test maze."
+    caption={event}
+    href={eventLink}
+    result="10th of 682 teams worldwide"
+    demoLabel="Maze run"
+  >
+    I built an FPGA-controlled robot that navigates a warehouse maze and takes soil moisture readings at
+    marked checkpoints.
+  </ProjectFilmHero>
 
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          For e-Yantra 2025–26, we built a robot to navigate a warehouse maze and monitor stored produce. Our team <strong>placed tenth among 682 teams</strong>. We implemented the controller in Verilog on an Intel DE0-Nano FPGA.
-        </p>
+  <article class="portfolio project-story maze">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#cad">CAD design</a>
+      <a href="#media">FPGA control</a>
+      <a href="#hardware-run">Maze run</a>
+      <a href="#specs">Components</a>
+      <a href="#recognition">Certificate</a>
+    </nav>
+
+    <section id="cad" aria-labelledby="cad-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">{project.role} · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="cad-title">A tight turn and a long reach</h2>
+            </header>
+            <p>
+              For IIT Bombay’s e-Yantra Robotics Competition, our robot had to turn inside narrow
+              corridors and reach over the edge of a bin to take a reading. I modelled the chassis,
+              sensor mounts and sampling arm together in Autodesk Fusion to check both clearances.
+            </p>
+            <p>
+              I mounted the electronics above the drive wheels. At each marked checkpoint, an infrared
+              sensor triggers the servo to position the capacitive moisture probe inside the bin.
+            </p>
+            <FusionViewer projectPath={project.link} title={project.title} />
+          </div>
+          <Image
+            src={render}
+            width={1060}
+            format="webp"
+            alt="CAD model of the two-wheeled robot with its front arm extended into a sampling bin"
+          />
+        </div>
+        <div class="gallery mechanics">
+          <MediaCard
+            src="projects/maze-solver/cad-design.png"
+            title="Arm clearance"
+            caption="The assembly shows how far the probe extends beyond the front wheels while the chassis stays clear of the bin."
+          />
+          <MediaCard
+            src="achievements/eyrc-2025-26/chassis-printing.jpg"
+            title="Chassis fabrication"
+            caption="I 3D-printed the chassis in PLA and assembled the drivetrain, sensor mounts and servo mechanism."
+          />
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- About the Competition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition stages
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The e-Yantra Robotics Competition (eYRC) is hosted by IIT Bombay to challenge participants to build complete physical robots integrating digital hardware, embedded electronics, mechanical design, and control systems.
-        </p>
-        <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
-          <li><strong>Stage 1 (Simulation Phase):</strong> Develop and validate autonomous navigation algorithms in simulation.</li>
-          <li><strong>Stage 2 (Hardware Phase):</strong> Build the physical robot from scratch, including PCB routing, chassis fabrication, Verilog controller development, and sensor calibration. Our team completed this stage and earned Level-2 Certification.</li>
-          <li><strong>Stage 3 (National Finals):</strong> Final evaluation of the integrated robot at IIT Bombay.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Motivation
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The robot had to keep driving while it measured wall distances and transmitted sensor readings. We used parallel hardware modules so that a telemetry update could proceed without interrupting motor control.
-        </p>
-      </div>
-    </div>
-
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Design & implementation
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-        
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">FPGA Control Architecture</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            A custom CPU coordinates the hardware modules for ultrasonic ranging, infrared detection, encoder feedback, motor PWM and UART telemetry. Each module handles its own timing.
+    <Section id="media" title="Parallel control on the FPGA">
+      <div class="pair">
+        <div>
+          <h3>Following the walls</h3>
+          <p>
+            The robot uses ultrasonic range measurements to follow walls and detect openings. I
+            implemented the navigation logic and motor interfaces in Verilog. Encoder feedback tracks
+            wheel rotation as the controller adjusts the PWM signal for each motor.
           </p>
         </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Autonomous Maze Navigation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Implemented a wall-following and maze-exploration algorithm on the FPGA. The robot uses ultrasonic sensors to detect walls, processes path updates, and synchronizes coordinates with the Central Control Unit.
+        <div>
+          <h3>Reporting while driving</h3>
+          <p>
+            A custom CPU coordinates the hardware modules on the DE0-Nano. Each module handles its own
+            timing, so the UART can send coordinates, blocked paths and moisture readings over Bluetooth
+            without interrupting motor control.
           </p>
         </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Environmental Monitoring System</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Designed a servo-actuated mechanical arm carrying a capacitive soil moisture sensor. The arm aligns the sensor at checkpoints detected by infrared sensors to capture agricultural telemetry.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Electronic System Design</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Designed a custom PCB in KiCad for power distribution, voltage regulation, FPGA I/O breakout, and motor driver isolation to ensure electrical reliability.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Mechanical Design & Fabrication</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Modeled the chassis, sensor mounts, and servo mechanisms in Autodesk Fusion. Optimized structural components for weight distribution and fabricated them using 3D printing.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">System Integration & Validation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Assembled and validated the electromechanical subsystems, control logic, and wireless communication, testing navigation reliability under competition arena constraints.
-          </p>
-        </div>
-
       </div>
-    </div>
-
-    <!-- Results & Contributions -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Results & contributions
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
-          <li>Designed an FPGA-based autonomous robotic platform using Verilog HDL</li>
-          <li>Developed a custom CPU architecture for concurrent hardware task scheduling</li>
-          <li>Implemented autonomous maze-solving logic for dynamic warehouse navigation</li>
-          <li>Designed PWM-based motor control and encoder interfacing modules</li>
-          <li>Integrated ultrasonic, infrared, and soil moisture sensing systems</li>
-          <li>Developed UART-based wireless communication with the Central Control Unit (CCU)</li>
-          <li>Designed and routed a custom PCB for power management and peripheral integration</li>
-          <li>Engineered a servo-actuated environmental sensing mechanism</li>
-          <li>Designed and fabricated a custom 3D-printed robotic chassis</li>
-          <li>Performed complete electromechanical system integration, validation, and testing</li>
-        </ul>
+      <div class="gallery electronics">
+        <MediaCard
+          src="projects/maze-solver/quartus-simulation.jpg"
+          title="Verilog timing checks"
+          caption="I checked the control signals in Intel Quartus Prime before programming the FPGA."
+        />
+        <MediaCard
+          src="projects/maze-solver/custom-pcb.jpg"
+          title="FPGA interface board"
+          caption="I routed the board in KiCad to distribute regulated power, break out the FPGA pins and isolate the motor driver."
+        />
       </div>
-    </div>
+    </Section>
 
-    <!-- Results & Contributions -->
-    <div class="space-y-4">
-
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Qualified for the Hardware Development Stage (Level-2 Certification) of the e-Yantra Robotics Competition (eYRC 2025-26) by completing the simulation phase. Designed, fabricated, and validated a complete FPGA-controlled robot within official competition rules.
-        </p>
+    <Section id="hardware-run" title="From simulation to the maze">
+      <div class="gallery run">
+        <MediaCard
+          src="projects/maze-solver/hardware-demo.mp4"
+          title="Autonomous maze run"
+          caption="The overhead view shows the robot navigating the course alongside the data received by the central control unit."
+          loop
+        />
+        <MediaCard
+          src="projects/maze-solver/arena-making.jpg"
+          title="Building the test arena"
+          caption="After qualifying in simulation, we built a physical maze to calibrate the sensors and check wall following and turns on the assembled robot."
+        />
       </div>
-    </div>
+    </Section>
 
-    <!-- Tech Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Tools & technologies
-      </h2>
-      <div class="flex flex-wrap gap-4 pt-2">
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:code-braces" class="w-5 h-5" />
-          Verilog HDL
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:developer-board" class="w-5 h-5" />
-          Intel Quartus Prime
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:language-cpp" class="w-5 h-5" />
-          C
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:layers-outline" class="w-5 h-5" />
-          KiCad
-        </div>
-        <div class="flex items-center gap-2 rounded-lg px-4 py-2 bg-background border border-accent/20 text-accent font-medium text-sm md:text-base hover:border-accent/60 hover:bg-accent/5 transition-all shadow-sm">
-          <Icon name="mdi:cube-outline" class="w-5 h-5" />
-          Autodesk Fusion
+    <ProjectSpecs {hardware} {tools} />
+
+    <section id="recognition">
+      <div class="section-inner">
+        <RecordViewer record="eyrc-2025-26" />
+        <div class="end-links">
+          <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+          <a href={eventLink}>{event} <Icon name="mdi:arrow-up-right" /></a>
         </div>
       </div>
-    </div>
+    </section>
+  </article>
+</Layout>
 
-    <!-- Hardware Stack -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Hardware
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
-        <table class="w-full text-left text-sm md:text-base font-body border-collapse">
-          <thead>
-            <tr class="border-b border-accent/20">
-              <th class="py-3 px-4 text-accent font-bold">Component</th>
-              <th class="py-3 px-4 text-accent font-bold">Purpose</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-accent/10">
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Intel DE0-Nano FPGA Board</td>
-              <td class="py-3 px-4 leading-relaxed">Primary processing platform implementing custom CPU architecture, navigation logic, motor control, sensing, and communication in programmable logic</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Custom PCB</td>
-              <td class="py-3 px-4 leading-relaxed">Integrated power management, voltage regulation, FPGA interfaces, signal routing, and peripheral connectivity</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">HC-SR04 Ultrasonic Sensor</td>
-              <td class="py-3 px-4 leading-relaxed">Wall detection, obstacle localization, and real-time distance measurement for autonomous navigation</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Digital IR Sensor</td>
-              <td class="py-3 px-4 leading-relaxed">Detection of designated environmental sensing checkpoints within the warehouse</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">Capacitive Soil Moisture Sensor</td>
-              <td class="py-3 px-4 leading-relaxed">Acquisition of soil moisture measurements at specified monitoring locations</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">600 RPM N20 Geared Motors with Encoders</td>
-              <td class="py-3 px-4 leading-relaxed">Differential-drive locomotion with encoder feedback for precise movement control</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">TB6612FNG Dual Motor Driver</td>
-              <td class="py-3 px-4 leading-relaxed">Bidirectional motor actuation driven through FPGA-generated PWM signals</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">MG90S Servo Motor</td>
-              <td class="py-3 px-4 leading-relaxed">Actuated the soil moisture sensing arm for automated environmental sampling</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">HC-05 Bluetooth Module</td>
-              <td class="py-3 px-4 leading-relaxed">UART-based wireless communication with the Central Control Unit for telemetry and blocked-path reporting</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-maintext">3D Printed Robot Chassis</td>
-              <td class="py-3 px-4 leading-relaxed">Lightweight structural platform supporting the FPGA board, sensing modules, drivetrain, and custom electronics</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <MediaGallery id="cad" title="CAD design · Mobile manipulator" description="The chassis has to turn inside the maze while leaving room for the arm to reach beyond the front wheels.">
-      <MediaCard
-        src="projects/maze-solver/cad-design.png"
-        title="Robot chassis"
-        caption="The assembly view shows the arm reaching into a bin, with the drive wheels beneath the electronics platform."
-      />
-    </MediaGallery>
-
-    <MediaGallery id="media" title="Logic &amp; electronics">
-      <MediaCard
-        src="projects/maze-solver/quartus-simulation.jpg"
-        title="Logic simulation"
-        caption="The Quartus simulation shows the timing of the Verilog control signals before deployment on the FPGA."
-      />
-      <MediaCard
-        src="projects/maze-solver/custom-pcb.jpg"
-        title="Interface board"
-        caption="The custom PCB connects the DE0-Nano board to the sensors, motors and power supply."
-      />
-    </MediaGallery>
-
-    <MediaGallery title="Maze testing">
-      <MediaCard
-        src="projects/maze-solver/arena-making.jpg"
-        title="Test arena"
-        caption="We built a physical maze to test wall detection and turns outside the simulator."
-      />
-      <MediaCard
-        src="projects/maze-solver/hardware-demo.mp4"
-        title="Hardware demonstration"
-        caption="The assembled robot uses distance readings to follow walls and navigate the test course."
-        loop
-      />
-    </MediaGallery>
-
-    <RecordViewer id="recognition" record="eyrc-2025-26" />
-
-  </section>
-</ProjectLayout>
+<style>
+  /* Keep the robot above the fade on phones and inside the frame on wide displays. */
+  @media (max-width: 920px) {
+    :global(.project-hero .scene) {
+      --scene-height: min(70vw, 34rem);
+    }
+    :global(#project-film) {
+      mask-image: linear-gradient(black 80%, transparent);
+      object-position: center 60%;
+    }
+  }
+  @media (min-width: 921px) {
+    :global(.project-hero .scene) {
+      left: auto;
+      width: min(63vw, max(54rem, 135svh), 78rem);
+    }
+  }
+  .maze .mechanics :global(figure > div) {
+    aspect-ratio: 3 / 2;
+  }
+  .maze .mechanics :global(figure:first-child > div),
+  .maze .electronics :global(figure:first-child > div) {
+    background: white;
+  }
+  .maze .electronics :global(figure > div) {
+    aspect-ratio: 4 / 3;
+  }
+  .maze .electronics :global(figure:last-child > div) {
+    background: #e7fffb;
+  }
+  .mechanics :global(figure:last-child img) {
+    object-fit: cover;
+  }
+  .maze .run :global(figure:last-child > div) {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 761px) {
+    .maze .run {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    }
+  }
+</style>

@@ -67,6 +67,7 @@ for (const [slug, width, height, seconds] of [
   ['oph', 1224, 696, 10],
   ['infusion', 1440, 810, 8],
   ['posture-belt', 576, 532, 10],
+  ['maze-solver', 624, 480, 14],
 ]) {
   test(slug + ' plays the cropped hero loop and respects pause', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -104,6 +105,7 @@ for (const colorScheme of ['light', 'dark']) {
       '/projects/balancing-bot/',
       '/projects/infusion/',
       '/projects/posture-belt/',
+      '/projects/maze-solver/',
       '/career/epfl/',
       '/achievements/e-yantra/',
       '/publications/magnav/',
