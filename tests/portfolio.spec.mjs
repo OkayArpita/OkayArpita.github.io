@@ -68,6 +68,7 @@ for (const [slug, width, height, seconds] of [
   ['infusion', 1440, 810, 8],
   ['posture-belt', 576, 532, 10],
   ['maze-solver', 624, 480, 14],
+  ['line-follower', 560, 440, 5],
 ]) {
   test(slug + ' plays the cropped hero loop and respects pause', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -105,6 +106,22 @@ for (const [slug, clip, summary] of [
   });
 }
 
+test('line follower illustrates differential steering and links to the race', async ({ page }) => {
+  await page.goto('/projects/line-follower/', { waitUntil: 'domcontentloaded' });
+  const offset = page.getByRole('slider', { name: 'Move the line across the sensors' });
+  const result = page.locator('#line-steering output');
+  await expect(result).toContainText('Equal wheel speeds');
+  await offset.press('Home');
+  await expect(result).toContainText('Right wheel faster');
+  await offset.press('End');
+  await expect(result).toContainText('Left wheel faster');
+  await page.getByRole('link', { name: 'Track run', exact: true }).first().click();
+  const video = page.locator('#hardware-run video');
+  await expect(video).toBeInViewport();
+  await video.evaluate((el) => el.play());
+  await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+});
+
 test('all original media addresses resolve over HTTP', async ({ request }) => {
   const aliases = JSON.parse(readFileSync('media/legacy-urls.json', 'utf8'));
   for (const path of Object.keys(aliases)) {
@@ -124,6 +141,7 @@ for (const colorScheme of ['light', 'dark']) {
       '/projects/infusion/',
       '/projects/posture-belt/',
       '/projects/maze-solver/',
+      '/projects/line-follower/',
       '/career/epfl/',
       '/achievements/e-yantra/',
       '/publications/magnav/',

@@ -56,6 +56,7 @@ const tools = [
     href={eventLink}
     result="10th of 682 teams worldwide"
     demoLabel="Maze run"
+    overhead
   >
     I designed the chassis and sampling arm and worked on the FPGA logic that guides the robot through a
     warehouse maze.
@@ -283,22 +284,6 @@ const tools = [
 </Layout>
 
 <style>
-  /* Keep the robot above the fade on phones and inside the frame on wide displays. */
-  @media (max-width: 920px) {
-    :global(.project-hero .scene) {
-      --scene-height: min(70vw, 34rem);
-    }
-    :global(#project-film) {
-      mask-image: linear-gradient(black 80%, transparent);
-      object-position: center 60%;
-    }
-  }
-  @media (min-width: 921px) {
-    :global(.project-hero .scene) {
-      left: auto;
-      width: min(63vw, max(54rem, 135svh), 78rem);
-    }
-  }
   .maze .mechanics :global(figure > div) {
     aspect-ratio: 3 / 2;
   }

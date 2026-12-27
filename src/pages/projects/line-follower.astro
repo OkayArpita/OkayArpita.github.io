@@ -1,249 +1,221 @@
 ---
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import Section from '../../components/home/PortfolioSection.astro';
+import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
+import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
+import LineSteering from '../../components/projects/LineSteering.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
+import FusionViewer from '../../components/media/FusionViewer.astro';
+import projects from '../../data/projects.json';
+import robot from '../../assets/projects/line-follower/portrait.jpg';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+
+const project = projects.find((item) => item.slug === 'line-follower')!;
+const [event, eventLink] = project.links[0];
+const hardware = [
+  [
+    'STM32F103C8T6 · Blue Pill',
+    'Reads the sensors, computes steering corrections and generates PWM signals.',
+  ],
+  ['Pololu QTRX-16MD', 'Measures infrared reflectance at 16 positions across the track.'],
+  ['CD74HC4067', 'Routes the sensor channels to the controller in sequence.'],
+  ['2 × TB6612FNG', 'Drive the left and right motors independently.'],
+  ['Micro metal gearmotors', 'Drive the wheels and provide speed feedback through magnetic encoders.'],
+  ['MP1584 buck converter', 'Steps down the battery voltage for the electronics.'],
+  ['3S LiPo · 11.1 V, 360 mAh, 30C', 'Powers the motors and control electronics.'],
+  ['Double-sided prototyping board', 'Carries the circuit and supports the chassis.'],
+];
+const tools = [
+  ['fusion', 'Autodesk Fusion'],
+  ['c', 'Embedded C'],
+  ['stmicroelectronics', 'STM32CubeIDE'],
+  ['mdi:chart-line-variant', 'PID control'],
+];
 ---
-<ProjectLayout slug="line-follower">
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-7xl mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
+<Layout title={project.title}>
+  <Nav />
+  <ProjectFilmHero
+    title={project.title}
+    video="/line-follower-loop.mp4"
+    poster="/line-follower-poster.jpg"
+    videoLabel="The line follower rounds a bend and crosses a junction on the practice track."
+    caption="TechnoXian 2025"
+    href={eventLink}
+    result="STM32 · 16-channel infrared array"
+    resultIcon="mdi:developer-board"
+    demoLabel="Track run"
+    overhead
+  >
+    I built a two-wheel robot for TechnoXian and wrote the firmware that turns a shift in the line’s
+    position into a change in wheel speed.
+  </ProjectFilmHero>
 
-    <!-- Project Summary -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Project overview
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          I built a <strong>differential-drive robot</strong> for the Fastest Line Follower event at the TechnoXian World Robotics Championship. An STM32F103C8T6 reads a 16-channel infrared array and adjusts the wheel speeds to follow the line.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          I mounted the electronics on a lightweight, double-sided prototyping board. The board also provided structural support, reducing the need for separate printed parts.
-        </p>
-      </div>
-    </div>
+  <article class="portfolio project-story lfr">
+    <nav class="chapters" aria-label="Project sections">
+      <a href="#cad">CAD design</a>
+      <a href="#media">Steering</a>
+      <a href="#hardware-run">Track run</a>
+      <a href="#specs">Components</a>
+      <a href="#recognition">Certificate</a>
+    </nav>
 
-    <!-- Why this Project is Important -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Motivation
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          At higher speeds, the robot travels further between sensing a turn and correcting its course. Even a small delay can carry the sensor array past the line on a tight bend.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          I focused on the interaction between sensor placement, control timing and steering. Differences between the practice and competition tracks later exposed how sensitive the controller was to the geometry of the course.
-        </p>
-      </div>
-    </div>
-
-    <!-- Project Details -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Design & implementation
-      </h2>
-      <div class="grid gap-5 md:grid-cols-2">
-        
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Real-Time Motion Control</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Designed a deterministic embedded control architecture on the STM32 platform. Implemented a PID-based trajectory tracking controller that estimates lateral position error and generates real-time steering corrections.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">High-Density Reflectance Sensing</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Integrated a Pololu QTRX-16MD infrared reflectance sensor array to detect line position. Developed sensor calibration routines for reliable measurement under varying lighting conditions.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Embedded Hardware Architecture</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Assembled the electronic system on a prototyping PCB to minimize mass. Implemented power distribution using an MP1584 buck converter and TB6612FNG motor drivers for stable current delivery.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Precision Locomotion System</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Developed a differential-drive platform using encoder-equipped micro metal gear motors. Encoder feedback enabled accurate wheel-speed synchronization and trajectory stability.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">Embedded Firmware Development</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Wrote modular firmware in C using STM32CubeIDE, implementing peripheral drivers, PWM-based motor control, sensor acquisition routines, and closed-loop control algorithms.
-          </p>
-        </div>
-
-        <div class="space-y-3 rounded-2xl border border-accent/10 bg-accent/5 p-6 md:p-8 md:last:odd:col-span-2">
-          <h3 class="text-xl font-heading font-bold text-accent">System Integration</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Iteratively tuned PID parameters, sensor calibration, and power distribution to minimize processing latency and improve dynamic response.
-          </p>
-        </div>
-
-      </div>
-    </div>
-    
-    <!-- Engineering Context & Challenges -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Engineering challenges
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The robot was unable to perform as expected during the championship finals due to differences between the practice environment and the official competition arena. The official arena exhibited slight differences in track width, corner geometry, and surface characteristics. Since the sensor calibration and PID controller gains had been optimized specifically for the practice track, these dimensional variations led to unstable steering corrections at competition speeds.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed mt-4 font-bold text-maintext">
-          Key Engineering Principles Highlighted:
-        </p>
-        <ul class="list-disc list-outside ml-5 font-body text-base md:text-lg leading-relaxed space-y-2">
-          <li>Validate autonomous systems on environments that closely replicate deployment conditions.</li>
-          <li>Implement adaptive sensor calibration and robust line-position estimation to accommodate geometric variations.</li>
-          <li>Design control algorithms that generalize across manufacturing tolerances rather than relying solely on environment-specific parameter tuning.</li>
-          <li>Incorporate systematic validation procedures before deployment in real-world environments.</li>
-        </ul>
-        <p class="font-body text-base md:text-lg leading-relaxed mt-4">
-          This experience reinforced that the performance of autonomous robotic systems depends heavily on the robustness of calibration, environmental adaptability, and system validation.
-        </p>
-      </div>
-    </div>
-
-    <!-- Tech Stack & Hardware Stack -->
-    <div class="space-y-8">
-      <div class="space-y-4">
-        <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-          <span class="text-accent">/</span> Tools & technologies
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
-            <Icon name="mdi:code-braces" class="w-8 h-8 flex-shrink-0" />
-            <div>
-              <p class="font-bold text-maintext">Embedded C</p>
-              <p class="text-sm">Embedded firmware development</p>
-            </div>
+    <section id="cad" aria-labelledby="cad-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <span class="meta">{project.role} · {project.dates}</span>
+            <header class="section-line">
+              <h2 id="cad-title">Reading the bend ahead of the wheels</h2>
+            </header>
+            <p>
+              At speed, even a short delay between detecting a bend and steering can carry the sensor bar
+              past the line. I placed the array well ahead of the axle so it would reach each turn before
+              the wheels.
+            </p>
+            <p>
+              I modelled the layout in Autodesk Fusion, keeping the battery close to the axle. The
+              double-sided board that carried the electronics also formed part of the chassis, saving
+              weight and reducing the number of printed parts.
+            </p>
+            <FusionViewer projectPath={project.link} title={project.title} />
           </div>
-          <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
-            <Icon name="mdi:developer-board" class="w-8 h-8 flex-shrink-0" />
-            <div>
-              <p class="font-bold text-maintext">STM32CubeIDE</p>
-              <p class="text-sm">Firmware development and debugging</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
-            <Icon name="mdi:cube-outline" class="w-8 h-8 flex-shrink-0" />
-            <div>
-              <p class="font-bold text-maintext">Autodesk Fusion</p>
-              <p class="text-sm">Mechanical design and CAD</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 rounded-lg p-4 bg-background border border-accent/20 text-accent transition-all shadow-sm">
-            <Icon name="mdi:chart-line-variant" class="w-8 h-8 flex-shrink-0" />
-            <div>
-              <p class="font-bold text-maintext">PID Control</p>
-              <p class="text-sm">Closed-loop trajectory tracking</p>
-            </div>
-          </div>
+          <Image
+            src={robot}
+            alt="Assembled line follower with its transverse sensor bar ahead of the two drive wheels"
+            widths={[360, 640, 960]}
+            sizes="(max-width: 760px) 90vw, 40vw"
+          />
+        </div>
+        <div class="gallery models">
+          <MediaCard
+            src="projects/line-follower/cad-render-1.jpg"
+            title="Sensor placement"
+            caption="The narrow spine separates the front array from the drive axle."
+          />
+          <MediaCard
+            src="projects/line-follower/cad-renders.jpg"
+            title="Chassis assembly"
+            caption="The battery sits between the motors, with the controller just ahead of it."
+          />
         </div>
       </div>
+    </section>
 
-      <div class="space-y-4">
-        <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-          <span class="text-accent">/</span> Hardware
-        </h2>
-        <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 overflow-x-auto">
-          <table class="w-full text-left text-sm md:text-base font-body border-collapse">
-            <thead>
-              <tr class="border-b border-accent/20">
-                <th class="py-3 px-4 text-accent font-bold">Component</th>
-                <th class="py-3 px-4 text-accent font-bold">Purpose</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-accent/10">
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">STM32F103C8T6 (Blue Pill)</td>
-                <td class="py-3 px-4 leading-relaxed">Main real-time embedded controller</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">Pololu QTRX-16MD</td>
-                <td class="py-3 px-4 leading-relaxed">16-channel infrared reflectance sensor array for line detection</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">CD74HC4067</td>
-                <td class="py-3 px-4 leading-relaxed">16-channel analog multiplexer for sensor signal routing</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">TB6612FNG ×2</td>
-                <td class="py-3 px-4 leading-relaxed">Independent H-bridge motor drivers for stable current delivery</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">Micro Metal Gear Motors</td>
-                <td class="py-3 px-4 leading-relaxed">Differential-drive locomotion with magnetic encoder feedback</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">MP1584 Buck Converter</td>
-                <td class="py-3 px-4 leading-relaxed">High-efficiency DC-DC voltage regulation</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">11.1 V 360 mAh 30C 3S Li-Po</td>
-                <td class="py-3 px-4 leading-relaxed">High-current power source for motors and control electronics</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-maintext">Double-Sided Dot Board</td>
-                <td class="py-3 px-4 leading-relaxed">Lightweight custom electronics integration platform</td>
-              </tr>
-            </tbody>
-          </table>
+    <Section id="media" title="How the robot steers">
+      <div class="overview steering">
+        <div>
+          <h3>Finding the line</h3>
+          <p>
+            I calibrated the 16 infrared channels against the dark line and the light floor. The STM32
+            reads them through a multiplexer and estimates how far the line lies from the centre of the
+            array.
+          </p>
+          <h3>Correcting the heading</h3>
+          <p>
+            My PID controller converts that offset into a difference in wheel speeds. The firmware
+            adjusts the PWM signals to the motor drivers, using magnetic encoders to check how fast each
+            wheel turns.
+          </p>
+        </div>
+        <LineSteering />
+      </div>
+    </Section>
+
+    <Section id="hardware-run" title="From the practice track to the finals">
+      <div class="overview trial">
+        <div class="gallery single">
+          <MediaCard
+            src="projects/line-follower/the-run.mp4"
+            title="TechnoXian · Competition run"
+            caption="The full run on the official course. The opening clip shows a separate practice run at home."
+            loop
+          />
+        </div>
+        <div>
+          <span class="meta">Fastest Line Follower · 2025</span>
+          <h3>Where the tuning broke down</h3>
+          <p>
+            I tuned the PID gains on a course I made at home. The official course had different line
+            widths, corner shapes and surface reflectance. At competition speed, the steering corrections
+            became unstable.
+          </p>
+          <p>
+            To isolate the cause, I’d vary one condition at a time and log the lateral error through each
+            bend. I’d then test the same gains on an unfamiliar layout after recalibrating the array for
+            the new surface.
+          </p>
         </div>
       </div>
+      <div class="gallery tracks">
+        <MediaCard
+          src="achievements/technoxian/home-made-practice-arena.jpg"
+          title="Practice course"
+          caption="I used the repeated hairpins and crossing to test steering and tune the controller."
+        />
+        <MediaCard
+          src="achievements/technoxian/at-technoxian.jpg"
+          title="Competition course"
+          caption="The arena introduced sharper changes of direction and a different floor finish."
+        />
+      </div>
+    </Section>
 
-    </div>
+    <ProjectSpecs {hardware} {tools} />
 
-    <MediaGallery id="cad" title="CAD design · Chassis &amp; assembly" description="The front sensor bar sits well ahead of the drive wheels. The top and angled views show how the narrow chassis connects the two while keeping the battery close to the axle.">
-      <MediaCard
-        src="projects/line-follower/cad-render-1.jpg"
-        title="Chassis design"
-        caption="The CAD model shows where the drive motors sit relative to the front sensor array."
-      />
-      <MediaCard
-        src="projects/line-follower/cad-renders.jpg"
-        title="Mechanical assembly"
-        caption="These views show how the battery, control board and wheels fit within the chassis."
-      />
-    </MediaGallery>
+    <Section id="recognition" title="TechnoXian World Cup 2025">
+      <div class="gallery event">
+        <MediaCard
+          src="achievements/technoxian/me-at-technoxian.jpg"
+          title="At TechnoXian"
+          caption="I competed in the Fastest Line Follower Challenge in Noida, India."
+        />
+        <MediaCard
+          src="achievements/technoxian/participation-certificate.jpg"
+          title="Participation certificate"
+          caption="Fastest Line Follower Challenge · 30 August – 2 September 2025."
+        />
+      </div>
+      <div class="end-links">
+        <a href="/#projects"><Icon name="mdi:arrow-left" /> All projects</a>
+        <a href={eventLink}>{event} <Icon name="mdi:arrow-up-right" /></a>
+      </div>
+    </Section>
+  </article>
+</Layout>
 
-    <MediaGallery id="media" title="Practice, competition &amp; track run">
-      <MediaCard
-        src="achievements/technoxian/home-made-practice-arena.jpg"
-        title="Practice course"
-        caption="I used this track to tune the PID gains and calibrate the reflectance sensors."
-      />
-      <MediaCard
-        src="achievements/technoxian/at-technoxian.jpg"
-        title="Competition track"
-        caption="The TechnoXian arena differed from the practice track in line width and corner geometry."
-      />
-      <MediaCard
-        src="projects/line-follower/the-run.mp4"
-        title="Track run"
-        caption="The robot steers by adjusting the relative wheel speeds in response to the infrared array."
-        loop
-      />
-    </MediaGallery>
-
-    <MediaGallery id="recognition" title="Certificates &amp; recognition">
-      <MediaCard
-        src="achievements/technoxian/participation-certificate.jpg"
-        title="Participation certificate"
-        caption="Fastest Line Follower Challenge at the 2025 TechnoXian World Robotics Championship."
-      />
-    </MediaGallery>
-
-  </section>
-</ProjectLayout>
+<style>
+  .lfr #cad .overview img {
+    border-radius: 0.55rem;
+    width: min(100%, 26rem);
+    justify-self: center;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+  .lfr .models :global(figure > div) {
+    background: white;
+    aspect-ratio: 3 / 2;
+  }
+  .lfr .steering {
+    margin-bottom: 0;
+  }
+  .steering p + h3 {
+    margin-top: 1.5rem;
+  }
+  .lfr .tracks :global(figure > div) {
+    aspect-ratio: 3 / 4;
+  }
+  .lfr .event :global(figure > div) {
+    aspect-ratio: 1.414;
+  }
+  .event :global(figure:first-child img) {
+    object-fit: cover;
+  }
+  .lfr .event :global(figure:last-child > div) {
+    background: white;
+  }
+</style>

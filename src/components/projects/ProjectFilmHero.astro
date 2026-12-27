@@ -16,6 +16,7 @@ interface Props {
   designHref?: string;
   closeUp?: boolean;
   focusTop?: boolean;
+  overhead?: boolean;
 }
 const {
   title,
@@ -30,10 +31,11 @@ const {
   designHref = '#cad',
   closeUp,
   focusTop,
+  overhead,
 } = Astro.props;
 ---
 
-<header class:list={['project-hero', { 'close-up': closeUp }]}>
+<header class:list={['project-hero', { 'close-up': closeUp, overhead }]}>
   <div class="scene">
     <video
       id="project-film"
@@ -114,6 +116,11 @@ const {
     filter: blur(2.3vw);
   }
   @media (min-width: 921px) {
+    /* Keep overhead robot footage inside the frame on wide displays. */
+    .overhead .scene {
+      left: auto;
+      width: min(63vw, max(54rem, 135svh), 78rem);
+    }
     .close-up video {
       mask-image: linear-gradient(96deg, transparent 5%, black 30%);
     }
@@ -227,6 +234,13 @@ const {
       max-width: none;
       width: 100vw;
     }
+    .overhead .scene {
+      --scene-height: min(70vw, 34rem);
+    }
+    .overhead video {
+      object-position: center 60%;
+    }
+    .overhead video,
     .close-up video {
       mask-image: linear-gradient(black 80%, transparent);
     }
