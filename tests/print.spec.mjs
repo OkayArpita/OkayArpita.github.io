@@ -109,6 +109,14 @@ test('print summaries ignore screen filters and technical notes include closed d
 test('CV is reachable through the header and the download matches the source', async ({ page }) => {
   await page.goto('/');
   const cv = page.locator('.cv-link');
+  await expect(cv).toHaveAccessibleName('View CV');
+  await expect(cv).toHaveAttribute('target', '_blank');
+  await expect(page.locator('.email-link')).toHaveAttribute(
+    'href',
+    await page.locator('#contact .mail').getAttribute('href'),
+  );
+  await expect(page.locator('[data-open-print]')).toHaveAccessibleName('Print / Save PDF');
+  await expect(page.locator('[data-open-print]')).toHaveText('');
   const download = page.getByRole('link', { name: 'Download CV' }).first();
   await expect(download).toHaveAttribute('href', await cv.getAttribute('href'));
   const response = await page.request.get(await cv.getAttribute('href'));
@@ -117,7 +125,13 @@ test('CV is reachable through the header and the download matches the source', a
   expect(file.equals(await response.body())).toBe(true);
   for (const width of [320, 390, 921, 1201, 1440]) {
     await page.setViewportSize({ width, height: 850 });
-    for (const action of ['.cv-link', '[data-share]', '[data-open-print]', '.contact']) {
+    for (const action of [
+      '.email-link',
+      '[data-share]',
+      '[data-open-print]',
+      '.cv-link',
+      '.cv-link svg',
+    ]) {
       await expect(page.locator('.utilities ' + action)).toBeInViewport({ ratio: 1 });
     }
   }

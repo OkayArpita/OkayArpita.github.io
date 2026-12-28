@@ -35,8 +35,8 @@ const [first, ...last] = name.trim().split(' ');
     </p>
     <p class="pitch">{researchText(intro)}</p>
     <p class="education">
-      B.Tech · Electronics &amp; Communication Engineering<br />
-      {localData.location} · Expected {localData.graduation}
+      B.Tech <abbr title="Electronics and Communication Engineering">ECE</abbr> · {localData.location} ·
+      <span>Expected </span>{localData.graduation}
     </p>
     <div class="actions">
       <ActionLink
@@ -155,9 +155,10 @@ const [first, ...last] = name.trim().split(' ');
   }
   .role img {
     display: inline-block;
-    width: 4.1em;
-    height: auto;
-    vertical-align: -0.12em;
+    width: auto;
+    height: 0.72em;
+    height: 1cap;
+    vertical-align: baseline;
     margin-left: 0.1em;
   }
   .role {
@@ -221,6 +222,9 @@ const [first, ...last] = name.trim().split(' ');
     font-size: clamp(0.85rem, 1vw, 1rem);
     line-height: 1.55;
     color: var(--color-subtext);
+  }
+  .education abbr {
+    text-decoration: none;
   }
   .scroll a:hover {
     color: var(--color-accent);
@@ -383,6 +387,9 @@ const [first, ...last] = name.trim().split(' ');
     }
   }
   @media (max-width: 389px) {
+    .education span {
+      display: none;
+    }
     .actions {
       flex-direction: column;
       align-items: flex-start;

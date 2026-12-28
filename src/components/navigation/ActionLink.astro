@@ -5,15 +5,17 @@ import type { HTMLAttributes } from 'astro/types';
 interface Props extends HTMLAttributes<'a'> {
   label: string;
   primary?: boolean;
+  icon?: string;
 }
-const { label, primary, class: classes, ...attrs } = Astro.props;
+const { label, primary, icon, class: classes, ...attrs } = Astro.props;
+const iconName = icon ?? (attrs.download != null ? 'mdi:download-outline' : 'mdi:arrow-right');
 ---
 
 <a class:list={['action-link', { primary }, classes]} {...attrs}>
   <span class="window">
     <span class="label">{label}<span aria-hidden="true">{label}</span></span>
   </span>
-  <Icon name={attrs.download != null ? 'mdi:download-outline' : 'mdi:arrow-right'} />
+  <Icon name={iconName} class={iconName === 'mdi:arrow-right' ? 'arrow' : undefined} />
 </a>
 <style>
   .action-link {
@@ -57,7 +59,7 @@ const { label, primary, class: classes, ...attrs } = Astro.props;
     width: 1rem;
     height: 1rem;
   }
-  .action-link:not([download]) svg {
+  .action-link .arrow {
     transform: rotate(-45deg);
   }
   .action-link:is(:hover, :focus-visible),
@@ -77,7 +79,7 @@ const { label, primary, class: classes, ...attrs } = Astro.props;
     .action-link:is(:hover, :focus-visible) .label {
       transform: translateY(-100%);
     }
-    .action-link:not([download]):is(:hover, :focus-visible) svg {
+    .action-link:is(:hover, :focus-visible) .arrow {
       transform: rotate(0);
     }
     .action-link[download]:is(:hover, :focus-visible) svg {
