@@ -134,6 +134,7 @@
     "navigationOrder": 3,
     "portrait": "projects/maze-solver/portrait.jpg",
     "thumbnail": "projects/maze-solver/thumbnail.png",
+    "assemblyUrl": "/models/maze-solver.glb",
     "usePortraitForCard": true,
     "modelUrl": "",
     "cadGallery": true,

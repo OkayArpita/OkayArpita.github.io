@@ -1,0 +1,463 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  title: string;
+  src: string;
+  parts: { id: string; label: string; description: string }[];
+}
+const { title, src, parts } = Astro.props;
+---
+
+<div class="assembly-viewer" data-model={src}>
+  <button class="launch" type="button" aria-haspopup="dialog" aria-label={'Explore ' + title + ' in 3D'}>
+    <slot />
+    <span><Icon name="mdi:cube-outline" /> Explore in 3D <Icon name="mdi:arrow-top-right" /></span>
+  </button>
+  <dialog aria-label={title + ' · Interactive CAD model'}>
+    <div class="toolbar">
+      <strong><Icon name="mdi:cube-outline" /> {title}</strong>
+      <button
+        type="button"
+        data-expand
+        title="Expand viewer"
+        aria-label="Expand viewer"
+        aria-pressed="false"><Icon name="mdi:fullscreen" /></button
+      >
+      <button type="button" data-close title="Close viewer" aria-label="Close viewer" autofocus
+        ><Icon name="mdi:close" /></button
+      >
+    </div>
+    <div class="workspace">
+      <div class="stage">
+        <canvas
+          tabindex="0"
+          aria-label={title +
+            '. Drag or use arrow keys to rotate. Scroll or use plus and minus to zoom. Home resets the view.'}
+        ></canvas>
+        <div class="views" role="group" aria-label="Camera presets">
+          {
+            ['3D', 'Front', 'Side', 'Top'].map((view, i) => (
+              <button type="button" data-view={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {view}
+              </button>
+            ))
+          }
+        </div>
+        <div class="camera">
+          <button type="button" data-zoom="1" title="Zoom in" aria-label="Zoom in"
+            ><Icon name="mdi:plus" /></button
+          >
+          <button type="button" data-zoom="-1" title="Zoom out" aria-label="Zoom out"
+            ><Icon name="mdi:minus" /></button
+          >
+          <button type="button" data-reset title="Reset viewer" aria-label="Reset viewer"
+            ><Icon name="mdi:restore" /></button
+          >
+        </div>
+        <span class="hint">Drag to rotate · Scroll or pinch to zoom</span>
+        <div class="notice" role="status">Preparing the model…</div>
+      </div>
+      <form>
+        <fieldset>
+          <legend>Appearance</legend>
+          <div class="looks">
+            {
+              ['Original', 'Jade', 'Wireframe'].map((look, i) => (
+                <button type="button" data-look={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {look}
+                </button>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset>
+          <label for="model-part">Inspect</label>
+          <select id="model-part" name="part">
+            <option
+              value=""
+              data-info="Select a component on the model or choose one here to see it on its own."
+              >Full assembly</option
+            >
+            {
+              parts.map((part) => (
+                <option value={part.id} data-info={part.description}>
+                  {part.label}
+                </option>
+              ))
+            }
+          </select>
+          <div class="description" aria-live="polite"></div>
+        </fieldset>
+        <div class="sliders">
+          <label
+            >Arm pose <output>0°</output>
+            <input type="range" name="arm" min="0" max="75" value="0" />
+          </label>
+          <label
+            >Explode <output>0%</output>
+            <input type="range" name="spread" min="0" max="100" value="0" />
+          </label>
+          <label
+            >Section <output>Off</output>
+            <input type="range" name="section" min="0" max="95" value="0" />
+          </label>
+          <label
+            >Light <output>0°</output>
+            <input type="range" name="light" min="-180" max="180" value="0" />
+          </label>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.assembly-viewer')) {
+    const dialog = root.querySelector('dialog')!;
+    const expand = root.querySelector<HTMLButtonElement>('[data-expand]')!;
+    const notice = root.querySelector<HTMLElement>('.notice')!;
+    const controls = root.querySelectorAll<HTMLElement>('canvas, .views, .camera, form');
+    let session: AbortController;
+    function resize(large: boolean) {
+      dialog.classList.toggle('expanded', large);
+      expand.setAttribute('aria-pressed', String(large));
+      expand.ariaLabel = expand.title = large ? 'Restore viewer' : 'Expand viewer';
+    }
+    expand.onclick = () => resize(!dialog.classList.contains('expanded'));
+    root.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => dialog.close();
+    dialog.addEventListener('close', () => {
+      session.abort();
+      resize(false);
+    });
+    root.querySelector<HTMLButtonElement>('.launch')!.onclick = async () => {
+      session = new AbortController();
+      const { signal } = session;
+      notice.hidden = false;
+      controls.forEach((el) => (el.inert = true));
+      notice.textContent = 'Preparing the model…';
+      dialog.showModal();
+      try {
+        const { mountViewer } = await import('./assembly');
+        if (signal.aborted) return;
+        await mountViewer(dialog, root.dataset.model!, signal);
+        if (!signal.aborted) {
+          controls.forEach((el) => (el.inert = false));
+          notice.hidden = true;
+        }
+      } catch (error) {
+        if (signal.aborted) return;
+        console.warn('3D viewer unavailable', error);
+        notice.textContent =
+          '3D is unavailable in this browser. Close the viewer to see the CAD render and assembly photos.';
+      }
+    };
+  }
+</script>
+<style>
+  .launch {
+    position: relative;
+    display: grid;
+    width: 100%;
+    justify-items: center;
+    gap: 1.3rem;
+    cursor: pointer;
+  }
+  .launch span,
+  .toolbar,
+  .toolbar strong,
+  .views,
+  .looks,
+  button {
+    display: flex;
+    align-items: center;
+  }
+  .launch span {
+    padding: 0.8rem 1.1rem;
+    gap: 0.7rem;
+    border-radius: 0.4rem;
+    background: var(--color-maintext);
+    color: var(--color-background);
+    font-weight: 550;
+    font-size: 0.93rem;
+    transition: transform 0.2s;
+  }
+  .launch:hover span {
+    transform: translateY(-3px);
+  }
+  .launch span :global(svg:first-child) {
+    font-size: 1.2rem;
+  }
+  :global(body:has(.assembly-viewer dialog[open])) {
+    overflow: hidden;
+  }
+  dialog {
+    margin: auto;
+    width: min(94vw, 84rem);
+    height: min(88dvh, 53rem);
+    max-width: 100%;
+    max-height: 100%;
+    background: var(--paper);
+    color: var(--color-maintext);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    overscroll-behavior: contain;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  dialog::backdrop {
+    background: #030712b8;
+  }
+  dialog.expanded {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .toolbar {
+    padding: 0.55rem 1rem 0.55rem 1.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar strong {
+    gap: 0.7rem;
+    margin-right: auto;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .toolbar strong :global(svg) {
+    color: var(--color-accent);
+    font-size: 1.4rem;
+  }
+  dialog button {
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+    border-radius: 0.42rem;
+    font-size: 1.3rem;
+  }
+  dialog button:hover {
+    color: var(--color-accent);
+    background: var(--tint);
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    flex: 1;
+    min-height: 0;
+  }
+  fieldset {
+    min-width: 0;
+  }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse farthest-side at 50% 38%, #fff, #edf0f5 95%);
+  }
+  :global([data-theme$='-dark']) .stage {
+    background: radial-gradient(ellipse at 50% 40%, #2c3a4e, #101620 80%);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  canvas:focus-visible {
+    outline-offset: -3px;
+  }
+  .views,
+  .camera {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 0.2rem;
+    border-radius: 0.65rem;
+  }
+  .views {
+    top: 1rem;
+    left: 1rem;
+  }
+  .camera {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .camera button {
+    font-size: 1.1rem;
+  }
+  .views button,
+  .looks button {
+    font-size: 0.86rem;
+    font-weight: 550;
+    min-height: 2.2rem;
+    flex: 1;
+    padding: 0 0.6rem;
+  }
+  .looks button {
+    min-width: max-content;
+    padding-inline: 0.4rem;
+  }
+  .sliders label:has(:disabled),
+  form[inert] {
+    opacity: 0.55;
+  }
+  .views [aria-pressed='true'],
+  .looks [aria-pressed='true'] {
+    background: var(--color-maintext);
+    color: var(--color-background);
+  }
+  .hint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.3rem;
+    color: var(--color-subtext);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+  .notice:not([hidden]) {
+    display: grid;
+    place-content: center;
+    position: absolute;
+    inset: 0;
+    background: var(--color-background);
+    padding: 2rem;
+    text-align: center;
+  }
+  form {
+    border-left: 1px solid var(--line);
+    padding: 1.6rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    overflow: auto;
+  }
+  label,
+  legend {
+    display: block;
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--color-subtext);
+  }
+  .looks,
+  select {
+    width: 100%;
+    margin-top: 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.58rem;
+  }
+  .looks {
+    padding: 0.18rem;
+  }
+  select {
+    background: var(--paper);
+    color: var(--color-maintext);
+    padding: 0.65rem 0.5rem;
+    font-size: 0.94rem;
+    cursor: pointer;
+  }
+  .description {
+    margin-top: 0.7rem;
+    line-height: 1.5;
+    font-size: 0.9rem;
+    color: var(--color-subtext);
+  }
+  .sliders {
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+  input {
+    display: block;
+    width: 100%;
+    height: 1.6rem;
+    margin-top: 0.35rem;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+  output {
+    float: right;
+    color: var(--color-maintext);
+  }
+  @media (max-width: 850px) and (orientation: portrait) {
+    dialog {
+      height: 96dvh;
+      width: 96vw;
+    }
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+    .stage {
+      min-height: 18rem;
+      flex: 1;
+    }
+    .toolbar {
+      padding: 0.3rem 0.7rem;
+    }
+    form {
+      border: 0;
+      border-top: 1px solid var(--line);
+      padding: 0.85rem;
+      gap: 0.9rem;
+      flex: none;
+    }
+    .looks,
+    select {
+      margin-top: 0.3rem;
+    }
+    .description {
+      font-size: 0.84rem;
+      margin-top: 0.4rem;
+    }
+    .sliders {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.25rem 1rem;
+      padding-top: 0.75rem;
+    }
+    .hint {
+      display: none;
+    }
+    .views {
+      top: 0.5rem;
+      left: 0.5rem;
+    }
+    .camera {
+      bottom: 0.5rem;
+      right: 0.5rem;
+      display: flex;
+    }
+  }
+  @media (max-height: 540px) and (orientation: landscape) {
+    dialog {
+      height: 100dvh;
+      width: 100vw;
+      border-radius: 0;
+    }
+    .toolbar {
+      padding: 0.1rem 0.6rem;
+    }
+    .workspace {
+      grid-template-columns: minmax(0, 1fr) 16rem;
+    }
+    .hint {
+      display: none;
+    }
+    form {
+      padding: 0.8rem;
+      gap: 1rem;
+    }
+    .looks button {
+      padding-inline: 0.3rem;
+    }
+  }
+</style>

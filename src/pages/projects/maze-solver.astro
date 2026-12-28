@@ -7,7 +7,8 @@ import Section from '../../components/home/PortfolioSection.astro';
 import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
 import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
-import FusionViewer from '../../components/media/FusionViewer.astro';
+import AssemblyViewer from '../../components/media/AssemblyViewer.astro';
+import { parts } from '../../components/projects/maze-assembly';
 import RecordViewer from '../../components/media/RecordViewer.astro';
 import projects from '../../data/projects.json';
 import render from '../../assets/projects/maze-solver/navigation.png';
@@ -89,14 +90,15 @@ const tools = [
               linkage together in Autodesk Fusion so the probe could reach past the wheels and fold
               upright for turns.
             </p>
-            <FusionViewer projectPath={project.link} title={project.title} />
           </div>
-          <Image
-            src={render}
-            width={1060}
-            format="webp"
-            alt="CAD model of the two-wheeled robot with its front arm extended into a sampling bin"
-          />
+          <AssemblyViewer title={project.title} src={project.assemblyUrl!} {parts}>
+            <Image
+              src={render}
+              width={1060}
+              format="webp"
+              alt="CAD model of the two-wheeled robot with its front arm extended into a sampling bin"
+            />
+          </AssemblyViewer>
         </div>
         <div class="gallery mechanics">
           <MediaCard
