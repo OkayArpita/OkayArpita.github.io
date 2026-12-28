@@ -34,6 +34,10 @@ const [first, ...last] = name.trim().split(' ');
       >
     </p>
     <p class="pitch">{researchText(intro)}</p>
+    <p class="education">
+      B.Tech · Electronics &amp; Communication Engineering<br />
+      {localData.location} · Expected {localData.graduation}
+    </p>
     <div class="actions">
       <ActionLink
         href={resumeUrl}
@@ -61,7 +65,11 @@ const [first, ...last] = name.trim().split(' ');
       </div>
     </div>
   </div>
-  <a class="scroll" href="#projects"><Icon name="mdi:arrow-down" /> Explore</a>
+  <nav class="scroll" aria-label="Portfolio shortcuts">
+    <a href="#projects">Projects</a>
+    <a href="#career">Experience</a>
+    <a href="#publications">Papers</a>
+  </nav>
   <div class="caption">
     <a href="/projects/oph">Open Parametric Hand <Icon name="mdi:arrow-top-right" /></a>
     <HeroPlayback videoId="prototype" />
@@ -208,7 +216,13 @@ const [first, ...last] = name.trim().split(' ');
   .socials a:is(:hover, :focus-visible) svg {
     transform: translateY(-3px);
   }
-  .scroll:hover {
+  .education {
+    margin-top: 0.9rem;
+    font-size: clamp(0.85rem, 1vw, 1rem);
+    line-height: 1.55;
+    color: var(--color-subtext);
+  }
+  .scroll a:hover {
     color: var(--color-accent);
   }
   .role a:hover,
@@ -225,12 +239,13 @@ const [first, ...last] = name.trim().split(' ');
     height: 2.75rem;
   }
   .scroll {
-    gap: 0.75rem;
+    gap: 1.3rem;
     font: 500 0.75rem/1.2 var(--font-mono);
     text-transform: uppercase;
   }
-  .scroll svg {
-    font-size: 1.2rem;
+  .scroll a {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--line);
   }
   .caption {
     right: var(--page-edge);
@@ -318,7 +333,10 @@ const [first, ...last] = name.trim().split(' ');
       font-size: 1rem;
     }
     .scroll {
-      display: none;
+      position: static;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      gap: 1rem;
     }
     .actions {
       gap: 0.7rem;

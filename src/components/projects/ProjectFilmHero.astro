@@ -2,6 +2,8 @@
 import { Icon } from 'astro-icon/components';
 import ActionLink from '../navigation/ActionLink.astro';
 import HeroPlayback from '../media/HeroPlayback.astro';
+import projects from '../../data/projects.json';
+import profile from '../../data/profile.json';
 
 interface Props {
   title: string;
@@ -35,6 +37,7 @@ const {
   focusTop,
   overhead,
 } = Astro.props;
+const project = projects.find((item) => item.link === Astro.url.pathname.replace(/\/$/, ''))!;
 ---
 
 <header class:list={['project-hero', { 'close-up': closeUp, overhead }]}>
@@ -55,6 +58,13 @@ const {
       ><Icon name="mdi:arrow-left" /> <span>All projects</span></a
     >
     <h1>{title}</h1>
+    <p class="byline">
+      <a
+        href={profile.socials.find((s) => s.name === 'Email')!.url}
+        aria-label={'Email ' + profile.name}
+        title={'Email ' + profile.name}>{profile.name} <Icon name="mdi:email-outline" /></a
+      > · {project.role}<br />{project.dates}
+    </p>
     <p class="result"><Icon name={resultIcon} /> {result}</p>
     <p class="pitch"><slot /></p>
     <div class="actions">
@@ -166,6 +176,24 @@ const {
     max-width: 6em;
     text-wrap: balance;
   }
+  .byline {
+    margin-top: 1.2rem;
+    font-size: clamp(0.86rem, 1.1vw, 1.05rem);
+    line-height: 1.5;
+    max-width: min(38vw, 42ch);
+    color: var(--color-subtext);
+  }
+  .byline a {
+    display: inline-flex;
+    gap: 0.32em;
+    align-items: center;
+    vertical-align: bottom;
+    font-weight: 600;
+    color: var(--color-maintext);
+  }
+  .byline a:hover {
+    text-decoration: underline;
+  }
   .result {
     max-width: min(100%, 38vw);
     text-wrap: balance;
@@ -220,6 +248,10 @@ const {
     }
   }
   @media (max-width: 920px) {
+    .byline {
+      max-width: 100%;
+      margin-top: 0.9rem;
+    }
     .project-hero {
       --scene-height: min(65vw, 27rem);
       min-height: 0;

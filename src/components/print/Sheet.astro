@@ -1,0 +1,57 @@
+---
+import type { Sheet } from '../../lib/print';
+import profile from '../../data/profile.json';
+
+interface Props {
+  sheet: Sheet;
+}
+const { sheet } = Astro.props;
+const email = profile.socials.find((s) => s.name === 'Email')!.url;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const readable = (path: string) => absolute(path).replace(/^https:\/\//, '');
+---
+
+<section class="print-sheet">
+  <div class="print-heading">
+    <strong>{sheet.title === profile.name ? profile.location : profile.name}</strong>
+    <span>{sheet.category}</span>
+  </div>
+  <h2>{sheet.title}</h2>
+  <p class="print-subtitle">{sheet.subtitle}</p>
+  {
+    sheet.photo && (
+      <figure>
+        <img src={sheet.photo.src} alt={sheet.photo.caption} />
+        <figcaption>{sheet.photo.caption}</figcaption>
+      </figure>
+    )
+  }
+  {
+    sheet.blocks.map((b) => (
+      <div class="print-block">
+        <h3>{b.url ? <a href={absolute(b.url)}>{b.heading}</a> : b.heading}</h3>
+        <p>{b.text}</p>
+        {sheet.path === '/' && b.url?.startsWith('/projects/') && (
+          <a class="print-url" href={absolute(b.url)}>
+            {readable(b.url)}
+          </a>
+        )}
+      </div>
+    ))
+  }
+  {
+    sheet.links?.length ? (
+      <div class="print-links">
+        {sheet.links.map(([label, path]) => (
+          <p>
+            <strong>{label}</strong> · <a href={absolute(path)}>{readable(path)}</a>
+          </p>
+        ))}
+      </div>
+    ) : null
+  }
+  <div class="print-contact">
+    <a href={email}>{email.slice(7)}</a>
+    <a href={absolute(sheet.path)}>{readable(sheet.path)}</a>
+  </div>
+</section>

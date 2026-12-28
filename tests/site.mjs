@@ -8,6 +8,8 @@ const projects = data('src/data/projects.json');
 const service = data('src/data/volunteering.json');
 const papers = data('src/data/publications.json').flatMap((g) => g.items);
 const aliases = data('media/legacy-urls.json');
+const profile = data('src/data/profile.json');
+assert(aliases[profile.resumeUrl], 'CV download must reference an original document');
 const origin = 'https://okayarpita.github.io';
 const files = new Set(readdirSync('dist', { recursive: true }).map((p) => p.replaceAll('\\', '/')));
 // A shared route directory can acquire the lowercase spelling on NTFS.
@@ -42,6 +44,14 @@ for (const file of files) {
   assert.equal($('img:not([alt])').length, 0, key + ' missing alt');
   assert.equal($('.fixed.top-4.left-4 > a:not([aria-label])').length, 0, key + ' unnamed Back link');
   if (key !== '/404.html') {
+    assert.equal($('.cv-link').attr('href'), profile.resumeUrl, key + ' navigation CV');
+    assert.equal(
+      $('#print-document > .print-sheet').length,
+      key === '/resume' ? 2 : 1,
+      key + ' print layout',
+    );
+    assert.equal($('[data-open-print]').length, 1, key + ' print action');
+    assert.equal($('[data-share]').length, 1, key + ' share action');
     assert.equal($('link[rel="canonical"]').attr('href'), origin + (key === '/' ? '/' : key + '/'));
     for (const selector of [
       'meta[name="description"]',

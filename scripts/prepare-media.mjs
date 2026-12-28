@@ -20,7 +20,8 @@ async function prepare(file, output, width) {
   outputs.add(output);
   const source = await stat(file);
   const saved = await stat(output).catch(() => null);
-  if (saved && saved.size && saved.mtimeMs >= source.mtimeMs) return;
+  // A replacement CV may retain its original download date, older than the cache.
+  if (saved && saved.size && saved.mtimeMs >= source.mtimeMs && !file.endsWith('.pdf')) return;
   await mkdir(dirname(output), { recursive: true });
   if (!width) return copyFile(file, output);
   await sharp(file, { density: file.endsWith('.svg') ? 240 : 72 })

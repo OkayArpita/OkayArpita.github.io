@@ -1,0 +1,220 @@
+---
+import Sheet from './Sheet.astro';
+import projects from '../../data/projects.json';
+import { projectSheet, sheetsFor } from '../../lib/print';
+import '../../styles/print.css';
+
+const sheets = sheetsFor(Astro.url.pathname);
+const home = Astro.url.pathname === '/';
+---
+
+<div id="print-document">
+  {sheets.map((sheet) => <Sheet {sheet} />)}
+</div>
+<dialog id="print-options" aria-labelledby="print-title">
+  <form>
+    <button type="button" class="dismiss" aria-label="Close print options">×</button>
+    <h2 id="print-title">Print / Save PDF</h2>
+    <p>
+      {
+        home
+          ? 'Print a one-page overview of Arpita’s projects, research and contact details.'
+          : sheets.length === 2
+            ? 'Print a two-page résumé with experience and selected work.'
+            : 'Print a one-page summary with contact details and links to the original work.'
+      }
+    </p>
+    {
+      home ? (
+        <details id="print-projects">
+          <summary>Add project briefs</summary>
+          <fieldset>
+            <legend>One additional page per project</legend>
+            {projects.map((p) => (
+              <label>
+                <input type="checkbox" value={p.slug} />
+                {p.title}
+                <template>
+                  <Sheet sheet={projectSheet(p)} />
+                </template>
+              </label>
+            ))}
+          </fieldset>
+        </details>
+      ) : (
+        <a href="/#print-projects">Build a portfolio with selected projects ↗</a>
+      )
+    }
+    {
+      sheets[0].photo && (
+        <label>
+          <input type="checkbox" id="print-appendix" /> Include technical notes and data
+        </label>
+      )
+    }
+    <p>Choose A4 or Letter. To save a copy, select “Save as PDF” in the print window.</p>
+    <button type="submit">Print / Save PDF <span aria-live="polite"></span></button>
+  </form>
+</dialog>
+<div id="share-status" role="status"></div>
+
+<script>
+  import { projectNotes } from './project-notes';
+  const dialog = document.querySelector<HTMLDialogElement>('#print-options')!;
+  const form = dialog.querySelector('form')!;
+  const output = document.querySelector('#print-document')!;
+  const choices = [...form.querySelectorAll<HTMLInputElement>('fieldset input')];
+  const appendix = form.querySelector<HTMLInputElement>('#print-appendix');
+  const selected = () => choices.filter((box) => box.checked);
+  const pageCount = () => {
+    const count = output.children.length + selected().length;
+    form.querySelector('button span')!.textContent = appendix?.checked
+      ? '· with notes'
+      : '· ' + count + (count === 1 ? ' page' : ' pages');
+  };
+  const show = () => {
+    pageCount();
+    dialog.showModal();
+  };
+  document.querySelector('[data-open-print]')?.addEventListener('click', show);
+  form.querySelector('.dismiss')!.addEventListener('click', () => dialog.close());
+  form.addEventListener('change', pageCount);
+  if (location.hash === '#print-projects' && choices.length) {
+    form.querySelector('details')!.open = true;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    show();
+  }
+
+  // Keep Ctrl/Cmd+P independent of the last custom selection.
+  function clearExtras() {
+    output.querySelectorAll('[data-extra]').forEach((el) => el.remove());
+  }
+  window.addEventListener('afterprint', clearExtras);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const extras = selected().map((box) => {
+      const template = box.parentElement!.querySelector('template')!;
+      const sheet = document.importNode(template.content.firstElementChild!, true) as HTMLElement;
+      sheet.dataset.extra = box.value;
+      return sheet;
+    });
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    button.disabled = true;
+    try {
+      if (extras.length) await Promise.allSettled(extras.map((el) => el.querySelector('img')!.decode()));
+      if (!dialog.open) return;
+      if (appendix?.checked) extras.push(projectNotes());
+      dialog.close();
+      output.append(...extras);
+      window.print();
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  const status = document.querySelector<HTMLElement>('#share-status')!;
+  let timer: number;
+  document.querySelector('[data-share]')?.addEventListener('click', async () => {
+    const url = location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Page link copied';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = ''), 2500);
+    } catch {
+      window.prompt('Copy page link', url);
+    }
+  });
+</script>
+
+<style>
+  dialog,
+  #share-status {
+    background: var(--paper);
+    color: var(--color-maintext);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 16px 60px #0003;
+  }
+  dialog {
+    margin: auto;
+    width: min(28rem, 92vw);
+    max-height: 90dvh;
+  }
+  dialog::backdrop {
+    background: #09111e88;
+  }
+  form {
+    padding: clamp(1rem, 5vw, 1.6rem);
+    display: grid;
+    gap: 1rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+  p,
+  legend {
+    font-size: 0.93rem;
+    color: var(--color-subtext);
+  }
+  .dismiss {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.6rem;
+    font-size: 1.5rem;
+    width: 44px;
+    height: 44px;
+  }
+  button,
+  summary,
+  label,
+  input {
+    cursor: pointer;
+  }
+  summary,
+  a {
+    color: var(--color-accent);
+    font-weight: 550;
+  }
+  fieldset {
+    margin-top: 0.6rem;
+  }
+  label {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    padding: 0.33rem 0;
+  }
+  input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-accent);
+  }
+  button[type='submit'] {
+    background: var(--color-maintext);
+    color: var(--color-background);
+    padding: 0.8rem;
+    border-radius: 0.4rem;
+    font-weight: 550;
+  }
+  #share-status {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    padding: 0.7rem 1rem;
+  }
+  #share-status:empty {
+    display: none;
+  }
+</style>

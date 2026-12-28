@@ -1,0 +1,147 @@
+#print-document {
+  display: none;
+}
+
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  html:has(#print-document),
+  body:has(#print-document) {
+    display: block !important;
+    background: white !important;
+    color: #121922 !important;
+    color-scheme: light;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    letter-spacing: normal;
+    transition: none !important;
+  }
+  body:has(#print-document) > :not(#print-document),
+  dialog::backdrop,
+  body:has(#print-document)::before,
+  body:has(#print-document)::after {
+    display: none !important;
+  }
+  #print-document {
+    display: block;
+    font:
+      11pt/1.34 Arial,
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
+  .print-sheet + .print-sheet {
+    break-before: page;
+  }
+  .print-sheet a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2pt;
+    text-decoration-color: #8793a2;
+  }
+  .print-heading,
+  .print-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2mm;
+    font-size: 10.5pt;
+  }
+  .print-heading {
+    border-bottom: 1.4pt solid;
+    padding-bottom: 2.5mm;
+  }
+  .print-heading span {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .print-sheet h2 {
+    margin: 4mm 0 1mm;
+    font-size: 21pt;
+    line-height: 1.13;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .print-subtitle {
+    color: #2d415c;
+    padding-bottom: 2mm;
+  }
+  .print-block {
+    margin-top: 3.7mm;
+    break-inside: avoid;
+  }
+  .print-url {
+    font-size: 10.5pt;
+  }
+  .print-block h3 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin-bottom: 0.6mm;
+    color: #152c4d;
+  }
+  .print-sheet figure {
+    float: right;
+    width: 55mm;
+    margin: 3.7mm 0 3mm 6mm;
+    text-align: center;
+  }
+  .print-sheet img {
+    width: 100%;
+    max-height: 48mm;
+    object-fit: contain;
+  }
+  .print-sheet figcaption {
+    font-size: 10.5pt;
+    margin-top: 1.5mm;
+  }
+  .print-contact,
+  .print-links {
+    clear: both;
+    margin-top: 5mm;
+    border-top: 0.75pt solid #818d9d;
+    padding-top: 3mm;
+    break-inside: avoid;
+    font-size: 10.5pt;
+  }
+  .print-links p + p {
+    margin-top: 1mm;
+  }
+  .print-notes {
+    font-size: 10.5pt;
+    line-height: 1.26;
+  }
+  .print-notes :is(h2, h3, h4) {
+    break-after: avoid;
+    font-weight: 700;
+  }
+  .print-notes h3 {
+    font-size: 13pt;
+    margin-top: 3.5mm;
+  }
+  .print-notes h4 {
+    margin-top: 1.8mm;
+  }
+  .print-notes p {
+    margin-top: 1mm;
+    orphans: 2;
+    widows: 2;
+  }
+  .print-notes table {
+    width: 100%;
+    break-inside: avoid;
+    margin: 3mm 0;
+  }
+  .print-notes caption {
+    text-align: left;
+  }
+  .print-notes :is(th, td) {
+    padding: 1.5mm;
+    border-bottom: 1px solid #818d9d;
+    text-align: left;
+  }
+}

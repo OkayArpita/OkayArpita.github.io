@@ -12,6 +12,7 @@ import { publications } from '../../lib/research';
 import skills from '../../data/skills.json';
 import { serviceUrl } from '../../lib/routes';
 import service from '../../data/volunteering.json';
+import profile from '../../data/profile.json';
 
 import { projectMenuImage } from '../../lib/images';
 
@@ -74,7 +75,9 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
 
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/#home" aria-label="Arpita Kumari home"><Monogram /></a>
+    <a class="brand" href="/#home" aria-label="Arpita Kumari home"
+      ><Monogram /><span>{profile.name}</span></a
+    >
     <nav aria-label="Main navigation" id="main-nav">
       <a class="top-link" href="/#home">Home</a>
       {
@@ -136,6 +139,33 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
       }
     </nav>
     <div class="utilities">
+      <a
+        class="cv-link"
+        href={profile.resumeUrl}
+        target="_blank"
+        rel="noopener"
+        aria-label="View CV"
+        title="View CV">CV<Icon name="mdi:arrow-top-right" /></a
+      >
+      {
+        !Astro.url.pathname.startsWith('/404') && (
+          <>
+            <button
+              type="button"
+              data-open-print
+              aria-label="Print / Save PDF"
+              title="Print / Save PDF"
+              aria-haspopup="dialog"
+            >
+              <Icon name="mdi:printer-outline" />
+              <span>Print / Save PDF</span>
+            </button>
+            <button type="button" data-share aria-label="Share page" title="Share page">
+              <Icon name="mdi:share-variant-outline" />
+            </button>
+          </>
+        )
+      }
       <ThemeToggle />
       <ActionLink class="contact" href="#contact" label="Contact" />
       <button
@@ -176,6 +206,42 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
   }
   .brand {
     flex: none;
+    gap: 0.7rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .brand :global(svg) {
+    width: 3rem;
+  }
+  .utilities :is(.cv-link, [data-open-print], [data-share]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 2.25rem;
+    cursor: pointer;
+    font-size: 1.23rem;
+  }
+  .utilities .cv-link {
+    font: 600 0.85rem var(--font-mono);
+    gap: 0.1rem;
+  }
+  [data-open-print] span {
+    font: 500 0.77rem var(--font-mono);
+    margin-left: 0.35rem;
+  }
+  @media (max-width: 1300px) {
+    [data-open-print] span {
+      display: none;
+    }
+  }
+  .utilities :is(.cv-link, [data-open-print], [data-share]):hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 1200px) {
+    .brand span {
+      display: none;
+    }
   }
   .brand:hover,
   .top-link:hover,
@@ -186,7 +252,7 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
   }
   nav {
     gap: clamp(1.15rem, 2.6vw, 3rem);
-    margin-left: 6%;
+    margin-left: 0;
     height: 100%;
   }
   .group-menu,
@@ -211,7 +277,7 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
     transform: rotate(90deg);
   }
   .utilities {
-    gap: clamp(0.8rem, 1.4vw, 1.5rem);
+    gap: clamp(0.2rem, 0.7vw, 0.9rem);
   }
   .mobile-trigger {
     display: none;
@@ -355,12 +421,21 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  @media (min-width: 921px) and (max-width: 1100px) {
+    nav {
+      gap: 1rem;
+    }
+    .utilities :global(.contact) {
+      gap: 0.6rem;
+      padding-inline: 0.7rem;
+    }
+  }
   @media (max-width: 920px) {
     .brand :global(svg) {
       width: 48px;
     }
     .utilities {
-      gap: 0.7rem;
+      gap: clamp(0.08rem, 1.2vw, 0.7rem);
     }
     .mobile-trigger {
       display: grid;
@@ -465,6 +540,30 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
       width: 100%;
     }
   }
+  @media (max-width: 480px) {
+    .brand :global(svg) {
+      width: 2.4rem;
+    }
+    .utilities :global(.contact) {
+      font-size: 0.7rem;
+      padding-inline: 0.55rem;
+      gap: 0.3rem;
+    }
+    .utilities :global(.contact svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 365px) {
+    .bar {
+      padding-inline: 2.5vw;
+    }
+    .brand :global(svg) {
+      width: 2rem;
+    }
+    .utilities {
+      gap: 0;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .site-header *,
     .site-header::after {
@@ -523,7 +622,7 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
     });
   });
   header.addEventListener('click', (e) => {
-    if (e.target instanceof Element && e.target.closest('a')) close();
+    if (e.target instanceof Element && e.target.closest('a,[data-share],[data-open-print]')) close();
   });
   header.addEventListener('focusout', (e) => {
     if (!header.contains(e.relatedTarget as Node)) close();

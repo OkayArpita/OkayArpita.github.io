@@ -1,7 +1,10 @@
 {
   "name": "Arpita Kumari",
+  "location": "Delhi-NCR, India",
+  "graduation": "August 2027",
+  "focus": "Robotics hardware · Mechanical design & embedded systems",
   "photoUrl": "profile/arpita.jpg",
-  "intro": "I design and test robotic hands and medical devices. I’m a co-first author of EPFL’s {submission}.",
+  "intro": "I design mechanisms, integrate electronics and test robotic hands and medical devices. I’m a co-first author of EPFL’s {submission}.",
   "webpageTitle": "Arpita Kumari | Soft and Assistive Robotics",
   "resumeUrl": "/Curriculum_Vitae_Arpita.pdf",
   "socials": [

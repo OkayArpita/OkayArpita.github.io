@@ -4,6 +4,9 @@ import patent from '../data/patent.json';
 import Faculty from "../components/research/Faculty.astro";
 import DetailLayout from '../layouts/DetailLayout.astro';
 import {publications} from '../lib/research';
+import profile from '../data/profile.json';
+import leadership from '../data/leadership.json';
+const email = profile.socials.find(s => s.name === 'Email')!.url;
 
 const title = "Arpita Kumari - Resume";
 ---
@@ -15,11 +18,11 @@ const title = "Arpita Kumari - Resume";
     <div class="text-center space-y-4">
       <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight">Arpita Kumari</h1>
       <div class="flex flex-wrap justify-center gap-4 font-body text-sm md:text-base">
-        <span>arpita.2327ec1129@kiet.edu</span>
+        <a href={email}>{email.slice(7)}</a>
         <span class="text-accent">•</span>
-        <span>linkedin.com/in/OkayArpita</span>
+        <span>{profile.location}</span>
         <span class="text-accent">•</span>
-        <span>+91 7392049437</span>
+        <a href={profile.resumeUrl} download="Arpita-Kumari-CV.pdf">Download CV</a>
       </div>
     </div>
 
@@ -33,7 +36,7 @@ const title = "Arpita Kumari - Resume";
         </div>
         <div class="text-left md:text-right text-sm md:text-base">
           <p>Uttar Pradesh, India</p>
-          <p>Oct '23 – Aug '27 | CGPA: 7.83/10</p>
+          <p>October 2023 – {profile.graduation} (expected)</p>
         </div>
       </div>
     </div>
@@ -185,6 +188,17 @@ const title = "Arpita Kumari - Resume";
         <h3 class="text-lg font-bold text-maintext">{patent.title}</h3>
         <p class="text-sm mt-1"><a href="/#patent" class="hover:underline">Indian application {patent.number} {patent.kind} · Filed {patent.filed} · Published {patent.published}</a></p>
       </div>
+    </div>
+
+    <div class="space-y-6">
+      <h2 class="text-2xl font-heading font-bold text-maintext border-b border-accent/20 pb-2">Leadership and mentoring</h2>
+      {leadership.map(item => (
+        <div>
+          <h3 class="font-semibold">{item.organization}</h3>
+          <p class="text-accent">{item.role} · {item.date}</p>
+          {item.highlights.map(point => <p class="mt-1 text-sm">{point}</p>)}
+        </div>
+      ))}
     </div>
 
     <!-- Skills -->

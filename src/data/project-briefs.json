@@ -1,0 +1,64 @@
+{
+  "oph": {
+    "objective": "Adapt an open-source prosthetic hand for voice-controlled grasping with fewer actuators than finger joints.",
+    "contribution": "I co-designed compliant joints and tendon paths, built the prototype and integrated the motors and voice module during my remote EPFL internship. I then ran experiments and co-wrote the manuscript with the team.",
+    "architecture": "Offline voice commands select grasp patterns. Five micro-gearmotors tension the tendons, allowing the fingers to conform to objects.",
+    "evidence": "We tested grasping, tendon force and voice response. The hand suspended a 9 kg backpack by its handle in one demonstration. This was a test load, not a rated payload.",
+    "caption": "Tendon-driven hand prototype"
+  },
+  "balancing-bot": {
+    "objective": "Keep a two-wheeled robot upright as it navigates, picks up blocks and carries an offset load.",
+    "contribution": "I implemented the balance control logic and tested the robot as the side arm changed the distribution of mass.",
+    "architecture": "A linear quadratic regulator stabilises the inverted pendulum. Wheel and inertial feedback drive the balance loop, while the arm handles blocks.",
+    "evidence": "Our team placed fourth among 1,008 teams. In the related LQR–ArUco study, mean position error was 3.1 cm across five trials. With 35 g on the side arm, the robot tipped in three of ten trials.",
+    "caption": "Two-wheel balancing platform",
+    "record": "eyrc-2024-25"
+  },
+  "infusion": {
+    "objective": "Deliver fluids independently to the Beat Back platform for research on preserving hearts outside the body.",
+    "contribution": "I designed the mechanical assembly, laid out the PCB, wrote the firmware and bench-tested the two syringe drives at IIT Madras.",
+    "architecture": "An ESP32 receives Bluetooth commands. Each motor drives a syringe plunger, with encoder feedback for motion calibration.",
+    "evidence": "I demonstrated two independently controlled channels on the bench. The modular design allows for five channels. Testing the full configuration and connecting LabVIEW were future steps.",
+    "caption": "Two-channel bench prototype",
+    "record": "iit-madras"
+  },
+  "blood-smear": {
+    "objective": "Automate the motion of a spreader across a microscope slide to reduce variation in blood film preparation.",
+    "contribution": "I developed the actuation and control subsystem, integrated the electronics and firmware with the enclosure and tested the assembled prototype.",
+    "architecture": "A motorised linear drive moves the spreader along the slide. Embedded firmware controls the stroke and speed.",
+    "evidence": "Early tests revealed streaking and vibration. I completed the working prototype four months ahead of schedule. These tests assessed slide preparation only. They did not establish diagnostic accuracy.",
+    "caption": "Automated slide preparation",
+    "record": "blood-smear"
+  },
+  "scanner": {
+    "objective": "Investigate where the commercial Helios 500 intraoral scanner loses tracking while reconstructing dental geometry.",
+    "contribution": "I scanned dental casts and test objects, observed tracking failures and traced the projection, electronics and data acquisition path for a design review.",
+    "architecture": "The scanner projects light and captures successive views. Tracking aligns those views into a common surface model.",
+    "evidence": "Tracking froze during a cast scan. Resuming after a pause produced overlapping fragments, and a keyring scan remained incomplete. These were qualitative failure observations, not a measurement of dimensional accuracy.",
+    "caption": "Helios 500 scanning test",
+    "record": "scanner"
+  },
+  "posture-belt": {
+    "objective": "Build a wearable that detects changes in posture and gives the wearer immediate feedback.",
+    "contribution": "I led hardware and software integration through two prototype iterations for MEDHA and MEDIC at IIT Bombay.",
+    "architecture": "A microcontroller processes sensor readings and triggers a vibration alert. The belt integrates sensing, feedback and power in a wearable assembly.",
+    "evidence": "The prototype won Best Innovation at MEDHA 2024 and reached the MEDIC final. The team demonstrated the feedback mechanism. Clinical outcomes were outside this evaluation.",
+    "caption": "Wearable feedback prototype",
+    "record": "posture-belt"
+  },
+  "maze-solver": {
+    "objective": "Build an autonomous robot that follows maze walls, reaches target stops and operates an arm under FPGA resource constraints.",
+    "contribution": "I worked on the chassis, arm and FPGA control logic, then compared hardware runs and synthesis reports across task versions.",
+    "architecture": "Verilog modules on the DE0-Nano FPGA coordinate sensing, motor commands, navigation decisions and arm operation.",
+    "evidence": "The original run reached five stops in 239 s using 3,625 logic elements. The bonus run took 249 s and used 4,001 elements with the same pin count. Our team placed tenth among 682 teams. Failed sensor reads triggered fallback values, so the scoreboard confirms reports received, not measurement accuracy.",
+    "caption": "FPGA-controlled maze robot",
+    "record": "eyrc-2025-26"
+  },
+  "line-follower": {
+    "objective": "Track a line at speed while keeping the robot stable through changes in direction.",
+    "contribution": "I developed and tuned the robot’s steering controller, integrating the sensor array, motor drive and embedded firmware.",
+    "architecture": "A 16-channel infrared array measures line position. An STM32 runs a PID loop that adjusts the speed difference between the two wheels.",
+    "evidence": "The robot followed the practice course, but steering became unstable during the competition run. The difference highlighted the need to test the tuning across track conditions.",
+    "caption": "Infrared line-following robot"
+  }
+}
