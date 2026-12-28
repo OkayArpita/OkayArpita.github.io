@@ -7,7 +7,7 @@ import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
 import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
 import Section from '../../components/home/PortfolioSection.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
-import FusionViewer from '../../components/media/FusionViewer.astro';
+import AssemblyViewer from '../../components/media/AssemblyViewer.astro';
 import RecordViewer from '../../components/media/RecordViewer.astro';
 import projects from '../../data/projects.json';
 import render from '../../assets/projects/balancing-bot/navigation.png';
@@ -82,14 +82,15 @@ const filterCode = `pitch = 0.996 × (pitch + gyroRate × Δt)
               a lightweight printed arm and meshing gears so a single servo could move both jaws. A
               second servo raised the arm.
             </p>
-            <FusionViewer projectPath={project.link} title={project.title} />
           </div>
-          <Image
-            src={render}
-            width={1060}
-            format="webp"
-            alt="CAD assembly of Balancing Builder with the arm extended and a block in the gripper"
-          />
+          <AssemblyViewer title={project.title} src={project.assemblyUrl!} assembly="balancing-bot">
+            <Image
+              src={render}
+              width={1060}
+              format="webp"
+              alt="CAD assembly of Balancing Builder with the arm extended and a block in the gripper"
+            />
+          </AssemblyViewer>
         </div>
         <div class="gallery assembly">
           <MediaCard

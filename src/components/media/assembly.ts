@@ -25,7 +25,7 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { parts, pose } from '../projects/maze-assembly';
+import { assemblies } from '../projects/assemblies';
 
 // Approximate light transport through the first visible layer, in metres.
 // Orthographic depth is linear, so no perspective correction is needed.
@@ -54,11 +54,30 @@ function jadeFinish(depth: DepthTexture, camera: OrthographicCamera) {
   return jade;
 }
 
-export async function mountViewer(dialog: HTMLDialogElement, src: string, signal: AbortSignal) {
+export async function mountViewer(
+  dialog: HTMLDialogElement,
+  src: string,
+  assembly: string,
+  signal: AbortSignal,
+) {
+  const {
+    parts,
+    pose,
+    motion,
+    camera: initialDirection,
+    sectionFrom,
+    fixedFrame,
+    exposure = 1,
+  } = assemblies[assembly as keyof typeof assemblies];
   const canvas = dialog.querySelector('canvas')!;
   const form = dialog.querySelector('form')!;
   const select = form.querySelector('select')!;
   const sliders = [...form.querySelectorAll('input')];
+  const primary = form.elements.namedItem(motion.name) as HTMLInputElement;
+  const play = form.querySelector<HTMLButtonElement>('[data-play]');
+  const value = (name: string) =>
+    (form.elements.namedItem(name) as HTMLInputElement | null)?.valueAsNumber ?? 0;
+  const radians = Math.PI / 180;
   const views = [...dialog.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const looks = [...form.querySelectorAll<HTMLButtonElement>('[data-look]')];
   const response = await fetch(src, { signal });
@@ -78,7 +97,7 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
   controls.maxZoom = 8;
   controls.enablePan = false;
   const bounds = new Box3();
-  const section = new Plane(new Vector3(0, 0, -1));
+  const section = new Plane(sectionFrom === 'front' ? new Vector3(1, 0, 0) : new Vector3(0, 0, -1));
   const dark = document.documentElement.dataset.theme?.endsWith('-dark');
   const original = new MeshStandardMaterial({
     vertexColors: true,
@@ -86,6 +105,7 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
     metalness: 0.08,
     side: DoubleSide,
   });
+  original.color.setScalar(exposure);
   const wire = new MeshBasicMaterial({ color: dark ? 0x9ed7ff : 0x1d498c, wireframe: true });
   // Draw the surfaces first so the wireframe only shows visible triangles.
   const underlay = new MeshBasicMaterial({
@@ -121,6 +141,7 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
   scene.add(floor);
   const pieces: Group[] = [];
   const meshes: Mesh[] = [];
+  const transparent = new Map<Mesh, MeshStandardMaterial>();
   let frame = 0;
   signal.addEventListener(
     'abort',
@@ -134,6 +155,7 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
       backFace.dispose();
       underlay.dispose();
       for (const material of finishes) material.dispose();
+      for (const material of transparent.values()) material.dispose();
       key.shadow.dispose();
       renderer.dispose();
     },
@@ -169,12 +191,18 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
     for (const [id, offset] of Object.entries(part.offsets)) {
       const mesh = model.getObjectByName(id);
       if (!(mesh instanceof Mesh)) throw new Error('Missing component ' + id);
-      mesh.material.dispose();
-      mesh.material = original;
-      mesh.castShadow = mesh.receiveShadow = true;
+      // Preserve transparent CAD materials so the piston stays visible inside the barrel.
+      if (mesh.material.transparent) {
+        transparent.set(mesh, mesh.material);
+      } else {
+        mesh.material.dispose();
+        mesh.material = original;
+      }
+      mesh.castShadow = !mesh.material.transparent;
+      mesh.receiveShadow = true;
       const group = new Group();
       group.name = id;
-      group.userData = { id: part.id, offset };
+      group.userData = { id: part.id, offset: new Vector3(...offset).multiplyScalar(0.001) };
       group.add(mesh);
       scene.add(group);
       pieces.push(group);
@@ -182,6 +210,9 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
     }
   }
 
+  // Frame the robot from its resting pose even when it releases its payload.
+  const restingBounds = new Box3();
+  if (fixedFrame) for (const group of pieces) restingBounds.expandByObject(group);
   function resize() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
@@ -204,12 +235,7 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
   }
   function view(index: number) {
-    const dir = [
-      [-1, 0.76, 1.25],
-      [-1, 0, 0],
-      [0, 0, 1],
-      [0, 1, 0.0001],
-    ][index];
+    const dir = [initialDirection, [-1, 0, 0], [0, 0, 1], [0, 1, 0.0001]][index];
     camera.position.set(dir[0], dir[1], dir[2]).normalize().add(controls.target);
     camera.zoom = 1;
     camera.updateProjectionMatrix();
@@ -218,7 +244,10 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
     draw();
   }
   function look(index: number) {
-    for (const mesh of meshes) mesh.material = finishes[index];
+    for (const mesh of meshes) {
+      mesh.material = index === 0 ? (transparent.get(mesh) ?? original) : finishes[index];
+      mesh.castShadow = !mesh.material.transparent;
+    }
     renderer.shadowMap.enabled = index !== 2;
     floor.visible = index !== 2;
     mark(looks, index);
@@ -226,10 +255,17 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
   }
 
   function update() {
-    const [arm, explode, cut, light] = sliders.map((s) => s.valueAsNumber);
-    sliders.forEach((s, i) => {
-      s.parentElement!.querySelector('output')!.textContent =
-        i === 2 && !cut ? 'Off' : s.value + (i === 0 || i === 3 ? '°' : '%');
+    const displacement = primary.valueAsNumber * (motion.name === 'arm' ? radians : 1),
+      jaws = value('jaws') * radians;
+    const spread = value('spread') / 100,
+      cut = value('section'),
+      light = value('light');
+    sliders.forEach((s) => {
+      const percent = s.name === 'section' || s.name === 'spread';
+      const unit = s.name === 'travel' ? ' mm' : percent ? '%' : '°';
+      const output = s.parentElement!.querySelector('output')!;
+      const text = s.name === 'section' && !cut ? 'Off' : s.value + unit;
+      if (output.textContent !== text) output.textContent = text;
     });
     const azimuth = ((light - 40) * Math.PI) / 180;
     key.position.set(0.6 * Math.sin(azimuth), 0.72, 0.6 * Math.cos(azimuth));
@@ -237,25 +273,81 @@ export async function mountViewer(dialog: HTMLDialogElement, src: string, signal
     for (const group of pieces) {
       group.visible = !select.value || select.value === group.userData.id;
       if (!group.visible) continue;
-      pose(group, explode / 100, (arm * Math.PI) / 180);
-      bounds.expandByObject(group);
+      group.position.set(0, 0, 0);
+      group.quaternion.identity();
+      // Keep the entire stroke in frame, even with the syringe or drive isolated.
+      if (motion.name === 'travel') {
+        group.position.addScaledVector(group.userData.offset, spread);
+        bounds.expandByObject(group);
+        group.position.set(0, 0, 0);
+      }
+      pose(group, displacement, jaws);
+      if (!group.visible) continue;
+      group.position.addScaledVector(group.userData.offset, spread);
+      if (motion.name !== 'travel') bounds.expandByObject(group);
     }
+    if (fixedFrame && !select.value && !spread) bounds.copy(restingBounds);
     const center = bounds.getCenter(new Vector3());
     camera.position.add(center).sub(controls.target);
     controls.target.copy(center);
     controls.update();
     floor.position.y = bounds.min.y - 0.0004;
-    section.constant = bounds.max.z - ((bounds.max.z - bounds.min.z) * cut) / 100;
+    section.constant =
+      sectionFrom === 'front'
+        ? -bounds.min.x - ((bounds.max.x - bounds.min.x) * cut) / 100
+        : bounds.max.z - ((bounds.max.z - bounds.min.z) * cut) / 100;
     renderer.clippingPlanes = cut ? [section] : [];
     resize();
   }
+  let animation = 0;
+  let direction = 1;
+  function pause() {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    if (play) {
+      play.removeAttribute('data-playing');
+      play.ariaLabel = play.title = 'Play motion';
+    }
+  }
+  if (play) {
+    signal.addEventListener('abort', pause, { once: true });
+    primary.addEventListener('input', pause, { signal });
+    play.addEventListener(
+      'click',
+      () => {
+        if (animation) return pause();
+        play.setAttribute('data-playing', '');
+        play.ariaLabel = play.title = 'Pause motion';
+        let last = performance.now();
+        let position = primary.valueAsNumber;
+        function advance(now: number) {
+          // Use elapsed time for a smooth demonstration, independent of display refresh.
+          const elapsed = Math.max(0, Math.min(now - last, 100));
+          last = now;
+          position = Math.max(0, Math.min(motion.max, position + direction * elapsed * 0.003));
+          if (position === motion.max || position === 0) direction = position ? -1 : 1;
+          primary.valueAsNumber = position;
+          update();
+          animation = requestAnimationFrame(advance);
+        }
+        animation = requestAnimationFrame(advance);
+      },
+      { signal },
+    );
+  }
   function focusPart() {
     form.querySelector('.description')!.textContent = select.selectedOptions[0].dataset.info!;
-    sliders[0].disabled = !!select.value && select.value !== 'arm';
+    const disabled = !!select.value && !motion.parts.includes(select.value);
+    for (const slider of sliders)
+      if (slider === primary || slider.name === 'jaws') slider.disabled = disabled;
+    if (play) play.disabled = disabled;
+    if (disabled) pause();
     camera.zoom = 1;
     update();
   }
   function reset() {
+    pause();
+    direction = 1;
     form.reset();
     focusPart();
     look(0);

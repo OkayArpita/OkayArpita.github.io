@@ -8,7 +8,6 @@ import ProjectFilmHero from '../../components/projects/ProjectFilmHero.astro';
 import ProjectSpecs from '../../components/projects/ProjectSpecs.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
 import AssemblyViewer from '../../components/media/AssemblyViewer.astro';
-import { parts } from '../../components/projects/maze-assembly';
 import RecordViewer from '../../components/media/RecordViewer.astro';
 import projects from '../../data/projects.json';
 import render from '../../assets/projects/maze-solver/navigation.png';
@@ -91,7 +90,7 @@ const tools = [
               upright for turns.
             </p>
           </div>
-          <AssemblyViewer title={project.title} src={project.assemblyUrl!} {parts}>
+          <AssemblyViewer title={project.title} src={project.assemblyUrl!} assembly="maze-solver">
             <Image
               src={render}
               width={1060}

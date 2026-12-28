@@ -1,15 +1,18 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { assemblies } from '../projects/assemblies';
 
 interface Props {
   title: string;
   src: string;
-  parts: { id: string; label: string; description: string }[];
+  assembly: keyof typeof assemblies;
 }
-const { title, src, parts } = Astro.props;
+const { title, src, assembly } = Astro.props;
+const { parts, motion, jawMax } = assemblies[assembly];
+const linear = motion.name === 'travel';
 ---
 
-<div class="assembly-viewer" data-model={src}>
+<div class="assembly-viewer" data-model={src} data-assembly={assembly}>
   <button class="launch" type="button" aria-haspopup="dialog" aria-label={'Explore ' + title + ' in 3D'}>
     <slot />
     <span><Icon name="mdi:cube-outline" /> Explore in 3D <Icon name="mdi:arrow-top-right" /></span>
@@ -76,7 +79,11 @@ const { title, src, parts } = Astro.props;
           <select id="model-part" name="part">
             <option
               value=""
-              data-info="Select a component on the model or choose one here to see it on its own."
+              data-info={linear
+                ? 'Press play or drag the slider. The M4 screw turns as the nut, shaft holder and piston move together.'
+                : jawMax
+                  ? 'Select a component to inspect it. Opening the jaws hides the block.'
+                  : 'Select a component on the model or choose one here to see it on its own.'}
               >Full assembly</option
             >
             {
@@ -90,10 +97,34 @@ const { title, src, parts } = Astro.props;
           <div class="description" aria-live="polite"></div>
         </fieldset>
         <div class="sliders">
-          <label
-            >Arm pose <output>0°</output>
-            <input type="range" name="arm" min="0" max="75" value="0" />
+          <label class:list={{ travel: linear }}
+            >{motion.label}
+            <output aria-live={linear ? 'off' : undefined}>{linear ? '0 mm' : '0°'}</output>
+            <input
+              type="range"
+              name={motion.name}
+              min="0"
+              max={motion.max}
+              step={linear ? 0.01 : 1}
+              value="0"
+            />
           </label>
+          {
+            linear && (
+              <button type="button" data-play aria-label="Play motion" title="Play motion">
+                <Icon name="mdi:play" />
+                <Icon name="mdi:pause" />
+              </button>
+            )
+          }
+          {
+            jawMax && (
+              <label>
+                Open jaws <output>0°</output>
+                <input type="range" name="jaws" min="0" max={jawMax} value="0" />
+              </label>
+            )
+          }
           <label
             >Explode <output>0%</output>
             <input type="range" name="spread" min="0" max="100" value="0" />
@@ -139,7 +170,7 @@ const { title, src, parts } = Astro.props;
       try {
         const { mountViewer } = await import('./assembly');
         if (signal.aborted) return;
-        await mountViewer(dialog, root.dataset.model!, signal);
+        await mountViewer(dialog, root.dataset.model!, root.dataset.assembly!, signal);
         if (!signal.aborted) {
           controls.forEach((el) => (el.inert = false));
           notice.hidden = true;
@@ -375,6 +406,25 @@ const { title, src, parts } = Astro.props;
     gap: 1rem;
     padding-top: 1.25rem;
   }
+  .sliders:has([data-play]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  [data-play] {
+    color: var(--color-background);
+    background: var(--color-maintext);
+  }
+  [data-play]:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  [data-play]:not([data-playing]) :global(svg:last-child),
+  [data-playing] :global(svg:first-child) {
+    display: none;
+  }
+  [data-play] ~ label {
+    grid-column: 1 / -1;
+  }
   input {
     display: block;
     width: 100%;
@@ -423,6 +473,18 @@ const { title, src, parts } = Astro.props;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.25rem 1rem;
       padding-top: 0.75rem;
+    }
+    .sliders:has([data-play]) {
+      grid-template-columns: 1fr 1fr auto;
+    }
+    .travel {
+      grid-column: 1 / 3;
+    }
+    [data-play] ~ label:nth-of-type(even) {
+      grid-column: 1;
+    }
+    [data-play] ~ label:nth-of-type(odd) {
+      grid-column: 2 / 4;
     }
     .hint {
       display: none;

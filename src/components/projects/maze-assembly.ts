@@ -1,12 +1,5 @@
 import type { Group } from 'three';
-
-// Offsets are in millimetres in the Y-up display model, with the probe facing -X.
-type Part = {
-  id: string;
-  label: string;
-  description: string;
-  offsets: Record<string, [number, number, number]>;
-};
+import type { Part } from './assemblies';
 
 export const parts: Part[] = [
   {
@@ -95,9 +88,7 @@ export const parts: Part[] = [
 ];
 
 // Both 50 mm links turn around parallel shafts. The probe carrier stays upright.
-export function pose(group: Group, spread: number, angle: number) {
-  const [x, y, z] = group.userData.offset as number[];
-  group.position.set(x, y, z).multiplyScalar(spread / 1000);
+export function pose(group: Group, angle: number) {
   const name = group.name;
   if (name === 'probe') {
     group.position.x += 0.05 * (1 - Math.cos(angle));
