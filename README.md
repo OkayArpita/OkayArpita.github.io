@@ -36,7 +36,8 @@ For local browser tests, run `npx playwright install chromium` once or set `PLAY
 - `src/lib/` centralizes asset lookup, publication state, route selection and model URL validation.
 - `src/assets/` contains Astro-optimized portraits and thumbnails. `src/icons/` contains local brand SVGs.
 - `media/originals/` holds published files with consistent source names. `media/legacy-urls.json` preserves their public addresses, including historical aliases.
-- `public/` holds directly served files, including fonts, web video copies, posters, papers and certificate PDFs.
+- `public/` holds directly served files, including fonts, web video copies, posters and papers.
+- Certificates and recommendations use flattened images. Reference them in `src/data/records.json` or `src/data/volunteering.json`. Keep certificate PDFs out of the published media and public directories.
 - `scripts/` prepares media and the sitemap. `tests/` covers the production output and browser behavior.
 
 See [the maintenance guide](CONTRIBUTING.md) for project, CAD, media and publication updates.

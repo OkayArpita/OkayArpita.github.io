@@ -1,117 +1,131 @@
 {
   "eyrc-2024-25": {
     "title": "eYRC 2024–25 certificate",
-    "description": "Balancing Builder at IIT Bombay · Fourth place among 1,008 teams",
     "pages": [
       {
         "src": "projects/balancing-bot/e-yrc24-certificate-1.jpg",
-        "label": "Certificate of Merit"
+        "label": "Certificate of Merit",
+        "caption": "Fourth of 1,008 teams in the Balancing Builder Bot theme at IIT Bombay, 28–29 March 2025."
       },
       {
         "src": "projects/balancing-bot/e-yrc24-certificate-2.png",
-        "label": "Balancing Builder theme and certification levels"
+        "label": "Balancing Builder Bot · Certification criteria",
+        "caption": "Level 1 · Self-balancing control, simulation and pick-and-place tasks."
       }
     ]
   },
   "eyrc-2025-26": {
     "title": "eYRC 2025–26 certificate",
-    "description": "Maze Solver Bot · Level 2 completion and certification criteria",
     "pages": [
       {
         "src": "achievements/eyrc-2025-26/certificate-of-completion-page-0001.jpg",
-        "label": "Level 2 certificate"
+        "label": "Certificate of Completion",
+        "caption": "We completed every assigned task in the Maze Solver Bot theme."
       },
       {
         "src": "achievements/eyrc-2025-26/certificate-of-completion-page-0002.jpg",
-        "label": "Maze Solver Bot theme and certification levels"
+        "label": "Maze Solver Bot · Certification criteria",
+        "caption": "Level 2 · FPGA design, maze navigation and environmental sensing."
       }
     ]
   },
   "eyrc-courses": {
     "title": "e-Yantra course certificates",
-    "description": "Two merit certificates from IIT Bombay for coursework in embedded systems and ROS 2.",
     "pages": [
       {
         "src": "career/aktu/basics-of-embedded-systems-and-robotics-merit-page-0001.jpg",
-        "label": "Basics of Embedded Systems and Robotics"
+        "label": "Basics of Embedded Systems and Robotics",
+        "caption": "IIT Bombay · Certificate of Merit"
       },
       {
         "src": "career/aktu/ros2-mooc-merit-page-0001.jpg",
-        "label": "ROS 2 for Robotics"
+        "label": "ROS 2 for Robotics",
+        "caption": "IIT Bombay · Certificate of Merit"
       }
     ]
   },
   "iit-madras": {
     "title": "IIT Madras internship certificates",
-    "description": "ACT Lab and HTIC documented the same internship on the infusion system, September–November 2025.",
     "pages": [
       {
         "src": "career/iit-madras/internship-certificate-act-lab-page-0001.jpg",
-        "label": "ACT Lab internship certificate"
+        "label": "ACT Lab internship certificate",
+        "caption": "Prof. Jayaraj Joseph documents my work on the mechanical design, electronics, firmware and mobile app."
       },
       {
         "src": "career/iit-madras/internship-certificate-htic-page-0001.jpg",
-        "label": "HTIC internship certificate"
+        "label": "HTIC internship certificate",
+        "caption": "HTIC confirms the two-month internship from 10 September to 10 November 2025."
       }
     ]
   },
   "medha-2024": {
     "title": "MEDHA 2024 certificates",
-    "description": "BETIC, IIT Bombay · Best Innovation Award and participation in the Medical Device Hackathon",
     "pages": [
       {
         "src": "achievements/medha/medha-2024-best-innovation-certificate.jpg",
-        "label": "Best Innovation Award"
+        "label": "Best Innovation Award",
+        "caption": "Our wearable prototype won Best Innovation at the first stage of MEDHA, held at KIET."
       },
       {
         "src": "achievements/medha/medha-2024-certi.jpg",
-        "label": "Participation certificate"
+        "label": "Participation certificate",
+        "caption": "I presented our prototype at the Medical Device Hackathon on 23–24 September 2024."
       }
     ]
   },
   "posture-belt": {
     "title": "Patent application and certificates",
-    "description": "Indian patent application 202511041609 and certificates from MEDHA and MEDIC 2024.",
     "pages": [
       {
-        "src": "projects/posture-belt/patent-publication-posture-pro-belt.jpg",
-        "label": "Published patent application"
-      },
-      {
         "src": "achievements/medha/medha-2024-best-innovation-certificate.jpg",
-        "label": "MEDHA Best Innovation Award"
+        "label": "MEDHA Best Innovation Award",
+        "caption": "We demonstrated the first prototype at KIET, under the mentorship of BETIC, IIT Bombay."
       },
       {
         "src": "achievements/medic/certificate-medic-2024-ar.jpg",
-        "label": "MEDIC certificate"
+        "label": "MEDIC 2024 · IIT Bombay",
+        "caption": "I took part in the Medical Device Innovation Course at IIT Bombay, 5–26 October 2024."
+      },
+      {
+        "src": "projects/posture-belt/incpt-aiims-2024.jpg",
+        "label": "INCPT 2024 · AIIMS New Delhi",
+        "caption": "We presented the Posture Pro Belt in the Innovation category at the 10th International Conference of Physiotherapy, 14–15 December 2024."
+      },
+      {
+        "src": "projects/posture-belt/patent-publication-posture-pro-belt.jpg",
+        "label": "Published patent application",
+        "caption": "Indian patent application 202511041609 for the Posture Pro Belt."
       }
     ]
   },
   "blood-smear": {
     "title": "Recommendation and internship certificate",
-    "description": "Prof. Parag Bhargava’s assessment of the blood smear device and my BETIC internship certificate.",
     "pages": [
       {
         "src": "projects/blood-smear/letter-of-recommendation-by-prof-parag-bhargava.jpg",
-        "label": "Letter from Prof. Parag Bhargava"
+        "label": "Letter from Prof. Parag Bhargava",
+        "caption": "My supervisor assessed my work on the automatic blood smear device and the dental scanner."
       },
       {
         "src": "projects/blood-smear/internship-certificate.jpg",
-        "label": "BETIC internship certificate"
+        "label": "BETIC internship certificate",
+        "caption": "IIT Bombay · Medical Device Innovation, 19 May – 11 July 2025."
       }
     ]
   },
   "scanner": {
     "title": "Recommendation and internship certificate",
-    "description": "Dr. Bhanupratap Gaur’s assessment of my scanner evaluation and my BETIC internship certificate.",
     "pages": [
       {
         "src": "projects/scanner/dr-bhanupratap-gaur-letter-of-recommendation.jpg",
-        "label": "Letter from Dr. Bhanupratap Gaur"
+        "label": "Letter from Dr. Bhanupratap Gaur",
+        "caption": "My mentor’s assessment of the intraoral scanner evaluation."
       },
       {
         "src": "projects/blood-smear/internship-certificate.jpg",
-        "label": "BETIC internship certificate"
+        "label": "BETIC internship certificate",
+        "caption": "IIT Bombay · Medical Device Innovation, 19 May – 11 July 2025."
       }
     ]
   }

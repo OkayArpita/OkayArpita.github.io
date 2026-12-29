@@ -105,7 +105,7 @@
   {
     "title": "Posture Pro Belt",
     "category": "Wearable Tech",
-    "description": "Our wearable won Best Innovation at MEDHA 2024 and reached the MEDIC final at IIT Bombay. I led the hardware and software integration for both prototypes.",
+    "description": "I led hardware and firmware integration for our wearable. We won Best Innovation at MEDHA, reached the MEDIC final at IIT Bombay and presented at AIIMS New Delhi.",
     "tech": ["Microcontrollers", "Sensors", "Hardware-Software Integration"],
     "link": "/projects/posture-belt",
     "slug": "posture-belt",
@@ -120,7 +120,7 @@
     "role": "Team lead · Research and development",
     "dates": "Sep 2024 – Oct 2024",
     "links": [
-      ["MEDHA 2024 · IIT Bombay", "/achievements/betic/medha"],
+      ["MEDHA 2024 · KIET", "/achievements/betic/medha"],
       ["MEDIC 2024 · IIT Bombay", "/achievements/betic/medic"]
     ]
   },

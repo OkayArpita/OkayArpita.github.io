@@ -26,7 +26,12 @@
         "title": "2025 · Software edition",
         "detail": "I managed the registration desk, checking in participating teams as they arrived at KIET."
       }
-    ]
+    ],
+    "certificate": {
+      "src": "volunteering/sih-2024.jpg",
+      "title": "Smart India Hackathon 2024",
+      "caption": "Volunteer certificate for the hardware grand finale at KIET, 11–15 December 2024."
+    }
   },
   {
     "id": "eysip",
@@ -49,6 +54,26 @@
     "href": "/career/betic#eyantra-volunteer"
   },
   {
+    "id": "alumni-meet",
+    "title": "KIET Alumni Meet",
+    "role": "Coordinator, Alumni Engagement Cell",
+    "location": "KIET · 2024",
+    "icon": "mdi:school-outline",
+    "description": "I volunteered with the Alumni Engagement Cell to coordinate REMINISCENCE ’24.",
+    "intro": "I helped organise REMINISCENCE ’24, which brought alumni back to the KIET Group of Institutions campus in Ghaziabad.",
+    "certificate": {
+      "src": "volunteering/alumni-meet-2024.jpg",
+      "title": "Certificate of Appreciation",
+      "caption": "KIET Group of Institutions · Alumni Engagement Cell, 2024"
+    },
+    "related": [
+      {
+        "title": "My studies at KIET",
+        "href": "/career/aktu"
+      }
+    ]
+  },
+  {
     "id": "mathematics-day",
     "title": "National Mathematics Day",
     "role": "Event coordinator",
@@ -64,7 +89,12 @@
         "href": "/publications/lqr-aruco-fusion"
       }
     ],
-    "location": "KIET",
-    "description": "I coordinated a mathematics competition for students from KIET and nearby schools."
+    "location": "KIET · 2023",
+    "description": "I coordinated a mathematics competition for students from KIET and nearby schools.",
+    "certificate": {
+      "src": "volunteering/mathematics-day-2023.jpg",
+      "title": "National Mathematics Day · 22 December 2023",
+      "caption": "KIET’s Department of Applied Sciences and ISTE Student Chapter recognised my work as a volunteer."
+    }
   }
 ]

@@ -92,7 +92,6 @@
   "/Career/IIT MADRAS/componenet procurement.jpg": "career/iit-madras/component-procurement.jpg",
   "/Career/IIT MADRAS/iit madras.jpg": "career/iit-madras/iit-madras.jpg",
   "/Career/IIT MADRAS/Internship Certificate (ACT Lab)_page-0001.jpg": "career/iit-madras/internship-certificate-act-lab-page-0001.jpg",
-  "/Career/IIT MADRAS/Internship Certificate (HTIC).PDF": "career/iit-madras/internship-certificate-htic.pdf",
   "/Career/IIT MADRAS/Internship Certificate (HTIC)_page-0001.jpg": "career/iit-madras/internship-certificate-htic-page-0001.jpg",
   "/Career/IIT MADRAS/linkedin.png": "career/iit-madras/linkedin.png",
   "/Career/IIT MADRAS/me with infusion system.jpg": "career/iit-madras/me-with-infusion-system.jpg",
@@ -135,7 +134,7 @@
   "/Projects/MazeSolverBot/hardware-demo.mp4": "projects/maze-solver/hardware-demo.mp4",
   "/Projects/MazeSolverBot/quartus-simulation.jpg": "projects/maze-solver/quartus-simulation.jpg",
   "/Projects/MultichannelInfusionSystem/CadRender - 1.jpg": "projects/infusion/cad-render-1.jpg",
-  "/Projects/MultichannelInfusionSystem/Internship Certificate.jpg": "projects/infusion/internship-certificate.jpg",
+  "/Projects/MultichannelInfusionSystem/Internship Certificate.jpg": "career/iit-madras/internship-certificate-act-lab-page-0001.jpg",
   "/Projects/MultichannelInfusionSystem/pcb.jpg": "projects/infusion/pcb.jpg",
   "/Projects/MultichannelInfusionSystem/Project Demonstration.mp4": "projects/infusion/project-demonstration.mp4",
   "/Projects/MultichannelInfusionSystem/Two Modules.jpg": "projects/infusion/two-modules.jpg",
@@ -187,5 +186,9 @@
   "/solidworks.png": "images/solidworks.png",
   "/solidworks.svg": "logos/solidworks.svg",
   "/Technoxian.svg": "logos/technoxian.svg",
-  "/volunteering_cert.jpg": "images/volunteering-cert.jpg"
+  "/volunteering_cert.jpg": "images/volunteering-cert.jpg",
+  "/originals/projects/posture-belt/incpt-aiims-2024.jpg": "projects/posture-belt/incpt-aiims-2024.jpg",
+  "/originals/volunteering/alumni-meet-2024.jpg": "volunteering/alumni-meet-2024.jpg",
+  "/originals/volunteering/mathematics-day-2023.jpg": "volunteering/mathematics-day-2023.jpg",
+  "/originals/volunteering/sih-2024.jpg": "volunteering/sih-2024.jpg"
 }

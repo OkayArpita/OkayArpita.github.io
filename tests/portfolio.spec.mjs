@@ -112,8 +112,8 @@ for (const [slug, width, height, seconds, action = 'Explore design'] of [
 
 for (const [slug, film, record] of [
   ['epfl', 'oph', '#certificate [data-gallery-zoom]'],
-  ['htic', 'infusion', 'a[download][href="/records/iit-madras.pdf"]'],
-  ['betic', 'blood-smear', 'a[download][href="/records/blood-smear.pdf"]'],
+  ['htic', 'infusion', '[data-record="iit-madras"] a[data-gallery-zoom]'],
+  ['betic', 'blood-smear', '[data-record="blood-smear"] a[data-gallery-zoom]'],
 ]) {
   test(slug + ' connects the internship to its project, chapters and records', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -125,7 +125,7 @@ for (const [slug, film, record] of [
     await expect(page.locator('.project-hero .back')).toHaveAttribute('href', '/#career');
     await page.getByRole('link', { name: 'Explore work' }).click();
     await expect(page.locator('#overview h2')).toBeInViewport();
-    await expect(page.locator('#recognition ' + record)).toHaveCount(1);
+    await expect(page.locator('#recognition ' + record)).toHaveCount(slug === 'epfl' ? 1 : 2);
     if (slug === 'betic') {
       await page.locator('.chapters a[href="#eyantra-volunteer"]').click();
       await page.locator('#eyantra-volunteer summary').click();
@@ -190,12 +190,31 @@ for (const [slug, demo, clips] of [
       await video.evaluate((el) => el.play());
       await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
     }
-    await expect(page.locator('#recognition a[download]')).toHaveAttribute(
-      'href',
-      '/records/' + slug + '.pdf',
-    );
+    await expect(page.locator('#recognition [data-gallery-zoom] img')).toHaveCount(2);
   });
 }
+
+test('flat certificates enlarge on desktop and mobile without PDF controls', async ({ page }) => {
+  for (const [route, selector, width] of [
+    ['/projects/posture-belt/', '[href$="incpt-aiims-2024.jpg"]', 1440],
+    ['/volunteering/alumni-meet/', '#certificate a', 390],
+    ['/achievements/e-yantra/2024-25/', '#certificates a[data-gallery-zoom]', 320],
+  ]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('object[type="application/pdf"], a[href*="/records/"]')).toHaveCount(0);
+    const link = page.locator(selector).first();
+    await link.click();
+    const viewer = page.locator('#image-viewer');
+    await expect(viewer).toBeVisible();
+    await expect
+      .poll(() => viewer.locator('img').evaluate((img) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
 
 test('all original media addresses resolve over HTTP', async ({ request }) => {
   const aliases = JSON.parse(readFileSync('media/legacy-urls.json', 'utf8'));

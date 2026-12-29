@@ -12,6 +12,9 @@ const profile = data('src/data/profile.json');
 assert(aliases[profile.resumeUrl], 'CV download must reference an original document');
 const origin = 'https://okayarpita.github.io';
 const files = new Set(readdirSync('dist', { recursive: true }).map((p) => p.replaceAll('\\', '/')));
+for (const file of files) {
+  assert(!/^(records\/.*|.*certificate.*)\.pdf$/i.test(file), 'Published certificate PDF: ' + file);
+}
 // A shared route directory can acquire the lowercase spelling on NTFS.
 // Reconstruct its manifest case while still checking the actual file name.
 if (process.platform === 'win32') {
@@ -75,6 +78,27 @@ for (const route of data('tests/published-routes.json')) {
 }
 const home = pages.get('/');
 assert(home && pages.has('/404.html') && pages.has('/resume'), 'Expected main pages');
+const records = data('src/data/records.json');
+for (const [id, routes] of Object.entries({
+  'eyrc-2024-25': ['/projects/balancing-bot', '/achievements/e-yantra/2024-25'],
+  'eyrc-2025-26': ['/projects/maze-solver', '/achievements/e-yantra/2025-26'],
+  'eyrc-courses': ['/career/aktu'],
+  'iit-madras': ['/projects/infusion', '/career/htic'],
+  'medha-2024': ['/achievements/betic/medha'],
+  'posture-belt': ['/projects/posture-belt'],
+  'blood-smear': ['/projects/blood-smear', '/career/betic'],
+  scanner: ['/projects/scanner'],
+})) {
+  for (const route of routes) {
+    const $ = pages.get(route);
+    const images = $('[data-record="' + id + '"] a[data-gallery-zoom]:has(img)');
+    assert.deepEqual(
+      images.map((_, el) => aliases[decodeURIComponent(el.attribs.href)]).get(),
+      records[id].pages.map((p) => p.src),
+      route + ' certificate images and ordering',
+    );
+  }
+}
 let checks = 0;
 function check(url, from) {
   if (!url || url.startsWith('data:')) return;
@@ -171,6 +195,10 @@ for (const activity of service) {
   const dest = activity.href ?? '/volunteering/' + activity.id;
   assert.equal(home('#volunteer-' + activity.id).attr('href'), dest);
   assert(home('#main-nav a[href="' + dest + '"]').length > 0, activity.id);
+  if (activity.certificate) {
+    const link = pages.get(dest)('#certificate a[data-gallery-zoom]:has(img)');
+    assert.equal(aliases[link.attr('href')], activity.certificate.src, dest);
+  }
 }
 for (const paper of papers) {
   const page = pages.get('/publications/' + paper.slug);

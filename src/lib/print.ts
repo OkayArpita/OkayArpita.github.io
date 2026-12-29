@@ -38,7 +38,7 @@ export function projectSheet(project: (typeof projects)[number]): Sheet {
   const { slug, title, link, role, dates, tech, links } = project;
   const brief = briefs[slug as keyof typeof briefs];
   const resources = [['Demonstration', link + '#hardware-run'], ...links];
-  if ('record' in brief) resources.push(['Supporting record', '/records/' + brief.record + '.pdf']);
+  resources.push(['Supporting records', link + '#recognition']);
   const blocks: Block[] = [
     { heading: 'Objective', text: brief.objective },
     { heading: 'My contribution', text: brief.contribution },
@@ -182,10 +182,12 @@ export function sheetsFor(pathname: string): Sheet[] {
               ]
             : []),
         ],
-        links:
-          slug === 'htic'
-            ? [['Internship record', '/records/iit-madras.pdf']]
-            : [['CV', profile.resumeUrl]],
+        links: [
+          ['CV', profile.resumeUrl],
+          studying
+            ? ['Course certificates', path + '#certificates']
+            : ['Internship records', path + '#recognition'],
+        ],
       },
     ];
   }
@@ -241,19 +243,7 @@ export function sheetsFor(pathname: string): Sheet[] {
             url: p.link,
           })),
         ],
-        links: related.flatMap((p) => {
-          const b = briefs[p.slug as keyof typeof briefs];
-          return 'record' in b
-            ? [
-                [
-                  p.title,
-                  b.record === 'posture-belt' && edition === 'medha'
-                    ? '/records/medha-2024.pdf'
-                    : '/records/' + b.record + '.pdf',
-                ],
-              ]
-            : [];
-        }),
+        links: related.map((p) => [p.title, p.link + '#recognition']),
       },
     ];
   }
@@ -269,7 +259,10 @@ export function sheetsFor(pathname: string): Sheet[] {
           { heading: 'Programme', text: v.intro },
           ...(v.editions ?? []).map((e) => ({ heading: e.title, text: e.detail })),
         ],
-        links: v.related.map((r) => [r.title, r.href]),
+        links: [
+          ...(v.certificate ? [['Certificate', path + '#certificate']] : []),
+          ...v.related.map((r) => [r.title, r.href]),
+        ],
       },
     ];
   }

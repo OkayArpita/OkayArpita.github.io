@@ -6,6 +6,7 @@ import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/navigation/SiteHeader.astro';
 import EysipGallery from '../../components/media/EysipGallery.astro';
+import MediaCard from '../../components/media/MediaCard.astro';
 import activities from '../../data/volunteering.json';
 
 export function getStaticPaths() {
@@ -51,6 +52,12 @@ const others = activities.filter(item => item.id !== activity.id);
     )}
 
     {activity.id === 'eysip' && <EysipGallery />}
+
+    {activity.certificate && (
+      <div id="certificate" class="mx-auto max-w-2xl scroll-mt-28 [&_figure>div]:aspect-[1.414]">
+        <MediaCard {...activity.certificate} />
+      </div>
+    )}
 
     <section class="space-y-4">
       <h2 class="font-heading text-2xl font-bold"><span class="text-accent">/</span> Related work</h2>
