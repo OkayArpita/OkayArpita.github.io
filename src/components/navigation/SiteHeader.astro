@@ -34,14 +34,12 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
       {
         label: 'Research papers',
         href: '/#publications',
-        links: [...publications]
-          .reverse()
-          .flatMap((group) =>
-            group.items.map((paper) => ({
-              label: paper.shortTitle,
-              href: '/publications/' + paper.slug,
-            })),
-          ),
+        links: [...publications].reverse().flatMap((group) =>
+          group.items.map((paper) => ({
+            label: paper.shortTitle,
+            href: '/publications/' + paper.slug,
+          })),
+        ),
       },
       { label: 'Posture Pro Belt patent', href: '/#patent' },
     ],
