@@ -1,11 +1,10 @@
 ---
-import { logoUrl } from '../../lib/media';
+import { appointments, education } from '../../lib/career';
 import ActionLink from './ActionLink.astro';
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
 import Monogram from './Monogram.astro';
-import career from '../../data/career.json';
 import projects from '../../data/projects.json';
 import achievements from '../../data/achievements.json';
 import { publications } from '../../lib/research';
@@ -23,55 +22,72 @@ const projectTiles = await Promise.all(
     .sort((a, b) => a.navigationOrder - b.navigationOrder)
     .map(async (p) => ({ label: p.title, href: p.link, image: await projectMenuImage(p) })),
 );
-const papers = publications.flatMap((g) =>
-  g.items.map((p) => ({
-    label: p.shortTitle,
-    href: '/publications/' + p.slug,
-    logo: p.logo,
-  })),
-);
 type MenuLink = { label: string; href: string };
-type MenuTile = (typeof projectTiles)[number] | (MenuLink & { logo: string });
-const menus: { label: string; href: string; overview: string; tiles: MenuTile[]; links: MenuLink[] }[] =
-  [
-    {
-      label: 'Research',
-      href: '/#publications',
-      overview: 'Papers & patent',
-      tiles: [...papers, { label: 'Posture Pro Belt patent', href: '/#patent', logo: 'Patent.svg' }],
-      links: [],
-    },
-    {
-      label: 'Projects',
-      href: '/#projects',
-      overview: 'All projects',
-      tiles: projectTiles,
-      links: projects
-        .filter((p) => p.navigationOrder === null)
-        .map((p) => ({ label: p.title, href: p.link })),
-    },
-    {
-      label: 'Experience',
-      href: '/#career',
-      overview: 'Career & education',
-      tiles: career.map((c) => ({ label: c.shortName ?? c.company, href: c.link, logo: c.logo })),
-      links: [
-        { label: 'Technical skills', href: '/#tech' },
-        ...skills.categories.map((s) => ({ label: s.title, href: '/#tech-' + s.id })),
-      ],
-    },
-    {
-      label: 'Community',
-      href: '/#achievements',
-      overview: 'Achievements',
-      tiles: achievements.map((a) => ({ label: a.event, href: a.link, logo: a.logo })),
-      links: [
-        { label: 'Leadership & mentoring', href: '/#leadership' },
-        { label: 'Volunteering', href: '/#volunteering' },
-        ...service.map((s) => ({ label: s.title, href: serviceUrl(s) })),
-      ],
-    },
-  ];
+type MenuGroup = MenuLink & { links?: MenuLink[] };
+const careerLinks = (items: typeof appointments) =>
+  items.map((item) => ({ label: item.shortName ?? item.company, href: item.link }));
+
+const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }[] = [
+  {
+    label: 'Research',
+    groups: [
+      {
+        label: 'Research papers',
+        href: '/#publications',
+        links: [...publications]
+          .reverse()
+          .flatMap((group) =>
+            group.items.map((paper) => ({
+              label: paper.shortTitle,
+              href: '/publications/' + paper.slug,
+            })),
+          ),
+      },
+      { label: 'Posture Pro Belt patent', href: '/#patent' },
+    ],
+  },
+  {
+    label: 'Projects',
+    tiles: projectTiles,
+    groups: [
+      {
+        label: 'All projects',
+        href: '/#projects',
+        links: projects
+          .filter((p) => p.navigationOrder === null)
+          .map((p) => ({ label: p.title, href: p.link })),
+      },
+    ],
+  },
+  {
+    label: 'Experience',
+    groups: [
+      { label: 'Research experience', href: '/#career', links: careerLinks(appointments) },
+      { label: 'Education', href: '/#education', links: careerLinks(education) },
+      {
+        label: 'Technical skills',
+        href: '/#tech',
+        links: skills.categories.map((s) => ({ label: s.title, href: '/#tech-' + s.id })),
+      },
+    ],
+  },
+  {
+    label: 'Community',
+    groups: [
+      {
+        label: 'Achievements',
+        href: '/#achievements',
+        links: achievements.map((a) => ({ label: a.event, href: a.link })),
+      },
+      { label: 'Leadership & mentoring', href: '/#leadership' },
+      {
+        label: 'Volunteering',
+        href: '/#volunteering',
+        links: service.map((s) => ({ label: s.title, href: serviceUrl(s) })),
+      },
+    ],
+  },
+];
 ---
 
 <header class="site-header">
@@ -83,56 +99,46 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
       <a class="top-link" href="/#home">Home</a>
       {
         menus.map((menu, i) => (
-          <div class="group-menu">
+          <div class:list={['group-menu', { compact: !menu.tiles }]}>
             <button type="button" aria-expanded="false" class="top-link" aria-controls={'panel-' + i}>
               {menu.label}
               <Icon name="mdi:plus" />
             </button>
             <div id={'panel-' + i} class="panel" inert>
               <div class="menu-surface">
-                <div class="tiles">
-                  {menu.tiles.map((tile) => {
-                    const image = 'image' in tile && tile.image;
-                    return (
-                      <a class="tile" href={tile.href}>
+                {menu.tiles && (
+                  <div class="tiles">
+                    {menu.tiles.map(({ label, href, image }) => (
+                      <a class="tile" href={href}>
                         <span>
-                          {tile.label}
+                          {label}
                           <Icon name="mdi:arrow-top-right" />
                         </span>
-                        {image && image.isRender ? (
-                          <Image class="cad-render" src={image.src} alt="" width={960} format="webp" />
-                        ) : image ? (
-                          <Image
-                            class="project-thumbnail"
-                            src={image.src}
-                            alt=""
-                            width={800}
-                            format="webp"
-                          />
-                        ) : (
-                          'logo' in tile && (
-                            <img
-                              class="seal"
-                              src={logoUrl(tile.logo)}
-                              alt=""
-                              width="490"
-                              height="326"
-                              loading="lazy"
-                            />
-                          )
-                        )}
+                        <Image
+                          class={image.isRender ? 'cad-render' : 'project-thumbnail'}
+                          src={image.src}
+                          alt=""
+                          width={image.isRender ? 960 : 800}
+                          format="webp"
+                        />
                       </a>
-                    );
-                  })}
-                </div>
-                <div class="menu-links">
-                  <a href={menu.href}>
-                    {menu.overview} <Icon name="mdi:arrow-right" />
-                  </a>
-                  {menu.links.map((l) => (
-                    <a href={l.href}>{l.label}</a>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
+                {menu.groups.map((group) => (
+                  <ul class={menu.tiles ? 'menu-links' : 'link-list'}>
+                    <li>
+                      <a href={group.href}>
+                        {group.label} {menu.tiles && <Icon name="mdi:arrow-right" />}
+                      </a>
+                    </li>
+                    {group.links?.map((link) => (
+                      <li>
+                        <a href={link.href}>{link.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
               </div>
             </div>
           </div>
@@ -191,6 +197,13 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
 </header>
 
 <style>
+  @font-face {
+    font-family: 'Cascadia Code';
+    src: url('/fonts/cascadiacode/latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+  }
   .site-header {
     position: fixed;
     inset: 0 0 auto;
@@ -265,7 +278,9 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
   .top-link {
     cursor: pointer;
     text-transform: uppercase;
-    font: 500 0.75rem/1.2 var(--font-mono);
+    font:
+      500 0.8rem/1.2 'Cascadia Code',
+      var(--font-mono);
     letter-spacing: normal;
     gap: 0.45rem;
     transition: color 0.2s var(--ease-action);
@@ -368,12 +383,6 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
     filter: brightness(0.85);
     transition: filter 0.6s var(--ease-action);
   }
-  .tile .seal {
-    filter: none;
-    object-fit: contain;
-    padding: clamp(0.22rem, 0.45vw, 0.6rem);
-    background: transparent;
-  }
   .tile .project-thumbnail {
     height: auto;
     aspect-ratio: 16 / 9;
@@ -407,6 +416,45 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
       transform: translate(1.25rem, 1rem) scale(1.05);
     }
   }
+  .link-list {
+    padding-block: 0.5rem;
+  }
+  .link-list + .link-list {
+    border-top: 1px solid var(--line);
+  }
+  .link-list a {
+    display: block;
+    padding: 0.55rem 1rem;
+    font-size: 0.96rem;
+    line-height: 1.35;
+    border-radius: 0.25rem;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .link-list li:first-child a {
+    font-weight: 600;
+  }
+  .link-list a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  }
+  @media (min-width: 921px) {
+    .compact {
+      position: relative;
+    }
+    .compact .panel {
+      --closed: inset(0 0 100% 0);
+      left: 50%;
+      right: auto;
+      width: max-content;
+      max-width: 20rem;
+      transform: translateX(-50%);
+      transition-duration: 0.28s, 0s;
+    }
+    .compact .menu-surface {
+      padding: 0.15rem 0.5rem;
+    }
+  }
   .menu-links {
     gap: 0.85rem 2rem;
     flex-wrap: wrap;
@@ -415,7 +463,7 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
     border-top: 1px solid var(--line);
     font-size: 0.87rem;
   }
-  .menu-links a:first-child {
+  .menu-links li:first-child a {
     gap: 0.6rem;
     font-weight: 650;
     color: var(--color-accent);
@@ -539,7 +587,7 @@ const menus: { label: string; href: string; overview: string; tiles: MenuTile[];
       padding: 1rem 0;
       gap: 0.9rem 1.35rem;
     }
-    .menu-links a:first-child {
+    .menu-links li:first-child {
       width: 100%;
     }
   }

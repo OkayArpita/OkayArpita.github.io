@@ -8,10 +8,7 @@ import { categories } from '../../data/skills.json';
   {
     categories.map((category) => (
       <div class="skill-line" id={'tech-' + category.id}>
-        <div>
-          <h3 id={category.legacyId}>{category.title}</h3>
-          {category.description && <p>{category.description}</p>}
-        </div>
+        <h3 id={category.legacyId}>{category.title}</h3>
         <ul>
           {category.skills.map((skill: { icon: string; name: string }) => (
             <li>

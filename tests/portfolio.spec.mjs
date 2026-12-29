@@ -12,12 +12,32 @@ test('mobile keyboard can enter and leave nested navigation', async ({ page }) =
   await expect(research).toBeFocused();
   await research.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(page.locator('#main-nav a.tile').first()).toBeFocused();
+  await expect(page.locator('#main-nav a[href="/#publications"]')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(research).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('only Projects uses thumbnails and each research section has a direct link', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const nav = page.locator('#main-nav');
+  for (const label of ['Research', 'Projects', 'Experience', 'Community']) {
+    const trigger = nav.getByRole('button', { name: label, exact: true });
+    await trigger.hover();
+    const panel = nav.locator('#' + (await trigger.getAttribute('aria-controls')));
+    await expect(panel).not.toHaveAttribute('inert');
+    await expect(panel.locator('img')).toHaveCount(label === 'Projects' ? 4 : 0);
+    if (label !== 'Projects') await expect(panel.locator('.link-list').first()).toBeVisible();
+  }
+  for (const id of ['career', 'education', 'publications', 'patent']) {
+    await expect(nav.locator('a[href="/#' + id + '"]')).toHaveCount(1);
+    await expect(page.locator('section#' + id + ' h2')).toBeVisible();
+  }
+  await expect(page.locator('#education #career-aktu')).toHaveCount(1);
+  await expect(page.locator('#career #career-aktu, #publications #patent')).toHaveCount(0);
 });
 
 test('video controls and enlarged photos keep their own keyboard events', async ({ page }) => {

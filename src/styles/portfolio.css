@@ -2,6 +2,7 @@
   width: 100vw;
   margin-inline: calc(50% - 50vw);
   --gap: clamp(1.5rem, 2.6vw, 2.65rem);
+  --logo-size: clamp(7.5rem, 12vw, 12rem);
   --space: clamp(4.5rem, 7.5vw, 7.5rem);
   --tint: color-mix(in srgb, var(--color-accent) 4%, var(--color-background));
   --micro: 500 clamp(0.685rem, 0.82vw, 0.775rem)/1.5 var(--font-mono);
@@ -10,7 +11,7 @@
 .portfolio > section {
   border-bottom: 1px solid var(--line);
 }
-.portfolio :is(#career, #tech, #leadership) {
+.portfolio :is(#career, #publications, #tech, #leadership) {
   background: var(--tint);
 }
 .section-inner {
@@ -88,13 +89,13 @@
   border-radius: 15%;
   border: 1px solid #1417220c;
 }
-.portfolio :is(#career, #leadership, #volunteering) .section-inner {
+.portfolio :is(#career, #education, #leadership, #volunteering) .section-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   align-items: start;
   gap: 5%;
 }
-.portfolio :is(#career, #leadership, #volunteering) .section-line {
+.portfolio :is(#career, #education, #leadership, #volunteering) .section-line {
   position: sticky;
   top: calc(var(--header-height) + 3rem);
   margin: 0;
@@ -241,7 +242,7 @@
 /* Research appointments and education */
 .appointment {
   display: grid;
-  grid-template-columns: clamp(6.5rem, 9.5vw, 9.5rem) minmax(0, 1fr) auto;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr) auto;
   gap: var(--gap);
   align-items: start;
 }
@@ -279,24 +280,31 @@
 .publication {
   position: relative;
   display: grid;
-  grid-template-columns: 29fr 64fr auto;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
   align-items: start;
-  gap: var(--gap);
-  border-top: 1px solid var(--line);
-  padding-block: clamp(1.65rem, 2.8vw, 3rem);
+  gap: 0.8rem var(--gap);
 }
-#patent {
-  padding-bottom: 0;
+.publication > .seal {
+  grid-row: 1 / 3;
+}
+.publication > .out {
+  grid-area: 1 / 3;
+}
+#publications .section-content > div + div,
+.publication + .publication {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(1.65rem, 2.8vw, 3rem);
+  padding-top: clamp(1.65rem, 2.8vw, 3rem);
 }
 .publication .affiliation {
-  display: grid;
-  grid-template-columns: clamp(4.2rem, 5.5vw, 5.7rem) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.4rem 1rem;
 }
 .publication h3 {
   font-size: clamp(1.1rem, 1.4vw, 1.35rem);
-  margin-bottom: 0.35rem;
 }
 .publication h4 {
   font-size: clamp(1.25rem, 1.77vw, 1.75rem);
@@ -352,9 +360,6 @@
 }
 .skill-line h3 {
   font-size: clamp(1.15rem, 1.45vw, 1.45rem);
-}
-.skill-line p {
-  font-size: 0.93rem;
 }
 .skill-line ul {
   display: flex;
@@ -463,34 +468,17 @@
   #achievements .section-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .publication .affiliation {
-    grid-template-columns: 3.75rem auto;
-    gap: 0.7rem;
-  }
 }
 @media (max-width: 920px) {
-  .portfolio :is(#career, #leadership, #volunteering) .section-inner {
+  .portfolio :is(#career, #education, #leadership, #volunteering) .section-inner {
     display: block;
   }
-  .portfolio :is(#career, #leadership, #volunteering) .section-line {
+  .portfolio :is(#career, #education, #leadership, #volunteering) .section-line {
     position: static;
     margin-bottom: 2rem;
   }
   .section-line h2 {
     text-wrap: pretty;
-  }
-  .publication {
-    position: relative;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .publication .out {
-    position: absolute;
-    right: 0;
-    top: 2rem;
-  }
-  .publication .affiliation {
-    padding-right: 2rem;
   }
   #tech .section-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -505,6 +493,7 @@
 @media (max-width: 760px) {
   .portfolio {
     --space: 3.5rem;
+    --logo-size: clamp(5rem, 26vw, 7rem);
   }
   .section-inner {
     width: 88%;
@@ -525,8 +514,8 @@
   .project-filters button {
     font-size: clamp(0.8125rem, 4vw, 0.875rem);
   }
-  .appointment {
-    grid-template-columns: 6rem minmax(0, 1fr) auto;
+  .appointment,
+  .publication {
     gap: 0.95rem;
   }
   .appointment h3 {
@@ -553,15 +542,23 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  .publication > .seal {
+    grid-row: 1;
+  }
+  .publication .affiliation {
+    align-self: center;
+  }
+  .publication .affiliation + div {
+    grid-column: 1 / -1;
+  }
   .appointment {
-    --logo-size: clamp(4.5rem, 22vw, 6rem);
     position: relative;
     display: flow-root;
   }
   .appointment .seal {
     float: left;
     width: var(--logo-size);
-    margin-right: 1rem;
+    margin: 0 1rem 1rem 0;
   }
   .appointment .out {
     position: absolute;

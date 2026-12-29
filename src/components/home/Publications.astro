@@ -9,25 +9,23 @@ import { publications } from '../../lib/research';
 const groups = [...publications].reverse();
 ---
 
-<Section id="publications" title="Papers & patent">
+<Section id="publications" title="Research papers">
   {
     groups.map(({ items, id, legacyId }) => (
       <div id={legacyId}>
         {items.map((paper, index) => (
           <article id={index === 0 ? 'papers-' + id : 'paper-' + paper.slug} class="record publication">
+            <img
+              class="seal no-fullscreen"
+              src={logoUrl(paper.logo)}
+              alt=""
+              width="60"
+              height="60"
+              loading="lazy"
+            />
             <div class="affiliation">
-              <img
-                class="seal no-fullscreen"
-                src={logoUrl(paper.logo)}
-                alt=""
-                width="60"
-                height="60"
-                loading="lazy"
-              />
-              <div>
-                <h3>{paper.conference}</h3>
-                <p class="meta">{paper.status}</p>
-              </div>
+              <h3>{paper.conference}</h3>
+              <p class="meta">{paper.status}</p>
             </div>
             <div>
               <h4>
@@ -57,10 +55,13 @@ const groups = [...publications].reverse();
       </div>
     ))
   }
-  <article class="record publication" id="patent">
+</Section>
+
+<Section id="patent" title="Patent">
+  <article class="record publication">
+    <img class="seal no-fullscreen" src="/Patent.svg" alt="" loading="lazy" width="60" height="60" />
     <div class="affiliation">
-      <img class="seal no-fullscreen" src="/Patent.svg" alt="" loading="lazy" width="60" height="60" />
-      <div><h3>Indian patent application</h3><p class="meta">Published {patent.published}</p></div>
+      <h3>Indian patent application</h3><p class="meta">Published {patent.published}</p>
     </div>
     <div>
       <h4><a class="record-link" href={patent.project + '#recognition'}>{patent.title}</a></h4>
