@@ -37,6 +37,12 @@ for (const file of files) {
   const route = '/' + file.replace(/index\.html$/, '').replace(/\/$/, '');
   const key = process.platform === 'win32' ? route.toLowerCase() : route;
   const $ = load(readFileSync('dist/' + file, 'utf8'));
+  if (key === '/career/htic') {
+    assert.equal($('meta[http-equiv="refresh"]').attr('content'), '0;url=/career/act-lab/');
+    assert.equal($('link[rel="canonical"]').attr('href'), origin + '/career/act-lab/');
+    continue;
+  }
+  assert.doesNotMatch($.html(), /\bHTIC\b|Healthcare Technology Innovation Centre/i, key);
   unique(
     $('[id]')
       .toArray()
@@ -79,11 +85,14 @@ for (const route of data('tests/published-routes.json')) {
 const home = pages.get('/');
 assert(home && pages.has('/404.html') && pages.has('/resume'), 'Expected main pages');
 const records = data('src/data/records.json');
+assert.equal(records['iit-madras'].pages.length, 1);
+assert.match(records['iit-madras'].pages[0].src, /certificate-act-lab/);
+assert(![...files].some((file) => /certificate.*htic/i.test(file)), 'Retired certificate published');
 for (const [id, routes] of Object.entries({
   'eyrc-2024-25': ['/projects/balancing-bot', '/achievements/e-yantra/2024-25'],
   'eyrc-2025-26': ['/projects/maze-solver', '/achievements/e-yantra/2025-26'],
   'eyrc-courses': ['/career/aktu'],
-  'iit-madras': ['/projects/infusion', '/career/htic'],
+  'iit-madras': ['/projects/infusion', '/career/act-lab'],
   'medha-2024': ['/achievements/betic/medha'],
   'posture-belt': ['/projects/posture-belt'],
   'blood-smear': ['/projects/blood-smear', '/career/betic'],

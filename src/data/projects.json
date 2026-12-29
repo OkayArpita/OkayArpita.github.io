@@ -44,7 +44,7 @@
   {
     "title": "Multichannel Infusion System",
     "category": "Biomedical Hardware",
-    "description": "I built a two-channel infusion prototype for ex vivo heart perfusion with the ACT Lab and HTIC at IIT Madras.",
+    "description": "I built a two-channel infusion prototype for ex vivo heart perfusion at ACT Lab, IIT Madras.",
     "tech": ["Hardware Integration", "Embedded Systems", "PCB Design"],
     "link": "/projects/infusion",
     "slug": "infusion",
@@ -60,7 +60,7 @@
     "role": "Research intern",
     "dates": "Sep 2025 – Nov 2025 · On site",
     "guides": "Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M.",
-    "links": [["ACT Lab & HTIC · IIT Madras", "/career/htic"]]
+    "links": [["ACT Lab · IIT Madras", "/career/act-lab"]]
   },
   {
     "title": "Automatic Blood Smear Device",

@@ -61,7 +61,7 @@ const tools = [
       <a href="#media">Electronics</a>
       <a href="#hardware-run">Bench testing</a>
       <a href="#specs">Components</a>
-      <a href="#recognition">Certificates</a>
+      <a href="#recognition">Certificate</a>
     </nav>
     <section id="cad" aria-labelledby="cad-title">
       <div class="section-inner">
@@ -149,7 +149,7 @@ const tools = [
         />
         <MediaCard
           src="career/iit-madras/me-with-infusion-system.jpg"
-          title="At the HTIC bench"
+          title="Infusion system integration"
           caption="I integrated the printed drives with the control board at IIT Madras. Connecting the prototype to Beat Back’s NI LabVIEW controller was planned as a later step."
         />
       </div>
@@ -161,8 +161,8 @@ const tools = [
       <div class="section-inner">
         <RecordViewer record="iit-madras" />
         <p class="supervision">
-          <Faculty text={project.guides!} /> supervised my work across <a class="lab" href={labLink}
-            >ACT Lab and HTIC</a
+          <Faculty text={project.guides!} /> supervised my work at <a class="lab" href={labLink}
+            >ACT Lab</a
           >, from the first mechanical design through bench testing.
         </p>
         <div class="end-links">
@@ -191,7 +191,7 @@ const tools = [
   .infusion :is(.mechanics, .electronics) :global(figure:first-child > div) {
     background: white;
   }
-  .infusion .gallery :global(figure:last-child img) {
+  .infusion :is(.mechanics, .electronics, .run) :global(figure:last-child img) {
     object-fit: cover;
   }
   .infusion .supervision {

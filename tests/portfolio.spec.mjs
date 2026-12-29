@@ -110,9 +110,16 @@ for (const [slug, width, height, seconds, action = 'Explore design'] of [
   });
 }
 
+test('old IIT Madras bookmarks open the ACT Lab certificate', async ({ page }) => {
+  await page.goto('/career/htic/#recognition');
+  await expect(page).toHaveURL(/\/career\/act-lab\/#recognition$/);
+  await expect(page.locator('#recognition [data-gallery-zoom]')).toHaveCount(1);
+  await expect(page.locator('#recognition img')).toHaveAttribute('src', /certificate-act-lab/);
+});
+
 for (const [slug, film, record] of [
   ['epfl', 'oph', '#certificate [data-gallery-zoom]'],
-  ['htic', 'infusion', '[data-record="iit-madras"] a[data-gallery-zoom]'],
+  ['act-lab', 'infusion', '[data-record="iit-madras"] a[data-gallery-zoom]'],
   ['betic', 'blood-smear', '[data-record="blood-smear"] a[data-gallery-zoom]'],
 ]) {
   test(slug + ' connects the internship to its project, chapters and records', async ({ page }) => {
@@ -125,7 +132,7 @@ for (const [slug, film, record] of [
     await expect(page.locator('.project-hero .back')).toHaveAttribute('href', '/#career');
     await page.getByRole('link', { name: 'Explore work' }).click();
     await expect(page.locator('#overview h2')).toBeInViewport();
-    await expect(page.locator('#recognition ' + record)).toHaveCount(slug === 'epfl' ? 1 : 2);
+    await expect(page.locator('#recognition ' + record)).toHaveCount(slug === 'betic' ? 2 : 1);
     if (slug === 'betic') {
       await page.locator('.chapters a[href="#eyantra-volunteer"]').click();
       await page.locator('#eyantra-volunteer summary').click();

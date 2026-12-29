@@ -12,15 +12,15 @@
     "legacyId": "career-0"
   },
   {
-    "company": "ACT Lab & HTIC, IIT Madras",
+    "company": "ACT Lab, IIT Madras",
     "role": "Research Intern",
     "period": "Sep 2025 - Nov 2025",
     "type": "Onsite Internship",
-    "description": "At IIT Madras, I built two independently controlled syringe drives for Beat Back, a platform for preserving hearts outside the body. I took the system from CAD and PCB layout to bench testing across ACT Lab and HTIC.",
+    "description": "At the Advanced Cardiovascular Technologies (ACT) Lab, I designed and tested two independently controlled syringe drives for Beat Back, a platform for preserving hearts outside the body.",
     "skills": ["Embedded C", "PCB Design (KiCAD)", "Electromechanical Integration", "IoT Telemetry"],
     "logo": "IIT_Madras.svg",
-    "link": "/career/htic",
-    "slug": "htic",
+    "link": "/career/act-lab",
+    "slug": "act-lab",
     "legacyId": "career-1"
   },
   {

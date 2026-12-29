@@ -26,6 +26,15 @@ const { title, pages } = records[record];
 </section>
 
 <style>
+  .records :global(figure:only-child) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 30rem);
+  }
+  .records :global(figure:only-child > div) {
+    aspect-ratio: 1 / 1.414;
+    max-height: none;
+  }
   .records :global(figure > div) {
     aspect-ratio: 1 / 1.2;
     max-height: 36rem;

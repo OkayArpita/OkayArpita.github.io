@@ -45,17 +45,12 @@
     ]
   },
   "iit-madras": {
-    "title": "IIT Madras internship certificates",
+    "title": "IIT Madras internship certificate",
     "pages": [
       {
         "src": "career/iit-madras/internship-certificate-act-lab-page-0001.jpg",
-        "label": "ACT Lab internship certificate",
+        "label": "ACT Lab · 10 September – 10 November 2025",
         "caption": "Prof. Jayaraj Joseph documents my work on the mechanical design, electronics, firmware and mobile app."
-      },
-      {
-        "src": "career/iit-madras/internship-certificate-htic-page-0001.jpg",
-        "label": "HTIC internship certificate",
-        "caption": "HTIC confirms the two-month internship from 10 September to 10 November 2025."
       }
     ]
   },
