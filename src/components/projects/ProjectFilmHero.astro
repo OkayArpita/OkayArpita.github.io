@@ -17,6 +17,7 @@ interface Props {
   demoLabel?: string;
   designHref?: string;
   designLabel?: string;
+  internship?: { role: string; dates: string };
   closeUp?: boolean;
   focusTop?: boolean;
   overhead?: boolean;
@@ -33,11 +34,16 @@ const {
   demoLabel = 'Hardware run',
   designHref = '#cad',
   designLabel = 'Explore design',
+  internship,
   closeUp,
   focusTop,
   overhead,
 } = Astro.props;
-const project = projects.find((item) => item.link === Astro.url.pathname.replace(/\/$/, ''))!;
+const byline =
+  internship ?? projects.find((item) => item.link === Astro.url.pathname.replace(/\/$/, ''))!;
+const back = internship
+  ? { url: '/#career', label: 'Research experience' }
+  : { url: '/#projects', label: 'All projects' };
 ---
 
 <header class:list={['project-hero', { 'close-up': closeUp, overhead }]}>
@@ -48,28 +54,31 @@ const project = projects.find((item) => item.link === Astro.url.pathname.replace
       src={video}
       {poster}
       aria-label={videoLabel}
-      autoplay
+      preload="none"
       muted
       playsinline
       loop></video>
   </div>
   <div class="copy">
-    <a class="back" href="/#projects" aria-label="All projects"
-      ><Icon name="mdi:arrow-left" /> <span>All projects</span></a
+    <a class="back" href={back.url} aria-label={back.label}
+      ><Icon name="mdi:arrow-left" /> <span>{back.label}</span></a
     >
-    <h1>{title}</h1>
+    <h1 class:list={{ internship }}><slot name="heading">{title}</slot></h1>
     <p class="byline">
       <a
         href={profile.socials.find((s) => s.name === 'Email')!.url}
         aria-label={'Email ' + profile.name}
         title={'Email ' + profile.name}>{profile.name} <Icon name="mdi:email-outline" /></a
-      > · {project.role}<br />{project.dates}
+      > · {byline.role}<br />{byline.dates}
     </p>
     <p class="result"><Icon name={resultIcon} /> {result}</p>
     <p class="pitch"><slot /></p>
     <div class="actions">
       <ActionLink href={designHref} primary label={designLabel} />
-      <a href="#hardware-run"><Icon name="mdi:play-circle-outline" /> {demoLabel}</a>
+      <a href={internship ? '#recognition' : '#hardware-run'}>
+        <Icon name={internship ? 'mdi:certificate-outline' : 'mdi:play-circle-outline'} />
+        {demoLabel}
+      </a>
     </div>
   </div>
   <div class="caption">
@@ -175,6 +184,16 @@ const project = projects.find((item) => item.link === Astro.url.pathname.replace
     letter-spacing: -0.036em;
     max-width: 6em;
     text-wrap: balance;
+  }
+  h1.internship {
+    max-width: 100%;
+    font-size: clamp(2.35rem, 10.8vw, 4.95rem);
+    line-height: 1.04;
+  }
+  @media (min-width: 921px) {
+    h1.internship {
+      font-size: min(5.1vw, 5.35rem);
+    }
   }
   .byline {
     margin-top: 1.2rem;

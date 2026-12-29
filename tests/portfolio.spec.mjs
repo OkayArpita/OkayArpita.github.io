@@ -110,6 +110,34 @@ for (const [slug, width, height, seconds, action = 'Explore design'] of [
   });
 }
 
+for (const [slug, film, record] of [
+  ['epfl', 'oph', '#certificate [data-gallery-zoom]'],
+  ['htic', 'infusion', 'a[download][href="/records/iit-madras.pdf"]'],
+  ['betic', 'blood-smear', 'a[download][href="/records/blood-smear.pdf"]'],
+]) {
+  test(slug + ' connects the internship to its project, chapters and records', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/career/' + slug + '/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#project-film')).toHaveAttribute('src', '/' + film + '-loop.mp4');
+    await expect(page.getByRole('button', { name: 'Play video' })).toBeVisible();
+    await expect(page.locator('#project-film')).toHaveJSProperty('paused', true);
+    await expect(page.locator('.project-hero .caption a')).toHaveAttribute('href', '/projects/' + film);
+    await expect(page.locator('.project-hero .back')).toHaveAttribute('href', '/#career');
+    await page.getByRole('link', { name: 'Explore work' }).click();
+    await expect(page.locator('#overview h2')).toBeInViewport();
+    await expect(page.locator('#recognition ' + record)).toHaveCount(1);
+    if (slug === 'betic') {
+      await page.locator('.chapters a[href="#eyantra-volunteer"]').click();
+      await page.locator('#eyantra-volunteer summary').click();
+      await expect(page.locator('#eyantra-volunteer details figure').first()).toBeVisible();
+    }
+    for (const width of [320, 390, 921, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
 for (const [slug, clip, summary] of [
   ['balancing-bot', 'balance-test', 'Pick and drop sequence'],
   ['maze-solver', 'probe-test', 'Compare FPGA resource use'],
@@ -215,7 +243,8 @@ test('offscreen videos defer loading and respect manual pause', async ({ page })
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const videos = [];
   page.on('request', (request) => {
-    if (request.resourceType() === 'media') videos.push(request.url());
+    if (request.resourceType() === 'media' && !request.url().endsWith('/blood-smear-loop.mp4'))
+      videos.push(request.url());
   });
   for (const path of ['/career/betic/', '/achievements/betic/medha/']) {
     await page.goto(path);

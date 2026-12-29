@@ -13,7 +13,7 @@ const { id, title, description } = Astro.props;
     {title}
   </h2>
   {description && <p class="max-w-prose leading-relaxed text-subtext">{description}</p>}
-  <div class="media-grid grid grid-cols-1 gap-5 sm:grid-cols-2">
+  <div class="media-grid gallery grid grid-cols-1 gap-5 sm:grid-cols-2">
     <slot />
   </div>
 </section>

@@ -1,194 +1,150 @@
 ---
-import ActionLink from "../../components/navigation/ActionLink.astro";
-import Recommendation from '../../components/research/Recommendation.astro';
-import Faculty from "../../components/research/Faculty.astro";
+import InternshipLayout from '../../layouts/InternshipLayout.astro';
+import Section from '../../components/home/PortfolioSection.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
 import RecordViewer from '../../components/media/RecordViewer.astro';
-import DetailLayout from '../../layouts/DetailLayout.astro';
-
-const title = "ACT Lab and HTIC, IIT Madras";
 ---
-<DetailLayout title={title} back="/#career" label="Back to research experience">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <a href="https://www.iitm.ac.in/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer">
-        <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/IIT_Madras.svg" alt={title} class="w-full h-full object-cover" />
-        </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-      </a>
-    </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        <a href="https://sites.google.com/ee.iitm.ac.in/actlab/home" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">ACT Lab</a> and <a href="https://www.hticiitm.org/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors inline-block achievement-tile relative">HTIC</a>, IIT Madras
-      </h1>
-      <p class="text-accent font-semibold mt-2 text-lg">Academic Research Intern</p>
-      <p class="text-sm mt-1">September 2025 - November 2025 | Onsite (Full-Time)</p>
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">
-          Supervisors: 
-          <Faculty text="Prof. Jayaraj Joseph" /> ·
-          <Faculty text="Dr. Nabeel P. M." /> ·
-          <Faculty text="Dr. Raj Kiran V." />
-        </span>
-      </div>
-      <div class="mt-4">
-        <ActionLink href="/projects/infusion" label="View the multichannel infusion system project" />
-      </div>
-    </div>
-  </section>
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-    
-    <!-- About IIT Madras -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About IIT Madras
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The Indian Institute of Technology Madras (IIT Madras) is one of India's leading institutions for engineering, science, and technology. The institute has consistently secured the No. 1 position in the NIRF Engineering Rankings since their inception and is also ranked No. 1 Overall among higher education institutions in India. Internationally, IIT Madras is ranked 170th in the QS World University Rankings 2027, reflecting its strong research, academic, and innovation ecosystem.
-        </p>
-      </div>
-    </div>
+<InternshipLayout
+  slug="htic"
+  project="infusion"
+  role="Academic Research Intern"
+  location="On site · Full time"
+  result="Two independently controlled syringe drives"
+  videoLabel="Two syringe drives on the infusion system test bench at IIT Madras."
+  institutionUrl="https://www.iitm.ac.in/"
+  overview="Fitting two syringe drives into a crowded test bench"
+  supervisors="Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M."
+  recommendation="Prof. Jayaraj Joseph wrote me a letter of recommendation for my work on the infusion prototype, from the first mechanical design through bench testing."
+  chapters={[
+    ['prototype', 'Prototype'],
+    ['labs', 'ACT Lab & HTIC'],
+    ['campus', 'Campus'],
+  ]}
+  records="Certificates"
+>
+  <Fragment slot="pitch">
+    I designed, built and tested a compact infusion system for Beat Back, a research platform for
+    preserving hearts outside the body.
+  </Fragment>
+  <Fragment slot="overview">
+    <p>
+      The commercial pumps we considered took up too much space beside the other instruments. I designed
+      a syringe drive that measured 16.3 × 3.5 cm and could sit alongside identical modules.
+    </p>
+    <p>
+      I built two channels for bench testing. Each had its own motor, encoder and limit switch, so I
+      could move one syringe independently of the other.
+    </p>
+    <a class="text-link" href="/projects/infusion">Explore the multichannel infusion system →</a>
+  </Fragment>
+  <MediaCard
+    slot="photo"
+    src="career/iit-madras/me-with-infusion-system.jpg"
+    alt="Arpita with the assembled two-channel infusion system at HTIC"
+    title="The two-channel prototype"
+    caption="I assembled the mechanical modules and control electronics at the HTIC bench."
+  />
 
-    <!-- One project across ACT Lab and HTIC -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> One project across ACT Lab and HTIC
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          My research internship was with the Advanced Cardiovascular Technologies Lab (ACT Lab) in IIT Madras’s Department of Electrical Engineering. I built the infusion prototype at the Healthcare Technology Innovation Centre (HTIC).
+  <Section id="prototype" title="From CAD to the test bench">
+    <div class="pair">
+      <div>
+        <h3>Mechanical design</h3>
+        <p>
+          I modelled the syringe housing and plunger carriage in Autodesk Fusion and printed both in
+          resin. An M4 lead screw converts the gearmotor’s rotation into carriage travel. The layout
+          leaves space for up to five modules.
         </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          I worked with the same supervisors across both groups. <Faculty text="Prof. Jayaraj Joseph" />, <Faculty text="Dr. Raj Kiran V." /> and <Faculty text="Dr. Nabeel P. M." /> guided the work from the pump design through bench testing.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          HTIC is a multidisciplinary R&D centre established as a joint initiative of IIT Madras and the Department of Biotechnology (DBT), Government of India. It brings together engineers, clinicians, researchers, hospitals, industry, and government agencies to develop healthcare technologies addressing real clinical needs.
-        </p>
+        <a class="text-link" href="/projects/infusion#cad">Inspect the drive in 3D →</a>
       </div>
-    </div>
-
-    <!-- Research Experience -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Research Experience
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          As a Research Intern, I contributed to the development of a <strong>Multi-Channel Infusion System</strong> for India's first Ex Vivo Cardiac Revival Platform, designed to enable precise delivery of cardioplegic drugs and perfusates during heart preservation research.
+      <div>
+        <h3>Electronics and firmware</h3>
+        <p>
+          I designed the control board and wrote firmware for the ESP32. I checked the carriage travel,
+          limit switches and independent motion over Bluetooth. Integration with Beat Back’s NI LabVIEW
+          controller was planned as a later step.
         </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Working within a multidisciplinary team, I was involved in embedded firmware development, custom PCB design, electromechanical integration, CAD modelling, rapid prototyping, system calibration, and validation. The internship provided practical exposure to the complete medical device development workflow-from engineering design and hardware integration to testing and clinical-oriented product development.
-        </p>
-        <div class="flex items-center gap-3 text-accent text-sm md:text-base font-semibold border-t border-accent/10 pt-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          <a href="/projects/infusion" class="hover:underline hover:text-maintext transition-colors">Detailed technical implementation is available on the dedicated project page.</a>
-        </div>
+        <a class="text-link" href="/projects/infusion#hardware-run">Watch the bench test →</a>
       </div>
     </div>
-
-    <!-- Research Impact -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Research Impact
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <ul class="list-disc list-outside ml-5 space-y-3 font-body text-base md:text-lg leading-relaxed">
-          <li>Contributed to the development of a critical subsystem for India's first ex vivo cardiac revival platform.</li>
-          <li>Worked across both an academic research laboratory (ACT Lab) and a translational medical technology centre (HTIC).</li>
-          <li>Collaborated with researchers, clinicians, and engineers in a multidisciplinary R&D environment.</li>
-          <li>Gained experience in embedded medical devices, hardware development, prototyping, and system validation.</li>
-          <li>Strengthened my understanding of translating engineering research into practical healthcare technologies.</li>
-        </ul>
-      </div>
-    </div>
-
-    <Recommendation
-      text="I received a letter of recommendation from Prof. Jayaraj Joseph after designing, building and testing a two-channel infusion prototype with ACT Lab and HTIC."
-    />
-
-    <MediaGallery title="Components &amp; integration">
+    <div class="gallery photos">
       <MediaCard
         src="career/iit-madras/component-procurement.jpg"
-        alt="Component Procurement"
-        title="Component Procurement"
-        caption="Sourcing parts for the two syringe drives and their control electronics."
+        title="Component selection"
+        caption="I sourced the components for the two syringe drives and their shared electronics."
       />
       <MediaCard
         src="career/iit-madras/working.jpg"
-        alt="Working"
-        title="In the Lab"
-        caption="Integrating the electronics and checking the assembled infusion system."
+        title="System integration"
+        caption="I connected the motors and feedback sensors to the control board before testing each channel."
       />
-    </MediaGallery>
-
-    <MediaGallery title="Prototype &amp; research team">
-      <MediaCard
-        src="career/iit-madras/me-with-infusion-system.jpg"
-        alt="With Infusion System"
-        title="Infusion System"
-        caption="The two-channel infusion prototype I built for the cardiac revival platform."
-      />
-      <MediaCard
-        src="career/iit-madras/teamhtic.jpg"
-        alt="HTIC Team"
-        title="Team HTIC"
-        caption="The HTIC team I worked with on the cardiac revival platform."
-      />
-    </MediaGallery>
-
-    <MediaGallery title="ACT Lab &amp; HTIC">
+    </div>
+  </Section>
+  <Section id="labs" title="One internship across two labs">
+    <div class="pair">
+      <div>
+        <h3>Advanced Cardiovascular Technologies Lab</h3>
+        <p>
+          My internship was based in the Department of Electrical Engineering at IIT Madras. The ACT Lab
+          team was developing Beat Back for ex vivo cardiac research. My task was to build the infusion
+          subsystem within the platform’s space constraints.
+        </p>
+      </div>
+      <div>
+        <h3>Healthcare Technology Innovation Centre</h3>
+        <p>
+          I built the prototype at HTIC, a joint initiative of IIT Madras and India’s Department of
+          Biotechnology. I worked with engineers, researchers and clinicians under the same three
+          supervisors across both groups.
+        </p>
+      </div>
+    </div>
+    <div class="gallery assembly photos">
       <MediaCard
         src="career/iit-madras/at-iitm.png"
-        alt="At IIT Madras"
-        title="ACT Lab"
-        caption="The cardiovascular technologies group in the Department of Electrical Engineering."
         href="https://sites.google.com/ee.iitm.ac.in/actlab/home"
+        title="ACT Lab"
+        caption="The cardiovascular research group at IIT Madras."
       />
       <MediaCard
         src="career/iit-madras/at-htic.jpg"
-        alt="At HTIC"
-        title="At HTIC"
-        caption="Healthcare Technology Innovation Centre"
         href="https://www.hticiitm.org/"
+        title="HTIC"
+        caption="The centre where I built and tested the prototype."
       />
-    </MediaGallery>
+      <MediaCard
+        src="career/iit-madras/teamhtic.jpg"
+        title="The research team"
+        caption="The HTIC team I worked with on the cardiac revival platform."
+      />
+    </div>
+  </Section>
 
-    <MediaGallery title="Campus &amp; internship reflections">
+  <Section id="campus" title="Life at IIT Madras">
+    <div class="gallery photos">
       <MediaCard
         src="career/iit-madras/iit-madras.jpg"
-        alt="IIT Madras Campus"
-        title="IIT Madras Campus"
-        caption="IIT Madras, home to the Advanced Cardiovascular Technologies Lab."
         href="https://www.iitm.ac.in/"
+        title="Indian Institute of Technology Madras"
+        caption="My host institution ranked 170th globally in the 2027 QS World University Rankings."
       />
       <MediaCard
         src="career/iit-madras/at-iitm-research-park.jpg"
-        alt="IITM Research Park"
-        title="IITM Research Park"
-        caption="The research park where HTIC is based."
+        title="IIT Madras Research Park"
+        caption="HTIC is based at the Research Park in Chennai."
       />
       <MediaCard
         src="career/iit-madras/campus-exploration.jpg"
-        alt="Campus Exploration"
-        title="Campus Exploration"
-        caption="Life at IIT Madras"
+        title="On campus"
+        caption="A deer on the IIT Madras campus during my stay."
       />
       <MediaCard
         src="career/iit-madras/linkedin.png"
-        alt="LinkedIn Post"
-        title="LinkedIn Feature"
-        caption="My account of the joint ACT Lab and HTIC internship."
-        href="https://www.linkedin.com/posts/okayarpita_sharing-my-2-months-of-experience-during-activity-7443538080105390081-tfnl?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        href="https://www.linkedin.com/posts/okayarpita_sharing-my-2-months-of-experience-during-activity-7443538080105390081-tfnl?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        title="Internship reflections"
+        caption="My account of two months working with ACT Lab and HTIC."
       />
-    </MediaGallery>
-
-    <RecordViewer record="iit-madras" />
-  </section>
-</DetailLayout>
+    </div>
+  </Section>
+  <RecordViewer slot="records" record="iit-madras" />
+</InternshipLayout>

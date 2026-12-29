@@ -1,172 +1,180 @@
 ---
-import {decision,handPaper,submission,pending} from '../../lib/research';
-import ActionLink from "../../components/navigation/ActionLink.astro";
-import Recommendation from '../../components/research/Recommendation.astro';
-import Faculty from "../../components/research/Faculty.astro";
+import InternshipLayout from '../../layouts/InternshipLayout.astro';
+import Section from '../../components/home/PortfolioSection.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
-import DetailLayout from '../../layouts/DetailLayout.astro';
-
-const title = "CREATE Lab, EPFL";
+import Faculty from '../../components/research/Faculty.astro';
+import { decision, handPaper, pending, submission } from '../../lib/research';
+const paperLink = '/publications/' + handPaper.slug;
 ---
-<DetailLayout title={title} back="/#career" label="Back to research experience">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <a href="https://www.epfl.ch/en/" target="_blank" rel="noopener noreferrer" class="achievement-tile block cursor-pointer">
-        <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/EPFL.svg" alt={title} class="w-full h-full object-cover" />
-        </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-      </a>
-    </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <p class="text-accent font-semibold mt-2 text-lg">Research Collaborator</p>
-      <p class="text-sm mt-1">March 2026 – Present · Remote, Switzerland</p>
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold"><Faculty text="Prof. Josie Hughes" /> &amp; <Faculty text="Dr. Kieran Gilday" /></span>
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">Equal co-first author · {submission}</span>
+
+<InternshipLayout
+  slug="epfl"
+  project="oph"
+  role="Research Collaborator"
+  location="Remote · Switzerland"
+  result={'Co-first author · ' + submission}
+  videoLabel="The voice-controlled Open Parametric Hand closes around a cylinder."
+  institutionUrl="https://www.epfl.ch/en/"
+  overview="A grasp that starts with a voice command"
+  supervisors="Prof. Josie Hughes and Dr. Kieran Gilday"
+  recommendation="Prof. Josie Hughes and Dr. Kieran Gilday each wrote me a letter of recommendation after supervising the hardware, experiments and paper."
+  chapters={[
+    ['work', 'Hardware & trials'],
+    ['paper', 'Paper'],
+    ['lab', 'CREATE Lab'],
+  ]}
+  records="Certificate"
+>
+  <Fragment slot="pitch">
+    I co-designed a voice-controlled prosthetic hand and tested its grip with a 9 kg backpack. Our team
+    worked entirely online, from the first CAD review to the submitted paper.
+  </Fragment>
+  <Fragment slot="overview">
+    <p>
+      At the <a class="story-link" href="https://www.epfl.ch/labs/create/"
+        >Computational Robot Design and Fabrication Lab</a
+      >, we explored how the shape of a finger helps it adapt to an object. A flexible joint lets a
+      finger wrap around a handle without a separate motor at every joint.
+    </p>
+    <p>
+      We started with the lab’s <a
+        class="story-link"
+        href="https://sites.google.com/view/open-parametric-hand/about">open-source hand</a
+      >. I built the mechanism and electronics that translate a spoken command into a grasp, even without
+      a network connection.
+    </p>
+    <a class="text-link" href="/projects/oph">Explore the Open Parametric Hand →</a>
+  </Fragment>
+  <MediaCard
+    slot="photo"
+    src="career/epfl/inventory.jpg"
+    title="My workbench"
+    alt="Arpita with the printed hand, electronics and spools of tendon line"
+    caption="I printed and assembled the hand locally, reviewing each revision with the team at EPFL."
+  />
+
+  <Section id="work" title="From prototype to experiments">
+    <div class="pair">
+      <div>
+        <span class="meta">23 March – 23 July 2026</span>
+        <h3>Research intern · Hardware</h3>
+        <p>
+          I revised the joint geometry and tendon paths in OpenSCAD and Autodesk Fusion. I fitted five
+          micro-gearmotors, built the driver electronics and integrated offline voice recognition. The
+          hand was working by the end of the internship.
+        </p>
+        <a class="text-link" href="#certificate">Internship certificate ↓</a>
       </div>
-      <div class="mt-4">
-        <ActionLink href="/projects/oph" label="View Open Parametric Hand Project" />
+      <div>
+        <span class="meta">July 2026 – Present</span>
+        <h3>Research collaborator · Experiments</h3>
+        <p>
+          After the internship, I compared grasps on everyday objects, measured how much force the
+          tendons transmitted and timed the response to spoken commands. We analysed the results and
+          wrote the manuscript together.
+        </p>
+        <a class="text-link" href={paperLink}>Read about the research →</a>
       </div>
     </div>
-  </section>
-
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-    
-    <section class="space-y-4">
-      <h2 class="flex items-center gap-3 font-heading text-2xl font-bold md:text-3xl">
-        <span class="text-accent">/</span> Robotics at EPFL
-      </h2>
-      <div class="grid items-center gap-6 rounded-2xl border border-accent/20 bg-accent/5 p-6 md:grid-cols-[12rem_1fr] md:p-8">
-        <a href="https://www.topuniversities.com/universities/epfl" target="_blank" rel="noopener noreferrer" class="group">
-          <span class="block font-heading text-4xl font-bold text-accent">Joint 22nd</span>
-          <span class="mt-1 block text-sm font-semibold group-hover:underline">Worldwide · QS 2027 ↗</span>
-        </a>
-        <div class="space-y-3 leading-relaxed text-subtext">
-          <p>At École polytechnique fédérale de Lausanne in Switzerland, <Faculty text="Prof. Josie Hughes" />’s CREATE Lab studies how much of a robot’s behaviour can come from its physical design. A finger that bends around a handle, for example, can adapt to its shape without a motor at every joint.</p>
-          <p>Our starting point was the lab’s <a href="https://sites.google.com/view/open-parametric-hand/about" class="text-accent hover:underline">open-source Open Parametric Hand</a>. I built a voice-controlled version and tested it with a 9 kg load. What began as a remote internship became a research collaboration and a paper I co-led as an equal first author for IEEE {handPaper.conference}.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="space-y-5">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> From hardware to experiments
-      </h2>
-      <p class="text-base md:text-lg leading-relaxed text-subtext">
-        At EPFL’s <a class="text-accent hover:underline" href="https://www.epfl.ch/labs/create/">Computational Robot Design and Fabrication Lab</a>,
-        I work on a prosthetic hand that closes around everyday objects in response to a spoken command.
-        We worked entirely online, from the first CAD review to the submitted manuscript.
-      </p>
-      <ol class="grid gap-5 md:grid-cols-2">
-        <li class="rounded-2xl border border-accent/15 bg-accent/5 p-6 md:p-8">
-          <p class="text-sm font-semibold text-accent">23 March – 23 July 2026</p>
-          <h3 class="mt-2 font-heading text-xl font-bold">Research intern · Building the hand</h3>
-          <p class="mt-3 leading-relaxed text-subtext">
-            I co-designed a motorised version of the Open Parametric Hand. I changed the joint geometry and tendon paths in OpenSCAD and Autodesk Fusion, printed and assembled the parts, then integrated five micro-gearmotors, custom driver electronics and offline voice recognition. By the end of my internship on 23 July, I had built the working prototype.
-          </p>
-          <a class="mt-4 inline-block text-sm font-semibold text-accent hover:underline" href="#certificate">View internship certificate ↓</a>
-        </li>
-        <li class="rounded-2xl border border-accent/30 bg-accent/5 p-6 md:p-8">
-          <p class="text-sm font-semibold text-accent">July 2026 – Present</p>
-          <h3 class="mt-2 font-heading text-xl font-bold">Research collaborator · Experiments and submission</h3>
-          <p class="mt-3 leading-relaxed text-subtext">
-            After the internship, I completed the benchtop trials. I compared grasp patterns across everyday objects, measured force transmission through the tendons and evaluated the response to spoken commands. We analysed the results and wrote the paper together.
-          </p>
-        </li>
-      </ol>
-    </div>
-
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold flex items-center gap-3">
-        <span class="text-accent">/</span> Research paper
-      </h2>
-      <p class="text-base md:text-lg leading-relaxed">
-        Anupam Chatterjee and I are equal co-first authors of
-        <a href="/publications/accessible-prosthetics" class="text-accent font-semibold hover:underline">{handPaper.title.replace(/\.$/, '')}</a>.
-        We submitted the paper to IEEE {handPaper.conference}. {pending ? "A decision is expected on " + decision + "." : handPaper.status + "."}
-      </p>
-    </div>
-
-    <Recommendation
-      text="I received letters of recommendation from Prof. Josie Hughes and Dr. Kieran Gilday, who supervised my work on the voice-controlled Open Parametric Hand from hardware development through experiments and our RoboSoft submission."
-    />
-
-    <MediaGallery title="Components, assembly &amp; testing">
-      <MediaCard
-        src="career/epfl/inventory.jpg"
-        alt="Inventory"
-        title="Component Inventory"
-        caption="Systematic organization of hardware and electronic components."
-      />
+    <div class="gallery photos">
       <MediaCard
         src="career/epfl/the-making-process.jpg"
-        alt="The Making Process"
-        title="The Making Process"
-        caption="Behind the scenes of rapid prototyping and assembly."
+        title="Assembly and routing"
+        caption="I checked the printed joints and tendon paths as I assembled the fingers."
       />
       <MediaCard
         src="career/epfl/testing-with-9kg.jpg"
-        alt="Testing with 9KG"
-        title="Load Testing"
-        caption="Testing the prototype with a 9 kg load."
+        title="9 kg load test"
+        caption="I suspended a weighted backpack by its handle to test the fingers under load."
       />
-    </MediaGallery>
+    </div>
+  </Section>
 
-    <MediaGallery id="certificate" title="Internship certificate">
-      <MediaCard
-        src="career/epfl/epfl-internship-certificate-arpita-kumari-page-0001.jpg"
-        title="CREATE Lab internship"
-        caption="EPFL documents the hardware development phase of the project, from 23 March to 23 July 2026."
-      />
-    </MediaGallery>
-
-    <MediaGallery title="EPFL &amp; CREATE Lab">
-      <MediaCard
-        src="career/epfl/aboutepfl.jpg"
-        alt="EPFL"
-        title="About EPFL"
-        caption="Research and teaching at EPFL in Lausanne, Switzerland."
-        href="https://www.epfl.ch/about/"
-      />
-      <MediaCard
-        src="career/epfl/create-lab.png"
-        alt="CREATE Lab"
-        title="CREATE Lab"
-        caption="The Computational Robot Design &amp; Fabrication Lab."
-        href="https://www.epfl.ch/labs/create/"
-      />
-      <MediaCard
-        src="career/epfl/prof-josie.png"
-        alt="Prof Josie Hughes"
-        title="Prof. Josie Hughes"
-        caption="CREATE Lab director and research supervisor."
-        href="https://people.epfl.ch/josie.hughes?lang=en"
-      />
-    </MediaGallery>
-
-    <MediaGallery title="Project &amp; departmental features">
+  <Section id="paper" title={'IEEE ' + handPaper.conference}>
+    <div class="pair">
+      <div>
+        <span class="meta">{handPaper.status}</span>
+        <h3><a class="story-link" href={paperLink}>{handPaper.title.replace(/\.$/, '')}</a></h3>
+        <p>
+          Anupam Chatterjee and I share first authorship. I contributed the hardware design, experimental
+          protocols and manuscript writing.
+        </p>
+      </div>
+      <div>
+        <h3>Remote collaboration</h3>
+        <p>
+          <Faculty text="Prof. Josie Hughes and Dr. Kieran Gilday" /> guided us through design reviews, testing
+          and submission.
+        </p>
+        {
+          pending && (
+            <p>
+              We expect a decision on {decision}. If the paper is accepted, our supervisor will fund our
+              conference participation.
+            </p>
+          )
+        }
+      </div>
+    </div>
+    <div class="gallery">
       <MediaCard
         src="career/epfl/oph-website.png"
-        alt="OPH Website"
-        title="OPH Project"
-        caption="Proud to be featured on the official OPH project page by EPFL."
         href="https://sites.google.com/view/open-parametric-hand/projects/voice-and-gesture-control"
+        title="Open Parametric Hand project archive"
+        caption="EPFL featured our prototype in its collection of voice and gesture control projects."
       />
       <MediaCard
         src="career/epfl/kiet-departmental-post.png"
-        alt="KIET Departmental Post"
-        title="Departmental Feature"
-        caption="Honored by the official recognition from KIET's ECE Department."
-        href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_heartiest-congratulations-to-arpita-kumari-ugcPost-7441107861465714688-6iCI?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_heartiest-congratulations-to-arpita-kumari-ugcPost-7441107861465714688-6iCI?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        title="KIET Department of Electronics and Communication"
+        caption="My department shared the news of the CREATE Lab internship."
       />
-    </MediaGallery>
-  </section>
-</DetailLayout>
+    </div>
+  </Section>
+
+  <Section id="lab" title="CREATE Lab in Lausanne">
+    <div class="gallery assembly">
+      <MediaCard
+        src="career/epfl/aboutepfl.jpg"
+        href="https://www.epfl.ch/about/"
+        title="École polytechnique fédérale de Lausanne"
+        caption="EPFL’s campus in Lausanne, Switzerland."
+      />
+      <MediaCard
+        src="career/epfl/create-lab.png"
+        href="https://www.epfl.ch/labs/create/"
+        title="CREATE Lab"
+        caption="The lab studies how a robot’s physical design shapes its behaviour."
+      />
+      <MediaCard
+        src="career/epfl/prof-josie.png"
+        href="https://people.epfl.ch/josie.hughes?lang=en"
+        title="Prof. Josie Hughes"
+        caption="CREATE Lab director and research supervisor."
+      />
+    </div>
+    <a
+      class="text-link"
+      href="https://www.topuniversities.com/universities/epfl"
+      target="_blank"
+      rel="noopener noreferrer">EPFL · Joint 22nd worldwide in QS 2027 ↗</a
+    >
+  </Section>
+
+  <div slot="records" class="gallery document" id="certificate">
+    <div>
+      <header class="section-line"><h2>Internship certificate</h2></header>
+      <span class="meta">23 March – 23 July 2026</span>
+      <p>
+        CREATE Lab certified the hardware development phase of my internship. The experiments and paper
+        followed during the research collaboration.
+      </p>
+      <a class="text-link" href="/projects/oph#experiments">See the experiments →</a>
+    </div>
+    <MediaCard
+      src="career/epfl/epfl-internship-certificate-arpita-kumari-page-0001.jpg"
+      title="CREATE Lab, EPFL"
+      caption="Internship certificate for the Open Parametric Hand project."
+    />
+  </div>
+</InternshipLayout>

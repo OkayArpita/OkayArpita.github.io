@@ -1,0 +1,117 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from './Layout.astro';
+import Nav from '../components/navigation/SiteHeader.astro';
+import ProjectFilmHero from '../components/projects/ProjectFilmHero.astro';
+import Faculty from '../components/research/Faculty.astro';
+import { appointments } from '../lib/career';
+import projects from '../data/projects.json';
+import { logoUrl } from '../lib/media';
+import '../styles/portfolio.css';
+import '../styles/project-story.css';
+import '../styles/internship.css';
+
+interface Props {
+  slug: string;
+  project: 'oph' | 'infusion' | 'blood-smear';
+  videoLabel: string;
+  role: string;
+  location: string;
+  result: string;
+  institutionUrl: string;
+  overview: string;
+  supervisors: string;
+  recommendation: string;
+  chapters: [string, string][];
+  records: string;
+}
+
+const {
+  slug,
+  project,
+  videoLabel,
+  role,
+  location,
+  result,
+  institutionUrl,
+  overview,
+  supervisors,
+  recommendation,
+  chapters,
+  records,
+} = Astro.props;
+const appointment = appointments.find((item) => item.slug === slug)!;
+const [lab, institution] = appointment.company.split(', ');
+const featured = projects.find((item) => item.slug === project)!;
+const dates = appointment.period.replace(' - ', ' – ') + ' · ' + location;
+---
+
+<Layout title={appointment.company}>
+  <Nav />
+  <ProjectFilmHero
+    title={appointment.company}
+    internship={{ role, dates }}
+    video={'/' + project + '-loop.mp4'}
+    poster={'/' + project + '-poster.jpg'}
+    {videoLabel}
+    caption={featured.title}
+    href={featured.link}
+    {result}
+    resultIcon={project === 'oph' ? 'mdi:file-document-outline' : 'mdi:school-outline'}
+    designHref="#overview"
+    designLabel="Explore work"
+    demoLabel={records}
+    focusTop={project === 'oph'}
+    overhead={project === 'blood-smear'}
+  >
+    <Fragment slot="heading">{lab}, <br />{institution}</Fragment>
+    <slot name="pitch" />
+  </ProjectFilmHero>
+
+  <article class="portfolio project-story internship-story">
+    <nav class="chapters" aria-label="Internship sections">
+      <a href="#overview">Overview</a>
+      {chapters.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+      <a href="#recognition">{records}</a>
+    </nav>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="section-inner">
+        <div class="overview">
+          <div>
+            <a class="institute meta" href={institutionUrl} target="_blank" rel="noopener noreferrer">
+              <img
+                class="seal no-fullscreen"
+                src={logoUrl(appointment.logo)}
+                alt=""
+                width="64"
+                height="64"
+              />
+              {institution}
+              <Icon name="mdi:arrow-top-right" />
+            </a>
+            <header class="section-line"><h2 id="overview-title">{overview}</h2></header>
+            <slot name="overview" />
+          </div>
+          <div class="gallery portrait"><slot name="photo" /></div>
+        </div>
+        <dl class="mentorship">
+          <div><dt class="meta">Supervision</dt><dd><Faculty text={supervisors} /></dd></div>
+          <div><dt class="meta">Recommendation</dt><dd><Faculty text={recommendation} /></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <slot />
+
+    <section id="recognition" aria-label={records}>
+      <div class="section-inner">
+        <slot name="records" />
+        <div class="end-links">
+          <a href="/#career"><Icon name="mdi:arrow-left" /> Research experience</a>
+          <a href={featured.link}>{featured.title} <Icon name="mdi:arrow-up-right" /></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

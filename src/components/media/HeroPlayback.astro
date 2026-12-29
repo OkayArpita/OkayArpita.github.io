@@ -63,13 +63,19 @@ const { videoId } = Astro.props;
     button.addEventListener('click', () => (film.paused ? film.play().catch(sync) : film.pause()));
     const saveData = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
       ?.saveData;
-    if (reduced.matches || saveData) {
+    const stopAutoplay = () => {
       film.autoplay = false;
       film.preload = 'none';
       film.pause();
+    };
+    if (reduced.matches || saveData) {
+      stopAutoplay();
+    } else if (!film.autoplay) {
+      film.autoplay = true;
+      film.play().catch(sync);
     }
     reduced.addEventListener('change', () => {
-      if (reduced.matches) film.pause();
+      if (reduced.matches) stopAutoplay();
     });
     sync();
   }
