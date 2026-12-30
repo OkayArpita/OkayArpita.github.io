@@ -15,7 +15,7 @@ const image = await resolveAssetImage(project.usePortraitForCard ? project.portr
 
 <article class:list={['work', { featured }]} data-topic={topic}>
   <div class="project-face">
-    <a href={project.link}>
+    <a class="project-link" href={project.link}>
       <div class="cover">
         {image && <Image src={image} alt="" width={featured ? 1200 : 900} loading="lazy" />}
       </div>
@@ -26,6 +26,17 @@ const image = await resolveAssetImage(project.usePortraitForCard ? project.portr
       </div>
       <p class="methods">{project.tech.join(' · ')}</p>
     </a>
+    {
+      project.assemblyUrl && (
+        <a
+          class="cad-link"
+          href={project.link + '#assembly'}
+          aria-label={'View ' + project.title + ' in 3D'}
+        >
+          <Icon name="mdi:cube-outline" /> View 3D
+        </a>
+      )
+    }
     <FusionViewer projectPath={project.link} title={project.title} />
   </div>
 </article>

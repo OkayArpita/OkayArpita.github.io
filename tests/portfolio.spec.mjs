@@ -58,6 +58,31 @@ test('video controls and enlarged photos keep their own keyboard events', async 
   await expect(photo).toBeFocused();
 });
 
+test('project shortcuts land at the matching interactive assembly', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const slug of ['balancing-bot', 'maze-solver', 'infusion']) {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('.cad-link[href="/projects/' + slug + '#assembly"]').click();
+    await expect(page.locator('#assembly[data-assembly="' + slug + '"] .launch')).toBeInViewport();
+  }
+});
+
+test('web CV, volunteering and missing page links work on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 810 });
+  await page.goto('/');
+  await page.locator('#home a[href="/resume"]').click();
+  await expect(page.locator('.cv-page h1')).toBeVisible();
+  await page.locator('.chapters a[href="#papers"]').click();
+  await expect(page.locator('#papers-heading')).toBeInViewport();
+  await page.goto('/volunteering/eysip/');
+  await expect(page.locator('.volunteering-story figure')).toHaveCount(6);
+  await page.locator('.end-links a[href="/#volunteering"]').click();
+  await expect(page.locator('#volunteering-heading')).toBeInViewport();
+  await page.goto('/404.html');
+  await page.locator('.missing .maze').click();
+  await expect(page.locator('h1')).toContainText('Maze Solver');
+});
+
 test('filters, themes and breakpoint changes', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('.project-gallery .work');
@@ -352,6 +377,12 @@ for (const colorScheme of ['light', 'dark']) {
       '/publications/magnav/',
       '/publications/lqr-aruco-fusion/',
       '/publications/accessible-prosthetics/',
+      '/volunteering/sih/',
+      '/volunteering/eysip/',
+      '/volunteering/mathematics-day/',
+      '/volunteering/alumni-meet/',
+      '/resume/',
+      '/404.html',
     ]) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('html')).toHaveAttribute(

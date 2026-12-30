@@ -89,13 +89,16 @@
   border-radius: 15%;
   border: 1px solid #1417220c;
 }
-.portfolio :is(#career, #education, #leadership, #volunteering) .section-inner {
+.home-page {
+  --space: clamp(3.5rem, 5.8vw, 6rem);
+}
+.home-page :is(#career, #education, #leadership, #publications, #patent) .section-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   align-items: start;
   gap: 5%;
 }
-.portfolio :is(#career, #education, #leadership, #volunteering) .section-line {
+.home-page :is(#career, #education, #leadership, #publications, #patent) .section-line {
   position: sticky;
   top: calc(var(--header-height) + 3rem);
   margin: 0;
@@ -149,6 +152,7 @@
   grid-column: span 3;
 }
 .project-face {
+  container-type: inline-size;
   --inset: clamp(1.15rem, 1.75vw, 1.85rem);
   position: relative;
   min-width: 0;
@@ -165,10 +169,37 @@
   border-color: color-mix(in srgb, var(--color-accent) 64%, transparent);
   box-shadow: 0 16px 38px #10192d24;
 }
-.project-face > a {
+.project-face > .project-link {
   display: flex;
   height: 100%;
   flex-direction: column;
+}
+.project-face .cad-link {
+  position: absolute;
+  z-index: 2;
+  /* Align to the lower edge of the 16:9 thumbnail, clear of its title. */
+  top: calc(56.25cqi - 3.25rem);
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.4rem;
+  padding: 0.55rem 0.8rem;
+  font: var(--micro);
+  text-transform: uppercase;
+  color: white;
+  background: #10131ae8;
+  border: 1px solid #ffffff42;
+  border-radius: 0.4rem;
+}
+.cad-link svg {
+  font-size: 1.15rem;
+}
+.cad-link:is(:hover, :focus-visible) {
+  background: #204aaf;
+}
+.assembly-viewer {
+  scroll-margin-top: 1.6rem;
 }
 .work .cover {
   position: relative;
@@ -258,8 +289,7 @@
   max-width: 65ch;
 }
 .appointment + .appointment,
-.community article + article,
-.service + .service {
+.community article + article {
   margin-top: clamp(1.7rem, 2.9vw, 3.2rem);
   border-top: 1px solid var(--line);
   padding-top: clamp(1.7rem, 2.9vw, 3.2rem);
@@ -325,7 +355,7 @@
   font-size: clamp(1.1rem, 1.4vw, 1.35rem);
 }
 .publication h4 {
-  font-size: clamp(1.25rem, 1.77vw, 1.75rem);
+  font-size: clamp(1.2rem, 1.55vw, 1.55rem);
   line-height: 1.22;
 }
 .publication p {
@@ -440,10 +470,13 @@
   display: flex;
   gap: 0.6rem;
   justify-content: space-between;
-  margin: 1.35rem 0 1rem;
+  margin: 1.15rem 0 0.5rem;
+  min-height: 2.34em;
 }
 .award p {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
 }
 .award strong {
   display: block;
@@ -468,11 +501,36 @@
 .service p {
   max-width: 67ch;
 }
+#volunteering .section-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap) clamp(2rem, 5vw, 5.25rem);
+}
 .service {
-  display: flex;
-  gap: 1rem;
-  align-items: start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.service .service-icon {
+  color: var(--color-accent);
+  font-size: 1.85rem;
+}
+.service h3 {
+  font-size: clamp(1.3rem, 1.64vw, 1.65rem);
+}
+.service p {
+  margin-top: 0.45rem;
+}
+@media (max-width: 1160px) {
+  .home-page :is(#publications, #patent) .section-inner {
+    display: block;
+  }
+  .home-page :is(#publications, #patent) .section-line {
+    position: static;
+    margin-bottom: 2rem;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -488,10 +546,10 @@
   }
 }
 @media (max-width: 920px) {
-  .portfolio :is(#career, #education, #leadership, #volunteering) .section-inner {
+  .home-page :is(#career, #education, #leadership) .section-inner {
     display: block;
   }
-  .portfolio :is(#career, #education, #leadership, #volunteering) .section-line {
+  .home-page :is(#career, #education, #leadership) .section-line {
     position: static;
     margin-bottom: 2rem;
   }
@@ -509,6 +567,17 @@
   }
 }
 @media (max-width: 760px) {
+  #volunteering .section-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .service {
+    gap: 0.85rem;
+    padding-top: 1.45rem;
+  }
+  .service .service-icon {
+    font-size: 1.5rem;
+  }
   .portfolio {
     --space: 3.5rem;
     --logo-size: clamp(5rem, 26vw, 7rem);
@@ -598,6 +667,9 @@
   }
   .award-photo {
     aspect-ratio: 16/9;
+  }
+  .award h3 {
+    min-height: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {

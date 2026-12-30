@@ -84,6 +84,14 @@ for (const route of data('tests/published-routes.json')) {
   assert(pages.has(route), 'Missing published page ' + route);
 }
 const home = pages.get('/');
+assert.equal(home('.highlights a').length, 3);
+assert.equal(home('#home a[href="/resume"]').length, 1);
+const cv = pages.get('/resume');
+assert.equal(cv('.cv-page [download]').attr('href'), profile.resumeUrl);
+assert.equal(cv('#papers .cv-item').length, papers.length);
+assert.equal(cv('#experience .cv-item').length, 3);
+assert.equal(cv('#competitions .cv-item').length, 6);
+assert.equal(pages.get('/404.html')('.missing a[href="/projects/maze-solver"]').length, 1);
 for (const award of data('src/data/achievements.json')) {
   const overview = pages.get(award.link);
   assert.equal(home('#achievement-' + award.slug).attr('href'), award.link);
@@ -224,6 +232,11 @@ for (const project of projects) {
     );
   }
   const tile = home('.project-face > a[href="' + project.link + '"]');
+  assert.equal(
+    home('.cad-link[href="' + project.link + '#assembly"]').length,
+    Number(Boolean(project.assemblyUrl)),
+  );
+  assert.equal(page('#assembly .launch').length, Number(Boolean(project.assemblyUrl)));
   assert.equal(tile.length, 1);
   assert(project.topic && home('[data-filter="' + project.topic + '"]').length === 1);
   assert.equal(tile.closest('.work').attr('data-topic'), project.topic);
@@ -236,6 +249,10 @@ for (const project of projects) {
   }
 }
 for (const activity of service) {
+  const story = pages.get('/volunteering/' + activity.id);
+  assert.equal(story('.volunteering-story h1').text(), activity.title);
+  assert(story('.service-story').text().includes(activity.role));
+  assert(story('.end-links a[href="/#volunteering"]').length);
   const dest = activity.href ?? '/volunteering/' + activity.id;
   assert.equal(home('#volunteer-' + activity.id).attr('href'), dest);
   assert(home('#main-nav a[href="' + dest + '"]').length > 0, activity.id);

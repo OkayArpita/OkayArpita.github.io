@@ -69,6 +69,7 @@ const [first, ...last] = name.trim().split(' ');
     <a href="#projects">Projects</a>
     <a href="#career">Experience</a>
     <a href="#publications">Papers</a>
+    <a href="/resume">Web CV</a>
   </nav>
   <div class="caption">
     <a href="/projects/oph">Open Parametric Hand <Icon name="mdi:arrow-top-right" /></a>
@@ -340,7 +341,9 @@ const [first, ...last] = name.trim().split(' ');
       position: static;
       margin-top: 1rem;
       font-size: 0.7rem;
-      gap: 1rem;
+      gap: clamp(0.6rem, 3.6vw, 1.3rem);
+      flex-wrap: wrap;
+      height: auto;
     }
     .actions {
       gap: 0.7rem;
@@ -360,7 +363,7 @@ const [first, ...last] = name.trim().split(' ');
     }
     .caption {
       position: static;
-      margin-top: 1.6rem;
+      margin-top: 1rem;
       height: auto;
     }
     .caption :global([data-hero-control]) {

@@ -1,46 +1,54 @@
 ---
 import MediaCard from './MediaCard.astro';
 import MediaGallery from './MediaGallery.astro';
+interface Props {
+  omitPortrait?: boolean;
+}
+const { omitPortrait = false } = Astro.props;
 ---
 
 <MediaGallery title="eYSIP workshops & robotics">
   <MediaCard
     src="career/iit-bombay/eyantra/satish-gokhale-session.jpg"
     alt="Satish Gokhale Session"
-    title="Satish Gokhale Session"
-    caption="Attending an insightful design and innovation session by Satish Gokhale."
+    title="Design workshop"
+    caption="A session on product design with Satish Gokhale."
   />
   <MediaCard
     src="career/iit-bombay/eyantra/github-session.jpg"
     alt="GitHub Session"
-    title="GitHub Session"
-    caption="Participating in a hands-on technical workshop on GitHub and version control."
+    title="Version control"
+    caption="Working with Git and GitHub during the technical workshop."
   />
   <MediaCard
     src="career/iit-bombay/eyantra/unitree-go2.png"
     alt="Unitree GO2"
     title="Unitree GO2"
-    caption="Exploring advanced quadruped robotics with the Unitree GO2 robot."
+    caption="A closer look at the Unitree Go2 quadruped."
   />
   <MediaCard
     src="career/iit-bombay/eyantra/eyantra-innovation-premium-league.png"
     alt="Innovation Premium League"
     title="Innovation Premium League"
-    caption="Engaging in the e-Yantra Innovation Premium League events and activities."
+    caption="With the e-Yantra interns during the league activities."
   />
 </MediaGallery>
 
-<MediaGallery title="Mentors & visits">
-  <MediaCard
-    src="career/iit-bombay/eyantra/with-prof-arya.jpg"
-    alt="With Prof. Kavi Arya"
-    title="With Prof. Kavi Arya"
-    caption="An inspiring moment with Prof. Kavi Arya, Principal Investigator of e-Yantra."
-  />
+<MediaGallery title={omitPortrait ? 'Kanheri Caves' : 'Mentors & visits'}>
+  {
+    !omitPortrait && (
+      <MediaCard
+        src="career/iit-bombay/eyantra/with-prof-arya.jpg"
+        alt="With Prof. Kavi Arya"
+        title="With Prof. Kavi Arya"
+        caption="With Prof. Kavi Arya, principal investigator of e-Yantra."
+      />
+    )
+  }
   <MediaCard
     src="career/iit-bombay/eyantra/kanheri-cave-visit.jpg"
     alt="Kanheri Cave Visit"
-    title="Kanheri Cave Visit"
-    caption="An educational weekend trip to the historic Kanheri Caves with the eYSIP cohort."
+    title="Weekend visit"
+    caption="At the Kanheri Caves with the eYSIP cohort."
   />
 </MediaGallery>

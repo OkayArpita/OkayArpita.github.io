@@ -8,11 +8,11 @@
     "intro": "Smart India Hackathon (SIH) is a national competition in which student teams develop hardware and software solutions to problems proposed by government agencies and industry. KIET hosted teams as a nodal centre in two consecutive years.",
     "related": [
       {
-        "title": "My studies at KIET",
+        "title": "Studying at KIET",
         "href": "/career/aktu"
       },
       {
-        "title": "My experience as a hackathon participant at MEDHA",
+        "title": "Competing at MEDHA",
         "href": "/achievements/betic/medha"
       }
     ],
@@ -78,7 +78,7 @@
     "title": "National Mathematics Day",
     "role": "Event coordinator",
     "icon": "mdi:math-compass",
-    "intro": "I managed KIET’s National Mathematics Day competition, bringing together students from nearby schools and our college. Participants presented their mathematical ideas in three categories: posters, models and papers.",
+    "intro": "I coordinated KIET’s National Mathematics Day competition for students from nearby schools and our college. Participants presented their ideas through posters, working models and papers.",
     "related": [
       {
         "title": "Inverted pendulum model and feedback control",

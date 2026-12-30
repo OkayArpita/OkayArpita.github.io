@@ -12,7 +12,7 @@ const { parts, motion, jawMax } = assemblies[assembly];
 const linear = motion.name === 'travel';
 ---
 
-<div class="assembly-viewer" data-model={src} data-assembly={assembly}>
+<div id="assembly" class="assembly-viewer" data-model={src} data-assembly={assembly}>
   <button class="launch" type="button" aria-haspopup="dialog" aria-label={'Explore ' + title + ' in 3D'}>
     <slot />
     <span><Icon name="mdi:cube-outline" /> Explore in 3D <Icon name="mdi:arrow-top-right" /></span>

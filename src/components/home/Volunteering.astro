@@ -9,6 +9,7 @@ import service from '../../data/volunteering.json';
   {
     service.map((item) => (
       <a class="service" id={'volunteer-' + item.id} href={serviceUrl(item)}>
+        <Icon name={item.icon} class="service-icon" />
         <div>
           <span class="meta">{item.location}</span>
           <h3>{item.title}</h3>

@@ -1,0 +1,125 @@
+---
+import { Icon } from 'astro-icon/components';
+import { papers } from '../../lib/research';
+import competitions from '../../data/achievements.json';
+import patent from '../../data/patent.json';
+
+const magnav = papers.find((paper) => paper.slug === 'magnav')!;
+const eyrc = competitions.find((item) => item.slug === 'e-yantra')!;
+const builder = eyrc.editions.find((entry) => 'slug' in entry && entry.slug === '2024-25')!;
+const highlights = [
+  {
+    label: magnav.shortTitle + ' · ' + magnav.conference,
+    result: magnav.study!.award,
+    icon: 'mdi:trophy-outline',
+    href: '/publications/' + magnav.slug + '#recognition',
+  },
+  {
+    label: builder.event + ' · ' + builder.track,
+    result: builder.award,
+    icon: 'mdi:podium',
+    href: eyrc.link + '/2024-25',
+  },
+  {
+    label: 'Posture Pro Belt · India',
+    result: 'Published patent application',
+    icon: 'mdi:file-certificate-outline',
+    href: patent.project + '#recognition',
+  },
+];
+---
+
+<nav class="highlights" aria-label="Research and competition highlights">
+  <div class="section-inner">
+    {
+      highlights.map((entry) => (
+        <a href={entry.href}>
+          <Icon name={entry.icon} class="mark" />
+          <div>
+            <>
+              <span class="meta">{entry.label}</span>
+              <strong>{entry.result}</strong>
+            </>
+          </div>
+          <Icon name="mdi:arrow-top-right" class="out" />
+        </a>
+      ))
+    }
+  </div>
+</nav>
+<style>
+  .highlights {
+    background: var(--tint);
+    border-bottom: 1px solid var(--line);
+  }
+  .section-inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: clamp(1.55rem, 2.6vw, 2.85rem);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.2vw, 1.3rem);
+    padding-inline: clamp(1rem, 2.5vw, 2.8rem);
+  }
+  a:first-child {
+    padding-left: 0;
+  }
+  a:last-child {
+    padding-right: 0;
+  }
+  a + a {
+    border-left: 1px solid var(--line);
+  }
+  .mark {
+    color: var(--color-accent);
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    flex: none;
+  }
+  .meta {
+    font-size: clamp(0.65rem, 0.77vw, 0.78rem);
+  }
+  strong {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: clamp(1.05rem, 1.38vw, 1.42rem);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .out {
+    margin-left: auto;
+  }
+  a:is(:hover, :focus-visible) strong {
+    color: var(--color-accent);
+  }
+  @media (max-width: 1100px) {
+    .mark {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .section-inner {
+      grid-template-columns: 1fr;
+      padding-block: 0.6rem;
+    }
+    a {
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+    a + a {
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+    .mark {
+      display: block;
+      font-size: 1.36rem;
+    }
+    strong {
+      margin-top: 0.2rem;
+      font-size: 1rem;
+    }
+  }
+</style>

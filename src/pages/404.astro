@@ -1,13 +1,85 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import Nav from '../components/navigation/SiteHeader.astro'
-import ActionLink from '../components/navigation/ActionLink.astro'
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/navigation/SiteHeader.astro';
+import ActionLink from '../components/navigation/ActionLink.astro';
+import mazeBot from '../assets/projects/maze-solver/navigation.png';
+import '../styles/portfolio.css';
 ---
+
 <Layout title="Page not found | Arpita Kumari">
   <Nav />
-  <section class="min-h-[65vh] space-y-6 text-center">
-    <p class="font-mono text-accent">404</p>
-    <h1 class="font-heading text-4xl font-bold">Page not found</h1>
-    <ActionLink href="/#projects" label="Explore projects" primary />
-  </section>
+  <div class="portfolio">
+    <div class="section-inner missing">
+      <div>
+        <p class="meta">Error 404</p>
+        <h1>Page not found</h1>
+        <p>The link may be out of date. You can still browse my robotics projects and research.</p>
+        <div class="choices">
+          <ActionLink href="/#projects" label="Explore projects" primary />
+          <ActionLink href="/" label="Home" icon="mdi:arrow-left" />
+        </div>
+      </div>
+      <a href="/projects/maze-solver" class="maze" aria-label="Explore the Maze Solver Bot">
+        <span aria-hidden="true">404</span>
+        <Image src={mazeBot} width={780} alt="Maze Solver Bot" class="no-fullscreen" />
+      </a>
+    </div>
+  </div>
 </Layout>
+<style>
+  .missing {
+    margin-top: var(--header-height);
+    min-height: 70svh;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--gap);
+  }
+  .missing h1 {
+    font: 550 clamp(2.65rem, 5vw, 5.8rem)/1.03 var(--font-heading);
+    letter-spacing: -0.055em;
+    margin: 1rem 0;
+  }
+  .missing p:not(.meta) {
+    max-width: 38ch;
+    font-size: 1.13rem;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .maze {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+  }
+  .maze span {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    font: 650 48cqw/1 var(--font-heading);
+    letter-spacing: -0.09em;
+    padding-right: 0.09em;
+    color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+  .maze img {
+    width: 78%;
+    margin-top: 12%;
+    filter: drop-shadow(0 1.5rem 1rem #142a5025);
+  }
+  @media (max-width: 760px) {
+    .missing {
+      grid-template-columns: 1fr;
+    }
+    .maze {
+      max-width: 23rem;
+      justify-self: center;
+      width: 100%;
+    }
+  }
+</style>

@@ -1,24 +1,26 @@
 ---
-import "../styles/portfolio.css";
-import Layout from "../layouts/Layout.astro";
-import Nav from "../components/navigation/SiteHeader.astro";
-import Home from "../components/home/Hero.astro";
-import Tech from "../components/home/TechnicalSkills.astro";
-import Projects from "../components/home/Projects.astro";
-import Career from "../components/home/Career.astro";
-import Achievements from "../components/home/Achievements.astro";
-import Publications from "../components/home/Publications.astro";
-import Leadership from "../components/home/Leadership.astro";
-import Volunteering from "../components/home/Volunteering.astro";
+import '../styles/portfolio.css';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/navigation/SiteHeader.astro';
+import Home from '../components/home/Hero.astro';
+import Highlights from '../components/home/Highlights.astro';
+import Tech from '../components/home/TechnicalSkills.astro';
+import Projects from '../components/home/Projects.astro';
+import Career from '../components/home/Career.astro';
+import Achievements from '../components/home/Achievements.astro';
+import Publications from '../components/home/Publications.astro';
+import Leadership from '../components/home/Leadership.astro';
+import Volunteering from '../components/home/Volunteering.astro';
 import localData from '../data/profile.json';
 
-const {webpageTitle} = localData;
+const { webpageTitle } = localData;
 ---
 
 <Layout title={webpageTitle}>
   <Nav />
   <Home />
-  <div class="portfolio">
+  <div class="portfolio home-page">
+    <Highlights />
     <Projects />
     <Career />
     <Publications />
