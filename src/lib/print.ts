@@ -248,12 +248,14 @@ export function sheetsFor(pathname: string): Sheet[] {
         category: 'Competition',
         path,
         title: award.event,
-        subtitle: editions.map((e) => e.year).join(' · '),
+        subtitle: editions.map((e) => e.year.replace(' - ', ' – ')).join(' · '),
         blocks: [
           ...editions.map((e) => ({
-            heading: ('event' in e ? e.event + ' · ' : '') + e.award,
+            heading: e.event + ' · ' + e.award,
             text: e.description,
+            url: 'slug' in e ? award.link + '/' + e.slug : path + '#certificates',
           })),
+          ...(award.proposal ?? []),
           ...related.map((p) => ({
             heading: p.title,
             text: briefs[p.slug as keyof typeof briefs].evidence,

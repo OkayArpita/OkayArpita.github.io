@@ -1,239 +1,119 @@
 ---
-import ActionLink from "../../../components/navigation/ActionLink.astro";
-import Faculty from "../../../components/research/Faculty.astro";
+import Achievement from '../../../layouts/Achievement.astro';
 import MediaCard from '../../../components/media/MediaCard.astro';
 import MediaGallery from '../../../components/media/MediaGallery.astro';
 import RecordViewer from '../../../components/media/RecordViewer.astro';
-import DetailLayout from '../../../layouts/DetailLayout.astro';
-
-const title = "e-Yantra 2024-25 Competition Details";
+import Faculty from '../../../components/research/Faculty.astro';
 ---
-<DetailLayout title={title} back="/achievements/e-yantra" label="Back to e-Yantra">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-        <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <a href="https://www.e-yantra.org/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
-        <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/eYantra.svg" alt={title} class="w-full h-full object-cover" />
-        </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-      </a>
-    </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-5xl font-heading font-bold text-maintext tracking-tight mt-6">
-        e-Yantra Robotics Competition 2024-25
-      </h1>
-      <p class="text-accent font-semibold mt-2">International 4th Rank | Balancing Builder (BB) Theme</p>
-      <div class="mt-4">
-        <ActionLink href="/projects/balancing-bot" label="View the Balancing Builder Project" />
-      </div>
-    </div>
-  </section>
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- Achievement Overview -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Achievement Overview
+<Achievement>
+  <div class="brief">
+    <div>
+      <span class="meta">Balancing Builder · IIT Bombay</span><h2>
+        Keeping two wheels upright while lifting a block
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Secured <strong>4th Rank Internationally</strong> in the e-Yantra Robotics Competition (eYRC) 2024-25, organized by the Department of Computer Science & Engineering, IIT Bombay, under the e-Yantra Project, an initiative of the Ministry of Education, Government of India.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Developed a two-wheeled self-balancing mobile manipulator for the Balancing Builder (BB) theme, combining control systems, embedded electronics, and autonomous robotics.
-        </p>
-      </div>
     </div>
-
-    <!-- About the Competition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About the Competition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The 2024-25 Balancing Builder (BB) theme was set in a smart city environment, where participants developed a self-balancing mobile manipulator capable of transporting construction materials for residential infrastructure. The robot was required to maintain dynamic stability while autonomously navigating the arena and performing pick-and-place operations, simulating real-world material handling in congested urban environments.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          The competition followed a structured multi-stage evaluation process with rigorous technical assessments, standardized hardware specifications, and strict originality and plagiarism checks.
-        </p>
-      </div>
+    <div>
+      <p>
+        In the construction arena, our robot had to drive up to a block, lift it with a side-mounted arm
+        and deliver it without tipping. Each movement of the arm shifted the load that the wheels had to
+        balance.
+      </p>
+      <p>
+        I modelled the robot as an inverted pendulum, tuned a linear quadratic regulator in MATLAB and
+        tested it in CoppeliaSim. After qualifying for the hardware round, I designed the gripper,
+        fabricated parts and integrated the inertial sensor with the control electronics.
+      </p>
+      <p>
+        We ran the robot in the five-team final at IIT Bombay on 28–29 March 2025. We placed fourth in
+        the theme and won the separate post-finale robot race.
+      </p>
+      <a class="text-link" href="/publications/lqr-aruco-fusion">Read the LQR-ArUco Fusion paper →</a>
     </div>
-
-    <!-- Competition Journey & Experience -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Competition Journey & Experience
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        
-        <div class="space-y-2">
-          <h3 class="text-lg font-heading font-bold text-accent">Stage 1 - Design & Simulation</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            A total of 1008 teams participated in the Balancing Builder theme. The first stage focused on mathematical modelling, control system design, and simulation of the self-balancing robot. Teams completed a series of milestone tasks demonstrating stable balancing, autonomous navigation, and manipulator control through simulation. Based on their overall performance, the top-performing teams advanced to the hardware round.
-          </p>
-        </div>
-
-        <div class="border-t border-accent/10 pt-4 mt-4 space-y-2">
-          <h3 class="text-lg font-heading font-bold text-accent">Stage 2 - Hardware Development</h3>
-          <p class="font-body text-base md:text-lg leading-relaxed">
-            Teams qualifying for Stage 2 received an official hardware development kit from IIT Bombay to build the robot under standardized hardware specifications and dimensional constraints. The focus shifted to designing, fabricating, assembling, and tuning a complete self-balancing robot capable of performing balancing, navigation, and autonomous pick-and-place tasks within the competition arena. Following hardware evaluation, our team advanced to the Grand Finale as one of the Top 5 finalist teams, where the robot completed the final competition run before the judging panel.
-          </p>
-        </div>
-
-      </div>
+  </div>
+  <div class="brief follow-up" id="jury">
+    <h3>Balancing Builder jury</h3><div>
+      <p><Faculty text="Prof. Dwaipayan Mukherjee" /> · IIT Bombay</p>
+      <p><Faculty text="Prof. Vivek Natarajan" /> · IIT Bombay</p>
+      <p><Faculty text="Prof. Paritosh K. Pandya" /></p>
     </div>
-
-    <!-- The Challenge -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> The Challenge
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Design and develop a two-wheeled self-balancing robot based on the inverted pendulum model, capable of maintaining stability while autonomously navigating the arena and manipulating construction blocks.
-        </p>
-        
-        <div class="border-t border-accent/10 pt-4 mt-2">
-          <p class="text-maintext font-heading font-semibold text-base mb-2">My primary contributions included:</p>
-          <ul class="list-disc pl-6 space-y-2 font-body text-base">
-            <li>Mathematical modelling of the balancing system</li>
-            <li>LQR controller design and tuning using MATLAB</li>
-            <li>Simulation and validation in CoppeliaSim</li>
-            <li>CAD modelling and mechanical design</li>
-            <li>Robot fabrication and assembly</li>
-            <li>Embedded electronics and IMU integration</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Result & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Result & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <ul class="list-none space-y-3">
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">🏆</span> <span><strong>Ranked 4th Internationally</strong> among 1008 participating teams.</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">🏁</span> <span>Advanced to the Grand Finale as one of the <strong>Top 5 finalist teams</strong>.</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">💰</span> <span>Awarded a cash prize of <strong>₹20,000</strong>.</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">🏎️</span> <span><strong>Won the post-finale robot race.</strong></span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">🛠️</span> <span>Successfully developed a complete autonomous self-balancing robotic platform under IIT Bombay's e-Yantra program.</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="space-y-4" id="jury">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Balancing Builder jury
-      </h2>
-      <ol class="list-decimal list-inside space-y-3 bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 marker:text-accent">
-        <li><Faculty text="Prof. Dwaipayan Mukherjee" /> <span class="text-subtext">· IIT Bombay</span></li>
-        <li><Faculty text="Prof. Vivek Natarajan" /> <span class="text-subtext">· IIT Bombay</span></li>
-        <li><Faculty text="Prof. Paritosh K. Pandya" /></li>
-      </ol>
-    </div>
-
-    <MediaGallery title="Arena &amp; robots">
-      <MediaCard
-        src="achievements/eyrc-2024-25/final-run.jpg"
-        alt="Grand Finale Arena Setup"
-        title="Grand Finale Arena Setup"
-        caption="Preparing our self-balancing robot for the final runs inside the arena"
-      />
-      <MediaCard
-        src="achievements/eyrc-2024-25/all-the-bot-line-following-competition.jpg"
-        alt="All Robots Lineup"
-        title="Robots Lineup"
-        caption="Lineup of participating self-balancing mobile manipulators"
-      />
-    </MediaGallery>
-
-    <MediaGallery title="Practice &amp; final runs">
+  </div>
+  <Fragment slot="gallery"
+    ><MediaGallery title="Practice and final runs">
       <MediaCard
         src="achievements/eyrc-2024-25/practice-session.mp4"
-        title="Practice Session Run"
-        caption="Balancing bot navigating the practice arena track"
+        title="Practice session"
+        caption="Testing the balance controller on the practice course."
       />
       <MediaCard
         src="projects/balancing-bot/hardware-demo.mp4"
-        title="Grand Finale Run"
-        caption="Autonomous balancing and block placement"
+        title="Hardware run"
+        caption="The robot approaches a block, lifts it and carries it across the course."
+      />
+    </MediaGallery>
+    <MediaGallery title="Inside the arena">
+      <MediaCard
+        src="achievements/eyrc-2024-25/final-run.jpg"
+        alt="Grand Finale Arena Setup"
+        title="The final course"
+        caption="Setting up for the run in front of the judging panel."
       />
       <MediaCard
         src="achievements/eyrc-2024-25/live-run.jpg"
         alt="Live Run Moment"
-        title="Live Run Moment"
-        caption="Live tracking screen display showing path navigation and state logs"
+        title="Live tracking"
+        caption="The arena feed, navigation path and controller state during the run."
+        document
       />
       <MediaCard
         src="achievements/eyrc-2024-25/viva-at-finale.jpg"
         alt="Jury presentation"
-        title="Presenting the robot to the jury"
-        caption="Our team presented the robot and its control system to the three-member jury at IIT Bombay."
-        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&amp;t=19588"
+        title="Technical viva"
+        caption="Our team explains the controller to the jury. Open the recorded viva."
+        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&t=19588"
       />
     </MediaGallery>
-
-    <MediaGallery title="Finalists &amp; organisers">
-      <MediaCard
-        src="achievements/eyrc-2024-25/e-yantra-2024-25-finalists.jpeg"
-        alt="e-Yantra 2024-25 Finalists"
-        title="e-Yantra 2024-25 Finalists"
-        caption="Finalist teams gathered at IIT Bombay during the event"
-        href="https://eyrc24.e-yantra.org/finale"
-      />
+    <MediaGallery title="Finalists at IIT Bombay">
       <MediaCard
         src="achievements/eyrc-2024-25/bb-finalists.jpg"
         alt="Balancing Builder Finalists"
-        title="BB Finalists Lineup"
-        caption="Balancing Builder theme finalists on stage at IIT Bombay"
+        title="Balancing Builder finalists"
+        caption="The five teams that reached the final in our theme."
+      />
+      <MediaCard
+        src="achievements/eyrc-2024-25/all-the-bot-line-following-competition.jpg"
+        alt="All Robots Lineup"
+        title="Post-finale race"
+        caption="The teams line up their self-balancing robots for a separate race."
       />
       <MediaCard
         src="achievements/eyrc-2024-25/with-eyantra-founder-prof-kavi-arya.jpg"
         alt="With Prof. Kavi Arya"
-        title="With e-Yantra Founder"
-        caption="Group photo with Prof. Kavi Arya, the founder of e-Yantra"
+        title="Meeting the founder"
+        caption="With Prof. Kavi Arya, founder of e-Yantra."
       />
-    </MediaGallery>
-
-    <MediaGallery title="Awards &amp; mementos">
       <MediaCard
-        src="achievements/eyrc-2024-25/felicitation.jpg"
-        alt="Felicitation Ceremony"
-        title="Felicitation Ceremony"
-        caption="Receiving the official awards during the valedictory session"
+        src="achievements/eyrc-2024-25/e-yantra-2024-25-finalists.jpeg"
+        alt="e-Yantra 2024-25 Finalists"
+        title="The 2024–25 cohort"
+        caption="Finalists from across the competition themes."
+        href="https://eyrc24.e-yantra.org/finale"
       />
       <MediaCard
         src="achievements/eyrc-2024-25/goodies.jpg"
-        alt="Mementos &amp; Goodies"
-        title="Mementos &amp; Goodies"
-        caption="The certificates, medals, bags, and goodies won by our team"
+        alt="Mementos & Goodies"
+        title="After the finale"
+        caption="Our certificates, medals and team kit."
       />
-    </MediaGallery>
-
-    <RecordViewer record="eyrc-2024-25" />
-
-    <MediaGallery title="Competition films">
+    </MediaGallery></Fragment
+  >
+  <RecordViewer slot="certificates" record="eyrc-2024-25" />
+  <Fragment slot="coverage"
+    ><MediaGallery title="Films and interviews">
       <MediaCard
         src="achievements/eyrc-2024-25/theme-film.mp4"
-        title="e-Yantra Theme Film"
-        caption="Official presentation theme run video for balancing builder"
+        title="Theme film"
+        caption="The Balancing Builder task and arena."
       />
       <MediaCard
         src="achievements/eyrc-2024-25/web-experience-film.png"
@@ -241,27 +121,24 @@ const title = "e-Yantra 2024-25 Competition Details";
         title="e-Yantra Experience Film"
         caption="Highlights and documentary of the e-Yantra journey on YouTube"
         href="https://youtu.be/CTdqdF6yfXs?si=D9HzUEQyoX7PFUvx"
+        document
       />
-    </MediaGallery>
-
-    <MediaGallery title="Jury &amp; evaluation">
       <MediaCard
         src="achievements/eyrc-2024-25/web-viva.jpg"
         alt="Balancing Builder jury introduction on YouTube"
         title="Meet the jury"
         caption="Prof. Dwaipayan Mukherjee, Prof. Vivek Natarajan and Prof. Paritosh K. Pandya at the Balancing Builder final."
-        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&amp;t=19588"
+        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=kvdyX-_MqZRNfXzb&t=19588"
       />
       <MediaCard
         src="achievements/eyrc-2024-25/web-theme-run.png"
         alt="e-Yantra Theme Run"
         title="e-Yantra Theme Run"
         caption="Live evaluation run stream of our self-balancing robot on YouTube"
-        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=bbSqoxXfrwTD5wCD&amp;t=19815"
+        href="https://www.youtube.com/live/CZcLTQ4iBYg?si=bbSqoxXfrwTD5wCD&t=19815"
       />
     </MediaGallery>
-
-    <MediaGallery title="Results &amp; coverage">
+    <MediaGallery title="Results and coverage">
       <MediaCard
         src="achievements/eyrc-2024-25/web-finalist.png"
         alt="e-Yantra 2024-25 Finalists"
@@ -274,15 +151,15 @@ const title = "e-Yantra 2024-25 Competition Details";
         alt="Department announcement"
         title="Department announcement"
         caption="Official appreciation post shared by the Head of Department"
-        href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_ugcPost-7314536886113292288-yMwf?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        href="https://www.linkedin.com/posts/prof-dr-vibhav-kumar-sachan-275812121_ugcPost-7314536886113292288-yMwf?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
       />
       <MediaCard
         src="achievements/eyrc-2024-25/my-linkedin-post.png"
         alt="My LinkedIn Post"
-        title="My LinkedIn Post"
-        caption="My personal reflection and updates on the e-Yantra competition"
-        href="https://www.linkedin.com/posts/okayarpita_eyantra-eyrc-robotics-activity-7318128522001031168-w0HI?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        title="My competition notes"
+        caption="My account of building the robot and taking it to the final."
+        href="https://www.linkedin.com/posts/okayarpita_eyantra-eyrc-robotics-activity-7318128522001031168-w0HI?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
       />
-    </MediaGallery>
-  </section>
-</DetailLayout>
+    </MediaGallery></Fragment
+  >
+</Achievement>

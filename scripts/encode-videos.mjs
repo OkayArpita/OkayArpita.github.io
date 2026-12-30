@@ -21,7 +21,9 @@ for (const relative of readdirSync(base, { recursive: true }).sort()) {
   mkdirSync(dirname(stem), { recursive: true });
   const size =
     "scale='min(iw,1280)':'min(ih,1280)':force_original_aspect_ratio=decrease,scale=trunc(iw/2)*2:trunc(ih/2)*2";
-  ffmpeg(source, '-vf', size, '-frames:v', '1', '-q:v', '3', stem + '.jpg');
+  // The camera turns to landscape just after the first frame of the trackside clip.
+  const seek = name === 'last-minute-debugging' ? ['-ss', '1.2'] : [];
+  ffmpeg(source, ...seek, '-vf', size, '-frames:v', '1', '-q:v', '3', stem + '.jpg');
   const target = stem + '.mp4';
   ffmpeg(
     source,

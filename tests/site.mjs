@@ -84,6 +84,31 @@ for (const route of data('tests/published-routes.json')) {
   assert(pages.has(route), 'Missing published page ' + route);
 }
 const home = pages.get('/');
+for (const award of data('src/data/achievements.json')) {
+  const overview = pages.get(award.link);
+  assert.equal(home('#achievement-' + award.slug).attr('href'), award.link);
+  for (const edition of award.editions) {
+    const path = edition.slug ? award.link + '/' + edition.slug : award.link;
+    if (edition.slug) assert.equal(overview('.edition[href="' + path + '"]').length, 1, path);
+    const page = pages.get(path);
+    assert.equal(page('.competition h1').text(), edition.event);
+    assert.equal(page('.competition .outcome').text().trim(), edition.award);
+    assert.equal(aliases[page('.event-cover').attr('href')], edition.photo);
+    assert(page('#certificates [data-document] a[data-gallery-zoom]').length, path);
+    assert.equal(page('#certificates object, #certificates iframe').length, 0, path);
+    for (const el of page('.competition .chapters a').toArray()) {
+      assert.equal(page(el.attribs.href).length, 1, path + ' ' + el.attribs.href);
+    }
+  }
+}
+const hmel = pages.get('/achievements/hmel');
+assert.match(hmel('#submission').text(), /1\.25 MW/);
+assert.match(hmel('#print-document').text(), /350 bar/);
+assert.equal(
+  aliases[hmel('.platform a[data-gallery-zoom]').attr('href')],
+  'achievements/hmel/platform-concept.jpg',
+);
+assert.doesNotMatch(pages.get('/achievements/betic')('.competition').text(), /blood smear/i);
 const studies = pages.get('/career/aktu');
 assert.equal(studies('.semesters > li').length, 7);
 assert.deepEqual(

@@ -6,6 +6,7 @@ import awards from '../../data/achievements.json';
 import volunteering from '../../data/volunteering.json';
 import { papers, researchText } from '../../lib/research';
 import { resolveAssetImage } from '../../lib/images';
+import { mediaSource } from '../../lib/media';
 import { getImage } from 'astro:assets';
 
 interface Props {
@@ -29,22 +30,25 @@ const description = researchText(
         ? [paper.study.award, paper.conference, paper.study.lead].filter(Boolean).join(' · ')
         : paper.conference + ' · Under double-blind review.')) ??
     edition?.description ??
+    (award?.editions.length === 1 ? award.editions[0].description : award?.intro) ??
     (award && award.shortTitle + ' | ' + award.editions.map((item) => item.award).join(' and ')) ??
     (path ? title + ' | ' + profile.intro : profile.intro),
 );
-const preview = paper
-  ? paper.study
-    ? '/originals/research/' + paper.slug + '/' + paper.study.hero.file + '.jpg'
-    : '/' + paper.logo
-  : project
-    ? (
-        await getImage({
-          src: await resolveAssetImage(project.thumbnail),
-          width: 1200,
-          format: 'jpg',
-        })
-      ).src
-    : '/hand-poster.jpg';
+const preview = award
+  ? mediaSource(edition?.photo ?? award.photo).src
+  : paper
+    ? paper.study
+      ? '/originals/research/' + paper.slug + '/' + paper.study.hero.file + '.jpg'
+      : '/' + paper.logo
+    : project
+      ? (
+          await getImage({
+            src: await resolveAssetImage(project.thumbnail),
+            width: 1200,
+            format: 'jpg',
+          })
+        ).src
+      : '/hand-poster.jpg';
 const image = new URL(preview, Astro.site).href;
 const person = {
   '@type': 'Person',

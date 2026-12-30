@@ -1,0 +1,185 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from './Layout.astro';
+import Nav from '../components/navigation/SiteHeader.astro';
+import ActionLink from '../components/navigation/ActionLink.astro';
+import achievements from '../data/achievements.json';
+import projects from '../data/projects.json';
+import { mediaSource } from '../lib/media';
+import '../styles/portfolio.css';
+import '../styles/project-story.css';
+import '../styles/achievement.css';
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const award = achievements.find((a) => path === a.link || path.startsWith(a.link + '/'))!;
+const multiple = award.editions.length > 1;
+const entry = multiple
+  ? award.editions.find((e) => 'slug' in e && path === award.link + '/' + e.slug)
+  : award.editions[0];
+const project = projects.find((p) => p.links.some(([, href]) => href === path));
+const title = entry ? entry.event + ' · ' + entry.track : award.event;
+const picture = entry && mediaSource(entry.photo);
+const related = award.editions.filter((e) => 'slug' in e && e !== entry);
+const coverage = Astro.slots.has('coverage');
+---
+
+<Layout {title}>
+  <Nav />
+  <article class="portfolio project-story competition">
+    <header class="competition-hero">
+      <div class="section-inner">
+        <nav class="event-trail" aria-label="Breadcrumb">
+          <a href="/#achievements"><Icon name="mdi:arrow-left" /> Achievements</a>
+          {
+            entry && multiple && (
+              <a href={award.link}>
+                <span aria-hidden="true">/</span> {award.shortTitle}
+              </a>
+            )
+          }
+        </nav>
+        {
+          entry && picture ? (
+            <div class="event-lead">
+              <div>
+                <span class="meta">
+                  {entry.track} · {entry.year.replace(' - ', ' – ')}
+                </span>
+                <h1>{entry.event}</h1>
+                <p class="outcome">
+                  <Icon
+                    name={entry.award === 'Participant' ? 'mdi:flag-checkered' : 'mdi:trophy-outline'}
+                  />
+                  {entry.award}
+                </p>
+                <p class="event-description">{entry.description}</p>
+                <div class="event-actions">
+                  {project ? (
+                    <ActionLink primary label="View project" href={project.link} />
+                  ) : (
+                    <ActionLink primary label="See proposal" href="#submission" icon="mdi:arrow-down" />
+                  )}
+                  <a class="text-link" href="#certificates">
+                    Certificates <Icon name="mdi:arrow-down" />
+                  </a>
+                </div>
+              </div>
+              <a
+                class="event-cover"
+                href={picture.original}
+                data-gallery-zoom
+                aria-label={'Enlarge photo of ' + entry.event}
+              >
+                <img
+                  src={picture.src}
+                  srcset={picture.srcset}
+                  sizes="(max-width: 840px) 92vw, 43vw"
+                  alt={entry.alt}
+                  fetchpriority="high"
+                />
+                <span>
+                  <Icon name="mdi:magnify-plus-outline" />
+                </span>
+              </a>
+            </div>
+          ) : (
+            <div class="index-lead">
+              <h1>{award.event}</h1>
+              <p class="event-description">{award.intro}</p>
+            </div>
+          )
+        }
+        <a class="organiser" href={award.site} target="_blank" rel="noopener noreferrer"
+          >{entry ? award.organiser : 'Visit ' + award.organiser} <Icon name="mdi:arrow-top-right" /></a
+        >
+      </div>
+    </header>
+    {
+      entry ? (
+        <>
+          <nav class="chapters" aria-label="Competition sections">
+            <a href="#submission">{project ? 'Challenge' : 'Proposal'}</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#certificates">Certificates</a>
+            {coverage && <a href="#coverage">Coverage</a>}
+          </nav>
+          <section id="submission">
+            <div class="section-inner">
+              <slot />
+            </div>
+          </section>
+          <section id="gallery" aria-label="Competition gallery">
+            <div class="section-inner">
+              <slot name="gallery" />
+            </div>
+          </section>
+          <section id="recognition" aria-label="Certificates">
+            <div class="section-inner">
+              <slot name="certificates" />
+            </div>
+          </section>
+          {coverage && (
+            <section id="coverage" aria-label="Coverage">
+              <div class="section-inner">
+                <slot name="coverage" />
+              </div>
+            </section>
+          )}
+          <nav class="section-inner end-links" aria-label="More achievements">
+            <a href={multiple ? award.link : '/#achievements'}>
+              <Icon name="mdi:arrow-left" />
+              {multiple ? award.shortTitle : 'All achievements'}
+            </a>
+            {related.map(
+              (e) =>
+                'slug' in e && (
+                  <a href={award.link + '/' + e.slug}>
+                    {e.track} <Icon name="mdi:arrow-right" />
+                  </a>
+                ),
+            )}
+            {project && (
+              <a href={project.link}>
+                {project.title} <Icon name="mdi:arrow-right" />
+              </a>
+            )}
+          </nav>
+        </>
+      ) : (
+        <div class="section-inner">
+          <div class="edition-pair">
+            {related.reverse().map((e) => {
+              if (!('slug' in e)) return null;
+              const photo = mediaSource(e.photo);
+              return (
+                <a class="edition" href={award.link + '/' + e.slug}>
+                  <div>
+                    <img
+                      class="no-fullscreen"
+                      src={photo.src}
+                      srcset={photo.srcset}
+                      sizes="(max-width: 760px) 92vw, 43vw"
+                      alt={e.alt}
+                      fetchpriority="high"
+                    />
+                  </div>
+                  <span class="meta">
+                    {e.track} · {e.year.replace(' - ', ' – ')}
+                  </span>
+                  <h2>
+                    {e.event} <Icon name="mdi:arrow-top-right" class="out" />
+                  </h2>
+                  <p class="outcome">{e.award}</p>
+                  <p>{e.description}</p>
+                </a>
+              );
+            })}
+          </div>
+          <nav class="end-links" aria-label="Related work">
+            <slot />
+          </nav>
+        </div>
+      )
+    }
+  </article>
+</Layout>

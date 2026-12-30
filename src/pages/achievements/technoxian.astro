@@ -1,134 +1,62 @@
 ---
-import ActionLink from "../../components/navigation/ActionLink.astro";
-import DetailLayout from '../../layouts/DetailLayout.astro';
+import Achievement from '../../layouts/Achievement.astro';
 import MediaCard from '../../components/media/MediaCard.astro';
 import MediaGallery from '../../components/media/MediaGallery.astro';
-
-const title = "TechnoXian - World Robotics Championship";
 ---
-<DetailLayout title={title} back="/#achievements" label="Back to achievements">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-        <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <a href="https://www.technoxian.com/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
-        <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/Technoxian.svg" alt={title} class="w-full h-full object-cover" />
-        </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-      </a>
-    </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-6xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <div class="mt-4">
-        <ActionLink href="/projects/line-follower" label="View the Fastest Line Follower Robot Project" />
-      </div>
-    </div>
-  </section>
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- Achievement Overview -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Achievement Overview
+<Achievement>
+  <div class="brief">
+    <div>
+      <span class="meta">Fastest Line Follower · AICRA</span><h2>
+        Why our practice settings failed on race day
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Participated in the TechnoXian - World Robotics Championship in the Fastest Line Follower category, organized by the All India Council for Robotics & Automation (AICRA). The championship brings together students, researchers, and robotics enthusiasts from across the world to compete in advanced autonomous robotics events.
-        </p>
-      </div>
     </div>
-
-    <!-- About the Competition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About the Competition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          TechnoXian - World Robotics Championship is one of the world's largest robotics championships, attracting participants from numerous countries across multiple competition categories. The Fastest Line Follower event challenges teams to design fully autonomous robots capable of navigating complex tracks at maximum speed while maintaining precise trajectory control and stability.
-        </p>
-      </div>
+    <div>
+      <p>
+        The Fastest Line Follower event at TechnoXian rewarded speed only if the robot stayed on the
+        course. I used a 16-channel Pololu QTRX-16MD array to measure the line position. An STM32
+        controller translated that error into different speeds for the two wheels.
+      </p>
+      <p>
+        I tuned the PID gains on a track I made at home. The competition track had different line widths,
+        corner shapes and surface reflectance. Despite last-minute adjustments, the robot’s steering
+        became unstable at speed.
+      </p>
+      <p>
+        For another run, I would calibrate on the actual surface and test the same gains on unfamiliar
+        bends before increasing the speed.
+      </p>
     </div>
-
-    <!-- The Challenge -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> The Challenge
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Design, build, and optimize a high-speed autonomous line-following robot capable of maintaining accurate path tracking under aggressive operating conditions.
-        </p>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Our robot was built around an STM32 microcontroller and utilized Pololu QTRX-16MD reflectance sensors, encoder-equipped micro metal gear motors, and a custom embedded control system. The software stack implemented PID-based trajectory control, yaw stabilization, and high-frequency sensor processing to achieve stable, responsive navigation at high speeds.
-        </p>
-      </div>
-    </div>
-
-    <!-- Result & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Result & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <ul class="list-none space-y-3">
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">✨</span> <span>Successfully designed and developed a competition-ready autonomous line follower.</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">📈</span> <span>Validated high-speed trajectory tracking through iterative tuning and testing.</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">🧠</span> <span>Gained practical experience in embedded control systems, real-time robotics, and high-speed autonomous navigation.</span>
-          </li>
-        </ul>
-        <div class="border-t border-accent/10 pt-4 mt-2">
-          <p class="text-accent font-semibold italic text-base md:text-lg flex items-start gap-2">
-            <span>🏁</span>
-            <span>Finals Note: During the championship, the robot underperformed due to a mismatch between the competition track dimensions and our practice arena, affecting the tuned control parameters and overall tracking performance.</span>
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <MediaGallery title="Design &amp; practice">
+  </div>
+  <Fragment slot="gallery"
+    ><MediaGallery title="Before the championship">
       <MediaCard
         src="projects/line-follower/cad-renders.jpg"
+        document
         alt="Robot Design"
-        title="Robot CAD Design"
-        caption="3D CAD model rendering of the line follower robot chassis"
+        title="Robot layout"
+        caption="The chassis, wheel placement and forward sensor bar."
       />
       <MediaCard
         src="achievements/technoxian/home-made-practice-arena.jpg"
+        document
         alt="Practice Arena"
-        title="Practice Arena"
-        caption="Homemade arena built for tuning and sensor response testing"
+        title="Practice course"
+        caption="The hairpins and crossing I used for tuning at home."
       />
     </MediaGallery>
-
-    <MediaGallery title="TechnoXian venue &amp; track">
+    <MediaGallery title="At TechnoXian">
       <MediaCard
         src="achievements/technoxian/the-venue.jpg"
         alt="The Venue"
-        title="The Venue"
-        caption="Official championship venue hall and setup"
-      />
-      <MediaCard
-        src="achievements/technoxian/me-at-technoxian.jpg"
-        alt="Me at TechnoXian"
-        title="Me at TechnoXian"
-        caption="Representing our entry at the World Robotics Championship"
+        title="The venue"
+        caption="The World Robotics Championship organised by the All India Council for Robotics & Automation."
       />
       <MediaCard
         src="achievements/technoxian/at-technoxian.jpg"
         alt="Line follower robots on the marked competition track at TechnoXian"
-        title="Competition Track"
-        caption="The Fastest Line Follower arena at the World Robotics Championship"
+        title="The competition track"
+        caption="A closer look at the markings and turns on the race course."
       />
       <MediaCard
         src="achievements/technoxian/last-minute-debugging.mp4"
@@ -136,15 +64,15 @@ const title = "TechnoXian - World Robotics Championship";
         caption="We adjusted the line sensors and control settings on the competition track before the run."
         rotateLeft
       />
-    </MediaGallery>
-
-    <MediaGallery title="Certificates &amp; recognition">
-      <MediaCard document
-        src="achievements/technoxian/participation-certificate.jpg"
-        alt="TechnoXian certificate awarded to Arpita Kumari for the Fastest Line Follower Challenge"
-        title="Participation Certificate"
-        caption="Fastest Line Follower Challenge at TechnoXian World Cup 2025"
-      />
-    </MediaGallery>
-  </section>
-</DetailLayout>
+    </MediaGallery></Fragment
+  >
+  <MediaGallery slot="certificates" id="certificates" title="Competition record"
+    ><MediaCard
+      src="achievements/technoxian/participation-certificate.jpg"
+      alt="TechnoXian certificate awarded to Arpita Kumari for the Fastest Line Follower Challenge"
+      title="Certificate of participation"
+      caption="Fastest Line Follower Challenge · TechnoXian World Cup 2025."
+      document
+    /></MediaGallery
+  >
+</Achievement>

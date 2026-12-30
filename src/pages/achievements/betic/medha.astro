@@ -1,153 +1,63 @@
 ---
-import ActionLink from "../../../components/navigation/ActionLink.astro";
+import Achievement from '../../../layouts/Achievement.astro';
 import MediaCard from '../../../components/media/MediaCard.astro';
 import MediaGallery from '../../../components/media/MediaGallery.astro';
 import RecordViewer from '../../../components/media/RecordViewer.astro';
-import DetailLayout from '../../../layouts/DetailLayout.astro';
-
-const title = "Medical Device Hackathon (MEDHA 2024)";
 ---
-<DetailLayout title={title} back="/achievements/betic" label="Back to BETIC">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-        <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <a href="https://www.betic.org/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
-        <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/BETIC.svg" alt={title} class="w-full h-full object-cover" />
-        </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-      </a>
+
+<Achievement>
+  <div class="brief">
+    <div>
+      <span class="meta">KIET · 23–24 September 2024</span><h2>A wearable prototype in 36 hours</h2>
     </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-5xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <p class="text-accent font-semibold mt-2">🏆 Best Innovation Award Winner</p>
-      <div class="mt-4">
-        <ActionLink href="/projects/posture-belt" label="View the Posture Belt Project" />
-      </div>
+    <div>
+      <p>
+        At BETIC’s Medical Device Hackathon, our clinical brief was to design a portable device for back
+        pain relief. We focused on detecting when the wearer leaned too far forward.
+      </p>
+      <p>
+        I connected the tilt sensor to the controller and programmed the feedback. Our temporary harness
+        held the electronics against the back so we could demonstrate the alert and activate the upper
+        and lower vibration motors independently.
+      </p>
+      <p>
+        Our team won Best Innovation at KIET. We were one of two teams selected to continue development
+        through MEDIC at IIT Bombay.
+      </p>
     </div>
-  </section>
-
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- About the Competition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About the Competition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Medical Device Hackathon (MEDHA) is BETIC's flagship <strong>36-hour innovation hackathon</strong> that introduces participants to need-driven medical device development. Multidisciplinary teams work on real clinical problem statements provided by doctors and rapidly prototype practical engineering solutions under expert mentorship.
-        </p>
-      </div>
-    </div>
-
-    <!-- The Challenge -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> The Challenge
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed font-semibold text-maintext">
-          The organisers gave our team a 36-hour design brief.
-        </p>
-        <blockquote class="border-l-4 border-accent pl-4 py-1 italic text-accent font-heading text-lg md:text-xl my-4">
-          "Design a portable device for back pain relief."
-        </blockquote>
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          We proposed a belt that measures forward inclination, alerts the wearer when the angle exceeds a preset threshold and provides vibration at the upper and lower back.
-        </p>
-      </div>
-    </div>
-
-    <!-- Result & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Result & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <div class="flex items-start gap-4">
-          <span class="text-2xl mt-1">🏆</span>
-          <div>
-            <h4 class="text-lg md:text-xl font-heading font-bold text-maintext">Best Innovation Award</h4>
-            <p class="font-body text-base mt-1">The MEDHA jury awarded our team Best Innovation for the Posture Pro Belt.</p>
-          </div>
-        </div>
-        
-        <div class="flex items-start gap-4">
-          <span class="text-2xl mt-1">🚀</span>
-          <div>
-            <h4 class="text-lg md:text-xl font-heading font-bold text-maintext">Posture Pro Belt Proof-of-Concept</h4>
-            <p class="font-body text-base mt-1">We demonstrated how the tilt sensor, controller and feedback system worked together on a wearable harness.</p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-4">
-          <span class="text-2xl mt-1">🎯</span>
-          <div>
-            <h4 class="text-lg md:text-xl font-heading font-bold text-maintext">MEDIC 2024 Selection</h4>
-            <p class="font-body text-base mt-1">Selected as one of only two teams to continue development through the MEDIC 2024 Medical Device Innovation Program.</p>
-          </div>
-        </div>
-
-        <div class="border-t border-accent/10 pt-4 mt-2">
-          <p class="text-accent font-semibold italic text-base md:text-lg">
-            This marked the transition from a hackathon prototype to a structured product development journey.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <MediaGallery title="Prototype &amp; demonstration">
-      <MediaCard
-        src="projects/posture-belt/medha-prototype-and-concept.png"
-        alt="Posture Pro Belt Prototype"
-        title="Prototype"
-        caption="Initial 3-in-1 posture belt concept showing sensor placement and massage nodes."
-      />
+  </div>
+  <Fragment slot="gallery"
+    ><MediaGallery title="Prototype and pitch">
       <MediaCard
         src="projects/posture-belt/medha-demo.mp4"
-        title="Demonstration"
-        caption="Live demo of real-time posture vibration alert and motor activation."
+        title="Testing the prototype"
+        caption="A live demonstration of the posture alert and vibration motors."
         loop
       />
-    </MediaGallery>
-
-    <MediaGallery title="Pitch &amp; slides">
       <MediaCard
         src="achievements/medha/my-pitch.mp4"
-        title="Posture Pro Belt pitch"
-        caption="In our MEDHA 2024 pitch, I explain how the belt detects a change in posture and alerts the wearer."
+        title="Presenting the belt"
+        caption="I explain the clinical brief, sensor placement and feedback to the jury."
       />
+    </MediaGallery></Fragment
+  >
+  <RecordViewer slot="certificates" record="medha-2024" />
+  <Fragment slot="coverage"
+    ><MediaGallery title="Slides and coverage">
       <MediaCard
         src="achievements/medha/project-presentation-thumbnail.png"
         alt="MEDHA Project Presentation"
-        title="Project presentation (PDF)"
-        caption="Official presentation slides outlining the clinical challenge and design"
+        title="Presentation slides · PDF"
+        caption="Our design brief and the first layout of the wearable."
         href="/Achievements/medha/project-presentation.pdf"
-      />
-    </MediaGallery>
-
-    <RecordViewer record="medha-2024" />
-
-    <MediaGallery title="Features &amp; links">
-      <MediaCard
-        src="/BETIC.svg"
-        alt="BETIC Website"
-        title="BETIC IIT Bombay Website"
-        caption="Official portal of Biomedical Engineering and Technology Innovation Centre"
-        href="https://www.betic.org/"
       />
       <MediaCard
         src="achievements/medha/my-linkedin-post.png"
         alt="Personal LinkedIn Post"
-        title="Personal LinkedIn Post"
-        caption="Sharing the Best Innovation Award victory at MEDHA 2024 on LinkedIn"
-        href="https://www.linkedin.com/posts/okayarpita_iitbombay-medha2024-activity-7245116209682153472-NVom?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        title="After the hackathon"
+        caption="My account of the award and selection for MEDIC."
+        href="https://www.linkedin.com/posts/okayarpita_iitbombay-medha2024-activity-7245116209682153472-NVom?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
       />
-    </MediaGallery>
-  </section>
-</DetailLayout>
+    </MediaGallery></Fragment
+  >
+</Achievement>

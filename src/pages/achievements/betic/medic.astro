@@ -1,88 +1,39 @@
 ---
-import patent from '../../../data/patent.json';
-import ActionLink from "../../../components/navigation/ActionLink.astro";
-import DetailLayout from '../../../layouts/DetailLayout.astro';
+import Achievement from '../../../layouts/Achievement.astro';
 import MediaCard from '../../../components/media/MediaCard.astro';
 import MediaGallery from '../../../components/media/MediaGallery.astro';
 
-const title = "Medical Device Innovation Course (MEDIC 2024)";
+import patent from '../../../data/patent.json';
 ---
-<DetailLayout title={title} back="/achievements/betic" label="Back to BETIC">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-        <div class="relative group mb-2 reveal-content" style="animation-delay: 100ms;">
-      <a href="https://www.betic.org/" target="_blank" rel="noopener noreferrer" class="block cursor-pointer achievement-tile">
-        <div class="balloon-float w-40 h-40 md:w-56 md:h-56 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/BETIC.svg" alt={title} class="w-full h-full object-cover" />
-        </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
-      </a>
-    </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-4xl md:text-5xl font-heading font-bold text-maintext tracking-tight mt-6">
-        {title}
-      </h1>
-      <p class="text-accent font-semibold mt-2">Finalist</p>
-      <div class="mt-4">
-        <ActionLink href={patent.project} label="View the Posture Belt Project" />
-      </div>
-    </div>
-  </section>
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-
-    <!-- About the Program -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> About the Program
+<Achievement>
+  <div class="brief">
+    <div>
+      <span class="meta">IIT Bombay · 5–26 October 2024</span><h2>
+        Moving the electronics into the harness
       </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          In the Medical Device Innovation Course (MEDIC), teams selected from MEDHA developed their prototypes through design reviews and technical mentoring at BETIC, IIT Bombay.
-        </p>
-      </div>
     </div>
-
-    <!-- The Challenge -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> The Challenge
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-4">
-        <p class="font-body text-base md:text-lg leading-relaxed">
-          Refine the MEDHA prototype into a practical wearable by improving its embedded electronics, mechanical design, ergonomics, power architecture, and overall product readiness.
-        </p>
-      </div>
+    <div>
+      <p>
+        At MEDHA, we demonstrated the Posture Pro Belt on a temporary back panel. During BETIC’s Medical
+        Device Innovation Course, we needed a harness that would keep the tilt sensor aligned as the
+        wearer moved.
+      </p>
+      <p>
+        I laid out the controller and motor groups in CAD. We reduced the controller footprint,
+        integrated a rechargeable battery and routed the wiring through the belt. We presented the
+        revised prototype to the jury at IIT Bombay.
+      </p>
+      <p>
+        We later presented the belt at INCPT 2024 at AIIMS New Delhi. I am a named inventor on <a
+          class="reference"
+          href={patent.project + '#recognition'}>Indian patent application {patent.number}</a
+        >, published on {patent.published}.
+      </p>
     </div>
-
-    <!-- Result & Recognition -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Result & Recognition
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <ul class="list-none space-y-3">
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">✨</span> <span>Developed the final 3-in-1 Posture Pro Belt</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">🎤</span> <span>Presented the product at the MEDIC Grand Finale at IIT Bombay</span>
-          </li>
-          <li class="flex items-center gap-3 font-body text-base md:text-lg">
-            <span class="text-xl">📜</span> <span><strong>Named as an inventor on published Indian patent application {patent.number}</strong></span>
-          </li>
-        </ul>
-        <div class="border-t border-accent/10 pt-4 mt-2">
-          <p class="text-accent font-semibold italic text-base md:text-lg">
-            At MEDIC, we integrated the controller and rechargeable battery into the belt and presented the revised prototype to the jury.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <MediaGallery title="Design reviews &amp; testing">
+  </div>
+  <Fragment slot="gallery"
+    ><MediaGallery title="Design reviews and testing">
       <MediaCard
         src="achievements/medic/online-sessions.jpg"
         alt="Weekly Reviews"
@@ -96,58 +47,52 @@ const title = "Medical Device Innovation Course (MEDIC 2024)";
         caption="An online session on recording device tests and results"
       />
     </MediaGallery>
-
-    <MediaGallery title="Final pitch &amp; jury">
+    <MediaGallery title="The final presentation">
       <MediaCard
         src="achievements/medic/pitch-at-iitb-1.jpg"
         alt="Product Pitch"
-        title="Product Pitch"
-        caption="Presenting the final product prototype to the panel"
+        title="The clinical brief"
+        caption="Presenting our approach to detecting forward lean."
       />
       <MediaCard
         src="achievements/medic/pitch-at-iitb-2.jpg"
         alt="Technical Presentation"
-        title="Technical Presentation"
-        caption="Explaining the technical architecture and innovation"
+        title="The wearable prototype"
+        caption="Explaining the electronics and mechanical layout of the revised belt."
       />
       <MediaCard
         src="achievements/medic/jury-panel.jpg"
         alt="Expert Jury Panel"
-        title="Expert Jury Panel"
-        caption="Jury evaluating the innovation, including Prof. Shireesh B. Kedare (Director, IIT Bombay) and Prof. Parag Bhargava (Department of MEMS, IIT Bombay)."
+        title="The jury"
+        caption="The panel included Prof. Shireesh B. Kedare and Prof. Parag Bhargava."
       />
-      <MediaCard
-        src="achievements/medic/felicitation.jpg"
-        alt="Grand Finale"
-        title="Grand Finale"
-        caption="Felicitation at the MEDIC Grand Finale at IIT Bombay"
-      />
-    </MediaGallery>
-
-    <MediaGallery title="Certificates &amp; recognition">
-      <MediaCard document
-        src="achievements/medic/certificate-medic-2024-ar.jpg"
-        alt="MEDIC Certificate"
-        title="Certificate of Participation"
-        caption="Medical Device Innovation Course at BETIC, IIT Bombay · 5–26 October 2024"
-      />
-    </MediaGallery>
-
-    <MediaGallery title="Features &amp; links">
+    </MediaGallery></Fragment
+  >
+  <MediaGallery slot="certificates" id="certificates" title="Course certificate"
+    ><MediaCard
+      src="achievements/medic/certificate-medic-2024-ar.jpg"
+      alt="MEDIC Certificate"
+      title="Certificate of participation"
+      caption="Medical Device Innovation Course · BETIC, IIT Bombay, 5–26 October 2024."
+      document
+    /></MediaGallery
+  >
+  <Fragment slot="coverage"
+    ><MediaGallery title="Programme and coverage">
       <MediaCard
         src="achievements/medic/betic.jpg"
         alt="BETIC Website"
-        title="BETIC IIT Bombay Website"
-        caption="Official portal of Biomedical Engineering and Technology Innovation Centre"
+        title="BETIC, IIT Bombay"
+        caption="Biomedical Engineering and Technology Innovation Centre."
         href="https://www.betic.org/"
       />
       <MediaCard
         src="achievements/medic/my-medic-linkedin-post.png"
         alt="Personal LinkedIn Post"
-        title="Personal LinkedIn Post"
-        caption="Sharing the product presentation and experience at the MEDIC 2024 Grand Finale in IIT Bombay"
-        href="https://www.linkedin.com/posts/okayarpita_72-hours-in-mumbai-completed-medic-2024-activity-7257217154104623104-A8dh?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
+        title="My MEDIC experience"
+        caption="Reflections on presenting the belt at the final."
+        href="https://www.linkedin.com/posts/okayarpita_72-hours-in-mumbai-completed-medic-2024-activity-7257217154104623104-A8dh?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEYVexMBjaryTgP9mTSI1ewZJ0EclC9co7A"
       />
-    </MediaGallery>
-  </section>
-</DetailLayout>
+    </MediaGallery></Fragment
+  >
+</Achievement>

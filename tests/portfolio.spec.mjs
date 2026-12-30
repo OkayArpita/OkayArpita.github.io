@@ -201,6 +201,30 @@ for (const [slug, demo, clips] of [
   });
 }
 
+test('competition overviews compare editions and the HMEL proposal enlarges', async ({ page }) => {
+  for (const slug of ['betic', 'e-yantra']) {
+    await page.goto('/achievements/' + slug + '/');
+    const cards = page.locator('.edition');
+    await expect(cards).toHaveCount(2);
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 850 });
+      const [a, b] = await cards.evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().top));
+      if (width === 1280) expect(a).toBe(b);
+      else expect(a).toBeLessThan(b);
+    }
+    await cards.first().click();
+    await expect(page.locator('.event-actions a[href^="/projects/"]')).toBeVisible();
+  }
+  await page.goto('/achievements/hmel/');
+  await page.locator('.event-actions a[href="#submission"]').click();
+  const figure = page.locator('.platform a[data-gallery-zoom]');
+  await figure.click();
+  const dialog = page.getByRole('dialog', { name: 'Fullscreen image' });
+  await expect(dialog.locator('img')).toHaveAttribute('src', /platform-concept\.jpg$/);
+  await page.keyboard.press('Escape');
+  await expect(figure).toBeFocused();
+});
+
 test('paper award opens the conference record and full-size scan', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -318,6 +342,13 @@ for (const colorScheme of ['light', 'dark']) {
       '/career/epfl/',
       '/career/aktu/',
       '/achievements/e-yantra/',
+      '/achievements/e-yantra/2024-25/',
+      '/achievements/e-yantra/2025-26/',
+      '/achievements/betic/',
+      '/achievements/betic/medha/',
+      '/achievements/betic/medic/',
+      '/achievements/hmel/',
+      '/achievements/technoxian/',
       '/publications/magnav/',
       '/publications/lqr-aruco-fusion/',
       '/publications/accessible-prosthetics/',
