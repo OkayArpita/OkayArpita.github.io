@@ -154,7 +154,7 @@ const indexed = sitemap('loc')
 assert.deepEqual(
   indexed.sort(),
   [...pages]
-    .filter(([route]) => route !== '/404.html')
+    .filter(([route, p]) => route !== '/404.html' && !p('meta[name="robots"][content="noindex"]').length)
     .map(([, p]) => p('link[rel=canonical]').attr('href'))
     .sort(),
 );
@@ -222,6 +222,35 @@ for (const activity of service) {
 for (const paper of papers) {
   const page = pages.get('/publications/' + paper.slug);
   assert(page && page('body').text().includes(paper.status), paper.slug);
+  const study = paper.study;
+  const article = page('article.publication-page');
+  assert.equal(article.length, 1, paper.slug);
+  const metadata = JSON.parse(page('script[type="application/ld+json"]').text());
+  if (study) {
+    const figures = [study.hero, study.detail, ...study.figures, ...study.certificates];
+    assert.deepEqual(
+      article
+        .find('[data-gallery-zoom]')
+        .map((_, el) => aliases[decodeURIComponent(el.attribs.href)])
+        .get(),
+      figures.map((fig) => 'research/' + paper.slug + '/' + fig.file + '.jpg'),
+      paper.slug,
+    );
+    assert.equal(article.find('#recognition figure').length, study.certificates.length);
+    assert.equal(article.find('tbody tr').length, study.rows.length);
+    assert.equal(metadata.award, study.award ?? undefined);
+    assert.deepEqual(
+      metadata.author.map((a) => a.name),
+      paper.authors,
+    );
+    assert.equal(article.find('.paper-authors strong').text(), profile.name);
+    assert.equal(article.find('[download]').attr('href'), paper.preprint.pdf);
+  } else {
+    assert.equal(page('meta[name="robots"]').attr('content'), 'noindex');
+    assert.equal(metadata.author, undefined);
+    assert.equal(article.find('figure, object, iframe, [download], a[href$=".pdf"]').length, 0);
+    assert(article.text().includes('double-blind review'));
+  }
   if (paper.preprint) check(paper.preprint.pdf, paper.slug);
   if (paper.project) check(paper.project.url, paper.slug);
 }

@@ -1,0 +1,10 @@
+---
+import profile from '../../data/profile.json';
+
+interface Props {
+  authors: string[];
+}
+const parts = new Intl.ListFormat('en-GB').formatToParts(Astro.props.authors);
+---
+
+{parts.map(({ value }) => (value === profile.name ? <strong>{value}</strong> : value))}

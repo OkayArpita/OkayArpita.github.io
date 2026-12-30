@@ -4,6 +4,12 @@ import { readFileSync } from 'node:fs';
 const routes = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
 );
+// Include manuscripts intentionally excluded from search results.
+for (const group of JSON.parse(readFileSync('src/data/publications.json', 'utf8'))) {
+  for (const paper of group.items) {
+    if (!paper.study) routes.push('/publications/' + paper.slug + '/');
+  }
+}
 
 async function pageCount(page, format) {
   const pdf = await page.pdf({ format, printBackground: false });

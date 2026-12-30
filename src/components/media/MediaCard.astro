@@ -14,6 +14,7 @@ interface Props {
   loop?: boolean;
   rotateLeft?: boolean;
   document?: boolean;
+  priority?: boolean;
 }
 
 const { src, alt, title, caption, href, loop = false, rotateLeft = false } = Astro.props;
@@ -70,7 +71,8 @@ const ratio = size && (rotateLeft ? size.height / size.width : size.width / size
             srcset={asset.srcset}
             sizes="(min-width: 640px) 36rem, 95vw"
             alt={alt || title}
-            loading="lazy"
+            loading={Astro.props.priority ? 'eager' : 'lazy'}
+            fetchpriority={Astro.props.priority ? 'high' : undefined}
             decoding="async"
             data-rotate-left={rotateLeft || undefined}
             class:list={[

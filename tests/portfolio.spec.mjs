@@ -201,6 +201,19 @@ for (const [slug, demo, clips] of [
   });
 }
 
+test('paper award opens the conference record and full-size scan', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#publications .paper-award').click();
+  await expect(page).toHaveURL(/publications\/magnav\/?#recognition$/);
+  const award = page.locator('#recognition [data-gallery-zoom]').first();
+  await award.click();
+  const viewer = page.getByRole('dialog', { name: 'Fullscreen image' });
+  await expect(viewer.locator('img')).toHaveAttribute('src', /magnav\/award\.jpg$/);
+  await page.keyboard.press('Escape');
+  await expect(award).toBeFocused();
+});
+
 test('certificate frames match landscape, portrait and rotated scans', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of [
@@ -225,6 +238,8 @@ test('certificate frames match landscape, portrait and rotated scans', async ({ 
     '/volunteering/alumni-meet/',
     '/volunteering/sih/',
     '/volunteering/mathematics-day/',
+    '/publications/magnav/',
+    '/publications/lqr-aruco-fusion/',
   ]) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     const scans = page.locator('figure[data-document] img');
@@ -232,12 +247,10 @@ test('certificate frames match landscape, portrait and rotated scans', async ({ 
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 850 });
       const mismatches = await scans.evaluateAll(async (images) => {
-        await Promise.all(
-          images.map((img) => {
-            img.loading = 'eager';
-            return img.decode();
-          }),
-        );
+        // Let the browser select the new srcset candidate after a viewport change.
+        for (const img of images) img.loading = 'eager';
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await Promise.all(images.map((img) => img.decode()));
         return images
           .filter((img) => {
             const frame = img.closest('figure').firstElementChild;
@@ -306,6 +319,8 @@ for (const colorScheme of ['light', 'dark']) {
       '/career/aktu/',
       '/achievements/e-yantra/',
       '/publications/magnav/',
+      '/publications/lqr-aruco-fusion/',
+      '/publications/accessible-prosthetics/',
     ]) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('html')).toHaveAttribute(

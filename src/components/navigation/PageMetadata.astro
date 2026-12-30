@@ -24,21 +24,27 @@ const description = researchText(
   project?.description ??
     role?.description ??
     activity?.intro ??
-    (paper && paper.title + ' ' + paper.role + ' at ' + paper.conference + '. ' + paper.status + '.') ??
+    (paper &&
+      (paper.study
+        ? [paper.study.award, paper.conference, paper.study.lead].filter(Boolean).join(' · ')
+        : paper.conference + ' · Under double-blind review.')) ??
     edition?.description ??
     (award && award.shortTitle + ' | ' + award.editions.map((item) => item.award).join(' and ')) ??
     (path ? title + ' | ' + profile.intro : profile.intro),
 );
-const previewProject = project ?? projects.find((item) => item.link === paper?.project?.url);
-const preview = previewProject
-  ? (
-      await getImage({
-        src: await resolveAssetImage(previewProject.thumbnail),
-        width: 1200,
-        format: 'jpg',
-      })
-    ).src
-  : '/hand-poster.jpg';
+const preview = paper
+  ? paper.study
+    ? '/originals/research/' + paper.slug + '/' + paper.study.hero.file + '.jpg'
+    : '/' + paper.logo
+  : project
+    ? (
+        await getImage({
+          src: await resolveAssetImage(project.thumbnail),
+          width: 1200,
+          format: 'jpg',
+        })
+      ).src
+    : '/hand-poster.jpg';
 const image = new URL(preview, Astro.site).href;
 const person = {
   '@type': 'Person',
@@ -56,11 +62,8 @@ const metadata = {
     ? {
         '@type': paper.preprint ? 'ScholarlyArticle' : 'CreativeWork',
         name: paper.title,
-        author: paper.authors
-          .map((part) => part.text.replace(/\*/g, ''))
-          .join('')
-          .split(/, (?:& )?| & /)
-          .map((name) => ({ '@type': 'Person', name })),
+        author: paper.study ? paper.authors.map((name) => ({ '@type': 'Person', name })) : undefined,
+        award: paper.study?.award ?? undefined,
         creativeWorkStatus: paper.status,
         sameAs: paper.preprint?.url,
       }
@@ -70,6 +73,7 @@ const metadata = {
 };
 ---
 
+{paper && !paper.study && <meta name="robots" content="noindex" />}
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta property="og:title" content={title} />

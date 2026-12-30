@@ -1,12 +1,20 @@
 import { writeFile } from 'node:fs/promises';
+import publications from '../src/data/publications.json' with { type: 'json' };
 
 export function sitemap() {
   return {
     name: 'portfolio-sitemap',
     hooks: {
       'astro:build:done': async ({ pages, dir, logger }) => {
+        const withheld = new Set(
+          publications
+            .flatMap((group) => group.items)
+            .filter((paper) => !paper.study)
+            .map((paper) => 'publications/' + paper.slug),
+        );
         const urls = pages
           .map(({ pathname }) => pathname)
+          .filter((path) => !withheld.has(path.replace(/^\/|\/$/g, '')))
           .filter((path) => !/^\/?404(?:\.html)?\/?$/.test(path))
           .map((path) => new URL(path, 'https://okayarpita.github.io').href);
         const xml = [

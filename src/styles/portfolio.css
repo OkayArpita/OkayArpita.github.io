@@ -273,6 +273,8 @@
 }
 .publication a:not(.record-link) {
   position: relative;
+  /* Keep the award and preprint links above the full-record hit area. */
+  z-index: 1;
 }
 .publication .out {
   pointer-events: none;
@@ -302,6 +304,22 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 1rem;
+}
+.paper-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-maintext);
+  font-size: 0.92rem;
+  font-weight: 580;
+}
+.paper-award svg {
+  font-size: 1.2em;
+  color: var(--color-accent);
+}
+.paper-award:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .publication h3 {
   font-size: clamp(1.1rem, 1.4vw, 1.35rem);

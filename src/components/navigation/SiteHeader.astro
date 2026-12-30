@@ -34,7 +34,7 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
       {
         label: 'Research papers',
         href: '/#publications',
-        links: [...publications].reverse().flatMap((group) =>
+        links: publications.flatMap((group) =>
           group.items.map((paper) => ({
             label: paper.shortTitle,
             href: '/publications/' + paper.slug,

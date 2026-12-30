@@ -5,7 +5,6 @@ export type Paper = Entry & {
   decisionDate?: string;
   project?: { name: string; url: string };
   preprint?: { url: string; pdf: string; label: string };
-  note?: string;
 };
 export const publications: { id: string; legacyId: string; items: Paper[] }[] = rawGroups;
 export const papers = publications.flatMap((group) => group.items);

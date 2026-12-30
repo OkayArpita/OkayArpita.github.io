@@ -25,7 +25,7 @@ const application =
   'Indian patent application ' + patent.number + ' ' + patent.kind + ' · Published ' + patent.published;
 const paperBlocks = papers.map((p) => ({
   heading: p.shortTitle,
-  text: [p.conference, p.role, p.status].join(' · '),
+  text: [p.conference, p.role, p.study?.award ?? p.status].join(' · '),
   url: '/publications/' + p.slug,
 }));
 const projectBlock = (p: (typeof projects)[number]): Block => ({
@@ -193,6 +193,23 @@ export function sheetsFor(pathname: string): Sheet[] {
   }
   if (section === 'publications') {
     const p = papers.find((x) => x.slug === slug)!;
+    const study = p.study;
+    if (!study) {
+      return [
+        {
+          category: 'Research paper',
+          path,
+          title: p.conference,
+          subtitle: p.status,
+          blocks: [
+            {
+              heading: 'Double-blind review',
+              text: 'The manuscript and supporting materials are withheld during review.',
+            },
+          ],
+        },
+      ];
+    }
     return [
       {
         category: 'Research paper',
@@ -200,13 +217,13 @@ export function sheetsFor(pathname: string): Sheet[] {
         title: p.title,
         subtitle: [p.conference, p.role, p.status].join(' · '),
         blocks: [
-          { heading: 'Authors', text: p.authors.map((a) => a.text).join('') },
-          { heading: 'Question', text: p.question },
-          { heading: 'Approach', text: p.approach },
-          { heading: 'Experiment', text: p.experiment },
-          'result' in p
-            ? { heading: 'Results', text: p.result }
-            : { heading: 'My contribution', text: p.contribution },
+          { heading: 'Authors', text: new Intl.ListFormat('en-GB').format(p.authors) },
+          { heading: study.award ?? 'Presentation', text: p.location, url: path + '#recognition' },
+          { heading: 'Question', text: study.question },
+          { heading: 'Approach', text: study.approach },
+          { heading: 'Experiment', text: study.experiment },
+          { heading: 'Results', text: study.result },
+          { heading: 'Limitations', text: study.limitation },
         ],
         links: [
           ...(p.preprint
