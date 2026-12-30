@@ -38,6 +38,7 @@ const [first, ...last] = name.trim().split(' ');
       B.Tech <abbr title="Electronics and Communication Engineering">ECE</abbr> · {localData.location} ·
       <span>Expected </span>{localData.graduation}
     </p>
+    <p class="availability">{localData.availability}</p>
     <div class="actions">
       <ActionLink
         href={resumeUrl}
@@ -223,6 +224,20 @@ const [first, ...last] = name.trim().split(' ');
     font-size: clamp(0.85rem, 1vw, 1rem);
     line-height: 1.55;
     color: var(--color-subtext);
+  }
+  .availability {
+    margin-top: 0.55rem;
+    font-size: clamp(0.9rem, 1.02vw, 1rem);
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: min(44vw, 49ch);
+    text-wrap: balance;
+    color: var(--color-accent);
+  }
+  @media (max-width: 760px) {
+    .availability {
+      max-width: 100%;
+    }
   }
   .education abbr {
     text-decoration: none;

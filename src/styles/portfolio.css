@@ -11,7 +11,7 @@
 .portfolio > section {
   border-bottom: 1px solid var(--line);
 }
-.portfolio :is(#career, #publications, #tech, #leadership) {
+.portfolio :is(#career, #patent, #education, #achievements, #volunteering) {
   background: var(--tint);
 }
 .section-inner {
@@ -104,6 +104,44 @@
   margin: 0;
 }
 
+#all-projects {
+  scroll-margin-top: calc(var(--header-height) + 8rem);
+}
+.show-projects:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 2rem auto 0;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  font: var(--micro);
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+.show-projects:is(:hover, :focus-visible) {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+.show-projects span {
+  font-size: 1.1rem;
+}
+.work .methods strong {
+  display: block;
+  color: var(--color-accent);
+  font-weight: 550;
+  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  margin-bottom: 0.3rem;
+}
+.work .methods span {
+  font-size: 0.9rem;
+}
+.portfolio .finding {
+  color: var(--color-subtext);
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
 /* The link stays level as its contents tilt. */
 .project-filters:not([hidden]) {
   display: flex;
@@ -147,8 +185,7 @@
 .project-gallery .work:not([hidden]) {
   display: grid;
 }
-.project-gallery:not([data-count='3']) .featured,
-.project-gallery[data-count='2'] .work {
+.project-gallery:not([data-count='3']) .work {
   grid-column: span 3;
 }
 .project-face {
@@ -213,6 +250,9 @@
   height: 100%;
   object-fit: cover;
 }
+.work .cover .hand-photo {
+  object-position: center 13%;
+}
 .project-copy,
 .work .methods {
   position: relative;
@@ -228,7 +268,7 @@
 .work h3 .out {
   margin-top: 0.14em;
 }
-.project-gallery:not([data-count='3']) .featured h3 {
+.project-gallery:not([data-count='3']) .work h3 {
   font-size: clamp(1.5rem, 2.16vw, 2.15rem);
 }
 .work .methods {

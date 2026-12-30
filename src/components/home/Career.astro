@@ -1,13 +1,9 @@
 ---
 import Section from './PortfolioSection.astro';
 import CareerCard from './CareerCard.astro';
-import { appointments, education } from '../../lib/career';
+import { appointments } from '../../lib/career';
 ---
 
 <Section id="career" title="Research experience">
   {appointments.map((item) => <CareerCard item={item} />)}
-</Section>
-
-<Section id="education" title="Education">
-  {education.map((item) => <CareerCard item={item} />)}
 </Section>

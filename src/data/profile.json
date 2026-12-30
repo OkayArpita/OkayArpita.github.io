@@ -4,7 +4,7 @@
   "graduation": "August 2027",
   "focus": "Robotics hardware · Mechanical design & embedded systems",
   "photoUrl": "profile/arpita.jpg",
-  "intro": "I design mechanisms in CAD and build the hardware that lets robots grasp, balance and navigate. I’m a co‑first author of EPFL’s {submission}.",
+  "intro": "I design robotic mechanisms in CAD, build their electronics and test them on the bench. I’m a co‑first author on EPFL’s {submission}.",
   "webpageTitle": "Arpita Kumari | Soft and Assistive Robotics",
   "resumeUrl": "/Curriculum_Vitae_Arpita.pdf",
   "socials": [
@@ -38,5 +38,6 @@
       "icon": "gmail",
       "showInContact": true
     }
-  ]
+  ],
+  "availability": "Seeking research internships and graduate research opportunities"
 }

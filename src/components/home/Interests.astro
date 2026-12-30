@@ -1,0 +1,118 @@
+---
+import { Icon } from 'astro-icon/components';
+import Section from './PortfolioSection.astro';
+import projects from '../../data/projects.json';
+import { papers } from '../../lib/research';
+
+const topics = [
+  {
+    title: 'Compliant mechanisms',
+    icon: 'mdi:vector-polyline',
+    question:
+      'How can joint geometry and tendon routing help a hand adapt to different objects with fewer motors?',
+    links: ['oph', 'balancing-bot'],
+  },
+  {
+    title: 'Sensing & control',
+    icon: 'mdi:sine-wave',
+    question:
+      'How can a robot keep its balance and navigate when a sensor loses the track or a measurement arrives late?',
+    links: ['magnav', 'lqr-aruco-fusion', 'maze-solver'],
+  },
+  {
+    title: 'Wearable robotics',
+    icon: 'mdi:pulse',
+    question:
+      'How could a wearable combine motion and muscle signals to give feedback at the right moment?',
+    links: ['posture-belt', 'oph'],
+  },
+];
+const sources = new Map([
+  ...projects.map((p) => [p.slug, { title: p.title, href: p.link }] as const),
+  ...papers.map((p) => [p.slug, { title: p.shortTitle, href: '/publications/' + p.slug }] as const),
+]);
+---
+
+<Section id="interests" title="Research interests">
+  <div class="directions">
+    {
+      topics.map((topic) => (
+        <article>
+          <Icon name={topic.icon} class="symbol" />
+          <h3>{topic.title}</h3>
+          <p>{topic.question}</p>
+          <ul>
+            {topic.links.map((slug) => {
+              const source = sources.get(slug)!;
+              return (
+                <li>
+                  <a href={source.href}>
+                    {source.title}
+                    <Icon name="mdi:arrow-top-right" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .directions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
+  }
+  .symbol {
+    color: var(--color-accent);
+    font-size: 1.85rem;
+    margin-bottom: 1.1rem;
+  }
+  ul {
+    display: flex;
+    gap: 0.2rem 1rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 1.3rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.3rem 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 800px) {
+    .directions {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+    article {
+      display: block;
+    }
+    .symbol {
+      float: left;
+      margin: 0 0.7rem 0 0;
+      font-size: 1.4rem;
+    }
+    ul {
+      padding-top: 0.55rem;
+    }
+  }
+</style>

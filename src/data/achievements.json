@@ -7,10 +7,10 @@
       {
         "slug": "2025-26",
         "event": "Maze Solver Bot",
-        "award": "10th worldwide out of 682 teams",
-        "year": "Aug 2025 - Feb 2026",
+        "award": "Top 10 in the Maze Solver Bot theme",
+        "year": "Aug 2025 - Mar 2026",
         "description": "I designed the chassis and sampling arm, routed the sensor board and helped implement the FPGA logic that guided our robot through a warehouse maze.",
-        "shortAward": "10th worldwide out of 682 teams",
+        "shortAward": "Top 10 in the Maze Solver Bot theme",
         "shortEvent": "Maze Solver Bot",
         "track": "eYRC 2025–26",
         "photo": "achievements/eyrc-2025-26/bot-testing.jpg",
@@ -19,10 +19,10 @@
       {
         "slug": "2024-25",
         "event": "Balancing Builder",
-        "award": "4th worldwide out of 1,008 teams",
-        "year": "Sep 2024 - Mar 2025",
+        "award": "4th of 1,008 teams in the theme",
+        "year": "Aug 2024 - Mar 2025",
         "description": "I designed the balance controller and geared gripper for a two-wheeled robot. We reached the five-team final at IIT Bombay and won ₹20,000.",
-        "shortAward": "4th worldwide out of 1,008 teams",
+        "shortAward": "4th of 1,008 teams in the theme",
         "shortEvent": "Balancing Builder",
         "track": "eYRC 2024–25",
         "photo": "achievements/eyrc-2024-25/felicitation.jpg",
@@ -44,7 +44,7 @@
     "editions": [
       {
         "award": "1st runner-up among 300+ teams",
-        "year": "Jul 2025 - Nov 2025",
+        "year": "Sep 2025 - Nov 2025",
         "description": "I led KIET’s proposal for an offshore platform that would use wind, sunlight and treated seawater to produce hydrogen. We won the ₹1,00,000 national second prize in our track.",
         "shortAward": "1st runner-up among 300+ teams",
         "shortEvent": "",

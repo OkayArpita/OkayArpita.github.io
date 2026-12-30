@@ -138,7 +138,11 @@ test('CV is reachable through the header and the download matches the source', a
       '.cv-link',
       '.cv-link svg',
     ]) {
-      await expect(page.locator('.utilities ' + action)).toBeInViewport({ ratio: 1 });
+      if (width <= 920 && !action.startsWith('.cv-link')) {
+        await expect(page.locator('#main-nav ' + action)).toBeHidden();
+      } else {
+        await expect(page.locator('.utilities ' + action)).toBeInViewport({ ratio: 1 });
+      }
     }
   }
 });

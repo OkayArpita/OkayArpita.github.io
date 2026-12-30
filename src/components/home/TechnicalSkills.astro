@@ -30,7 +30,37 @@ import { categories } from '../../data/skills.json';
             </li>
           ))}
         </ul>
+        <div class="examples">
+          {category.examples.map((example) => (
+            <a href={'/projects/' + example.slug}>
+              {example.label}
+              <Icon name="mdi:arrow-top-right" />
+            </a>
+          ))}
+        </div>
       </div>
     ))
   }
 </Section>
+
+<style>
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin-top: 1.1rem;
+  }
+  .examples a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-accent);
+    font-size: 0.88rem;
+    padding-block: 0.28rem;
+    font-weight: 500;
+  }
+  .examples a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

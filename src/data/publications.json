@@ -76,7 +76,8 @@
               "title": "Conference presentation",
               "caption": "I presented MagNav at IIT Patna. The participation certificate records the presentation and paper number."
             }
-          ]
+          ],
+          "summary": "Magnetic guidance tracked the full 2.742 m course under glare with 2.14 mm RMS lateral error."
         }
       },
       {
@@ -150,7 +151,8 @@
               "title": "Certificate of presentation",
               "caption": "BITS Pilani, Dubai Campus recognised Anupam Chatterjee and Arpita Kumari for presenting LQR-ArUco Fusion at CINS 2026."
             }
-          ]
+          ],
+          "summary": "The robot cleared both obstacles in all 10 trials at 20 g. At 35 g, it tipped in 3 of 10 trials."
         }
       }
     ],

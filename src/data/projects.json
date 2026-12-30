@@ -2,8 +2,8 @@
   {
     "title": "Open Parametric Hand",
     "category": "Assistive Robotics / Prosthetics",
-    "description": "I built a voice-controlled hand with EPFL’s CREATE Lab and share first authorship of our IEEE {paperLabel}.",
-    "tech": ["OpenSCAD", "Tendon actuation", "Embedded control"],
+    "description": "I co-designed the tendon paths and integrated five motors with offline voice control at EPFL.",
+    "tech": ["OpenSCAD", "Fusion", "Embedded control"],
     "link": "/projects/oph",
     "slug": "oph",
     "topic": "Assistive tech",
@@ -11,7 +11,6 @@
     "navigationOrder": 1,
     "portrait": "projects/oph/portrait.jpg",
     "thumbnail": "projects/oph/thumbnail.jpg",
-    "usePortraitForCard": false,
     "modelUrl": "",
     "cadGallery": true,
     "role": "Research intern · Research collaborator",
@@ -19,13 +18,14 @@
     "links": [
       ["CREATE Lab · EPFL", "/career/epfl"],
       ["Equal co-first author · RoboSoft 2027", "/publications/accessible-prosthetics"]
-    ]
+    ],
+    "outcome": "Co-first author · {paperLabel}"
   },
   {
     "title": "Balancing Builder Bot",
     "category": "Robotics / Control",
-    "description": "Fourth worldwide among 1,008 teams at IIT Bombay’s e-Yantra competition. I implemented the control logic that kept our two-wheeled robot upright as it lifted blocks.",
-    "tech": ["Embedded Systems", "LQR Control", "Microcontrollers", "C++"],
+    "description": "I designed a geared gripper and balance controller to keep a two-wheeled robot upright during pickup.",
+    "tech": ["Mechanism design", "LQR", "C++"],
     "link": "/projects/balancing-bot",
     "slug": "balancing-bot",
     "topic": "Robotics",
@@ -34,39 +34,39 @@
     "portrait": "projects/balancing-bot/portrait.jpg",
     "thumbnail": "projects/balancing-bot/thumbnail.png",
     "assemblyUrl": "/models/balancing-bot.glb",
-    "usePortraitForCard": true,
     "modelUrl": "",
     "cadGallery": true,
     "role": "Finalist · Balancing Builder",
     "dates": "Aug 2024 – Mar 2025",
-    "links": [["eYRC 2024–25 · IIT Bombay", "/achievements/e-yantra/2024-25"]]
+    "links": [["eYRC 2024–25 · IIT Bombay", "/achievements/e-yantra/2024-25"]],
+    "outcome": "4th of 1,008 teams in the theme"
   },
   {
     "title": "Multichannel Infusion System",
     "category": "Biomedical Hardware",
-    "description": "I built a two-channel infusion prototype for ex vivo heart perfusion at ACT Lab, IIT Madras.",
-    "tech": ["Hardware Integration", "Embedded Systems", "PCB Design"],
+    "description": "I designed the syringe drives, PCB and firmware for a heart perfusion research platform at IIT Madras.",
+    "tech": ["Fusion", "KiCad", "Embedded C"],
     "link": "/projects/infusion",
     "slug": "infusion",
     "topic": "Medical devices",
-    "featured": false,
+    "featured": true,
     "navigationOrder": 4,
     "portrait": "projects/infusion/portrait.jpg",
     "thumbnail": "projects/infusion/thumbnail.png",
     "assemblyUrl": "/models/infusion.glb",
-    "usePortraitForCard": false,
     "modelUrl": "",
     "cadGallery": true,
     "role": "Research intern",
     "dates": "Sep 2025 – Nov 2025 · On site",
     "guides": "Prof. Jayaraj Joseph, Dr. Raj Kiran V. and Dr. Nabeel P. M.",
-    "links": [["ACT Lab · IIT Madras", "/career/act-lab"]]
+    "links": [["ACT Lab · IIT Madras", "/career/act-lab"]],
+    "outcome": "2 independent drives · 16.3 × 3.5 cm per module"
   },
   {
     "title": "Automatic Blood Smear Device",
     "category": "Biomedical Robotics",
-    "description": "I built an automatic blood smear device for sickle cell anaemia screening during my internship at BETIC, IIT Bombay.",
-    "tech": ["Hardware Engineering", "Prototyping", "Embedded C"],
+    "description": "I redesigned the drive and wrote the firmware to automate slide preparation at IIT Bombay.",
+    "tech": ["Drive design", "Arduino", "C++"],
     "link": "/projects/blood-smear",
     "slug": "blood-smear",
     "topic": "Medical devices",
@@ -74,19 +74,19 @@
     "navigationOrder": null,
     "portrait": "projects/blood-smear/portrait.jpg",
     "thumbnail": "projects/blood-smear/thumbnail.png",
-    "usePortraitForCard": false,
     "modelUrl": "",
     "cadGallery": false,
     "role": "Electronics engineering intern",
     "dates": "May 2025 – Jul 2025 · On site",
     "guides": "Prof. Parag Bhargava and Dr. Bhanupratap Gaur",
-    "links": [["BETIC · IIT Bombay", "/career/betic"]]
+    "links": [["BETIC · IIT Bombay", "/career/betic"]],
+    "outcome": "100 mm/s carriage speed · 3 trial slides"
   },
   {
     "title": "Dental Intraoral Scanner",
     "category": "Hardware Design",
-    "description": "At BETIC, IIT Bombay, I traced optical tracking errors in the Helios 500 scanner through its projection system, electronics and data acquisition path.",
-    "tech": ["Hardware Design", "Firmware"],
+    "description": "I investigated why the Helios 500 scanner duplicated surfaces after a pause in tracking.",
+    "tech": ["Optical tracking", "Image registration"],
     "link": "/projects/scanner",
     "slug": "scanner",
     "topic": "Medical devices",
@@ -94,19 +94,19 @@
     "navigationOrder": null,
     "portrait": "projects/scanner/portrait.jpg",
     "thumbnail": "projects/scanner/thumbnail.png",
-    "usePortraitForCard": false,
     "modelUrl": "",
     "cadGallery": false,
     "role": "Electronics engineering intern",
     "dates": "May 2025 – Jul 2025 · On site",
     "guides": "Prof. Parag Bhargava and Dr. Bhanupratap Gaur",
-    "links": [["BETIC · IIT Bombay", "/career/betic"]]
+    "links": [["BETIC · IIT Bombay", "/career/betic"]],
+    "outcome": "Identified overlapping scans after restart"
   },
   {
     "title": "Posture Pro Belt",
     "category": "Wearable Tech",
-    "description": "I led hardware and firmware integration for our wearable. We won Best Innovation at MEDHA, reached the MEDIC final at IIT Bombay and presented at AIIMS New Delhi.",
-    "tech": ["Microcontrollers", "Sensors", "Hardware-Software Integration"],
+    "description": "I led hardware and firmware integration for a wearable that alerts the wearer to forward lean.",
+    "tech": ["Wearable sensing", "Haptic feedback"],
     "link": "/projects/posture-belt",
     "slug": "posture-belt",
     "topic": "Assistive tech",
@@ -114,7 +114,6 @@
     "navigationOrder": null,
     "portrait": "projects/posture-belt/portrait.jpg",
     "thumbnail": "projects/posture-belt/thumbnail.jpg",
-    "usePortraitForCard": false,
     "modelUrl": "",
     "cadGallery": false,
     "role": "Team lead · Research and development",
@@ -122,33 +121,34 @@
     "links": [
       ["MEDHA 2024 · KIET", "/achievements/betic/medha"],
       ["MEDIC 2024 · IIT Bombay", "/achievements/betic/medic"]
-    ]
+    ],
+    "outcome": "Best Innovation · MEDHA 2024"
   },
   {
     "title": "Maze Solver Bot",
     "category": "Robotics",
-    "description": "I built an FPGA-based robot for autonomous maze navigation. Our team placed 10th among 682 teams at e-Yantra 2025–26.",
-    "tech": ["Embedded Firmware", "Control Logic", "Verilog / DE0-Nano"],
+    "description": "I designed the chassis and sampling arm, routed the PCB and helped implement navigation on an FPGA.",
+    "tech": ["Fusion", "KiCad", "Verilog"],
     "link": "/projects/maze-solver",
     "slug": "maze-solver",
     "topic": "Robotics",
-    "featured": false,
+    "featured": true,
     "navigationOrder": 3,
     "portrait": "projects/maze-solver/portrait.jpg",
     "thumbnail": "projects/maze-solver/thumbnail.png",
     "assemblyUrl": "/models/maze-solver.glb",
-    "usePortraitForCard": true,
     "modelUrl": "",
     "cadGallery": true,
     "role": "FPGA and embedded systems developer",
     "dates": "Aug 2025 – Mar 2026",
-    "links": [["eYRC 2025–26 · IIT Bombay", "/achievements/e-yantra/2025-26"]]
+    "links": [["eYRC 2025–26 · IIT Bombay", "/achievements/e-yantra/2025-26"]],
+    "outcome": "Top 10 in the Maze Solver Bot theme"
   },
   {
     "title": "Fastest Line Follower Robot",
     "category": "Robotics",
-    "description": "I used a 16-channel infrared sensor array and an STM32 controller to steer a high-speed line follower with PID feedback.",
-    "tech": ["PID Control", "Sensors", "Microcontrollers"],
+    "description": "I tuned an STM32 steering controller and traced where it lost stability on an unfamiliar track.",
+    "tech": ["STM32", "Embedded C", "Motor control"],
     "link": "/projects/line-follower",
     "slug": "line-follower",
     "topic": "Robotics",
@@ -156,11 +156,11 @@
     "navigationOrder": null,
     "portrait": "projects/line-follower/portrait.jpg",
     "thumbnail": "projects/line-follower/thumbnail.jpg",
-    "usePortraitForCard": false,
     "modelUrl": "",
     "cadGallery": true,
     "role": "Robot developer · Competitor",
     "dates": "Aug 2025 – Sep 2025",
-    "links": [["TechnoXian World Robotics Championship", "/achievements/technoxian"]]
+    "links": [["TechnoXian World Robotics Championship", "/achievements/technoxian"]],
+    "outcome": "16 infrared channels · PID steering"
   }
 ]

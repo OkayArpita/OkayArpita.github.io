@@ -86,13 +86,19 @@ test('web CV, volunteering and missing page links work on phones', async ({ page
 test('filters, themes and breakpoint changes', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('.project-gallery .work');
+  await expect(page.locator('.work:visible')).toHaveCount(4);
+  await page.getByRole('button', { name: /View all 8 projects/ }).click();
+  await expect(page.locator('.work:visible')).toHaveCount(8);
+  await expect(page.locator('.work:not(.featured) .project-link').first()).toBeFocused();
   for (const filter of await page.locator('button[data-filter]').all()) {
     const name = await filter.getAttribute('data-filter');
     await filter.click();
     const count =
-      name === 'All'
-        ? await cards.count()
-        : await page.locator('.work[data-topic="' + name + '"]').count();
+      name === 'Featured'
+        ? 4
+        : name === 'All'
+          ? await cards.count()
+          : await page.locator('.work[data-topic="' + name + '"]').count();
     await expect(page.locator('.work:visible')).toHaveCount(count);
   }
   await page.locator('button[data-filter="All"]').click();
@@ -423,4 +429,34 @@ test('offscreen videos defer loading and respect manual pause', async ({ page })
     () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
   );
   expect(await video.evaluate((v) => v.paused)).toBe(true);
+});
+
+test('featured projects and research paths remain usable on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.work:visible h3')).toHaveText([
+    'Open Parametric Hand',
+    'Balancing Builder Bot',
+    'Multichannel Infusion System',
+    'Maze Solver Bot',
+  ]);
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  const nav = page.locator('#main-nav');
+  await expect(nav.locator('.email-link')).toBeVisible();
+  await expect(nav.locator('[data-share]')).toBeVisible();
+  const toolPositions = await nav
+    .locator('.contact-tools > *')
+    .evaluateAll((controls) => controls.map((c) => c.getBoundingClientRect().top));
+  expect(new Set(toolPositions).size).toBe(1);
+  await nav.locator('[data-open-print]').click();
+  await expect(page.locator('#print-options')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await nav.getByRole('button', { name: 'Projects', exact: true }).click();
+  await nav.getByRole('link', { name: 'All projects', exact: true }).click();
+  await expect(page.locator('.work:visible')).toHaveCount(8);
+  await page.reload();
+  await expect(page.locator('.work:visible')).toHaveCount(8);
+  await page.locator('#interests a[href="/publications/magnav"]').click();
+  await expect(page.locator('h1')).toContainText('MagNav');
 });

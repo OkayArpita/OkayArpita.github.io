@@ -45,7 +45,7 @@
     "objective": "Build an autonomous robot that follows maze walls, reaches target stops and operates an arm under FPGA resource constraints.",
     "contribution": "I worked on the chassis, arm and FPGA control logic, then compared hardware runs and synthesis reports across task versions.",
     "architecture": "Verilog modules on the DE0-Nano FPGA coordinate sensing, motor commands, navigation decisions and arm operation.",
-    "evidence": "The original run reached five stops in 239 s using 3,625 logic elements. The bonus run took 249 s and used 4,001 elements with the same pin count. Our team placed tenth among 682 teams. Failed sensor reads triggered fallback values, so the scoreboard confirms reports received, not measurement accuracy.",
+    "evidence": "The original run reached five stops in 239 s using 3,625 logic elements. The bonus run took 249 s and used 4,001 elements with the same pin count. Our team finished in the top 10 for the Maze Solver Bot theme. Failed sensor reads triggered fallback values, so the scoreboard confirms reports received, not measurement accuracy.",
     "caption": "FPGA-controlled maze robot"
   },
   "line-follower": {

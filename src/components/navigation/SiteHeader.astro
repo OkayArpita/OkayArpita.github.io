@@ -42,6 +42,7 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
         ),
       },
       { label: 'Posture Pro Belt patent', href: '/#patent' },
+      { label: 'Research interests', href: '/#interests' },
     ],
   },
   {
@@ -50,7 +51,7 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
     groups: [
       {
         label: 'All projects',
-        href: '/#projects',
+        href: '/#all-projects',
         links: projects
           .filter((p) => p.navigationOrder === null)
           .map((p) => ({ label: p.title, href: p.link })),
@@ -144,33 +145,42 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
       }
     </nav>
     <div class="utilities">
-      <a
-        class="email-link"
-        href={email.url}
-        aria-label={'Email ' + profile.name}
-        title={'Email ' + profile.name}
-      >
-        <Icon name="mdi:email-outline" />
-      </a>
-      {
-        !Astro.url.pathname.startsWith('/404') && (
-          <>
-            <button
-              type="button"
-              data-open-print
-              aria-label="Print / Save PDF"
-              title="Print / Save PDF"
-              aria-haspopup="dialog"
-            >
-              <Icon name="mdi:printer-outline" />
-            </button>
-            <button type="button" data-share aria-label="Share page" title="Share page">
-              <Icon name="mdi:share-variant-outline" />
-            </button>
-          </>
-        )
-      }
-      <ThemeToggle />
+      <div class="contact-tools">
+        <a
+          class="email-link"
+          data-label="Email"
+          href={email.url}
+          aria-label={'Email ' + profile.name}
+          title={'Email ' + profile.name}
+        >
+          <Icon name="mdi:email-outline" />
+        </a>
+        {
+          !Astro.url.pathname.startsWith('/404') && (
+            <>
+              <button
+                type="button"
+                data-open-print
+                data-label="Print / PDF"
+                aria-label="Print / Save PDF"
+                title="Print / Save PDF"
+                aria-haspopup="dialog"
+              >
+                <Icon name="mdi:printer-outline" />
+              </button>
+              <button
+                type="button"
+                data-share
+                data-label="Share"
+                aria-label="Share page"
+                title="Share page"
+              >
+                <Icon name="mdi:share-variant-outline" />
+              </button>
+            </>
+          )
+        }
+      </div><ThemeToggle />
       <ActionLink
         class="cv-link"
         href={profile.resumeUrl}
@@ -233,7 +243,7 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
   .brand :global(svg) {
     width: 3rem;
   }
-  .utilities :is(.email-link, [data-open-print], [data-share]) {
+  .contact-tools :is(.email-link, [data-open-print], [data-share]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -249,7 +259,7 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
     width: 1.2rem;
     height: 1.2rem;
   }
-  .utilities :is(.email-link, [data-open-print], [data-share]):hover {
+  .contact-tools :is(.email-link, [data-open-print], [data-share]):hover {
     color: var(--color-accent);
   }
   @media (max-width: 1200px) {
@@ -294,6 +304,11 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
   }
   .utilities {
     gap: clamp(0.2rem, 0.7vw, 0.9rem);
+  }
+  .contact-tools {
+    display: flex;
+    align-items: center;
+    gap: inherit;
   }
   .mobile-trigger {
     display: none;
@@ -480,6 +495,23 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
     }
   }
   @media (max-width: 920px) {
+    nav .contact-tools {
+      border-top: 1px solid var(--line);
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      justify-content: space-around;
+      gap: 0.35rem;
+    }
+    nav .contact-tools :is(a, button) {
+      flex: 1;
+      flex-direction: column;
+      gap: 0.42rem;
+      padding-block: 0.35rem;
+    }
+    nav .contact-tools :is(a, button)::after {
+      content: attr(data-label);
+      font-size: 0.85rem;
+    }
     .brand :global(svg) {
       width: 48px;
     }
@@ -687,6 +719,13 @@ const menus: { label: string; tiles?: typeof projectTiles; groups: MenuGroup[] }
       mobile.focus();
     }
   });
-  desktop.addEventListener('change', close);
+  const tools = header.querySelector<HTMLElement>('.contact-tools')!;
+  function arrangeTools() {
+    close();
+    if (desktop.matches) header.querySelector('.utilities')!.prepend(tools);
+    else header.querySelector('nav')!.append(tools);
+  }
+  arrangeTools();
+  desktop.addEventListener('change', arrangeTools);
   window.addEventListener('pageshow', close);
 </script>

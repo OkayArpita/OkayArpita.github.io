@@ -25,7 +25,21 @@
         }
       ],
       "id": "design-prototyping",
-      "legacyId": "tech-0"
+      "legacyId": "tech-0",
+      "examples": [
+        {
+          "slug": "oph",
+          "label": "Tendon routing"
+        },
+        {
+          "slug": "infusion",
+          "label": "Syringe carriage"
+        },
+        {
+          "slug": "maze-solver",
+          "label": "Chassis & sampling arm"
+        }
+      ]
     },
     {
       "title": "Embedded Systems & Hardware",
@@ -57,7 +71,21 @@
         }
       ],
       "id": "embedded-systems-hardware",
-      "legacyId": "tech-1"
+      "legacyId": "tech-1",
+      "examples": [
+        {
+          "slug": "maze-solver",
+          "label": "FPGA & interface PCB"
+        },
+        {
+          "slug": "infusion",
+          "label": "Dual motor driver"
+        },
+        {
+          "slug": "blood-smear",
+          "label": "Encoder feedback"
+        }
+      ]
     },
     {
       "title": "Robotics & Control",
@@ -79,7 +107,17 @@
         }
       ],
       "id": "robotics-control",
-      "legacyId": "tech-2"
+      "legacyId": "tech-2",
+      "examples": [
+        {
+          "slug": "balancing-bot",
+          "label": "Balance control"
+        },
+        {
+          "slug": "line-follower",
+          "label": "PID steering"
+        }
+      ]
     },
     {
       "title": "Programming",
@@ -106,7 +144,17 @@
         }
       ],
       "id": "programming",
-      "legacyId": "tech-3"
+      "legacyId": "tech-3",
+      "examples": [
+        {
+          "slug": "blood-smear",
+          "label": "C++ motion sequence"
+        },
+        {
+          "slug": "infusion",
+          "label": "ESP32 firmware"
+        }
+      ]
     },
     {
       "title": "Research video production",
@@ -121,7 +169,13 @@
         }
       ],
       "id": "research-video-production",
-      "legacyId": "tech-4"
+      "legacyId": "tech-4",
+      "examples": [
+        {
+          "slug": "oph",
+          "label": "Voice control demonstration"
+        }
+      ]
     }
   ]
 }

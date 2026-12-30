@@ -44,6 +44,7 @@ import { publications } from '../../lib/research';
                   <Byline authors={paper.authors} />
                 </p>
               )}
+              {paper.study && <p class="finding">{paper.study.summary}</p>}
               <div class="references">
                 <span>{paper.role}</span>
                 {!paper.preprint && paper.project && (

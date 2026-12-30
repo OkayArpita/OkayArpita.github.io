@@ -6,6 +6,10 @@ import Home from '../components/home/Hero.astro';
 import Highlights from '../components/home/Highlights.astro';
 import Tech from '../components/home/TechnicalSkills.astro';
 import Projects from '../components/home/Projects.astro';
+import Section from '../components/home/PortfolioSection.astro';
+import Interests from '../components/home/Interests.astro';
+import CareerCard from '../components/home/CareerCard.astro';
+import { education } from '../lib/career';
 import Career from '../components/home/Career.astro';
 import Achievements from '../components/home/Achievements.astro';
 import Publications from '../components/home/Publications.astro';
@@ -24,6 +28,10 @@ const { webpageTitle } = localData;
     <Projects />
     <Career />
     <Publications />
+    <Interests />
+    <Section id="education" title="Education">
+      {education.map((item) => <CareerCard item={item} />)}
+    </Section>
     <Tech />
     <Achievements />
     <Leadership />

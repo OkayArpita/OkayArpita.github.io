@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkCV } from './cv.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
@@ -209,6 +210,34 @@ unique(
   'volunteering id',
 );
 assert.equal(home('.project-gallery .work').length, projects.length);
+const competitions = data('src/data/achievements.json');
+const eyrc = competitions.find((a) => a.slug === 'e-yantra');
+const hmelEdition = competitions.find((a) => a.slug === 'hmel').editions[0];
+for (const p of projects) {
+  const edition = eyrc.editions.find((e) =>
+    p.links.some(([, href]) => href === eyrc.link + '/' + e.slug),
+  );
+  if (!edition) continue;
+  assert.equal(p.dates, edition.year.replace(' - ', ' – '), p.slug + ' event dates');
+  assert.equal(p.outcome, edition.award, p.slug + ' result');
+  assert.equal(edition.shortAward, edition.award);
+  assert(pages.get(p.link)('.project-hero').text().includes(edition.award));
+}
+for (const [path, page] of pages) {
+  assert.doesNotMatch(
+    page('body').text(),
+    /(?:10th|tenth|top 10) (?:worldwide |among |of |out of )*682/i,
+    path,
+  );
+}
+await checkCV(profile, papers, [...eyrc.editions, hmelEdition], check);
+assert.equal(home('#interests article').length, 3);
+assert.equal(
+  home('#tech .skill-line:has(.examples a)').length,
+  data('src/data/skills.json').categories.length,
+);
+assert.equal(home('#home .availability').text(), profile.availability);
+assert.equal(home('#publications .finding').length, papers.filter((p) => p.study).length);
 const menuProjects = projects.filter((p) => p.navigationOrder !== null);
 assert.deepEqual(menuProjects.map((p) => p.navigationOrder).sort(), [1, 2, 3, 4]);
 assert.deepEqual(
