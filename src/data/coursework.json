@@ -1,0 +1,60 @@
+[
+  {
+    "semester": 7,
+    "subjects": ["VLSI Design", "Drone Systems: Design Control and Navigation"]
+  },
+  {
+    "semester": 6,
+    "subjects": [
+      "Control Systems",
+      "Digital Communication",
+      "Antenna and Wave Propagation",
+      "Data Communication Networks"
+    ]
+  },
+  {
+    "semester": 5,
+    "subjects": [
+      "Microprocessors & Microcontrollers",
+      "Digital Signal Processing",
+      "Integrated Circuits",
+      "IoT Architecture and Applications"
+    ]
+  },
+  {
+    "semester": 4,
+    "subjects": [
+      "Signals and Systems",
+      "Analog Circuits",
+      "Communication Engineering",
+      "Data Structures & Algorithms"
+    ]
+  },
+  {
+    "semester": 3,
+    "subjects": [
+      "Digital System Design",
+      "Electronic Devices",
+      "Network Analysis and Synthesis",
+      "Python Programming"
+    ]
+  },
+  {
+    "semester": 2,
+    "subjects": [
+      "Engineering Graphics & Design Lab",
+      "Programming for Problem Solving",
+      "Fundamentals of Electrical Engineering",
+      "Engineering Mathematics II"
+    ]
+  },
+  {
+    "semester": 1,
+    "subjects": [
+      "Fundamentals of Electronics Engineering",
+      "Fundamentals of Mechanical Engineering",
+      "Workshop Practice Lab",
+      "Engineering Mathematics I"
+    ]
+  }
+]

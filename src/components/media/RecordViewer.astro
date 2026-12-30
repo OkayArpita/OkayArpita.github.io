@@ -19,30 +19,18 @@ const { title, pages } = records[record];
   <div class="gallery records grid grid-cols-1 gap-5 sm:grid-cols-2" data-record={record}>
     {
       pages.map(({ src, label, caption }) => (
-        <MediaCard {src} title={label} {caption} alt={title + ' · ' + label} />
+        <MediaCard document {src} title={label} {caption} alt={title + ' · ' + label} />
       ))
     }
   </div>
 </section>
 
-<style>
-  .records :global(figure:only-child) {
+<style is:global>
+  .records[data-record] figure:only-child {
     grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 30rem);
   }
-  .records :global(figure:only-child > div) {
-    aspect-ratio: 1 / 1.414;
-    max-height: none;
-  }
-  .records :global(figure > div) {
-    aspect-ratio: 1 / 1.2;
-    max-height: 36rem;
-  }
-  .records:is([data-record='medha-2024'], [data-record='posture-belt']) :global(figure > div) {
-    aspect-ratio: 1.414 / 1;
-  }
-  .records :global(figure img) {
-    object-fit: contain;
+  .records[data-record]:not(:has([data-document='landscape'])) {
+    max-width: 61rem;
+    margin-inline: auto;
   }
 </style>

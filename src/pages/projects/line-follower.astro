@@ -174,7 +174,7 @@ const tools = [
           title="At TechnoXian"
           caption="I competed in the Fastest Line Follower Challenge in Noida, India."
         />
-        <MediaCard
+        <MediaCard document
           src="achievements/technoxian/participation-certificate.jpg"
           title="Participation certificate"
           caption="Fastest Line Follower Challenge · 30 August – 2 September 2025."
@@ -209,7 +209,7 @@ const tools = [
   .lfr .tracks :global(figure > div) {
     aspect-ratio: 3 / 4;
   }
-  .lfr .event :global(figure > div) {
+  .lfr .event :global(figure:first-child > div) {
     aspect-ratio: 1.414;
   }
   .event :global(figure:first-child img) {

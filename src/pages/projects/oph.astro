@@ -206,7 +206,7 @@ const tools = [
           <ActionLink primary label="View research" href={paperLink} />
         </div>
         <div class="gallery certificate">
-          <MediaCard
+          <MediaCard document
             src="career/epfl/epfl-internship-certificate-arpita-kumari-page-0001.jpg"
             title="Internship certificate"
             caption="CREATE Lab’s certificate covers the hardware development phase of the project."
@@ -265,10 +265,6 @@ const tools = [
   }
   .collaboration .certificate {
     grid-template-columns: 1fr;
-  }
-  .certificate :global(figure > div) {
-    aspect-ratio: 1 / 1.25;
-    background: white;
   }
   @media (max-width: 760px) {
     .collaboration {

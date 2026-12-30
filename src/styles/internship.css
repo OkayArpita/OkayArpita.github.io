@@ -79,9 +79,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     align-items: center;
   }
-  .document figure > div {
-    aspect-ratio: 1;
-  }
   .document .section-line {
     margin-bottom: 1.25rem;
   }

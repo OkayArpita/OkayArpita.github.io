@@ -239,7 +239,7 @@ const tools = [
   .scanner #recognition {
     background: var(--tint);
   }
-  .scanner .gallery :global(figure > div) {
+  .scanner :is(.assembly, .comparison) :global(figure > div) {
     aspect-ratio: 3 / 4;
   }
   @media (max-width: 960px) {

@@ -13,6 +13,7 @@ assert(aliases[profile.resumeUrl], 'CV download must reference an original docum
 const origin = 'https://okayarpita.github.io';
 const files = new Set(readdirSync('dist', { recursive: true }).map((p) => p.replaceAll('\\', '/')));
 for (const file of files) {
+  assert(!/transcript/i.test(file), 'Private transcript published: ' + file);
   assert(!/^(records\/.*|.*certificate.*)\.pdf$/i.test(file), 'Published certificate PDF: ' + file);
 }
 // A shared route directory can acquire the lowercase spelling on NTFS.
@@ -83,6 +84,15 @@ for (const route of data('tests/published-routes.json')) {
   assert(pages.has(route), 'Missing published page ' + route);
 }
 const home = pages.get('/');
+const studies = pages.get('/career/aktu');
+assert.equal(studies('.semesters > li').length, 7);
+assert.deepEqual(
+  studies('.semesters [aria-current] ul li')
+    .map((_, el) => studies(el).text())
+    .get(),
+  ['VLSI Design', 'Drone Systems: Design Control and Navigation'],
+);
+assert.doesNotMatch(studies('main').text(), /transcript|\b(?:sgpa|cgpa)\b/i);
 assert(home && pages.has('/404.html') && pages.has('/resume'), 'Expected main pages');
 const records = data('src/data/records.json');
 assert.equal(records['iit-madras'].pages.length, 1);

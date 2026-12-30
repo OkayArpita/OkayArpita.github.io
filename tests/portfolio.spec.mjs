@@ -201,6 +201,63 @@ for (const [slug, demo, clips] of [
   });
 }
 
+test('certificate frames match landscape, portrait and rotated scans', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of [
+    '/career/aktu/',
+    '/career/epfl/',
+    '/career/act-lab/',
+    '/career/betic/',
+    '/projects/oph/',
+    '/projects/infusion/',
+    '/projects/scanner/',
+    '/projects/line-follower/',
+    '/projects/balancing-bot/',
+    '/projects/maze-solver/',
+    '/projects/blood-smear/',
+    '/projects/posture-belt/',
+    '/achievements/hmel/',
+    '/achievements/technoxian/',
+    '/achievements/betic/medha/',
+    '/achievements/betic/medic/',
+    '/achievements/e-yantra/2024-25/',
+    '/achievements/e-yantra/2025-26/',
+    '/volunteering/alumni-meet/',
+    '/volunteering/sih/',
+    '/volunteering/mathematics-day/',
+  ]) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    const scans = page.locator('figure[data-document] img');
+    expect(await scans.count(), route).toBeGreaterThan(0);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      const mismatches = await scans.evaluateAll(async (images) => {
+        await Promise.all(
+          images.map((img) => {
+            img.loading = 'eager';
+            return img.decode();
+          }),
+        );
+        return images
+          .filter((img) => {
+            const frame = img.closest('figure').firstElementChild;
+            const box = img.getBoundingClientRect();
+            const aspect = img.hasAttribute('data-rotate-left')
+              ? img.naturalHeight / img.naturalWidth
+              : img.naturalWidth / img.naturalHeight;
+            return (
+              Math.abs(frame.clientWidth - frame.clientHeight * aspect) > 3 ||
+              Math.abs(box.width - frame.clientWidth) > 2 ||
+              Math.abs(box.height - frame.clientHeight) > 2
+            );
+          })
+          .map((img) => img.alt);
+      });
+      expect(mismatches, route + ' at ' + width).toEqual([]);
+    }
+  }
+});
+
 test('flat certificates enlarge on desktop and mobile without PDF controls', async ({ page }) => {
   for (const [route, selector, width] of [
     ['/projects/posture-belt/', '[href$="incpt-aiims-2024.jpg"]', 1440],
@@ -246,6 +303,7 @@ for (const colorScheme of ['light', 'dark']) {
       '/projects/scanner/',
       '/projects/blood-smear/',
       '/career/epfl/',
+      '/career/aktu/',
       '/achievements/e-yantra/',
       '/publications/magnav/',
     ]) {

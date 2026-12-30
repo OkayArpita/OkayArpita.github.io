@@ -54,8 +54,8 @@ const others = activities.filter(item => item.id !== activity.id);
     {activity.id === 'eysip' && <EysipGallery />}
 
     {activity.certificate && (
-      <div id="certificate" class="mx-auto max-w-2xl scroll-mt-28 [&_figure>div]:aspect-[1.414]">
-        <MediaCard {...activity.certificate} />
+      <div id="certificate" class="mx-auto max-w-2xl scroll-mt-28">
+        <MediaCard document {...activity.certificate} />
       </div>
     )}
 

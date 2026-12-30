@@ -1,5 +1,6 @@
 ---
 import { mediaSource } from '../../lib/media';
+import sharp from 'sharp';
 import Faculty from '../research/Faculty.astro';
 import { Icon } from 'astro-icon/components';
 
@@ -12,18 +13,28 @@ interface Props {
   href?: string;
   loop?: boolean;
   rotateLeft?: boolean;
+  document?: boolean;
 }
 
 const { src, alt, title, caption, href, loop = false, rotateLeft = false } = Astro.props;
 const video = /\.(mp4|mov|webm)$/i.test(src);
 const asset = mediaSource(src);
 const linked = Boolean(href);
+// Reserve the exact page area before lazy loading, including sideways scans.
+const size = Astro.props.document
+  ? (await sharp('media/originals/' + src).metadata()).autoOrient
+  : undefined;
+const ratio = size && (rotateLeft ? size.height / size.width : size.width / size.height);
 ---
 
 <figure
+  data-document={ratio ? (ratio < 1 ? 'portrait' : 'landscape') : undefined}
   class="group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-accent/15 bg-background/60 shadow-md transition-colors hover:border-accent/50 focus-within:border-accent"
 >
-  <div class="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-black/10">
+  <div
+    class="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-black/10"
+    style={ratio ? { 'aspect-ratio': String(ratio) } : undefined}
+  >
     {
       video ? (
         <video
@@ -52,6 +63,9 @@ const linked = Boolean(href);
           class="flex h-full w-full items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
         >
           <img
+            style={
+              ratio && rotateLeft ? { width: 100 / ratio + '%', height: 100 * ratio + '%' } : undefined
+            }
             src={asset.src}
             srcset={asset.srcset}
             sizes="(min-width: 640px) 36rem, 95vw"
@@ -96,6 +110,21 @@ const linked = Boolean(href);
     <p class="mt-1.5 text-sm leading-relaxed text-subtext"><Faculty text={caption} /></p>
   </figcaption>
 </figure>
+
+<style>
+  figure[data-document] {
+    align-self: start;
+    width: 100%;
+    justify-self: center;
+  }
+  figure[data-document='portrait'] {
+    max-width: 29rem;
+  }
+  figure[data-document] img {
+    max-width: none;
+    object-fit: contain;
+  }
+</style>
 
 <script>
   import './gallery-video';

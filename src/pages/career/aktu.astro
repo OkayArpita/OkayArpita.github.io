@@ -1,122 +1,198 @@
 ---
-import MediaCard from '../../components/media/MediaCard.astro';
-import MediaGallery from '../../components/media/MediaGallery.astro';
+import { Icon } from 'astro-icon/components';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/navigation/SiteHeader.astro';
+import ActionLink from '../../components/navigation/ActionLink.astro';
+import Section from '../../components/home/PortfolioSection.astro';
 import RecordViewer from '../../components/media/RecordViewer.astro';
-import DetailLayout from '../../layouts/DetailLayout.astro';
+import { education, appointments } from '../../lib/career';
+import { logoUrl, mediaSource } from '../../lib/media';
+import coursework from '../../data/coursework.json';
+import profile from '../../data/profile.json';
+import '../../styles/portfolio.css';
+import '../../styles/project-story.css';
+import '../../styles/education.css';
 
-const title = "Dr. A. P. J. Abdul Kalam Technical University";
+const degree = education.find((item) => item.slug === 'aktu')!;
+const campus = mediaSource('career/aktu/aboutaktu.jpg');
+const college = mediaSource('career/aktu/aboutkiet.jpg');
+const examples = [
+  {
+    subject: 'Control systems',
+    project: 'Balancing Builder Bot',
+    slug: 'balancing-bot',
+    detail:
+      'I used feedback from the robot’s inertial sensor to keep it upright as its arm moved a load.',
+  },
+  {
+    subject: 'Digital system design',
+    project: 'Maze Solver Bot',
+    slug: 'maze-solver',
+    detail:
+      'I worked on FPGA logic that let the robot read sensors and control its wheels as it navigated a maze.',
+  },
+  {
+    subject: 'Embedded systems',
+    project: 'Open Parametric Hand',
+    slug: 'oph',
+    detail:
+      'I built the electronics that translate a spoken command into coordinated motion across five motors.',
+  },
+];
 ---
-<DetailLayout title={title} back="/#education" label="Back to education">
-  
-  <section class="flex flex-col items-center justify-center section-container pt-20 md:pt-30 gap-1 min-h-[50vh] text-center">
-    <div class="flex flex-row gap-6 md:gap-12 mb-2 reveal-content" style="animation-delay: 100ms;">
-      <!-- AKTU Bubble -->
-      <a href="https://aktu.ac.in/" target="_blank" rel="noopener noreferrer" class="achievement-tile block relative group cursor-pointer">
-        <div class="balloon-float w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-accent overflow-hidden shadow-[0_0_50px_color-mix(in_srgb,var(--color-accent)_33%,transparent)] bg-background flex items-center justify-center hover:scale-105 transition-transform duration-300">
-          <img src="/AKTU.svg" alt="AKTU" class="w-full h-full object-cover bg-white" />
+
+<Layout title={degree.company}>
+  <Nav />
+  <article class="portfolio project-story studies">
+    <header class="degree-hero">
+      <div class="campus">
+        <img
+          class="no-fullscreen"
+          src={campus.src}
+          srcset={campus.srcset}
+          sizes="(max-width: 760px) 100vw, 60vw"
+          width="738"
+          height="369"
+          alt="The domed entrance to Dr. A. P. J. Abdul Kalam Technical University"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="section-inner">
+        <a href="/#education" class="degree-back"><Icon name="mdi:arrow-left" /> Education</a>
+        <span class="meta">B.Tech · Semester {coursework[0].semester}</span>
+        <h1>Electronics &amp;<br />Communication<br />Engineering</h1>
+        <p class="college-name">KIET Group of Institutions, Ghaziabad</p>
+        <p>October 2023 – {profile.graduation} (expected)</p>
+        <div class="degree-actions">
+          <ActionLink href="#coursework" label="Coursework" primary icon="mdi:arrow-down" />
+          <a href="#certificates"><Icon name="mdi:certificate-outline" /> Certificates</a>
         </div>
-        <div class="balloon-float absolute -z-10 top-0 left-0 w-full h-full bg-accent rounded-full blur-[60px] opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+      </div>
+      <a class="university" href="https://aktu.ac.in/" target="_blank" rel="noopener noreferrer">
+        <img src={logoUrl(degree.logo)} alt="AKTU" width="48" height="48" />
+        {degree.company}
+        <Icon name="mdi:arrow-top-right" />
       </a>
-      
+    </header>
 
-    </div>
-    
-    <div class="px-6 sm:px-14 md:px-18 lg:px-40 max-w-360 mx-auto relative z-0 reveal-content" style="animation-delay: 300ms;">
-      <h1 class="text-3xl md:text-5xl font-heading font-bold text-maintext tracking-tight mt-6 leading-tight">
-        {title}
-      </h1>
-      <p class="text-accent font-semibold mt-2 text-lg">Bachelor of Technology (B.Tech.)</p>
-      <p class="text-sm mt-1">Oct 2023 – Aug 2027 | Electronics & Communication Engineering</p>
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">KIET Group of Institutions</span>
-        <span class="bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-sm font-semibold">CGPA: 7.83 / 10</span>
+    <nav class="chapters" aria-label="Education sections">
+      <a href="#coursework">Coursework</a>
+      <a href="#applications">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#certificates">Certificates</a>
+    </nav>
+
+    <section id="coursework" aria-labelledby="courses-title">
+      <div class="section-inner course-layout">
+        <div>
+          <header class="section-line"><h2 id="courses-title">Selected coursework</h2></header>
+          <p>
+            Engineering graphics introduced me to mechanical design. In electronics and control labs, I
+            learned how to measure motion, process sensor signals and use feedback to drive a motor.
+          </p>
+          <a
+            class="college-photo"
+            href="https://www.kiet.edu/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src={college.src}
+              srcset={college.srcset}
+              sizes="(max-width: 760px) 90vw, 33vw"
+              width="923"
+              height="499"
+              alt="The KIET campus in Ghaziabad"
+              loading="lazy"
+            />
+            <span>KIET Group of Institutions <Icon name="mdi:arrow-top-right" class="out" /></span>
+          </a>
+        </div>
+        <ol class="semesters" reversed>
+          {
+            coursework.map(({ semester, subjects }, i) => (
+              <li aria-current={i === 0 ? 'step' : undefined}>
+                <div>
+                  <h3>Semester {semester}</h3>
+                  {i === 0 && <span class="meta">Current</span>}
+                </div>
+                <ul>
+                  {subjects.map((subject) => (
+                    <li>{subject}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Content Sections -->
-  <section class="px-6 sm:px-14 md:px-18 lg:px-28 max-w-360 mx-auto w-full py-10 space-y-12 reveal-content pb-32" style="animation-delay: 400ms;">
-    
-    <!-- 2. Relevant Coursework -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Relevant Coursework
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-base md:text-lg">
-          <li class="flex items-center gap-3">Embedded System Design</li>
-          <li class="flex items-center gap-3">FPGA & Digital System Architecture</li>
-          <li class="flex items-center gap-3">Control Systems</li>
-          <li class="flex items-center gap-3">Microprocessors & Microcontrollers</li>
-          <li class="flex items-center gap-3">Sensors & Instrumentation</li>
-          <li class="flex items-center gap-3">Real-Time Systems</li>
-          <li class="flex items-center gap-3">Communication Systems</li>
-          <li class="flex items-center gap-3">Analog & Digital Electronics</li>
-          <li class="flex items-center gap-3">Data Structures & Algorithms</li>
-        </ul>
+    <Section id="applications" title="Coursework in practice">
+      <div class="examples">
+        {
+          examples.map(({ subject, project, slug, detail }) => (
+            <a href={'/projects/' + slug}>
+              <img src={'/' + slug + '-poster.jpg'} loading="lazy" alt="" />
+              <span class="meta">{subject}</span>
+              <h3>
+                {project} <Icon name="mdi:arrow-top-right" class="out" />
+              </h3>
+              <p>{detail}</p>
+            </a>
+          ))
+        }
       </div>
-    </div>
+    </Section>
 
-    <!-- 3. Academic Highlights -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Academic Highlights
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8 space-y-6">
-        <ul class="space-y-4 font-body text-base md:text-lg list-none">
-          <li class="flex items-start gap-4">
-            <span class="text-accent text-2xl mt-0.5">✨</span>
-            <span>Research internships at prestigious institutions including IIT Bombay, IIT Madras, and EPFL.</span>
-          </li>
-          <li class="flex items-start gap-4">
-            <span class="text-accent text-2xl mt-0.5">🔬</span>
-            <span>Applied academic knowledge to real-world impact in medical devices, robotics, and embedded systems.</span>
-          </li>
-          <li class="flex items-start gap-4">
-            <span class="text-accent text-2xl mt-0.5">🏆</span>
-            <span>Participated and achieved top ranks in national and international robotics competitions.</span>
-          </li>
-          <li class="flex items-start gap-4">
-            <span class="text-accent text-2xl mt-0.5">🛠️</span>
-            <span>Gained extensive hands-on experience in PCB design, embedded firmware, CAD, and rapid prototyping.</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- 4. Areas of Interest -->
-    <div class="space-y-4">
-      <h2 class="text-2xl md:text-3xl font-heading font-bold text-maintext flex items-center gap-3">
-        <span class="text-accent">/</span> Areas of Interest
-      </h2>
-      <div class="bg-accent/5 border border-accent/10 rounded-2xl p-6 md:p-8">
-        <div class="flex flex-wrap gap-3">
-          {["Parametric CAD and programmable lattices", "Underactuated and variable-stiffness mechanisms", "Multimodal sensing and haptics", "Embedded sensing and sensor fusion", "Physiological interfaces and EMG decoding", "Wearable assistive robotics and closed-loop reflexes"].map(interest => (
-            <span class="px-5 py-2 rounded-xl border border-accent/20 bg-background/50 hover:bg-accent/10 transition-colors text-maintext text-sm font-semibold shadow-sm cursor-default">
-              {interest}
-            </span>
-          ))}
+    <section id="research" aria-labelledby="research-title">
+      <div class="section-inner research-layout">
+        <div>
+          <header class="section-line"><h2 id="research-title">Research interests</h2></header>
+          <p>
+            I’m interested in how the geometry of a joint or a printed lattice changes the way a robotic
+            hand grasps an object. I use parametric CAD to explore mechanisms that can move several
+            joints with one actuator.
+          </p>
+          <p>
+            For wearable devices, I want to combine motion sensors and muscle signals with haptic
+            feedback so the device can respond to the wearer’s movement.
+          </p>
+        </div>
+        <div class="lab-links">
+          {
+            appointments.map((item) => (
+              <a href={item.link}>
+                <img
+                  class="seal"
+                  src={logoUrl(item.logo)}
+                  alt=""
+                  width="75"
+                  height="75"
+                  loading="lazy"
+                />
+                <div>
+                  <>
+                    <span class="meta">{item.role}</span>
+                    <h3>{item.company}</h3>
+                  </>
+                </div>
+                <Icon name="mdi:arrow-top-right" class="out" />
+              </a>
+            ))
+          }
         </div>
       </div>
-    </div>
+    </section>
 
-    <RecordViewer record="eyrc-courses" />
-
-    <MediaGallery title="Institutions">
-      <MediaCard
-        src="career/aktu/aboutaktu.jpg"
-        alt="About AKTU"
-        title="AKTU"
-        caption="Dr. A.P.J. Abdul Kalam Technical University"
-        href="https://aktu.ac.in/"
-      />
-      <MediaCard
-        src="career/aktu/aboutkiet.jpg"
-        alt="About KIET"
-        title="KIET"
-        caption="KIET Group of Institutions"
-        href="https://www.kiet.edu/"
-      />
-    </MediaGallery>
-  </section>
-</DetailLayout>
+    <section id="recognition" aria-label="Additional training">
+      <div class="section-inner">
+        <RecordViewer record="eyrc-courses" />
+        <div class="end-links">
+          <a href="/#education"><Icon name="mdi:arrow-left" /> Education</a>
+          <a href="/achievements/e-yantra">e-Yantra competitions <Icon name="mdi:arrow-up-right" /></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

@@ -37,10 +37,10 @@
   },
   {
     "company": "Dr. A. P. J. Abdul Kalam Technical University",
-    "role": "B.Tech in Electronics & Communication",
+    "role": "B.Tech in Electronics & Communication Engineering",
     "period": "Oct 2023 – Aug 2027",
     "type": "Education",
-    "description": "Pursuing a Bachelor of Technology with a CGPA of 7.83/10. Coursework focuses on Embedded System Design, FPGA Architecture, Control Systems, Real-Time Systems, and Analog/Digital Electronics.",
+    "description": "I study at KIET Group of Institutions, where I apply digital design, signal processing and feedback control to robotics hardware. My seventh semester focuses on VLSI design and drone systems.",
     "skills": ["Control Systems", "Digital Electronics", "Microprocessors", "Signals & Systems"],
     "logo": "AKTU.svg",
     "link": "/career/aktu",
